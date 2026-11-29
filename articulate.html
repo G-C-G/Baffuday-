@@ -217,10 +217,10 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
   function people() { return Object.keys(guests).map(function (id) { return { id: id, name: guests[id].name }; }).filter(function (p) { return p.name; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); }
 
   // ---------- state ----------
-  var S = { phase: "setup", sel: {}, nteams: 4, secs: 60, passMax: 1, xMax: 1, xs: 0, forfeit: false, teams: [], cur: 0, cat: "", got: [], pass: 0, word: "", endAt: 0, left: 0, paused: false, started: false, moves: [], bonusN: 2, ctl: null, winner: -1 };
+  var S = { phase: "setup", sel: {}, nteams: 4, secs: 60, passMax: 1, xMax: 1, descN: 1, xs: 0, forfeit: false, teams: [], cur: 0, cat: "", got: [], pass: 0, word: "", endAt: 0, left: 0, paused: false, started: false, moves: [], bonusN: 2, ctl: null, winner: -1 };
   var decks = {}, timer = 0;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ phase: S.phase, passMax: S.passMax, xMax: S.xMax, nteams: S.nteams, secs: S.secs, teams: S.teams, cur: S.cur, winner: S.winner })); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.teams && r.teams.length && r.phase !== "setup") { S.teams = r.teams; if (r.passMax != null) S.passMax = r.passMax; if (r.xMax != null) S.xMax = r.xMax; S.cur = r.cur || 0; S.nteams = r.nteams; S.secs = r.secs || 60; S.winner = r.winner == null ? -1 : r.winner; S.phase = S.winner >= 0 ? "win" : "ready"; return true; } } catch (e) {} return false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ phase: S.phase, passMax: S.passMax, xMax: S.xMax, descN: S.descN, nteams: S.nteams, secs: S.secs, teams: S.teams, cur: S.cur, winner: S.winner })); } catch (e) {} }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.teams && r.teams.length && r.phase !== "setup") { S.teams = r.teams; if (r.passMax != null) S.passMax = r.passMax; if (r.xMax != null) S.xMax = r.xMax; if (r.descN != null) S.descN = r.descN; S.cur = r.cur || 0; S.nteams = r.nteams; S.secs = r.secs || 60; S.winner = r.winner == null ? -1 : r.winner; S.phase = S.winner >= 0 ? "win" : "ready"; return true; } } catch (e) {} return false; }
   // Words never repeat: every word drawn is remembered (even after a reload or a new game) until the whole category has been used.
   var USEDKEY = "gcg-art-used", USED = {}, LASTG = {};
   try { USED = JSON.parse(localStorage.getItem(USEDKEY) || "{}") || {}; } catch (e) { USED = {}; }
@@ -249,7 +249,7 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
     view.innerHTML = '<div class="setup"><div class="panel"><h2>Who is playing (' + n + ")</h2><div class=\"chips\">" + (chips || '<span style="opacity:.6">Nobody in the system yet. Add names below.</span>') + '</div>' +
       '<div class="addrow"><input id="nn" type="text" placeholder="Add someone new (not in the system)" autocomplete="off" spellcheck="false"><button class="btn" id="nadd">Add</button></div>' +
       '<div class="opts"><button class="btn ghost" id="sh">Everyone here</button><button class="btn ghost" id="sa">Everyone</button><button class="btn ghost" id="sn">Clear</button></div></div>' +
-      '<div class="panel"><h2>Teams</h2><div class="opts" style="margin:0 0 1vh"><label>Teams <span class="stp"><button id="tm">&minus;</button><b id="tc">' + S.nteams + '</b><button id="tpl">+</button></span></label><label>Seconds <span class="stp"><button id="sm">&minus;</button><b id="sc">' + S.secs + '</b><button id="sp">+</button></span></label><label>Passes <span class="stp"><button id="pm">&minus;</button><b id="pc2">' + S.passMax + '</b><button id="pp">+</button></span></label><label>Warnings <span class="stp"><button id="xm">&minus;</button><b id="xc">' + (S.xMax - 1) + '</b><button id="xp">+</button></span></label><button class="btn ghost" id="shuf">Shuffle</button></div>' +
+      '<div class="panel"><h2>Teams</h2><div class="opts" style="margin:0 0 1vh"><label>Teams <span class="stp"><button id="tm">&minus;</button><b id="tc">' + S.nteams + '</b><button id="tpl">+</button></span></label><label>Seconds <span class="stp"><button id="sm">&minus;</button><b id="sc">' + S.secs + '</b><button id="sp">+</button></span></label><label>Passes <span class="stp"><button id="pm">&minus;</button><b id="pc2">' + S.passMax + '</b><button id="pp">+</button></span></label><label>Describers <span class="stp"><button id="dm">&minus;</button><b id="dc">' + S.descN + '</b><button id="dp">+</button></span></label><label>Warnings <span class="stp"><button id="xm">&minus;</button><b id="xc">' + (S.xMax - 1) + '</b><button id="xp">+</button></span></label><button class="btn ghost" id="shuf">Shuffle</button></div>' +
       '<div class="teamsprev">' + tp.map(function (t, i) { return '<div class="tp" data-tm="' + i + '"><b data-tm="' + i + '"><span class="pc">' + SHAPES[i] + "</span>" + TOTEMS[i].n + '</b><span class="m">' + (t.map(function (n) { return '<button type="button" class="mem' + (pickM === n ? " on" : "") + '" data-m="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") || '<i class="emp">empty: tap here to move the picked person in</i>') + "</span></div>"; }).join("") + '</div>' +
       '<p class="micro" style="margin:1.2dvh 0 0">To choose teams: drag a name onto a team (or onto another name to swap). Tapping a name, then a team, also works. Official rules: a broken rule loses the turn. Warnings are optional leniency (0 is the real thing).</p><div class="foot"><button class="btn ghost" id="howto">How to play</button><button class="btn" id="go"' + (n < 2 ? " disabled" : "") + '>Start the game</button></div></div></div>';
     setDock([["close", "Close", ICON.x]]);
@@ -263,9 +263,14 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
     plan = plan.map(function (t) { return t.filter(function (n) { return names.indexOf(n) >= 0; }); });
     var have = {}; plan.forEach(function (t) { t.forEach(function (n) { have[n] = 1; }); });
     var k = Math.max(1, Math.min(S.nteams, names.length || 1));
+    var added = plan.length < k;
     while (plan.length < k) plan.push([]);
     while (plan.length > k) { var gone = plan.pop(); gone.forEach(function (n) { smallest(plan).push(n); }); }
     names.forEach(function (n) { if (!have[n]) smallest(plan).push(n); });
+    if (added) {   // a new team takes people from the biggest ones until the sizes are even again
+      var total = names.length, target = Math.floor(total / k);
+      plan.forEach(function (nt) { while (nt.length < target) { var big = plan[0]; plan.forEach(function (t) { if (t.length > big.length) big = t; }); if (big === nt || big.length <= nt.length + 1) break; nt.push(big.pop()); } });
+    }
     prevTeams = { t: plan }; return plan;
   }
   function smallest(plan) { var b = plan[0]; plan.forEach(function (t) { if (t.length < b.length) b = t; }); return b; }
@@ -290,6 +295,8 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
     else if (id === "sp") { S.secs = Math.min(120, S.secs + 5); renderSetup(); }
     else if (id === "pm") { S.passMax = Math.max(0, S.passMax - 1); renderSetup(); }
     else if (id === "pp") { S.passMax = Math.min(5, S.passMax + 1); renderSetup(); }
+    else if (id === "dm") { S.descN = Math.max(1, S.descN - 1); renderSetup(); }
+    else if (id === "dp") { S.descN = Math.min(4, S.descN + 1); renderSetup(); }
     else if (id === "xm") { S.xMax = Math.max(1, S.xMax - 1); renderSetup(); }
     else if (id === "xp") { S.xMax = Math.min(4, S.xMax + 1); renderSetup(); }
     else if (id === "shuf") { prevTeams = null; pickM = null; renderSetup(); }
@@ -390,7 +397,11 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
   function cardStack() {
     return '<div class="stack"><div class="cd c3"></div><div class="cd c2"></div><div class="cd c1"><div class="hd">Card</div>' + CATS.map(function (c) { return '<div class="cr' + (c === S.cat && S.phase !== "ready" ? " on" : "") + '"><b>' + c.charAt(0) + "</b>" + c + "</div>"; }).join("") + "</div></div>";
   }
-  function describerOf(t) { return t.members[t.turns % t.members.length] || "Someone"; }
+  function describerOf(t) {   // one person, or a few describing together; the next turn moves on to the next ones
+    var n = t.members.length, k = Math.min(S.descN, n), out = [];
+    for (var j = 0; j < k; j++) out.push(t.members[(t.turns * k + j) % n]);
+    return out.join(" & ") || "Someone";
+  }
   function teamLine(t) { return t.members.map(esc).join(", "); }
   function who(t) { return t.shape + " " + tname(t); }
   function teamsHtml() {

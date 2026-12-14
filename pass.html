@@ -133,7 +133,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, played: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, limit: 0, lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
@@ -143,14 +143,23 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function nextCard() { var o = window.PASS_ORDER, c = o[S.idx % o.length]; S.idx++; S.word = c[0]; S.cat = c[1]; }
 
   // ---------- screens ----------
-  function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + S.roster.length + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
+  function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
   function render() { head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); }
-  function remaining() { return S.roster.filter(function (n) { return S.played.indexOf(n) < 0; }).sort(function (a, b) { return a.localeCompare(b); }); }
+  function totalTurns() { return S.roster.length * S.turnsEach; }
+  function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
+  function roundNo() { return Math.floor(S.played.length / Math.max(1, S.roster.length)); }
+  // Only CORRECT turns count. Everyone has the same number of correct turns before anyone starts the next round,
+  // and a turn that is lost (time ran out) does not count, so that person is called again and the team's game gets longer.
+  function remaining() {
+    var rd = roundNo(), list = S.roster.filter(function (n) { return countOf(n) <= rd; });
+    if (list.length > 1 && S.current && (S.lastLost || (S.played.length && S.played.length % S.roster.length === 0))) list = list.filter(function (n) { return n !== S.current; });   // never the same person twice in a row
+    return list.sort(function (a, b) { return a.localeCompare(b); });
+  }
 
   function setupView() {
     var chips = S.roster.map(function (n, i) { return '<button class="chip" data-del="' + i + '">' + esc(n) + "<i>&times;</i></button>"; }).join("");
     view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Every team plays the same cards in the same order, so it is fair. Built for big teams: paste a whole list.</div></div>' +
-      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
+      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
   }
   function listFor(attr) {
     var rest = remaining(), q = (S.q || "").toLowerCase(), list = q ? rest.filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }) : rest;
@@ -162,16 +171,36 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     view.innerHTML = '<div class="small">' + (S.played.length ? "Handover" : "First player") + '</div><div class="big pop"><em>' + esc(S.next) + '</em></div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px)">Take the phone, then press Accept</div><button class="btn" id="accept" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">Accept</button>';
   }
   function wordView() {
-    var left = S.roster.length - S.played.length;
-    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go</div><div class="cat">' + esc(S.cat) + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress"><i style="width:' + (100 * S.played.length / S.roster.length) + '%"></i></div>' +
+    var left = totalTurns() - S.played.length, rd = roundNo() + 1;
+    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="cat">' + esc(S.cat) + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
       '<button class="correct" id="ok">Correct</button>' + (S.skipsPer ? '<button class="skip" id="skip"' + (S.skipLeft ? "" : " disabled") + '>Skip (' + S.skipLeft + " left)</button>" : "");
     var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 19 : 11); el.style.fontSize = size + "vw"; var g = 0;
     while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }
+    startLimit();
   }
-  function pickView() { S.q = ""; view.innerHTML = '<div class="small">&#10003; ' + esc(S.current) + ' got it</div><div class="big">Call your <em>teammate</em></div>' + pickerHtml("next") + '<button class="undo" id="undo">Undo: that was not correct</button>'; }
+  var limitId = 0;
+  function startLimit() {
+    clearInterval(limitId); if (!S.limit || S.phase !== "word") return;
+    limitId = setInterval(function () {
+      var left = S.limit * 1000 - (Date.now() - S.startedAt), tl = $("tl"), tb = $("tb");
+      if (tl) tl.textContent = Math.max(0, Math.ceil(left / 1000)) + "s"; if (tb) tb.style.width = Math.max(0, 100 * left / (S.limit * 1000)) + "%";
+      if (left <= 0) lostTurn();
+    }, 200);
+  }
+  function lostTurn() {   // the time ran out: the turn does not count, so this person has to go again later
+    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; tone(180, .7, "sawtooth", .22); toast(S.current + " ran out of time. That turn is lost."); S.phase = "pick"; render();
+  }
+  function pickView() {
+    S.q = "";
+    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; turn lost" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="big">Call your <em>teammate</em></div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
+  }
   function doneView() {
-    view.innerHTML = '<div class="small">' + esc(S.team) + '</div><div class="big pop"><em>Team complete</em></div><div class="clock" style="font-size:clamp(36px,calc(14*var(--u)),130px)">' + fmt(S.tEnd - S.t0) + '</div><div class="sum">' + S.played.map(function (n) { return "<div><span>" + esc(n) + "</span><span>" + fmt(S.times[n] || 0) + (S.skips[n] ? " &middot; " + S.skips[n] + " skip" + (S.skips[n] > 1 ? "s" : "") : "") + "</span></div>"; }).join("") + '</div><div class="note">Show this screen to the host</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div>';
+    var per = {}, fastest = null;
+    S.log.forEach(function (x) { var p = per[x.name] || (per[x.name] = { turns: 0, best: 1e12, total: 0 }); p.turns++; p.total += x.took; if (x.took < p.best) p.best = x.took; if (!fastest || x.took < fastest.took) fastest = x; });
+    var rows = S.roster.map(function (n) { var p = per[n] || { turns: 0, best: 0, total: 0 }; return "<div><span>" + esc(n) + "</span><span>" + (S.turnsEach > 1 ? p.turns + " turns &middot; best " + fmt(p.best) : fmt(p.total)) + "</span></div>"; }).join("");
+    view.innerHTML = '<div class="small">' + esc(S.team) + '</div><div class="big pop"><em>Team complete</em></div><div class="clock" style="font-size:clamp(36px,calc(14*var(--u)),130px)">' + fmt(S.tEnd - S.t0) + '</div>' + (fastest ? '<div class="small" style="color:var(--cream)">Fastest answer &middot; ' + esc(fastest.name) + " &middot; " + fmt(fastest.took) + " &middot; " + esc(fastest.word) + "</div>" : "") + (S.lost ? '<div class="note">Lost turns: ' + S.lost + "</div>" : "") + '<div class="sum">' + rows + '</div><div class="note">Show this screen to the host</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div>';
   }
+
 
   // ---------- actions ----------
   function addNames() {
@@ -180,22 +209,24 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.times = {}; S.skips = {}; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; render(); }
+  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; render(); }
   function acceptTurn() {
     actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
   }
   function correct() {
     if (S.phase !== "word") return; ping();
-    S.lastCorrect = { name: S.current, took: Date.now() - S.startedAt, word: S.word, cat: S.cat }; S.times[S.current] = S.lastCorrect.took; S.played.push(S.current);
-    if (S.played.length >= S.roster.length) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(260); setTimeout(function () { confetti(220); }, 700); setTimeout(function () { confetti(160); }, 1500); return; }
+    clearInterval(limitId); S.lastLost = false;
+    S.lastCorrect = { name: S.current, took: Date.now() - S.startedAt, word: S.word, cat: S.cat }; S.log.push(S.lastCorrect); S.played.push(S.current);
+    if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(260); setTimeout(function () { confetti(220); }, 700); setTimeout(function () { confetti(160); }, 1500); return; }
     S.phase = "pick"; render();
   }
   function undo() {   // a teammate tapped Correct by mistake: back to the same player and the same card
-    if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); delete S.times[S.current]; S.phase = "word"; render();
+    if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
-  function skipCard() { if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
-  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer; S = { phase: "setup", team: t, roster: r, skipsPer: sk, played: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
+  function skipCard() {   // a skip gives the same person a fresh card
+    if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
+  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, lm = S.limit; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, limit: lm, lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
 
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
@@ -206,6 +237,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "undo") undo();
+    else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "tp2") { S.turnsEach = Math.min(5, S.turnsEach + 1); S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "lm" || id === "lp") { var L = [0, 15, 20, 30, 45, 60, 90], ix = L.indexOf(S.limit); ix = Math.max(0, Math.min(L.length - 1, ix + (id === "lp" ? 1 : -1))); S.limit = L[ix]; S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sm") { S.skipsPer = Math.max(0, S.skipsPer - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sp") { S.skipsPer = Math.min(3, S.skipsPer + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "again") resetTeam(true); else if (id === "newteam") resetTeam(false);
@@ -218,7 +252,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; } };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; } };
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); render(); } else render();
 })();
 </script></body></html>

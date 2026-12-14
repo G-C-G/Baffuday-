@@ -182,7 +182,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: false, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
@@ -379,22 +379,37 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
   function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
-  // Uses the gravity reading on the screen axis, so it works with the phone held upright in either orientation. The sign differs between iPhone and Android.
-  var IOSD = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), tiltArmed = false, tiltLast = 0, tiltOn = false, tiltDbg = /[?&]tilt\b/.test(location.search), tdbg = null;
+  // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
+  // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
+  // Setup has Tilt: Off / On / Flip. Flip reverses forward and back if a phone reports them the other way round.
+  var IOSD = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), tiltOn = false, tiltArmed = false, tiltLast = 0, tiltBase = null, tiltSum = 0, tiltN = 0, tiltT0 = 0, tiltSeen = 0, tiltChipT = 0, tchip = null, lastPh2 = "", lastWord2 = "";
   function askTilt() {
-    try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function") { DeviceMotionEvent.requestPermission().then(function (r) { if (r !== "granted" && IOSD) { S.tilt = false; render(); toast("Tilt needs motion access. Allow it, or turn Tilt off."); } else listenTilt(); }).catch(function () { if (IOSD) { S.tilt = false; render(); toast("This phone would not allow tilt."); } }); return; } } catch (e) {}
-    listenTilt();
+    var rq = [window.DeviceOrientationEvent, window.DeviceMotionEvent].filter(function (E) { return E && typeof E.requestPermission === "function"; });
+    if (!rq.length) { listenTilt(); return; }
+    Promise.all(rq.map(function (E) { return E.requestPermission(); })).then(function (r) { if (r.indexOf("granted") < 0 && IOSD) { S.tilt = 0; render(); toast("Tilt needs motion access. In Settings > Safari turn on Motion & Orientation Access, then try again."); } else listenTilt(); })
+      .catch(function () { if (IOSD) { S.tilt = 0; render(); toast("This phone would not allow tilt. Use the Correct button."); } });
   }
-  function listenTilt() { if (tiltOn) return; tiltOn = true; window.addEventListener("devicemotion", onMotion); }
-  function onMotion(e) {
-    var g = e.accelerationIncludingGravity; if (!g || g.z == null) return; var d = IOSD ? g.z : -g.z;      // positive = screen facing the floor
-    if (tiltDbg) { if (!tdbg) { tdbg = document.createElement("div"); tdbg.style.cssText = "position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:90;background:#000;color:#35E07A;font:700 13px monospace;padding:3px 8px;border-radius:8px;pointer-events:none"; document.body.appendChild(tdbg); } tdbg.textContent = "tilt " + d.toFixed(1) + " (+ = forward) phase " + S.phase + (S.tilt ? "" : " TILT OFF"); }
-    if (!S.tilt || S.phase !== "word") { tiltArmed = false; return; }
-    var now = Date.now(); if (Math.abs(d) < 2.5) { tiltArmed = true; return; }
+  function listenTilt() { if (tiltOn) return; tiltOn = true; window.addEventListener("deviceorientation", onOrient); window.addEventListener("devicemotion", onMotion); }
+  function onOrient(e) { if (e.beta == null || e.gamma == null) return; var up = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180); tiltSeen = Date.now(); feed(-9.8 * up, "orient"); }   // + = screen facing the floor
+  function onMotion(e) { if (Date.now() - tiltSeen < 1500) return; var g = e.accelerationIncludingGravity; if (!g || g.z == null) return; tiltSeen = Date.now() - 1000; feed((IOSD ? 1 : -1) * g.z, "motion"); }
+  function chip(txt, ok) {
+    if (!tchip) { tchip = document.createElement("div"); tchip.style.cssText = "position:fixed;left:1.6vw;bottom:calc(1.2*var(--u));z-index:55;font:700 11px/1 monospace;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.7);color:#35E07A;pointer-events:none"; document.body.appendChild(tchip); }
+    tchip.style.display = txt ? "block" : "none"; tchip.style.color = ok ? "#35E07A" : "#ff8a6a"; tchip.textContent = txt;
+  }
+  function feed(d, src) {
+    if (!S.tilt) { if (tchip) chip("", true); return; }
+    if (S.tilt === 2) d = -d; var now = Date.now();
+    if (S.phase !== "word") { tiltBase = null; tiltArmed = false; lastPh2 = S.phase; if (tchip) chip("", true); return; }
+    if (lastWord2 !== S.word + "|" + S.idx) { lastWord2 = S.word + "|" + S.idx; tiltBase = null; tiltSum = 0; tiltN = 0; tiltT0 = now; tiltArmed = false; }
+    if (now - tiltT0 < 500) { tiltSum += d; tiltN++; chip("TILT calibrating", true); return; }
+    if (tiltBase == null) { tiltBase = tiltN ? tiltSum / tiltN : 0; tiltArmed = true; }
+    var r = d - tiltBase; if (now - tiltChipT > 200) { tiltChipT = now; chip("TILT " + (r > 0 ? "+" : "") + r.toFixed(1) + (r > 5.5 ? " FORWARD" : r < -5.5 ? " BACK" : ""), true); }
+    if (Math.abs(r) < 2.5) { tiltArmed = true; return; }
     if (!tiltArmed || now - tiltLast < 700) return;
-    if (d > 5.5) { tiltArmed = false; tiltLast = now; correct(); }
-    else if (d < -5.5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else toast("Tilted back: not counted (no skips left)"); }
+    if (r > 5.5) { tiltArmed = false; tiltLast = now; correct(); }
+    else if (r < -5.5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else toast("Tilted back: not counted (no skips left)"); }
   }
+  setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("TILT: no sensor data. Use the Correct button", false); }, 1000);
   listenTilt();
   function totalTurns() { return S.roster.length * S.turnsEach; }
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
@@ -410,7 +425,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function setupView() {
     var chips = S.roster.map(function (n, i) { return '<button class="chip" data-del="' + i + '">' + esc(n) + "<i>&times;</i></button>"; }).join("");
     view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Every team plays the exact same cards. Different team numbers get them in a different order inside each block of 10, so shouting a word does not help another team. Built for big teams: paste a whole list.</div></div>' +
-      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Team number <span class="stp"><button id="tnm">&minus;</button><b>' + (S.tno || 1) + '</b><button id="tnp">+</button></span></label><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Tilt <span class="stp"><button id="tlt" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.tilt ? "On" : "Off") + '</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
+      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Team number <span class="stp"><button id="tnm">&minus;</button><b>' + (S.tno || 1) + '</b><button id="tnp">+</button></span></label><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Tilt <span class="stp"><button id="tlt" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (["Off", "On", "Flip"][S.tilt | 0]) + '</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
   }
   function listFor(attr) {
     var rest = remaining(), q = (S.q || "").toLowerCase(), list = q ? rest.filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }) : rest;
@@ -494,7 +509,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tp2") { S.turnsEach = Math.min(5, S.turnsEach + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "lm" || id === "lp") { var L = [0, 15, 20, 30, 45, 60, 90], ix = L.indexOf(S.limit); ix = Math.max(0, Math.min(L.length - 1, ix + (id === "lp" ? 1 : -1))); S.limit = L[ix]; S.team = ($("tm") || {}).value || S.team; render(); }
-    else if (id === "tlt") { S.tilt = !S.tilt; if (S.tilt) askTilt(); S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "tlt") { S.tilt = ((S.tilt | 0) + 1) % 3; if (S.tilt) askTilt(); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "vo") { S.voice = !S.voice; S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sm") { S.skipsPer = Math.max(0, S.skipsPer - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sp") { S.skipsPer = Math.min(3, S.skipsPer + 1); S.team = ($("tm") || {}).value || S.team; render(); }

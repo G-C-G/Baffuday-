@@ -185,6 +185,7 @@ window.PASS_WORDS = {
   "Epic Games",
   "Supercell",
   "id Software",
-  "LucasArts"
+  "LucasArts",
+  "Organized Chaos"
  ]
 };

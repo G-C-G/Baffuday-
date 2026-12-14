@@ -87,6 +87,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .sum div{border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:calc(.7*var(--u)) 1vw;background:rgba(53,224,122,.06);font:600 clamp(11px,calc(2*var(--u)),16px) var(--sans);display:flex;justify-content:space-between;gap:1vw}
 .sum div span:last-child{color:var(--g);font-variant-numeric:tabular-nums;font-weight:700}
 #fx{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:80}
+#pz{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(2,6,3,.97);padding:4vw}
+#pz.on{display:flex}#pz small{display:block;color:var(--g);font:800 clamp(11px,2.4vw,16px) var(--head);letter-spacing:.2em;text-transform:uppercase}
+#pz b{display:block;font:800 clamp(40px,12vw,110px)/1 var(--head);color:#fff;margin:.15em 0}#pz p{max-width:34em;margin:0 auto 1.2em;color:#cfe7d6;font:600 clamp(14px,2.6vw,20px) var(--sans)}
+#pz button{font:800 clamp(16px,3vw,24px) var(--head);background:var(--g);color:#031007;border:0;border-radius:999px;padding:.7em 2em}
+.pzb{font:700 clamp(10px,calc(1.8*var(--u)),14px) var(--sans);background:transparent;color:#9bb7a4;border:1px solid var(--line);border-radius:999px;padding:.25em .9em;text-transform:uppercase;letter-spacing:.06em}
 #toast{position:fixed;left:50%;bottom:calc(9*var(--u));transform:translateX(-50%);z-index:70;max-width:80vw;background:var(--g);color:#000;font:700 clamp(11px,calc(2.2*var(--u)),16px) var(--sans);padding:calc(1.2*var(--u)) 2vw;border-radius:999px;display:none;text-align:center}
 .fab{position:fixed;bottom:calc(1.2*var(--u));z-index:40;width:calc(5.4*var(--u));height:calc(5.4*var(--u));border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.7);color:var(--g);display:grid;place-items:center}
 #fsb{right:max(1.6vw,env(safe-area-inset-right))}#closeb{right:calc(1.6vw + 6.6*var(--u));display:none;font:800 calc(2.6*var(--u)) var(--sans)}
@@ -136,7 +141,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 </style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
 <div id="app"><div class="top"><div class="brand"><span class="gds">GDS</span><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
-<canvas id="fx"></canvas><div id="toast"></div>
+<canvas id="fx"></canvas><div id="toast"></div><div id="pz"><div><small>Everything stops</small><b>PAUSED</b><p>The host is sorting something out. Wait for the go-ahead. Your clock is stopped and the word is hidden.</p><button id="pzr" type="button">Resume</button></div></div>
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-pics.js"></script>
@@ -215,11 +220,15 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {} };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0 };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
+  function syncPause() { var p = $("pz"); if (p) p.className = S.pausedAt && S.phase !== "done" ? "on" : ""; }
+  function pauseGame() { if (S.pausedAt || S.phase === "setup" || S.phase === "done") return; S.pausedAt = Date.now(); S.pauses = (S.pauses || 0) + 1; save(); syncPause(); }
+  function resumeGame() { if (!S.pausedAt) return; var d = Date.now() - S.pausedAt; if (S.t0) S.t0 += d; if (S.startedAt) S.startedAt += d; S.pauseMs = (S.pauseMs || 0) + d; S.pausedAt = 0; save(); syncPause(); render(); if (S.phase === "word") startLimit(); }
+  document.addEventListener("click", function (e) { var t = e.target; if (t && t.id === "pzb") pauseGame(); else if (t && t.id === "pzr") resumeGame(); });
   var timerId = 0;
-  function startClock() { clearInterval(timerId); timerId = setInterval(function () { var c = $("clk"); if (c) c.textContent = fmt((S.phase === "done" ? S.tEnd : Date.now()) - S.t0); }, 250); }
+  function startClock() { clearInterval(timerId); timerId = setInterval(function () { var c = $("clk"); if (c) c.textContent = fmt((S.phase === "done" ? S.tEnd : (S.pausedAt || Date.now())) - S.t0); }, 250); }
 
   // ---------- the cards: ONE permanent order for every team, so the run is fair ----------
   // Every team gets the SAME words in the same blocks of 10. Inside each block the order is rotated by the team number,
@@ -434,8 +443,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   if (mx) { initParts(); requestAnimationFrame(frame); }
 
   // ---------- screens ----------
-  function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
-  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
+  function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button">Pause</button>'); }
+  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -465,6 +474,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   setInterval(function () { if (ttOpen && Date.now() - ttLast > 2000) $("ttst").textContent = "No tilt data from this phone or browser yet. On iPhone tap Allow when asked, and check Settings > Safari > Motion & Orientation Access. Open the page in Safari or Chrome itself, not inside another app."; }, 1000);
   function feed(d, src) {
+    if (S.pausedAt) return;
     if (ttOpen) ttFeed(S.tilt === 2 ? -d : d, src);
     if (!S.tilt) { if (tchip) chip("", true); return; }
     if (S.tilt === 2) d = -d; var now = Date.now();
@@ -517,12 +527,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function startLimit() {
     clearInterval(limitId); if (!S.limit || S.phase !== "word") return;
     limitId = setInterval(function () {
+      if (S.pausedAt) return;
       var left = S.limit * 1000 - (Date.now() - S.startedAt), tl = $("tl"), tb = $("tb");
       if (tl) tl.textContent = Math.max(0, Math.ceil(left / 1000)) + "s"; if (tb) tb.style.width = Math.max(0, 100 * left / (S.limit * 1000)) + "%";
       if (left <= 0) lostTurn();
     }, 200);
   }
-  function lostTurn() {   // the time ran out: the turn does not count, so this person has to go again later
+  function lostTurn() { if (S.pausedAt) return;   // the time ran out: the turn does not count, so this person has to go again later
     clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; S.played.push(S.current); S.comment = pickLine("lost", S.current); S.hype = hypeFor("lost"); playFx("lost");
     if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(200); return; }
     S.phase = "pick"; render(); speak(S.comment);
@@ -574,12 +585,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; render(); }
+  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; render(); }
   function acceptTurn() {
     actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
   }
-  function correct() {
+  function correct() { if (S.pausedAt) return;
     if (S.phase !== "word") return; ping();
     clearInterval(limitId); S.lastLost = false;
     S.lastCorrect = { name: S.current, took: Date.now() - S.startedAt, word: S.word, cat: S.cat }; S.log.push(S.lastCorrect); S.played.push(S.current);
@@ -590,10 +601,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function undo() {   // a teammate tapped Correct by mistake: back to the same player and the same card
     if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
-  function skipCard() {   // a skip gives the same person a fresh card
+  function skipCard() { if (S.pausedAt) return;   // a skip gives the same person a fresh card
     if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
   // A wrong guess does not change the card: the team keeps going until it is right. It is only recorded, for the results and for the announcement.
-  function wrongGuess() {
+  function wrongGuess() { if (S.pausedAt) return;
     if (S.phase !== "word") return; S.wrong = S.wrong || {}; S.wrongN = (S.wrongN || 0) + 1; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1;
     tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12);
     var w = $("wd"); if (w) { w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }

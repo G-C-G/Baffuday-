@@ -520,10 +520,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }
     var rb = ROLEL.map(function (r) { return '<button class="bub' + (jr.indexOf(r[0]) > -1 ? " on" : "") + '" data-jrole="' + r[0] + '">' + r[1] + "</button>"; }).join("");
     var chips = S.roster.map(function (n, i) { var ro = (S.roles[n] || []).map(function (k) { return ({ dev: "Dev", gamer: "Gamer", design: "Designer", student: "Student", biz: "Business" })[k] || ""; }).join(", "); return '<span class="chip rc"><b>' + esc(n) + "</b>" + (ro ? "<i>" + esc(ro) + "</i>" : "") + '<button class="dl" data-jdel="' + i + '">&times;</button></span>'; }).join("");
-    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team ' + S.tno + ' &middot; <button class="pzb" data-team="0" type="button">change team</button></h2><input id="jn" type="text" placeholder="Your name" maxlength="30" autocomplete="off"><h2>What do you do? (pick any)</h2><div class="bubs">' + rb + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jadd">Add me</button></div></div>' +
+    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team ' + S.tno + ' &middot; <button class="pzb" data-team="0" type="button">change team</button></h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team || ("Team " + S.tno)) + '" maxlength="30" autocomplete="off"><h2>Your name</h2><input id="jn" type="text" placeholder="Your name" maxlength="30" autocomplete="off"><h2>What do you do? (pick any)</h2><div class="bubs">' + rb + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jadd">Add me</button></div></div>' +
       '<div class="col"><h2>Your team (' + S.roster.length + " of " + ev.s + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Add yourself first, then pass the phone on.</span>') + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jgo"' + (S.roster.length < 2 ? " disabled" : "") + '>Start</button></div><div class="note">' + (S.roster.length < 2 ? "Add at least 2 people to start." : "Everyone added? Tap Start.") + " " + S.turnsEach + " turn" + (S.turnsEach > 1 ? "s" : "") + " each, " + (S.limit ? S.limit + " seconds a turn" : "no time limit") + '.</div></div></div></div>';
   }
+  function keepTeamName() { var t = $("tm"); if (t && S.phase === "join") S.team = t.value; }
   function joinAdd() {
+    keepTeamName();
     var n = (($("jn") || {}).value || "").trim().replace(/\s+/g, " "); if (!n) { toast("Type your name first."); return; }
     if (S.roster.some(function (r) { return r.toLowerCase() === n.toLowerCase(); })) { toast(n + " is already on the team."); return; }
     S.roster.push(n); if (jr.length) S.roles[n] = jr.slice(); jr = []; render(); var f = $("jn"); if (f) f.focus();
@@ -642,8 +644,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
-    if (t.dataset.jrole != null) { var jk = jr.indexOf(t.dataset.jrole); if (jk > -1) jr.splice(jk, 1); else jr.push(t.dataset.jrole); var nv = ($("jn") || {}).value; render(); if ($("jn")) $("jn").value = nv; return; }
-    if (t.dataset.jdel != null) { var jg = S.roster.splice(+t.dataset.jdel, 1)[0]; delete S.roles[jg]; render(); return; }
+    if (t.id === "jgo") keepTeamName();
+    if (t.dataset.jrole != null) { keepTeamName(); var jk = jr.indexOf(t.dataset.jrole); if (jk > -1) jr.splice(jk, 1); else jr.push(t.dataset.jrole); var nv = ($("jn") || {}).value; render(); if ($("jn")) $("jn").value = nv; return; }
+    if (t.dataset.jdel != null) { keepTeamName(); var jg = S.roster.splice(+t.dataset.jdel, 1)[0]; delete S.roles[jg]; render(); return; }
     if (t.id === "jadd") { joinAdd(); return; }
     if (t.id === "jgo") { if (S.roster.length >= 2) lockTeam(); return; }
     if (t.dataset.role != null) { var rp = t.dataset.role.split(":"), rn = S.roster[+rp[0]], rr = S.roles[rn] || [], ri = rr.indexOf(rp[1]); if (ri > -1) rr.splice(ri, 1); else rr.push(rp[1]); S.roles[rn] = rr; S.team = ($("tm") || {}).value || S.team; render(); return; }

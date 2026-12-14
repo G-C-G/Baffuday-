@@ -89,7 +89,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
  .brand h1{font-size:12px!important}.top{min-height:44px}
 }
 @media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}}
-@media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}}
+@media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}.ph-word .correct{margin-top:auto}.ph-word .who{margin-bottom:calc(2*var(--u))}}
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(1,2,1,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw}
 #intro[hidden]{display:none}
 #intro h2{font:800 clamp(18px,calc(5*var(--u)),34px)/1.1 var(--head);color:#fff;margin:0}
@@ -102,6 +102,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #intro .row{display:flex;gap:calc(1.6*var(--u));flex-wrap:wrap;justify-content:center}
 @media (orientation:landscape){#intro .ph{animation:none;transform:rotate(-90deg)}#intro .tp{display:none}}
 @media (orientation:portrait){#intro .tl{display:none}}
+.ph-word .brand h1,.ph-word .meta span:not(.clock),.ph-word .tp,body.playing #fsb{display:none}
+.ph-word .who{opacity:.65}
+@media (max-width:640px){.meta span:not(.pill):not(.clock){display:none}}
 </style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
 <div id="app"><div class="top"><div class="brand"><span class="gds">GDS</span><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
@@ -246,7 +249,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // the picture forms under the word when a card comes up, keeps moving (with a faint tail) until the card is answered, then scatters
   var PL = { cx: 0, cy: 0, s: 1 };
-  function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .78, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .68, s: Math.min(W * .72, H * .3) }; }   // wide: word on the left, picture on the right. Tall: word on top, picture below
+  function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .78, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .69, s: Math.min(W * .7, H * .27) }; }   // wide: word on the left, picture on the right. Tall: word on top, picture below
   function setShape(name, force) {
     if (!mx || (name === curShape && !force)) return; curShape = name;
     if (!name) { parts2.forEach(function (p) { p.tx = null; }); return; }
@@ -302,7 +305,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- screens ----------
   function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
-  function render() { $("app").className = "ph-" + S.phase; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
+  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
   function totalTurns() { return S.roster.length * S.turnsEach; }
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
   function roundNo() { return Math.floor(S.played.length / Math.max(1, S.roster.length)); }
@@ -330,7 +333,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function wordView() {
     var left = totalTurns() - S.played.length, rd = roundNo() + 1;
-    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="cat">' + esc(S.cat) + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
+    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress tp"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
       '<button class="correct" id="ok">Correct</button>' + (S.skipsPer ? '<button class="skip" id="skip"' + (S.skipLeft ? "" : " disabled") + '>Skip (' + S.skipLeft + " left)</button>" : "");
     var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 19 : 11); el.style.fontSize = size + "vw"; var g = 0;
     while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }

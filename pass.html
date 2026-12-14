@@ -65,6 +65,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .correct:active{transform:scale(.98);background:var(--g2)}
 .skip,.undo{border:1px solid rgba(238,245,239,.3);background:transparent;border-radius:999px;padding:calc(.9*var(--u)) 2.6vw;font:700 clamp(10px,calc(2*var(--u)),16px) var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
 .skip[disabled]{opacity:.3}
+.comment{max-width:94vw;font:700 clamp(13px,calc(3*var(--u)),28px)/1.3 var(--sans);color:var(--g2);font-style:italic}
 .pick{width:96vw;max-width:1000px;display:flex;flex-direction:column;gap:calc(1.2*var(--u));min-height:0}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:calc(1*var(--u)) 1vw;overflow:auto;max-height:calc(44*var(--u));padding:2px}
 .names button{border:1px solid var(--line);background:rgba(53,224,122,.07);border-radius:999px;padding:calc(1.3*var(--u)) 1vw;font:700 clamp(13px,calc(2.8*var(--u)),24px) var(--sans);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -133,7 +134,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, limit: 0, lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
@@ -141,6 +142,50 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- the cards: ONE permanent order for every team, so the run is fair ----------
   function nextCard() { var o = window.PASS_ORDER, c = o[S.idx % o.length]; S.idx++; S.word = c[0]; S.cat = c[1]; }
+
+  // ---------- commentary and sounds: said about the player who just went, as the controller is passed on ----------
+  // {n} is the player's name. Edit freely: keep it kind, funny and the way your crowd talks.
+  var COMM = {
+    lightning: ["{n}! Speed of Usain Bolt. Chale, who sent you?", "Eii! {n} no dey carry last. Lightning!", "{n} did that before the card finished loading. Sharp sharp!", "Somebody check {n}'s phone. This kind speed is not normal.", "{n}, the controller is smoking. Pass it carefully.", "Kai! {n} is playing on fibre internet. No lag at all.", "{n} came, saw, answered. Next!", "Ghana to the world: {n}, you are too fast!"],
+    fast: ["{n} no dey waste time. Clean one!", "Nice one, {n}! The team is smiling.", "{n} dey try! Small small, we are winning.", "Herh, {n}! You sabi this game.", "{n} answered like they have the cheat code.", "That was smooth, {n}. Chale, we move!", "{n}, sit down proudly. You did well.", "Eh, {n}! Respect!"],
+    ok: ["{n} took the scenic route, but we arrived.", "Fine, {n}. Not slow, not fast, just vibes.", "{n} did the job. Pass the controller, abeg.", "Decent, {n}! Next person, show them how it is done.", "{n} answered. The team nods politely.", "Okay o, {n}. We move.", "Steady, {n}. Like Accra traffic, but we got there."],
+    slow: ["{n}, are you buffering? The team is waiting.", "That was a long loading screen, {n}. But we got there.", "{n} was on dumsor time. Light don come back finally.", "Chale, {n}! We almost sent a search party.", "{n} took their time. The controller is getting cold.", "Eii {n}, even the clock got tired. Next person, please!", "{n} was playing in slow motion. Still counts!", "Go-slow in {n}'s head today. Traffic cleared, abeg pass it on."],
+    lost: ["{n}, the clock won this round. Abeg sit down small.", "Kai! {n} ran out of time. That turn is lost!", "{n}, the timer showed no mercy. Wahala!", "Sorry {n}. Your turn don burst. You go again later.", "{n} was lagging. The turn disconnected!", "Eii, {n}! Game over for that turn. We go again.", "{n}, dumsor hit at the wrong time. Lost turn, but you will be back."],
+    finish: ["Team complete! Everybody played their part. Respect!", "That is the whole team done. Chale, what a relay!", "All finished! Who is making the noise now?", "Done and dusted. Controller back to the host!"]
+  };
+  var lastLines = {};
+  function pickLine(cat, name) {
+    var l = COMM[cat] || COMM.ok, n = l.length, k = Math.floor(Math.random() * n), tries = 0;
+    while (lastLines[cat] === k && n > 1 && tries++ < 5) k = Math.floor(Math.random() * n);
+    lastLines[cat] = k; return l[k].replace(/\{n\}/g, name);
+  }
+  // how quick was that answer? Measured against the time limit when there is one, otherwise in plain seconds
+  function speedCat(ms) {
+    var s = ms / 1000, f = S.limit ? s / S.limit : 0;
+    if (S.limit) return f < .2 ? "lightning" : f < .45 ? "fast" : f < .75 ? "ok" : "slow";
+    return s < 6 ? "lightning" : s < 15 ? "fast" : s < 30 ? "ok" : "slow";
+  }
+  // built-in sounds, used until you add your own files to assets/pass-sounds/ (see the README there)
+  function synthFx(cat) {
+    if (cat === "lightning") { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, .16, "square", .09, i * .06); }); tone(440, .5, "sawtooth", .12, .3); tone(554, .5, "sawtooth", .1, .3); tone(659, .5, "sawtooth", .1, .3); }
+    else if (cat === "fast") { [659, 880, 1175].forEach(function (f, i) { tone(f, .18, "triangle", .12, i * .08); }); }
+    else if (cat === "ok") { tone(660, .2, "triangle", .1); tone(550, .25, "triangle", .1, .18); }
+    else if (cat === "slow") { [392, 370, 349, 330].forEach(function (f, i) { tone(f, .32, "sawtooth", .09, i * .26); }); }
+    else if (cat === "lost") { [330, 311, 294, 262].forEach(function (f, i) { tone(f, i === 3 ? .9 : .38, "sawtooth", .14, i * .34); }); }
+    else if (cat === "finish") { fanfare(); }
+  }
+  var SNDN = { lightning: 5, fast: 5, ok: 5, slow: 5, lost: 5, finish: 5 }, soundOk = {};
+  function playFx(cat) {
+    var base = "assets/pass-sounds/", pool = [];
+    for (var i = 1; i <= SNDN[cat]; i++) if (soundOk[cat + "-" + i] !== false) pool.push(i);
+    if (!pool.length) { synthFx(cat); return; }
+    var pick = pool[Math.floor(Math.random() * pool.length)], key = cat + "-" + pick;
+    try { var el = new Audio(base + key + ".mp3"); el.volume = 1; el.onerror = function () { soundOk[key] = false; if (pool.length === 1) synthFx(cat); else playFx(cat); }; var pr = el.play(); if (pr && pr.catch) pr.catch(function () { soundOk[key] = false; synthFx(cat); }); } catch (e) { synthFx(cat); }
+  }
+  function speak(text) {   // optional: reads the commentary aloud with the phone's own voice
+    if (!S.voice || !window.speechSynthesis) return;
+    try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text.replace(/&[a-z]+;/g, " ")); u.rate = 1.02; var vs = window.speechSynthesis.getVoices(), v = null; for (var i = 0; i < vs.length; i++) if (/en-(GH|NG|GB)/i.test(vs[i].lang)) { v = vs[i]; break; } if (v) u.voice = v; window.speechSynthesis.speak(u); } catch (e) {}
+  }
 
   // ---------- screens ----------
   function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
@@ -159,7 +204,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function setupView() {
     var chips = S.roster.map(function (n, i) { return '<button class="chip" data-del="' + i + '">' + esc(n) + "<i>&times;</i></button>"; }).join("");
     view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Every team plays the same cards in the same order, so it is fair. Built for big teams: paste a whole list.</div></div>' +
-      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
+      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
   }
   function listFor(attr) {
     var rest = remaining(), q = (S.q || "").toLowerCase(), list = q ? rest.filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }) : rest;
@@ -188,11 +233,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }, 200);
   }
   function lostTurn() {   // the time ran out: the turn does not count, so this person has to go again later
-    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; tone(180, .7, "sawtooth", .22); toast(S.current + " ran out of time. That turn is lost."); S.phase = "pick"; render();
+    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; S.comment = pickLine("lost", S.current); playFx("lost"); S.phase = "pick"; render(); speak(S.comment);
   }
   function pickView() {
     S.q = "";
-    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; turn lost" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="big">Call your <em>teammate</em></div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
+    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; turn lost" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big">Call your <em>teammate</em></div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
   }
   function doneView() {
     var per = {}, fastest = null;
@@ -218,15 +263,16 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.phase !== "word") return; ping();
     clearInterval(limitId); S.lastLost = false;
     S.lastCorrect = { name: S.current, took: Date.now() - S.startedAt, word: S.word, cat: S.cat }; S.log.push(S.lastCorrect); S.played.push(S.current);
+    var spd = speedCat(S.lastCorrect.took); S.comment = pickLine(S.played.length >= totalTurns() ? "finish" : spd, S.current); setTimeout(function () { playFx(S.played.length >= totalTurns() ? "finish" : spd); }, 220);
     if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(260); setTimeout(function () { confetti(220); }, 700); setTimeout(function () { confetti(160); }, 1500); return; }
-    S.phase = "pick"; render();
+    S.phase = "pick"; render(); speak(S.comment);
   }
   function undo() {   // a teammate tapped Correct by mistake: back to the same player and the same card
     if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
   function skipCard() {   // a skip gives the same person a fresh card
     if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
-  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, lm = S.limit; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, limit: lm, lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
+  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, lm = S.limit, vo = S.voice; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, limit: lm, voice: vo, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
 
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
@@ -240,6 +286,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tp2") { S.turnsEach = Math.min(5, S.turnsEach + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "lm" || id === "lp") { var L = [0, 15, 20, 30, 45, 60, 90], ix = L.indexOf(S.limit); ix = Math.max(0, Math.min(L.length - 1, ix + (id === "lp" ? 1 : -1))); S.limit = L[ix]; S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "vo") { S.voice = !S.voice; S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sm") { S.skipsPer = Math.max(0, S.skipsPer - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "sp") { S.skipsPer = Math.min(3, S.skipsPer + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "again") resetTeam(true); else if (id === "newteam") resetTeam(false);
@@ -252,7 +299,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; } };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat };
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); render(); } else render();
 })();
 </script></body></html>

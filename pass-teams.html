@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pass the Controller: Team splitter</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--g:#35E07A;--bg:#050a07;--line:rgba(53,224,122,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef5ef;font:600 16px Outfit,sans-serif;padding:16px;max-width:1000px;margin:auto}
+h1{font:800 clamp(22px,5vw,38px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
+textarea{width:100%;height:150px;background:#0b140e;color:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px Outfit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}button{font:700 15px Outfit;border:1px solid var(--g);background:rgba(53,224,122,.12);color:#fff;border-radius:999px;padding:10px 18px}button.go{background:var(--g);color:#000}
+.st{display:inline-flex;align-items:center;gap:8px}.st b{min-width:26px;text-align:center;font:800 20px Unbounded}.st button{padding:6px 14px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.t{border:1px solid var(--g);border-radius:16px;padding:12px;background:rgba(53,224,122,.07)}
+.t h3{margin:0 0 2px;font:800 17px Unbounded;color:var(--g)}.t small{opacity:.75;display:block;margin-bottom:8px}.t ul{margin:0;padding-left:18px}.t li{margin:2px 0}.t li i{font-style:normal;opacity:.6;font-size:13px}
+.t button{margin-top:10px;padding:8px 14px;font-size:14px}#msg{color:var(--g);min-height:20px}</style></head><body>
+<h1>Team <em>splitter</em></h1>
+<p>Paste everyone, one per line. Add roles in brackets: <b>Kofi (dev)</b>, <b>Ama (gamer)</b>, <b>Esi (dev, gamer)</b>, or no brackets. Each team gets about the same number of developers, gamers and both.</p>
+<textarea id="in" placeholder="Kofi (dev)&#10;Ama (gamer)&#10;Esi (dev, gamer)&#10;Yaw"></textarea>
+<div class="row"><span class="st">Teams <button id="m">&minus;</button><b id="n">4</b><button id="p">+</button></span><button class="go" id="go">Split into teams</button></div>
+<div id="msg"></div><div class="teams" id="out"></div>
+<p style="margin-top:18px">Then on each team's phone: open the game, give the team its number (Team number in setup), paste that team's list, and the roles carry across. The game is at <b>g-c-g.github.io/Baffuday-/p</b>.</p>
+<script>
+(function(){var N=4;function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("m").onclick=function(){N=Math.max(2,N-1);$("n").textContent=N};$("p").onclick=function(){N=Math.min(10,N+1);$("n").textContent=N};
+function parse(t){var seen={},L=[];t.replace(/\(([^)]*)\)/g,function(m,g){return"("+g.replace(/,/g,"|")+")"}).split(/[\n;]+/).forEach(function(x){x=x.trim().replace(/\s+/g," ");if(!x)return;
+ var m=x.match(/^(.*?)\s*\(([^)]*)\)\s*$/),nm=x,r=[];if(m){nm=m[1].trim();if(/dev/i.test(m[2]))r.push("dev");if(/gam|player|enthusiast/i.test(m[2]))r.push("gamer")}
+ if(!nm||seen[nm.toLowerCase()])return;seen[nm.toLowerCase()]=1;L.push({n:nm,r:r})});return L}
+function key(p){return p.r.length===2?"both":p.r[0]||"none"}
+function split(L,n){var T=[],i;for(i=0;i<n;i++)T.push({m:[],c:{dev:0,gamer:0,both:0,none:0}});
+ ["dev","both","gamer","none"].forEach(function(k){L.filter(function(p){return key(p)===k}).forEach(function(p){
+  var b=0;for(i=1;i<n;i++){var A=T[i],B=T[b];if(A.c[k]<B.c[k]||(A.c[k]===B.c[k]&&A.m.length<B.m.length))b=i}
+  T[b].m.push(p);T[b].c[k]++})});return T}
+$("go").onclick=function(){var L=parse($("in").value);if(L.length<N*2){$("msg").textContent="Add at least "+N*2+" people for "+N+" teams.";$("out").innerHTML="";return}
+ $("msg").textContent=L.length+" people, "+N+" teams.";var T=split(L,N),h="";
+ T.forEach(function(t,i){var d=t.c.dev,g=t.c.gamer,b=t.c.both,o=t.c.none;
+  h+='<div class="t"><h3>Team '+(i+1)+'</h3><small>'+t.m.length+' people &middot; '+d+' dev, '+g+' gamer, '+b+' both'+(o?', '+o+' no role':"")+'</small><ul>'+t.m.map(function(p){return"<li>"+esc(p.n)+(p.r.length?" <i>"+p.r.join(", ")+"</i>":"")+"</li>"}).join("")+'</ul><button data-t="'+i+'">Copy list</button></div>'});
+ $("out").innerHTML=h;window.__T=T};
+$("out").onclick=function(e){var i=e.target.getAttribute&&e.target.getAttribute("data-t");if(i==null)return;var s=window.__T[+i].m.map(function(p){return p.n+(p.r.length?" ("+p.r.join(", ")+")":"")}).join("\n");
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$("msg").textContent="Copied Team "+(+i+1)+". Paste it into that team's phone."},function(){$("msg").textContent=s});else $("msg").textContent=s}})();
+</script></body></html>

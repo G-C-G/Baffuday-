@@ -208,9 +208,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } S = r; return true; } } catch (e) {} return false; }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
   function startClock() { clearInterval(timerId); timerId = setInterval(function () { var c = $("clk"); if (c) c.textContent = fmt((S.phase === "done" ? S.tEnd : Date.now()) - S.t0); }, 250); }
 
@@ -228,7 +228,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     fast: ["{n} no dey waste time. Clean one!", "Nice one, {n}! The team is smiling.", "{n} dey try! Small small, we are winning.", "Herh, {n}! You sabi this game.", "{n} answered like they have the cheat code.", "That was smooth, {n}. Chale, we move!", "{n}, sit down proudly. You did well.", "Eh, {n}! Respect!"],
     ok: ["{n} took the scenic route, but we arrived.", "Fine, {n}. Not slow, not fast, just vibes.", "{n} did the job. Pass the controller, abeg.", "Decent, {n}! Next person, show them how it is done.", "{n} answered. The team nods politely.", "Okay o, {n}. We move.", "Steady, {n}. Like Accra traffic, but we got there."],
     slow: ["{n}, are you buffering? The team is waiting.", "That was a long loading screen, {n}. But we got there.", "{n} was on dumsor time. Light don come back finally.", "Chale, {n}! We almost sent a search party.", "{n} took their time. The controller is getting cold.", "Eii {n}, even the clock got tired. Next person, please!", "{n} was playing in slow motion. Still counts!", "Go-slow in {n}'s head today. Traffic cleared, abeg pass it on."],
-    lost: ["{n}, the clock won this round. Abeg sit down small.", "Kai! {n} ran out of time. That turn is lost!", "{n}, the timer showed no mercy. Wahala!", "Sorry {n}. Your turn don burst. You go again later.", "{n} was lagging. The turn disconnected!", "Eii, {n}! Game over for that turn. We go again.", "{n}, dumsor hit at the wrong time. Lost turn, but you will be back."],
+    lost: ["{n}, the clock won this round. Abeg sit down small.", "Kai! {n} ran out of time. On to the next person!", "{n}, the timer showed no mercy. Wahala!", "Sorry {n}. Time don go. Pass it on!", "{n} was lagging. The turn disconnected!", "Eii, {n}! 30 seconds finish. Next player!", "{n}, dumsor hit at the wrong time. Controller moves on."],
     finish: ["Team complete! Everybody played their part. Respect!", "That is the whole team done. Chale, what a relay!", "All finished! Who is making the noise now?", "Done and dusted. Controller back to the host!"]
   };
   var HYPE = {
@@ -460,7 +460,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
   function roundNo() { return Math.floor(S.played.length / Math.max(1, S.roster.length)); }
   // Only CORRECT turns count. Everyone has the same number of correct turns before anyone starts the next round,
-  // and a turn that is lost (time ran out) does not count, so that person is called again and the team's game gets longer.
+  // and a turn that times out is used up and the phone moves on, so the game always ends.
   function remaining() {
     var rd = roundNo(), list = S.roster.filter(function (n) { return countOf(n) <= rd; });
     if (list.length > 1 && S.current && (S.lastLost || (S.played.length && S.played.length % S.roster.length === 0))) list = list.filter(function (n) { return n !== S.current; });   // never the same person twice in a row
@@ -499,11 +499,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }, 200);
   }
   function lostTurn() {   // the time ran out: the turn does not count, so this person has to go again later
-    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; S.comment = pickLine("lost", S.current); S.hype = hypeFor("lost"); playFx("lost"); S.phase = "pick"; render(); speak(S.comment);
+    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; S.played.push(S.current); S.comment = pickLine("lost", S.current); S.hype = hypeFor("lost"); playFx("lost");
+    if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(200); return; }
+    S.phase = "pick"; render(); speak(S.comment);
   }
   function pickView() {
     S.q = "";
-    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; turn lost" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div><div class="small" style="margin-top:calc(.6*var(--u))">Who is next?</div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
+    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; on to the next" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div><div class="small" style="margin-top:calc(.6*var(--u))">Who is next?</div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
   }
   function doneView() {
     var per = {}, fastest = null;

@@ -505,7 +505,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function pickView() {
     S.q = "";
-    view.innerHTML = '<div class="small">' + (S.lastLost ? "&#10007; " + esc(S.current) + " ran out of time &middot; on to the next" : "&#10003; " + esc(S.current) + " got it" + (S.turnsEach > 1 ? " &middot; round " + (roundNo() + 1) + " of " + S.turnsEach : "")) + '</div><div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div><div class="small" style="margin-top:calc(.6*var(--u))">Who is next?</div>' + pickerHtml("next") + (S.lastLost ? "" : '<button class="undo" id="undo">Undo: that was not correct</button>');
+    view.innerHTML = '<div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div><div class="small" style="margin-top:calc(.4*var(--u))">Onto the next!</div><button class="btn" id="nextbtn" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw;margin-top:calc(1.6*var(--u))">Next</button>' + (S.lastLost ? "" : '<button class="undo" id="undo">Undo</button>');
+  }
+  function nextPlayer() {   // the next person in team order who still has a turn to play
+    var rem = remaining(), pick = null;
+    for (var i = 0; i < S.roster.length && !pick; i++) if (rem.indexOf(S.roster[i]) >= 0) pick = S.roster[i];
+    return pick || S.roster[0];
   }
   function doneView() {
     var per = {}, fastest = null;
@@ -571,6 +576,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.dataset.del != null) { S.roster.splice(+t.dataset.del, 1); S.team = ($("tm") || {}).value || S.team; render(); return; }
     if (t.dataset.first != null) { S.next = t.dataset.first; S.phase = "accept"; render(); return; }
     if (t.dataset.next != null) { S.next = t.dataset.next; S.phase = "accept"; render(); return; }
+    if (t.id === "nextbtn") { S.next = nextPlayer(); S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") wrongGuess(); else if (id === "undo") undo();

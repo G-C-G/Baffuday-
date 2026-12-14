@@ -20,8 +20,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app{position:fixed;left:0;top:0;width:100%;height:calc(100*var(--u));display:flex;flex-direction:column;padding:calc(1.8*var(--u)) 2.4vw calc(1.4*var(--u));z-index:1;padding-left:max(2.4vw,env(safe-area-inset-left));padding-right:max(2.4vw,env(safe-area-inset-right));padding-bottom:max(calc(1.4*var(--u)),env(safe-area-inset-bottom));padding-top:max(calc(1.8*var(--u)),env(safe-area-inset-top))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:2vw;min-height:calc(6.4*var(--u));background:rgba(0,0,0,.72);border:1px solid var(--line);border-radius:999px;padding:calc(.8*var(--u)) 2vw;backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:1.2vw}
-.logo{position:fixed;top:calc(1.4*var(--u));left:1.6vw;z-index:5;height:calc(8.6*var(--u));width:calc(8.6*var(--u));max-height:46px;max-width:46px;display:block;pointer-events:none;filter:drop-shadow(0 0 6px rgba(53,224,122,.25))}
-.top{padding-left:58px !important;min-height:calc(9.2*var(--u))}
+.logo{position:fixed;top:calc(1.4*var(--u));right:1.6vw;z-index:5;height:calc(8.6*var(--u));width:calc(8.6*var(--u));max-height:46px;max-width:46px;display:block;pointer-events:none;filter:drop-shadow(0 0 6px rgba(53,224,122,.25))}
+.top{padding-left:58px !important;padding-right:58px !important;min-height:calc(9.2*var(--u))}
+.gds{position:fixed;top:calc(1.4*var(--u));left:1.6vw;z-index:5;height:calc(8.6*var(--u));width:calc(8.6*var(--u));max-height:46px;max-width:46px;min-width:30px;border-radius:calc(1.6*var(--u));background:var(--g);color:#000;font:800 clamp(10px,calc(2.9*var(--u)),17px) var(--head);display:flex;align-items:center;justify-content:center;letter-spacing:-.01em;pointer-events:none}
 .badge{font:800 clamp(11px,calc(2.4*var(--u)),22px) var(--head);background:var(--g);color:#000;border-radius:calc(1*var(--u));padding:calc(.5*var(--u)) 1vw;letter-spacing:.02em}
 .brand h1{font:800 clamp(10px,calc(2.1*var(--u)),18px)/1.15 var(--head);margin:0;text-transform:uppercase;letter-spacing:.04em}
 .brand h1 span{display:block;font:600 clamp(8px,calc(1.5*var(--u)),12px) var(--sans);letter-spacing:.16em;color:var(--g);opacity:.9}
@@ -87,11 +88,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
  .small,.cat,.who,.note,.meta,.panel h2,label.lab,.btn,.skip,.undo,.chip,input,textarea,.names button,.sum div,.badge,.brand h1,.brand h1 span{font-size:13px!important}
  .brand h1{font-size:12px!important}.top{min-height:44px}
 }
-@media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:auto;margin-right:3vw;text-align:center}}
+@media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}}
 @media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}}
 </style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
-<div id="app"><div class="top"><div class="brand"><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
+<div id="app"><div class="top"><div class="brand"><span class="gds">GDS</span><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
 <canvas id="fx"></canvas><div id="toast"></div>
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -226,7 +227,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // the picture forms under the word when a card comes up, keeps moving (with a faint tail) until the card is answered, then scatters
   var PL = { cx: 0, cy: 0, s: 1 };
-  function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .22, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .68, s: Math.min(W * .72, H * .3) }; }   // wide: picture on the left, word on the right. Tall: word on top, picture below
+  function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .78, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .68, s: Math.min(W * .72, H * .3) }; }   // wide: word on the left, picture on the right. Tall: word on top, picture below
   function setShape(name, force) {
     if (!mx || (name === curShape && !force)) return; curShape = name;
     if (!name) { parts2.forEach(function (p) { p.tx = null; }); return; }

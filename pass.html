@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><link rel="apple-touch-icon" href="assets/pass-logo.png"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <title>Pass the Controller</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap">
@@ -92,6 +92,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 @media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}.ph-word .correct{margin-top:auto}.ph-word .who{margin-bottom:calc(2*var(--u))}}
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(1,2,1,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw}
 #intro[hidden]{display:none}
+#fshelp{position:fixed;inset:0;z-index:80;background:rgba(1,2,1,.96);display:flex;align-items:center;justify-content:center;padding:3vw}#fshelp[hidden]{display:none}#fshelp .card{max-width:34em;width:100%;max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#07100a;padding:calc(2.6*var(--u)) calc(3*var(--u));text-align:left;color:rgba(238,245,239,.88);font:500 clamp(13px,calc(2.9*var(--u)),18px)/1.4 var(--sans)}#fshelp h3{margin:0 0 .5em;font:800 clamp(16px,calc(3.8*var(--u)),26px) var(--head);color:var(--g)}#fshelp ol{margin:.3em 0 .8em 1.2em;padding:0}#fshelp li{margin:.25em 0}#fshelp button{font:800 clamp(14px,calc(3*var(--u)),19px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(4*var(--u));background:var(--g);color:#000;cursor:pointer;touch-action:manipulation}
 #intro h2{font:800 clamp(18px,calc(5*var(--u)),34px)/1.1 var(--head);color:#fff;margin:0}
 #intro p{font:500 clamp(13px,calc(3*var(--u)),19px)/1.35 var(--sans);color:rgba(238,245,239,.78);margin:0;max-width:30em}
 #intro .ph{width:calc(9*var(--u));height:calc(15*var(--u));min-width:34px;min-height:58px;border:3px solid var(--g);border-radius:10px;position:relative;animation:tilt 2.6s ease-in-out infinite}
@@ -112,6 +113,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="assets/pass-order.js"></script><script src="assets/pass-pics.js"></script>
+<div id="fshelp" hidden><div class="card"><h3>Full screen on this phone</h3><div id="fshtxt"></div><button id="fshok" type="button">Got it</button></div></div>
 <div id="intro" hidden><div class="ph"></div><h2><span class="tp">Turn your phone sideways</span><span class="tl">Phone sideways: perfect</span></h2><p><span class="tp">Pass the Controller plays best in landscape, with the word big on the left. Flip your phone, then go full screen.</span><span class="tl">Go full screen for the best view, then start.</span></p><div class="row"><button class="ib p" id="ifs" type="button">Full screen</button><button class="ib s" id="igo" type="button">Start</button></div></div>
 <script>
 (function () {
@@ -143,11 +145,32 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     })();
   }
   var inFrame = window.parent !== window;
+  function isStandalone() { try { return !!(window.navigator.standalone || (window.matchMedia && (matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches))); } catch (e) { return false; } }
+  function showFsHelp(why) {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var h = '<p>' + (why || "This browser will not go full screen from a button.") + ' Do this once and it opens full screen every time:</p>';
+    h += ios ? '<ol><li>Tap the <b>Share</b> button (the square with an arrow) in Safari.</li><li>Scroll and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Close this tab and open <b>Pass</b> from your home screen.</li></ol><p>Tip: turn your phone sideways first, and in Control Centre switch <b>Portrait lock</b> off.</p>'
+              : '<ol><li>Open the browser menu (the three dots).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open <b>Pass</b> from your home screen.</li></ol><p>Or tap the page and swipe the address bar away by scrolling.</p>';
+    $("fshtxt").innerHTML = h; $("fshelp").hidden = false;
+  }
+  $("fshok").addEventListener("click", function () { $("fshelp").hidden = true; });
+  function lockLand() { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {} }
   function toggleFs() {
     var el = document.documentElement, fe = document.fullscreenElement || document.webkitFullscreenElement;
-    try { if (fe) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; } if (inFrame && !document.fullscreenEnabled) { window.parent.postMessage({ gcgfs: true }, "*"); return; } var rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq) { var r = rq.call(el); if (r && r.catch) r.catch(function () { toast("Full screen was blocked here."); }); return; } } catch (e) {}
-    toast("iPhone Safari cannot do full screen. Tap Share, then Add to Home Screen, and open it from the icon.");
+    if (isStandalone() && !fe) { toast("Already full screen."); return; }
+    try {
+      if (fe) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      if (inFrame && !document.fullscreenEnabled && !document.webkitFullscreenEnabled) { window.parent.postMessage({ gcgfs: true }, "*"); return; }
+      var rq = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (rq) {
+        var r = rq.call(el, { navigationUI: "hide" });
+        if (r && r.then) r.then(lockLand, function () { showFsHelp("Full screen was blocked here."); }); else lockLand();
+        return;
+      }
+    } catch (e) {}
+    showFsHelp("This browser (iPhone Safari) does not allow full screen from a button.");
   }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 120); }); });
   $("fsb").addEventListener("click", toggleFs);
   // first thing the player sees: turn the phone sideways, and a full screen button
   (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-pass-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
@@ -159,14 +182,18 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
   function startClock() { clearInterval(timerId); timerId = setInterval(function () { var c = $("clk"); if (c) c.textContent = fmt((S.phase === "done" ? S.tEnd : Date.now()) - S.t0); }, 250); }
 
   // ---------- the cards: ONE permanent order for every team, so the run is fair ----------
-  function nextCard() { var o = window.PASS_ORDER, c = o[S.idx % o.length]; S.idx++; S.word = c[0]; S.cat = c[1]; }
+  // Every team gets the SAME words in the same blocks of 10. Inside each block the order is rotated by the team number,
+  // so at any moment no two teams (up to 10) are on the same word. Team numbers 1..10 -> offsets 0,2,4,6,8,1,3,5,7,9.
+  function teamOffset() { var t = Math.max(1, Math.min(10, S.tno || 1)) - 1; return t < 5 ? t * 2 : (t - 5) * 2 + 1; }
+  function cardAt(i) { var o = window.PASS_ORDER, b = Math.floor(i / 10), p = i % 10, base = b * 10, size = Math.min(10, o.length - base); if (size < 1) return o[i % o.length]; return o[base + ((p + (size < 10 ? (Math.max(1, S.tno || 1) - 1) : teamOffset())) % size)]; }
+  function nextCard() { var o = window.PASS_ORDER, c = cardAt(S.idx % o.length); S.idx++; S.word = c[0]; S.cat = c[1]; }
 
   // ---------- commentary and sounds: said about the player who just went, as the controller is passed on ----------
   // {n} is the player's name. Edit freely: keep it kind, funny and the way your crowd talks.
@@ -327,8 +354,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   function setupView() {
     var chips = S.roster.map(function (n, i) { return '<button class="chip" data-del="' + i + '">' + esc(n) + "<i>&times;</i></button>"; }).join("");
-    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Every team plays the same cards in the same order, so it is fair. Built for big teams: paste a whole list.</div></div>' +
-      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
+    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Every team plays the exact same cards. Different team numbers get them in a different order inside each block of 10, so shouting a word does not help another team. Built for big teams: paste a whole list.</div></div>' +
+      '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Team number <span class="stp"><button id="tnm">&minus;</button><b>' + (S.tno || 1) + '</b><button id="tnp">+</button></span></label><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
   }
   function listFor(attr) {
     var rest = remaining(), q = (S.q || "").toLowerCase(), list = q ? rest.filter(function (n) { return n.toLowerCase().indexOf(q) >= 0; }) : rest;
@@ -396,7 +423,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function skipCard() {   // a skip gives the same person a fresh card
     if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
-  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, lm = S.limit, vo = S.voice; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, limit: lm, voice: vo, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
+  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, tn = S.tno || 1, lm = S.limit, vo = S.voice; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, tno: tn, limit: lm, voice: vo, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
 
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
@@ -408,6 +435,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "undo") undo();
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "tnm") { S.tno = Math.max(1, (S.tno || 1) - 1); S.team = ($("tm") || {}).value || S.team; render(); }
+    else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tp2") { S.turnsEach = Math.min(5, S.turnsEach + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "lm" || id === "lp") { var L = [0, 15, 20, 30, 45, 60, 90], ix = L.indexOf(S.limit); ix = Math.max(0, Math.min(L.length - 1, ix + (id === "lp" ? 1 : -1))); S.limit = L[ix]; S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "vo") { S.voice = !S.voice; S.team = ($("tm") || {}).value || S.team; render(); }

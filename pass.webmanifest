@@ -1,0 +1,1 @@
+{"name":"Pass the Controller","short_name":"Pass","start_url":"pass.html?app","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"landscape","background_color":"#030704","theme_color":"#030704","icons":[{"src":"assets/pass-logo.png","sizes":"any","type":"image/png","purpose":"any"}]}

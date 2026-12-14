@@ -295,7 +295,25 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // the picture forms under the word when a card comes up, keeps moving (with a faint tail) until the card is answered, then scatters
   var PL = { cx: 0, cy: 0, s: 1 };
   function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .78, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .69, s: Math.min(W * .7, H * .27) }; }   // wide: word on the left, picture on the right. Tall: word on top, picture below
-  function startTrans(g) { prev = cur; cur = g; trT = performance.now(); pulseT = trT; curE = reduce ? 1 : 0; }
+  // Pixels FLY: when a picture changes, every pixel of the new picture is a bright square that leaves somewhere else on the page and travels in
+  // on a curved path to its place, so the eye follows them to where it should look. Old picture pixels peel away and scatter across the page.
+  var parts = [], revC = null, hidP = null, maxEnd = 0;
+  function shuf(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function farPoint() { var x, y, t = 0, cx = PL.cx / CELL, cy = PL.cy / CELL, r = PL.s * .75 / CELL; do { x = Math.random() * GW; y = Math.random() * GH; t++; } while (t < 6 && Math.hypot(x - cx, y - cy) < r); return [x, y]; }
+  function startTrans(g) {
+    var old = cur, k, n = GW * GH; prev = old; cur = g; trT = performance.now(); pulseT = trT; revC = new Uint8Array(n); hidP = new Uint8Array(n); parts = []; maxEnd = 0;
+    if (reduce) { if (g) for (k = 0; k < n; k++) if (g.a[k]) revC[k] = 1; prev = null; return; }
+    var oc = [], nc = []; if (old) for (k = 0; k < n; k++) if (old.a[k]) oc.push(k); if (g) for (k = 0; k < n; k++) if (g.a[k]) nc.push(k);
+    shuf(oc); shuf(nc); var m = Math.max(oc.length, nc.length), i, r;
+    for (i = 0; i < m; i++) {
+      var ok = i < oc.length ? oc[i] : -1, nk = i < nc.length ? nc[i] : -1, sx, sy, ex, ey;
+      if (ok >= 0) { sx = ok % GW; sy = (ok / GW) | 0; } else { r = farPoint(); sx = r[0]; sy = r[1]; }
+      if (nk >= 0) { ex = nk % GW; ey = (nk / GW) | 0; } else { r = farPoint(); ex = r[0]; ey = r[1]; }
+      var dx = ex - sx, dy = ey - sy, dist = Math.sqrt(dx * dx + dy * dy) + 1, d0 = Math.random() * .45, du = .9 + Math.random() * .55;
+      parts.push({ sx: sx, sy: sy, ex: ex, ey: ey, ok: ok, nk: nk, d: d0, du: du, cv: (Math.random() < .5 ? -1 : 1) * (.14 + Math.random() * .24) * dist, px: -dy / dist, py: dx / dist });
+      if (d0 + du > maxEnd) maxEnd = d0 + du;
+    }
+  }
   function setShape(name, force) {
     if (!mx || (name === curShape && !force)) return; curShape = name;
     if (!name) { startTrans(null); return; }
@@ -309,29 +327,42 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t;
     var nop = document.body.classList.contains("nopic") && document.body.classList.contains("playing"), tt = reduce ? 0 : t / 1000, W = GW, H = GH, land = innerWidth > innerHeight, d = idata.data, x, y, k = 0, el = t - trT;
     curE = reduce ? 1 : Math.min(1, el / 1000); var e = curE * curE * (3 - 2 * curE), pulse = reduce ? 0 : Math.max(0, 1 - (t - pulseT) / 1500), boost = 1 + pulse * 2.6;
-    var ox = tt * 1.5 * boost, oy = tt * .9 * boost, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9,
+    var el2 = el / 1000, hcx = PL.cx / CELL, hcy = PL.cy / CELL, hr = PL.s * .62 / CELL, hasPic = !!cur, ox = tt * 1.5 * boost, oy = tt * .9 * boost, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9,
         pd = SW[(Math.floor(pulseT / 1000) + 2) % SW.length], ppos = -.25 + (1 - pulse) * 1.5, hasP = pulse > 0;
+    var pi2, pp, ss, ee;
+    if (parts.length) {
+      for (pi2 = 0; pi2 < parts.length; pi2++) { pp = parts[pi2]; ss = (el2 - pp.d) / pp.du; if (ss > 0 && pp.ok >= 0) hidP[pp.ok] = 1; if (ss >= 1 && pp.nk >= 0) revC[pp.nk] = 1; }
+      if (el2 > maxEnd + .1) { parts = []; prev = null; }
+    }
     for (y = 0; y < H; y++) {
       var ny = y / H;
       for (x = 0; x < W; x++, k++) {
         var nx = x / W, v = .62 * vn((x + ox) * .016 + .6 * Math.sin(y * .03 + tt * .45), (y + oy) * .016) + .28 * vn((x - ox * .7) * .042, (y + oy * .5) * .042 + 5) + .1 * vn(x * .11 + tt * .5, y * .11);
         v = (v - .4) * 1.5 + .07 * (nx * .6 + (1 - ny) * .4);
-        var dim = nop ? 1 : land ? (.62 - nx) / .25 : (.66 - ny) / .2; dim = dim < 0 ? 0 : dim > 1 ? 1 : dim; v *= 1 - (nop ? .5 : .5) * dim;
+        var dim = nop ? 1 : land ? (.62 - nx) / .25 : (.66 - ny) / .2; dim = dim < 0 ? 0 : dim > 1 ? 1 : dim; v *= 1 - .5 * dim; if (hasPic && !nop) { var hx = (x - hcx) / hr, hy = (y - hcy) / hr, hq = hx * hx + hy * hy; if (hq < 1) v *= 1 - .45 * (1 - hq); }   // a darker well around the picture: the space the eye is led to
+        v *= 1 - .22 * pulse;
         if (spos > -5) { var pr = ((nx - .5) * sd[0] + (ny - .5) * sd[1]) * (sd[0] && sd[1] ? .7 : 1) + .5, bd = pr - spos; v += .3 * Math.exp(-bd * bd / .008); }
         if (hasP) { var pr2 = ((nx - .5) * pd[0] + (ny - .5) * pd[1]) * (pd[0] && pd[1] ? .7 : 1) + .5, bd2 = pr2 - ppos; v += .34 * pulse * Math.exp(-bd2 * bd2 / .01); }
         var thr = BAY[y & 7][x & 7], g = null, lit = 0;
-        if (cur || prev) {
-          var useCur = e >= hsh(k) * .55 + (nx + ny) * .225 ? 1 : 0, G = useCur ? cur : prev;
-          if (G && G.a[k]) { g = G; lit = G.l[k]; v = v * .3 + (.46 + .5 * lit) + (hasP ? .08 * Math.sin(tt * 9 + x * .7 + y * .5) : 0); thr *= .42; }
-        }
+        if (cur && revC[k] && cur.a[k]) g = cur; else if (prev && !hidP[k] && prev.a[k]) g = prev;
+        if (g) { lit = g.l[k]; v = v * .3 + (.46 + .5 * lit) + (hasP ? .06 * Math.sin(tt * 9 + x * .7 + y * .5) : 0); thr *= .42; }
         var lv = Math.floor((v + thr * .32) * 6); lv = lv < 0 ? 0 : lv > (g ? 6 : 5) ? (g ? 6 : 5) : lv; if (!g && lv > 5) lv = 5;
         var P = PAL[lv], r = P[0], gg = P[1], b = P[2];
         if (g && g.col && lv >= 2 && (g.r[k] || g.g[k] || g.b[k])) { var sh = .55 + .75 * lit, mix = .9; r = r + (Math.min(255, g.r[k] * sh) - r) * mix; gg = gg + (Math.min(255, g.g[k] * sh) - gg) * mix; b = b + (Math.min(255, g.b[k] * sh) - b) * mix; }
         var o = k * 4; d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
       }
     }
+    if (parts.length) {
+      for (pi2 = 0; pi2 < parts.length; pi2++) {
+        pp = parts[pi2]; ss = (el2 - pp.d) / pp.du; if (ss <= 0 || ss >= 1) continue;
+        var fade = pp.nk < 0 ? 1 - ss : pp.ok < 0 ? Math.min(1, ss * 4) : 1;
+        putPx(d, flyPos(pp, ss - .11), PAL[3], fade * .5); putPx(d, flyPos(pp, ss - .06), PAL[4], fade * .8); putPx(d, flyPos(pp, ss - .025), PAL[5], fade); putPx(d, flyPos(pp, ss), PAL[6], fade);
+      }
+    }
     mx.putImageData(idata, 0, 0);
   }
+  function flyPos(p, s) { if (s < 0) s = 0; var e = s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2, w = Math.sin(Math.PI * e) * p.cv; return [p.sx + (p.ex - p.sx) * e + p.px * w, p.sy + (p.ey - p.sy) * e + p.py * w]; }
+  function putPx(d, q, c, f) { var x = Math.round(q[0]), y = Math.round(q[1]); if (x < 0 || y < 0 || x >= GW || y >= GH) return; var o = (y * GW + x) * 4; d[o] += (c[0] - d[o]) * f; d[o + 1] += (c[1] - d[o + 1]) * f; d[o + 2] += (c[2] - d[o + 2]) * f; }
   // home, setup and choosing a player: only the drifting dots. A picture forms when a card is on screen.
   var lastPh = "", lastWord = "";
   function catIcon() { return ({ "People & studios": "person", "Industry & business": "briefcase", "African & emerging gaming": "africa" })[S.cat] || ""; }   // game titles get no stand-in picture: a generic controller says nothing about the game

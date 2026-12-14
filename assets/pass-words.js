@@ -186,6 +186,6 @@ window.PASS_WORDS = {
   "Supercell",
   "id Software",
   "LucasArts",
-  "Organized Chaos"
+  "Organised Khaos"
  ]
 };

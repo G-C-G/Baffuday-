@@ -90,6 +90,18 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 }
 @media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}}
 @media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}}
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(1,2,1,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw}
+#intro[hidden]{display:none}
+#intro h2{font:800 clamp(18px,calc(5*var(--u)),34px)/1.1 var(--head);color:#fff;margin:0}
+#intro p{font:500 clamp(13px,calc(3*var(--u)),19px)/1.35 var(--sans);color:rgba(238,245,239,.78);margin:0;max-width:30em}
+#intro .ph{width:calc(9*var(--u));height:calc(15*var(--u));min-width:34px;min-height:58px;border:3px solid var(--g);border-radius:10px;position:relative;animation:tilt 2.6s ease-in-out infinite}
+#intro .ph:after{content:"";position:absolute;left:50%;bottom:6%;width:22%;height:4px;margin-left:-11%;background:var(--g);border-radius:3px}
+@keyframes tilt{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+#intro .ib{font:800 clamp(14px,calc(3.2*var(--u)),20px) var(--sans);border:0;border-radius:999px;padding:calc(1.6*var(--u)) calc(4*var(--u));cursor:pointer;touch-action:manipulation;min-width:9em}
+#intro .ib.p{background:var(--g);color:#000}#intro .ib.s{background:transparent;color:var(--white);border:1.5px solid rgba(238,245,239,.4)}
+#intro .row{display:flex;gap:calc(1.6*var(--u));flex-wrap:wrap;justify-content:center}
+@media (orientation:landscape){#intro .ph{animation:none;transform:rotate(-90deg)}#intro .tp{display:none}}
+@media (orientation:portrait){#intro .tl{display:none}}
 </style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
 <div id="app"><div class="top"><div class="brand"><span class="gds">GDS</span><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
@@ -97,6 +109,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="assets/pass-order.js"></script><script src="assets/pass-pics.js"></script>
+<div id="intro" hidden><div class="ph"></div><h2><span class="tp">Turn your phone sideways</span><span class="tl">Phone sideways: perfect</span></h2><p><span class="tp">Pass the Controller plays best in landscape, with the word big on the left. Flip your phone, then go full screen.</span><span class="tl">Go full screen for the best view, then start.</span></p><div class="row"><button class="ib p" id="ifs" type="button">Full screen</button><button class="ib s" id="igo" type="button">Start</button></div></div>
 <script>
 (function () {
   "use strict";
@@ -133,6 +146,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     toast("iPhone Safari cannot do full screen. Tap Share, then Add to Home Screen, and open it from the icon.");
   }
   $("fsb").addEventListener("click", toggleFs);
+  // first thing the player sees: turn the phone sideways, and a full screen button
+  (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-pass-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
+    if (!seen) intro.hidden = false;
+    $("ifs").addEventListener("click", function () { toggleFs(); });
+    $("igo").addEventListener("click", function () { intro.hidden = true; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
+  })();
   if (inFrame) { $("closeb").style.display = "grid"; $("closeb").addEventListener("click", function () { try { window.parent.postMessage({ gcgartclose: true }, "*"); } catch (e) {} }); }
 
   // ---------- state ----------

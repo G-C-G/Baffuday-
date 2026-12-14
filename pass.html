@@ -208,7 +208,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // the picture forms under the word when a card comes up, keeps moving (with a faint tail) until the card is answered, then scatters
   var PL = { cx: 0, cy: 0, s: 1 };
-  function place(name) { var W = innerWidth, H = innerHeight; return name === "trophy" ? { cx: W * .5, cy: H * .55, s: Math.min(H * .6, W * .4) } : { cx: W * .5, cy: H * .6, s: Math.min(H * .72, W * .46) }; }
+  function place(name) { var W = innerWidth, H = innerHeight; return name === "trophy" ? { cx: W * .5, cy: H * .55, s: Math.min(H * .6, W * .4) } : { cx: W * .5, cy: H * .52, s: Math.min(H * .6, W * .42) }; }
   function setShape(name, force) {
     if (!mx || (name === curShape && !force)) return; curShape = name;
     if (!name) { parts2.forEach(function (p) { p.tx = null; }); return; }
@@ -233,8 +233,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       if (on) {
         var gx = PL.cx + (p.qx * co - p.qy * si) * br * PL.s, gy = PL.cy + (p.qx * si + p.qy * co) * br * PL.s, dx = gx - p.x, dy = gy - p.y, dist = Math.sqrt(dx * dx + dy * dy);
         want = Math.atan2(dy, dx) + p.dir * Math.min(1, dist / 160) * .85;          // curve in on a spiral, then straighten as it arrives
-        spd = dist < 5 ? .25 : Math.min(7, 1 + dist * .07); turn = .16;
-        if (dist < 14) want += Math.sin(tt * 3 + p.ph) * 1.2;                         // once there, the fish keep milling about
+        spd = Math.min(7, dist * .1); turn = .28;
+        if (dist < 14) want += Math.sin(tt * 3 + p.ph) * .5;                         // once there, the fish keep milling about
       } else {
         var hx = p.hx - p.x, hy = p.hy - p.y, hd = Math.sqrt(hx * hx + hy * hy);
         want = Math.sin(p.x * .004 + tt * .35) * 2.4 + Math.cos(p.y * .005 - tt * .27) * 2.4;   // a slow current the whole school follows

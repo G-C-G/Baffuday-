@@ -11,7 +11,7 @@ html,body{margin:0;height:calc(100*var(--u));overflow:hidden;position:fixed;top:
 button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* the pixel-dither glow behind everything */
-#morph{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#morph{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges}
 @keyframes drift{0%{background-position:0 0,0 0;transform:scale(1)}50%{transform:scale(1.12) translate(-1.5%,1.5%)}100%{background-position:0 0,0 0;transform:scale(1)}}
 #glow{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;
   background:
@@ -245,30 +245,30 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function isPic(n) { return n.indexOf("e:") === 0; }
   var mc = $("morph"), mx = mc.getContext ? mc.getContext("2d") : null, DPR = Math.min(2, window.devicePixelRatio || 1), parts2 = [], targets = {}, curShape = "", reduce = false, lastT = 0;
   try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  function mSize() { mc.width = Math.round(innerWidth * DPR); mc.height = Math.round(innerHeight * DPR); }
-  function mCount() { var n = Math.round(innerWidth * innerHeight / 380); var weak = (navigator.hardwareConcurrency || 4) <= 2; return Math.max(700, Math.min(weak ? 800 : 1500, n)); }
-  // Idle pixels fly as SCHOOLS (shoals). Each school is a spindle-shaped body that rides round the edge of the screen, tail wiggling like a fish,
-  // swells and thins as it goes, and cuts in towards the middle as it passes a corner, so the movement runs corner to corner and top to bottom.
-  // Tone runs dark green -> light green: lit from the top left, darker in the belly and tail, with a bright crest that travels along each school.
-  var NSCH = 9, RAMP = [[8, 48, 26], [14, 84, 46], [27, 130, 70], [53, 190, 108], [53, 224, 122], [125, 240, 169], [216, 255, 232]];
-  function ramp(v) { v = Math.max(0, Math.min(.9999, v)) * (RAMP.length - 1); var i = v | 0, f = v - i, a = RAMP[i], b = RAMP[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
-  function slot(p, tt) {
-    var W = innerWidth, H = innerHeight, Per = 2 * (W + H), k = p.sc, dir = k % 2 ? -1 : 1, spd = 38 + ((k * 17) % 31), len = Per * (.07 + .025 * ((k * 5) % 4)),
-        uc = k * Per / NSCH + dir * spd * tt, body = 1 - p.rs * p.rs,                       // 1 in the middle of the school, 0 at nose and tail
-        wig = Math.sin(p.rs * 6.5 - dir * tt * 3.4 + k) * (3 + 9 * (1 - body)) ,              // the tail end wiggles more
-        u = (((uc + p.rs * len * .5) % Per) + Per) % Per, thick = (5 + 24 * p.dep) * (.7 + .5 * Math.sin(tt * .55 + k * 1.7)) * Math.pow(body, .7);
-    var corner = Math.min(u % (W + H) < W ? Math.min(u % (W + H), W - u % (W + H)) : Math.min(u % (W + H) - W, H - (u % (W + H) - W)), 9999),   // distance to the nearest corner along the edge
-        swoop = Math.max(0, 1 - corner / (Math.min(W, H) * .5)), d = 4 + thick + wig * .5 + swoop * Math.min(W, H) * .26 * (.55 + .45 * Math.sin(k * 2.3 + tt * .4)) * body;
-    if (d < 2) d = 2; var x, y, uu = u;
-    if (uu < W) { x = uu; y = d; } else { uu -= W; if (uu < H) { x = W - d; y = uu; } else { uu -= H; if (uu < W) { x = W - uu; y = H - d; } else { uu -= W; x = d; y = H - uu; } } }
-    var lit = 1 - (x / W + y / H) / 2, crest = .5 + .5 * Math.sin(p.rs * 3.2 - dir * tt * 1.6 + k * 2),   // light from the top left, plus a travelling crest
-        L = .12 + .38 * lit + .34 * crest * body + .22 * (1 - p.dep) - .12 * (1 - body);
-    return [x, y, L];
-  }
+  // ---- the background: a dithered heat field, built the way the Leti Arts page is ----
+  // A slow smooth noise field (the "heat") is stepped into six green levels through an 8x8 ordered-dither pattern, which gives the chunky
+  // checkerboard shading and the sparse bright squares. Diagonal sweeps cross it corner to corner and top to bottom. When a card comes up,
+  // the same pixels gather into the picture (hot lit rims, cooler shadows) and dissolve from one picture into the next.
+  var CELL = 3, GW = 0, GH = 0, idata = null, NT = new Float32Array(4096), BAY = [], cur = null, prev = null, trT = 0, curE = 1, pulseT = -9999, lastShape = "";
+  var PAL = [[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]];
+  (function () { var s = 12345, i, B4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], Q = [[0, 2], [3, 1]], x, y;
+    for (i = 0; i < 4096; i++) { s = (s * 1664525 + 1013904223) >>> 0; NT[i] = s / 4294967296; }
+    for (y = 0; y < 8; y++) { BAY[y] = []; for (x = 0; x < 8; x++) BAY[y][x] = (4 * B4[y & 3][x & 3] + Q[(y >> 2) & 1][(x >> 2) & 1] + .5) / 64 - .5; } })();
+  function vn(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var a = NT[((iy & 63) << 6) | (ix & 63)], b = NT[((iy & 63) << 6) | ((ix + 1) & 63)], c = NT[(((iy + 1) & 63) << 6) | (ix & 63)], d = NT[(((iy + 1) & 63) << 6) | ((ix + 1) & 63)];
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+  function hsh(k) { k = (k * 2654435761) >>> 0; k ^= k >>> 15; k = Math.imul(k, 2246822519) >>> 0; return ((k ^ (k >>> 13)) >>> 0) / 4294967296; }
+  var weakDev = (navigator.hardwareConcurrency || 4) <= 2;
   function initParts() {
-    mSize(); var n = mCount(); parts2 = [];
-    for (var i = 0; i < n; i++) { var cor = i % 3, hx = cor === 0 ? innerWidth * (.72 + Math.random() * .28) : cor === 1 ? innerWidth * Math.random() * .3 : innerWidth * Math.random(), hy = cor === 0 ? innerHeight * Math.random() * .38 : cor === 1 ? innerHeight * (.7 + Math.random() * .3) : innerHeight * Math.random();
-      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1, al: .5, cr: 53, cg: 224, cb: 122, sc: i % NSCH, rs: Math.random() * 2 - 1, dep: Math.random(), vel: 14 + Math.random() * 34, it: (function (r) { return r < .55 ? [53, 224, 122] : r < .75 ? [125, 240, 169] : [27, 115, 62]; })(Math.random()) }); var s0 = slot(parts2[parts2.length - 1], 0); parts2[parts2.length - 1].x = s0[0]; parts2[parts2.length - 1].y = s0[1]; }
+    var W = innerWidth, H = innerHeight; CELL = Math.max(3, Math.round(Math.min(W, H) / (weakDev ? 96 : 128))); GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL);
+    mc.width = GW; mc.height = GH; idata = mx.createImageData(GW, GH); cur = prev = null;
+  }
+  function grid() { var n = GW * GH; return { a: new Uint8Array(n), l: new Float32Array(n), r: new Uint8Array(n), g: new Uint8Array(n), b: new Uint8Array(n), col: false }; }
+  function rasterise(pts, colored) {
+    var g = grid(), i, q, gx, gy, k, n = pts.length; g.col = !!colored;
+    for (i = 0; i < n; i++) { q = pts[i]; gx = Math.floor((PL.cx + q[0] * PL.s) / CELL); gy = Math.floor((PL.cy + q[1] * PL.s) / CELL); if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue; k = gy * GW + gx; g.a[k] = 1; g.l[k] = q[3]; if (q[2]) { g.r[k] = q[2][0]; g.g[k] = q[2][1]; g.b[k] = q[2][2]; } }
+    for (gy = 1; gy < GH - 1; gy++) for (gx = 1; gx < GW - 1; gx++) { k = gy * GW + gx; if (!g.a[k]) { var nb = g.a[k - 1] + g.a[k + 1] + g.a[k - GW] + g.a[k + GW]; if (nb >= 3) { var s = k - 1; g.a[k] = 2; g.l[k] = (g.l[k - 1] + g.l[k + 1] + g.l[k - GW] + g.l[k + GW]) / 4; g.r[k] = g.r[k - 1] || g.r[k + 1]; g.g[k] = g.g[k - 1] || g.g[k + 1]; g.b[k] = g.b[k - 1] || g.b[k + 1]; } } }
+    return g;
   }
   function sampleShape(name, done) {
     if (targets[name]) return done(targets[name]);
@@ -295,50 +295,42 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // the picture forms under the word when a card comes up, keeps moving (with a faint tail) until the card is answered, then scatters
   var PL = { cx: 0, cy: 0, s: 1 };
   function place(name) { var W = innerWidth, H = innerHeight; return W > H ? { cx: W * .78, cy: H * .52, s: Math.min(H * .66, W * .36) } : { cx: W * .5, cy: H * .69, s: Math.min(W * .7, H * .27) }; }   // wide: word on the left, picture on the right. Tall: word on top, picture below
+  function startTrans(g) { prev = cur; cur = g; trT = performance.now(); pulseT = trT; curE = reduce ? 1 : 0; }
   function setShape(name, force) {
     if (!mx || (name === curShape && !force)) return; curShape = name;
-    if (!name) { parts2.forEach(function (p) { p.tx = null; }); return; }
+    if (!name) { startTrans(null); return; }
     sampleShape(name, function (pts) {
-      if (curShape !== name) return; if (isPic(name) && pts.length < 40) { curShape = ""; setShape(catIcon(), true); return; } PL = place(name); var idx = [], i, j; for (i = 0; i < pts.length; i++) idx.push(i);
-      for (i = idx.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-      parts2.forEach(function (p, k) { if (k < idx.length) { var q = pts[idx[k]]; p.qx = q[0]; p.qy = q[1]; p.col = q[2] || null; p.L = q[3]; p.tx = 1; } else { p.tx = null; } });
+      if (curShape !== name) return; if (isPic(name) && pts.length < 40) { curShape = ""; setShape(catIcon(), true); return; }
+      PL = place(name); startTrans(rasterise(pts, isPic(name)));
     });
   }
-  // ---- the dots that make a picture: square pixels that move the way a shoal of fish does ----
+  var SW = [[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1], [1, 0], [-1, 0]];
   function frame(t) {
-    requestAnimationFrame(frame); if (!mx || document.hidden) return; if (t - lastT < 30) return; var dt = Math.min(2, (t - lastT) / 16.7); lastT = t;
-    var tt = t / 1000, anyOn = false;
-    mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mc.width, mc.height); mx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var shadow = [], co = 1, si = 0, br = 1, i, buckets = {};
-    function wrap(x) { while (x > Math.PI) x -= 6.2832; while (x < -Math.PI) x += 6.2832; return x; }
-    for (i = 0; i < parts2.length; i++) {
-      var p = parts2[i], on = p.tx != null, want, spd, turn;
-      if (on) anyOn = true;
-      if (on) {
-        var gx = PL.cx + (p.qx * co - p.qy * si) * br * PL.s, gy = PL.cy + (p.qx * si + p.qy * co) * br * PL.s, dx = gx - p.x, dy = gy - p.y, dist = Math.sqrt(dx * dx + dy * dy);
-        want = Math.atan2(dy, dx) + p.dir * Math.min(1, dist / 160) * .85;          // curve in on a spiral, then straighten as it arrives
-        spd = Math.min(7, dist * .1); turn = .28; 
-        p.al = Math.min(1, p.al + .06 * dt);
-        var Lp = p.L == null ? .5 : p.L, tr, tg, tb; if (p.col) { var sh = .68 + Lp * .62; tr = Math.min(255, p.col[0] * sh); tg = Math.min(255, p.col[1] * sh); tb = Math.min(255, p.col[2] * sh); } else { var T = Lp > .74 ? [196, 255, 218] : Lp > .5 ? [125, 240, 169] : Lp > .3 ? [53, 190, 108] : [22, 105, 58]; tr = T[0]; tg = T[1]; tb = T[2]; }   // lit, mid and shadow tones; a colour fades in from the green as it arrives
-        if (p.col) { var kk2 = 1 - Math.min(1, dist / 150); tr = 125 + (tr - 125) * kk2; tg = 240 + (tg - 240) * kk2; tb = 169 + (tb - 169) * kk2; }
-        if (p.al > .5) shadow.push(p.x + PL.s * .03, p.y + PL.s * .04, p.r);
-        p.cr += (tr - p.cr) * .12 * dt; p.cg += (tg - p.cg) * .12 * dt; p.cb += (tb - p.cb) * .12 * dt;
-      } else {
-        var sl = slot(p, reduce ? 0 : tt), ex = sl[0] - p.x, ey = sl[1] - p.y, ed = Math.sqrt(ex * ex + ey * ey);
-        want = Math.atan2(ey, ex) + p.dir * Math.min(1, ed / 220) * .6; spd = Math.min(8, ed * .12 + p.vel / 60); turn = .22;     // when a picture lets go, the pixels sweep back out to the edge
-        var it2 = ramp(sl[2]); p.al += ((.35 + .5 * sl[2]) - p.al) * .08 * dt; p.cr += (it2[0] - p.cr) * .1 * dt; p.cg += (it2[1] - p.cg) * .1 * dt; p.cb += (it2[2] - p.cb) * .1 * dt;
-        if (reduce) { p.x = sl[0]; p.y = sl[1]; }
+    requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t;
+    var nop = document.body.classList.contains("nopic") && document.body.classList.contains("playing"), tt = reduce ? 0 : t / 1000, W = GW, H = GH, land = innerWidth > innerHeight, d = idata.data, x, y, k = 0, el = t - trT;
+    curE = reduce ? 1 : Math.min(1, el / 1000); var e = curE * curE * (3 - 2 * curE), pulse = reduce ? 0 : Math.max(0, 1 - (t - pulseT) / 1500), boost = 1 + pulse * 2.6;
+    var ox = tt * 1.5 * boost, oy = tt * .9 * boost, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9,
+        pd = SW[(Math.floor(pulseT / 1000) + 2) % SW.length], ppos = -.25 + (1 - pulse) * 1.5, hasP = pulse > 0;
+    for (y = 0; y < H; y++) {
+      var ny = y / H;
+      for (x = 0; x < W; x++, k++) {
+        var nx = x / W, v = .62 * vn((x + ox) * .016 + .6 * Math.sin(y * .03 + tt * .45), (y + oy) * .016) + .28 * vn((x - ox * .7) * .042, (y + oy * .5) * .042 + 5) + .1 * vn(x * .11 + tt * .5, y * .11);
+        v = (v - .4) * 1.5 + .07 * (nx * .6 + (1 - ny) * .4);
+        var dim = nop ? 1 : land ? (.62 - nx) / .25 : (.66 - ny) / .2; dim = dim < 0 ? 0 : dim > 1 ? 1 : dim; v *= 1 - (nop ? .5 : .5) * dim;
+        if (spos > -5) { var pr = ((nx - .5) * sd[0] + (ny - .5) * sd[1]) * (sd[0] && sd[1] ? .7 : 1) + .5, bd = pr - spos; v += .3 * Math.exp(-bd * bd / .008); }
+        if (hasP) { var pr2 = ((nx - .5) * pd[0] + (ny - .5) * pd[1]) * (pd[0] && pd[1] ? .7 : 1) + .5, bd2 = pr2 - ppos; v += .34 * pulse * Math.exp(-bd2 * bd2 / .01); }
+        var thr = BAY[y & 7][x & 7], g = null, lit = 0;
+        if (cur || prev) {
+          var useCur = e >= hsh(k) * .55 + (nx + ny) * .225 ? 1 : 0, G = useCur ? cur : prev;
+          if (G && G.a[k]) { g = G; lit = G.l[k]; v = v * .3 + (.46 + .5 * lit) + (hasP ? .08 * Math.sin(tt * 9 + x * .7 + y * .5) : 0); thr *= .42; }
+        }
+        var lv = Math.floor((v + thr * .32) * 6); lv = lv < 0 ? 0 : lv > (g ? 6 : 5) ? (g ? 6 : 5) : lv; if (!g && lv > 5) lv = 5;
+        var P = PAL[lv], r = P[0], gg = P[1], b = P[2];
+        if (g && g.col && lv >= 2 && (g.r[k] || g.g[k] || g.b[k])) { var sh = .55 + .75 * lit, mix = .9; r = r + (Math.min(255, g.r[k] * sh) - r) * mix; gg = gg + (Math.min(255, g.g[k] * sh) - gg) * mix; b = b + (Math.min(255, g.b[k] * sh) - b) * mix; }
+        var o = k * 4; d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
       }
-      if (reduce) { if (on) { p.x = PL.cx + p.qx * PL.s; p.y = PL.cy + p.qy * PL.s; p.al = 1; } want = p.a; spd = 0; }
-      p.a += Math.max(-turn, Math.min(turn, wrap(want - p.a))) * dt; p.sp += (spd - p.sp) * .12 * dt;
-      p.x += Math.cos(p.a) * p.sp * dt; p.y += Math.sin(p.a) * p.sp * dt;
-      var key = ((p.cr / 24) | 0) + "," + ((p.cg / 24) | 0) + "," + ((p.cb / 24) | 0) + "," + ((p.al * 4) | 0), b = buckets[key];
-      if (!b) b = buckets[key] = { c: "rgb(" + Math.round(p.cr) + "," + Math.round(p.cg) + "," + Math.round(p.cb) + ")", a: Math.max(.05, Math.min(1, p.al)), d: [] };
-      b.d.push(p.x, p.y, p.r);
     }
-    if (shadow.length) { mx.globalAlpha = .38; mx.fillStyle = "#010a05"; mx.beginPath(); for (var sq = 0; sq < shadow.length; sq += 3) { var s3 = shadow[sq + 2] * 1.35 + 1; mx.rect(shadow[sq] - s3 / 2, shadow[sq + 1] - s3 / 2, s3, s3); } mx.fill(); }
-    for (var kk in buckets) { var bb = buckets[kk]; mx.globalAlpha = bb.a; mx.fillStyle = bb.c; mx.beginPath(); for (var q = 0; q < bb.d.length; q += 3) { var s2 = bb.d[q + 2] * 1.35 + 1; mx.rect(bb.d[q] - s2 / 2, bb.d[q + 1] - s2 / 2, s2, s2); } mx.fill(); }
-    mx.globalAlpha = 1;
+    mx.putImageData(idata, 0, 0);
   }
   // home, setup and choosing a player: only the drifting dots. A picture forms when a card is on screen.
   var lastPh = "", lastWord = "";
@@ -466,7 +458,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); render(); } else render();
 })();
 </script></body></html>

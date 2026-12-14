@@ -191,6 +191,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 120); }); });
   $("fsb").addEventListener("click", toggleFs);
   // first thing the player sees: turn the phone sideways, and a full screen button
+  // ?fresh wipes everything this phone remembers about the game (team, roster, settings, intro) and starts clean, then drops the ?fresh from the address
+  // ?restart starts a clean game but KEEPS the team name, the names already entered and the settings (see restore)
+  var RESTART = /[?&]restart\b/.test(location.search);
+  (function () { if (RESTART) { try { sessionStorage.removeItem("gcg-pass-intro"); } catch (e) {} try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]restart\b/, "").replace(/^&/, "?")); } catch (e) {} }
+    if (!/[?&]fresh\b/.test(location.search)) return; try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) localStorage.removeItem(k); }); Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) sessionStorage.removeItem(k); }); } catch (e) {} try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]fresh\b/, "").replace(/^&/, "?")); } catch (e) {} })();
   (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-pass-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
     if (!seen) intro.hidden = false;
     $("ifs").addEventListener("click", function () { toggleFs(); });
@@ -202,7 +207,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   var KEY = "gcg-pass-v2";
   var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
   function startClock() { clearInterval(timerId); timerId = setInterval(function () { var c = $("clk"); if (c) c.textContent = fmt((S.phase === "done" ? S.tEnd : Date.now()) - S.t0); }, 250); }
 

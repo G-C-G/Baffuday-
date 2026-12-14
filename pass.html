@@ -20,8 +20,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app{position:fixed;left:0;top:0;width:100%;height:calc(100*var(--u));display:flex;flex-direction:column;padding:calc(1.8*var(--u)) 2.4vw calc(1.4*var(--u));z-index:1;padding-left:max(2.4vw,env(safe-area-inset-left));padding-right:max(2.4vw,env(safe-area-inset-right));padding-bottom:max(calc(1.4*var(--u)),env(safe-area-inset-bottom));padding-top:max(calc(1.8*var(--u)),env(safe-area-inset-top))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:2vw;min-height:calc(6.4*var(--u));background:rgba(0,0,0,.72);border:1px solid var(--line);border-radius:999px;padding:calc(.8*var(--u)) 2vw;backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:1.2vw}
-.logo{height:calc(9*var(--u));width:calc(9*var(--u));max-height:56px;max-width:56px;border-radius:calc(1.2*var(--u));background:#fff;display:block;flex:none}
-.ph-setup .logo{height:calc(17*var(--u));width:calc(17*var(--u));max-height:92px;max-width:92px;border-radius:calc(1.6*var(--u))}
+.logo{position:fixed;top:calc(1.4*var(--u));left:1.6vw;z-index:5;height:calc(8.6*var(--u));width:calc(8.6*var(--u));max-height:46px;max-width:46px;display:block;pointer-events:none;filter:drop-shadow(0 0 6px rgba(53,224,122,.25))}
+.top{padding-left:calc(11.5*var(--u)) !important;min-height:calc(9.2*var(--u))}
 .badge{font:800 clamp(11px,calc(2.4*var(--u)),22px) var(--head);background:var(--g);color:#000;border-radius:calc(1*var(--u));padding:calc(.5*var(--u)) 1vw;letter-spacing:.02em}
 .brand h1{font:800 clamp(10px,calc(2.1*var(--u)),18px)/1.15 var(--head);margin:0;text-transform:uppercase;letter-spacing:.04em}
 .brand h1 span{display:block;font:600 clamp(8px,calc(1.5*var(--u)),12px) var(--sans);letter-spacing:.16em;color:var(--g);opacity:.9}
@@ -197,7 +197,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function initParts() {
     mSize(); var n = mCount(); parts2 = [];
     for (var i = 0; i < n; i++) { var cor = i % 3, hx = cor === 0 ? innerWidth * (.72 + Math.random() * .28) : cor === 1 ? innerWidth * Math.random() * .3 : innerWidth * Math.random(), hy = cor === 0 ? innerHeight * Math.random() * .38 : cor === 1 ? innerHeight * (.7 + Math.random() * .3) : innerHeight * Math.random();
-      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2 }); }
+      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1 }); }
   }
   function sampleShape(name, done) {
     if (targets[name]) return done(targets[name]);
@@ -224,14 +224,31 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     mx.globalCompositeOperation = "destination-out"; mx.fillStyle = "rgba(0,0,0," + (reduce ? 1 : .3) + ")"; mx.fillRect(0, 0, mc.width, mc.height);   // fade, so moving dots leave a short tail
     mx.globalCompositeOperation = "source-over"; mx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var tt = t / 1000, th = Math.sin(tt * .7) * .22, co = Math.cos(th), si = Math.sin(th), br = 1 + Math.sin(tt * 1.4) * .035;
+    // a shoal: every dot is a little fish with a heading. It turns gently toward where it is going (curving in on a swirl), so the school flows into the shape the way fish do
+    mx.lineCap = "round"; mx.lineWidth = 1.5;
+    function wrap(x) { while (x > Math.PI) x -= 6.2832; while (x < -Math.PI) x += 6.2832; return x; }
+    var onPath = [], offPath = [];
     for (var i = 0; i < parts2.length; i++) {
-      var p = parts2[i], ax, ay, on = p.tx != null;
-      if (on) { var rx = (p.qx * co - p.qy * si) * br, ry = (p.qx * si + p.qy * co) * br, gx = PL.cx + rx * PL.s, gy = PL.cy + ry * PL.s; ax = (gx - p.x) * .05 + Math.sin(tt * 2 + p.ph) * .1; ay = (gy - p.y) * .05 + Math.cos(tt * 1.7 + p.ph) * .1; }
-      else { ax = (p.hx + Math.sin(tt * .5 + p.ph) * 40 - p.x) * .004; ay = (p.hy + Math.cos(tt * .4 + p.ph) * 40 - p.y) * .004; }
-      if (!reduce) { p.vx = (p.vx + ax * dt) * .9; p.vy = (p.vy + ay * dt) * .9; p.x += p.vx * dt; p.y += p.vy * dt; } else if (on) { p.x = PL.cx + p.qx * PL.s; p.y = PL.cy + p.qy * PL.s; }
-      mx.globalAlpha = on ? .95 : .35 + .2 * Math.sin(tt + p.ph); mx.fillStyle = on ? "#7DF0A9" : "#35E07A";
-      mx.fillRect(p.x, p.y, p.r * (on ? 1.15 : 1), p.r * (on ? 1.15 : 1));
+      var p = parts2[i], on = p.tx != null, want, spd, turn;
+      if (on) {
+        var gx = PL.cx + (p.qx * co - p.qy * si) * br * PL.s, gy = PL.cy + (p.qx * si + p.qy * co) * br * PL.s, dx = gx - p.x, dy = gy - p.y, dist = Math.sqrt(dx * dx + dy * dy);
+        want = Math.atan2(dy, dx) + p.dir * Math.min(1, dist / 160) * .85;          // curve in on a spiral, then straighten as it arrives
+        spd = dist < 5 ? .25 : Math.min(7, 1 + dist * .07); turn = .16;
+        if (dist < 14) want += Math.sin(tt * 3 + p.ph) * 1.2;                         // once there, the fish keep milling about
+      } else {
+        var hx = p.hx - p.x, hy = p.hy - p.y, hd = Math.sqrt(hx * hx + hy * hy);
+        want = Math.sin(p.x * .004 + tt * .35) * 2.4 + Math.cos(p.y * .005 - tt * .27) * 2.4;   // a slow current the whole school follows
+        if (hd > 140) want = Math.atan2(hy, hx) + p.dir * .5;                       // stay in your own part of the screen
+        spd = .7 + .5 * Math.sin(tt * .8 + p.ph); turn = .06;
+      }
+      if (reduce) { if (on) { p.x = PL.cx + p.qx * PL.s; p.y = PL.cy + p.qy * PL.s; } want = p.a; spd = 0; }
+      p.a += Math.max(-turn, Math.min(turn, wrap(want - p.a))) * dt; p.sp += (spd - p.sp) * .12 * dt;
+      p.x += Math.cos(p.a) * p.sp * dt; p.y += Math.sin(p.a) * p.sp * dt;
+      var L = 2 + p.sp * 1.1, path = on ? onPath : offPath;
+      path.push(p.x, p.y, p.x - Math.cos(p.a) * L, p.y - Math.sin(p.a) * L);
     }
+    function drawPath(pa, col, al) { mx.globalAlpha = al; mx.strokeStyle = col; mx.beginPath(); for (var k = 0; k < pa.length; k += 4) { mx.moveTo(pa[k], pa[k + 1]); mx.lineTo(pa[k + 2], pa[k + 3]); } mx.stroke(); }
+    drawPath(offPath, "#35E07A", .5); drawPath(onPath, "#7DF0A9", .95);
     mx.globalAlpha = 1;
   }
   // home, setup and choosing a player: only the drifting dots. A picture forms when a card is on screen.

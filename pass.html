@@ -220,10 +220,14 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   function mSize() { mc.width = Math.round(innerWidth * DPR); mc.height = Math.round(innerHeight * DPR); }
   function mCount() { var n = Math.round(innerWidth * innerHeight / 380); var weak = (navigator.hardwareConcurrency || 4) <= 2; return Math.max(700, Math.min(weak ? 800 : 1500, n)); }
+  function slot(p, tt) {   // a place on the screen border, moving round it; each pixel rides a little in and out like a visualiser bar
+    var W = innerWidth, H = innerHeight, Per = 2 * (W + H), u = ((p.s0 + tt * p.vel) % Per + Per) % Per, d = 3 + p.dep * 20 + Math.sin(u * .045 + tt * 2.2) * 6 * (.4 + p.dep); if (d < 2) d = 2;
+    if (u < W) return [u, d]; u -= W; if (u < H) return [W - d, u]; u -= H; if (u < W) return [W - u, H - d]; u -= W; return [d, H - u];
+  }
   function initParts() {
     mSize(); var n = mCount(); parts2 = [];
     for (var i = 0; i < n; i++) { var cor = i % 3, hx = cor === 0 ? innerWidth * (.72 + Math.random() * .28) : cor === 1 ? innerWidth * Math.random() * .3 : innerWidth * Math.random(), hy = cor === 0 ? innerHeight * Math.random() * .38 : cor === 1 ? innerHeight * (.7 + Math.random() * .3) : innerHeight * Math.random();
-      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1, al: 0, cr: 125, cg: 240, cb: 169 }); }
+      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1, al: .5, cr: 53, cg: 224, cb: 122, s0: Math.random() * 2 * (innerWidth + innerHeight), dep: Math.random(), vel: 14 + Math.random() * 34, it: (function (r) { return r < .55 ? [53, 224, 122] : r < .75 ? [125, 240, 169] : [27, 115, 62]; })(Math.random()) }); var s0 = slot(parts2[parts2.length - 1], 0); parts2[parts2.length - 1].x = s0[0]; parts2[parts2.length - 1].y = s0[1]; }
   }
   function sampleShape(name, done) {
     if (targets[name]) return done(targets[name]);
@@ -269,7 +273,6 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     for (i = 0; i < parts2.length; i++) {
       var p = parts2[i], on = p.tx != null, want, spd, turn;
       if (on) anyOn = true;
-      if (!on && p.al <= 0) continue;
       if (on) {
         var gx = PL.cx + (p.qx * co - p.qy * si) * br * PL.s, gy = PL.cy + (p.qx * si + p.qy * co) * br * PL.s, dx = gx - p.x, dy = gy - p.y, dist = Math.sqrt(dx * dx + dy * dy);
         want = Math.atan2(dy, dx) + p.dir * Math.min(1, dist / 160) * .85;          // curve in on a spiral, then straighten as it arrives
@@ -279,7 +282,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         if (p.col) { var kk2 = 1 - Math.min(1, dist / 150); tr = 125 + (tr - 125) * kk2; tg = 240 + (tg - 240) * kk2; tb = 169 + (tb - 169) * kk2; }
         if (p.al > .5) shadow.push(p.x + PL.s * .03, p.y + PL.s * .04, p.r);
         p.cr += (tr - p.cr) * .12 * dt; p.cg += (tg - p.cg) * .12 * dt; p.cb += (tb - p.cb) * .12 * dt;
-      } else { want = Math.sin(p.x * .004 + tt * .35) * 2.4 + Math.cos(p.y * .005 - tt * .27) * 2.4; spd = 1.6; turn = .06; p.al -= .045 * dt; }
+      } else {
+        var sl = slot(p, reduce ? 0 : tt), ex = sl[0] - p.x, ey = sl[1] - p.y, ed = Math.sqrt(ex * ex + ey * ey);
+        want = Math.atan2(ey, ex) + p.dir * Math.min(1, ed / 220) * .6; spd = Math.min(8, ed * .12 + p.vel / 60); turn = .22;     // when a picture lets go, the pixels sweep back out to the edge
+        p.al += (.55 - p.al) * .08 * dt; p.cr += (p.it[0] - p.cr) * .1 * dt; p.cg += (p.it[1] - p.cg) * .1 * dt; p.cb += (p.it[2] - p.cb) * .1 * dt;
+        if (reduce) { p.x = sl[0]; p.y = sl[1]; }
+      }
       if (reduce) { if (on) { p.x = PL.cx + p.qx * PL.s; p.y = PL.cy + p.qy * PL.s; p.al = 1; } want = p.a; spd = 0; }
       p.a += Math.max(-turn, Math.min(turn, wrap(want - p.a))) * dt; p.sp += (spd - p.sp) * .12 * dt;
       p.x += Math.cos(p.a) * p.sp * dt; p.y += Math.sin(p.a) * p.sp * dt;

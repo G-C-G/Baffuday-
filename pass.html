@@ -507,7 +507,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
   var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)) }; })();
-  var ROLEL = [["dev", "Game developer"], ["gamer", "Gamer"], ["design", "Designer or artist"], ["student", "Student"], ["biz", "Business or other"]], jr = [];
+  var ROLEL = [["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["biz", "Producer or business"], ["comp", "Esports or streaming"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["student", "Student"], ["play", "Just here to play"]], jr = [], RSHORT = { dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
+  // read roles typed or pasted, e.g. "Kofi (programmer, esports)"
+  function roleKeys(str) {
+    var out = [], t = String(str || "").toLowerCase(), M = [["code", /program|coder|engineer/], ["design", /designer|game design|level design/], ["art", /\bart|animat|illustrat/], ["audio", /sound|music|audio|composer/], ["biz", /produc|business|publish|invest|found|manage/], ["comp", /esport|stream|compet|caster/], ["mobile", /mobile/], ["plat", /console|\bpc\b|playstation|xbox/], ["retro", /retro|classic/], ["student", /student|learn/], ["dev", /\bdev/], ["gamer", /\bgamer|enthusiast|\bplayer\b/], ["play", /^\s*play\s*$|just here/]];
+    M.forEach(function (m) { if (m[1].test(t) && out.indexOf(m[0]) < 0) out.push(m[0]); }); return out;
+  }
   function applyEvent() {
     if (!EV || (S.ev && S.ev.id === EV.id)) return;
     resetTeam(false); S.turnsEach = EV.n; S.limit = EV.l; S.limit30 = true; S.skipsPer = EV.k; S.tilt = 0; S.ev = EV; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
@@ -519,7 +524,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div>'; return;
     }
     var rb = ROLEL.map(function (r) { return '<button class="bub' + (jr.indexOf(r[0]) > -1 ? " on" : "") + '" data-jrole="' + r[0] + '">' + r[1] + "</button>"; }).join("");
-    var chips = S.roster.map(function (n, i) { var ro = (S.roles[n] || []).map(function (k) { return ({ dev: "Dev", gamer: "Gamer", design: "Designer", student: "Student", biz: "Business" })[k] || ""; }).join(", "); return '<span class="chip rc"><b>' + esc(n) + "</b>" + (ro ? "<i>" + esc(ro) + "</i>" : "") + '<button class="dl" data-jdel="' + i + '">&times;</button></span>'; }).join("");
+    var chips = S.roster.map(function (n, i) { var ro = (S.roles[n] || []).map(function (k) { return RSHORT[k] || ""; }).join(", "); return '<span class="chip rc"><b>' + esc(n) + "</b>" + (ro ? "<i>" + esc(ro) + "</i>" : "") + '<button class="dl" data-jdel="' + i + '">&times;</button></span>'; }).join("");
     view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team ' + S.tno + ' &middot; <button class="pzb" data-team="0" type="button">change team</button></h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team || ("Team " + S.tno)) + '" maxlength="30" autocomplete="off"><h2>Your name</h2><input id="jn" type="text" placeholder="Your name" maxlength="30" autocomplete="off"><h2>What do you do? (pick any)</h2><div class="bubs">' + rb + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jadd">Add me</button></div></div>' +
       '<div class="col"><h2>Your team (' + S.roster.length + " of " + ev.s + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Add yourself first, then pass the phone on.</span>') + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jgo"' + (S.roster.length < 2 ? " disabled" : "") + '>Start</button></div><div class="note">' + (S.roster.length < 2 ? "Add at least 2 people to start." : "Everyone added? Tap Start.") + " " + S.turnsEach + " turn" + (S.turnsEach > 1 ? "s" : "") + " each, " + (S.limit ? S.limit + " seconds a turn" : "no time limit") + '.</div></div></div></div>';
   }
@@ -606,7 +611,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var ta = $("paste"), raw = ta.value || "", names = raw.replace(/\(([^)]*)\)/g, function (m, g) { return "(" + g.replace(/,/g, "|") + ")"; }).split(/[\n,;]+/).map(function (x) { return x.trim().replace(/\s+/g, " "); }).filter(Boolean), added = 0, dup = 0;
     names.forEach(function (nm0) {
       var m = nm0.match(/^(.*?)\s*[(\-]\s*([^)]*?)\)?\s*$/), nm = nm0, rl = [];
-      if (m && /dev|game|gamer|developer|enthusiast|player/i.test(m[2])) { nm = m[1].trim(); if (/dev/i.test(m[2])) rl.push("dev"); if (/gam|player|enthusiast/i.test(m[2])) rl.push("gamer"); }
+      if (m) { var rk = roleKeys(m[2]); if (rk.length) { nm = m[1].trim(); rl = rk; } }
       if (!nm) return;
       var ex = null; S.roster.forEach(function (r) { if (r.toLowerCase() === nm.toLowerCase()) ex = r; });
       if (ex) { dup++; if (rl.length) S.roles[ex] = rl; } else { S.roster.push(nm); if (rl.length) S.roles[nm] = rl; added++; }

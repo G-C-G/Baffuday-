@@ -87,6 +87,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .sum div{border:1px solid var(--line);border-radius:calc(1.2*var(--u));padding:calc(.7*var(--u)) 1vw;background:rgba(53,224,122,.06);font:600 clamp(11px,calc(2*var(--u)),16px) var(--sans);display:flex;justify-content:space-between;gap:1vw}
 .sum div span:last-child{color:var(--g);font-variant-numeric:tabular-nums;font-weight:700}
 #fx{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.bub{border:1px solid var(--line);background:rgba(53,224,122,.08);color:var(--white);border-radius:999px;padding:calc(.9*var(--u)) 2vw;font:700 clamp(12px,calc(2.4*var(--u)),20px) var(--sans)}
+.bub.on{background:var(--g);border-color:var(--g);color:#031007}
+.bubs{display:flex;flex-wrap:wrap;gap:calc(.9*var(--u)) 1vw}.bubs.big .bub{padding:calc(1.4*var(--u)) 3vw;font-size:clamp(14px,calc(3.2*var(--u)),26px)}
+.ph-join .chips{max-height:calc(26*var(--u))}
 #pz{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(2,6,3,.97);padding:4vw}
 #pz.on{display:flex}#pz small{display:block;color:var(--g);font:800 clamp(11px,2.4vw,16px) var(--head);letter-spacing:.2em;text-transform:uppercase}
 #pz b{display:block;font:800 clamp(40px,12vw,110px)/1 var(--head);color:#fff;margin:.15em 0}#pz p{max-width:34em;margin:0 auto 1.2em;color:#cfe7d6;font:600 clamp(14px,2.6vw,20px) var(--sans)}
@@ -220,11 +224,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0 };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
   function syncPause() { var p = $("pz"); if (p) p.className = S.pausedAt && S.phase !== "done" ? "on" : ""; }
-  function pauseGame() { if (S.pausedAt || S.phase === "setup" || S.phase === "done") return; S.pausedAt = Date.now(); S.pauses = (S.pauses || 0) + 1; save(); syncPause(); }
+  function pauseGame() { if (S.pausedAt || S.phase === "setup" || S.phase === "join" || S.phase === "done") return; S.pausedAt = Date.now(); S.pauses = (S.pauses || 0) + 1; save(); syncPause(); }
   function resumeGame() { if (!S.pausedAt) return; var d = Date.now() - S.pausedAt; if (S.t0) S.t0 += d; if (S.startedAt) S.startedAt += d; S.pauseMs = (S.pauseMs || 0) + d; S.pausedAt = 0; save(); syncPause(); render(); if (S.phase === "word") startLimit(); }
   document.addEventListener("click", function (e) { var t = e.target; if (t && t.id === "pzb") pauseGame(); else if (t && t.id === "pzr") resumeGame(); });
   var timerId = 0;
@@ -443,8 +447,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   if (mx) { initParts(); requestAnimationFrame(frame); }
 
   // ---------- screens ----------
-  function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button">Pause</button>'); }
-  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
+  function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button">Pause</button>'); }
+  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -501,6 +505,29 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     return list.sort(function (a, b) { return a.localeCompare(b); });
   }
 
+  // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
+  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)) }; })();
+  var ROLEL = [["dev", "Game developer"], ["gamer", "Gamer"], ["design", "Designer or artist"], ["student", "Student"], ["biz", "Business or other"]], jr = [];
+  function applyEvent() {
+    if (!EV || (S.ev && S.ev.id === EV.id)) return;
+    resetTeam(false); S.turnsEach = EV.n; S.limit = EV.l; S.limit30 = true; S.skipsPer = EV.k; S.tilt = 0; S.ev = EV; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
+  }
+  function joinView() {
+    var ev = S.ev || EV || { t: 4, s: 6 }, h;
+    if (!S.tno) {
+      var tb = ""; for (var i = 1; i <= ev.t; i++) tb += '<button class="bub" data-team="' + i + '">Team ' + i + "</button>";
+      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div>'; return;
+    }
+    var rb = ROLEL.map(function (r) { return '<button class="bub' + (jr.indexOf(r[0]) > -1 ? " on" : "") + '" data-jrole="' + r[0] + '">' + r[1] + "</button>"; }).join("");
+    var chips = S.roster.map(function (n, i) { var ro = (S.roles[n] || []).map(function (k) { return ({ dev: "Dev", gamer: "Gamer", design: "Designer", student: "Student", biz: "Business" })[k] || ""; }).join(", "); return '<span class="chip rc"><b>' + esc(n) + "</b>" + (ro ? "<i>" + esc(ro) + "</i>" : "") + '<button class="dl" data-jdel="' + i + '">&times;</button></span>'; }).join("");
+    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team ' + S.tno + ' &middot; <button class="pzb" data-team="0" type="button">change team</button></h2><input id="jn" type="text" placeholder="Your name" maxlength="30" autocomplete="off"><h2>What do you do? (pick any)</h2><div class="bubs">' + rb + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jadd">Add me</button></div></div>' +
+      '<div class="col"><h2>Your team (' + S.roster.length + " of " + ev.s + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Add yourself first, then pass the phone on.</span>') + '</div><div class="row" style="justify-content:flex-start"><button class="btn" id="jgo"' + (S.roster.length < 2 ? " disabled" : "") + '>Start</button></div><div class="note">' + (S.roster.length < 2 ? "Add at least 2 people to start." : "Everyone added? Tap Start.") + " " + S.turnsEach + " turn" + (S.turnsEach > 1 ? "s" : "") + " each, " + (S.limit ? S.limit + " seconds a turn" : "no time limit") + '.</div></div></div></div>';
+  }
+  function joinAdd() {
+    var n = (($("jn") || {}).value || "").trim().replace(/\s+/g, " "); if (!n) { toast("Type your name first."); return; }
+    if (S.roster.some(function (r) { return r.toLowerCase() === n.toLowerCase(); })) { toast(n + " is already on the team."); return; }
+    S.roster.push(n); if (jr.length) S.roles[n] = jr.slice(); jr = []; render(); var f = $("jn"); if (f) f.focus();
+  }
   function setupView() {
     var chips = S.roster.map(function (n, i) { var ro = S.roles[n] || []; return '<span class="chip rc"><b>' + esc(n) + '</b><button class="rl' + (ro.indexOf("dev") > -1 ? " on" : "") + '" data-role="' + i + ':dev">Dev</button><button class="rl' + (ro.indexOf("gamer") > -1 ? " on" : "") + '" data-role="' + i + ':gamer">Gamer</button><button class="dl" data-del="' + i + '">&times;</button></span>'; }).join("");
     view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Tap Dev and/or Gamer on a name (both is fine): that player gets matching cards. Or paste "Kofi (dev, gamer)". One card in three is the same for every team, in a different order per team number, so shouting a word does not help another team. The rest match the role of the person holding the phone. Paste a whole list for big teams.</div></div>' +
@@ -585,7 +612,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; render(); }
+  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; render(); }
   function acceptTurn() {
     actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
@@ -614,6 +641,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
+    if (t.dataset.jrole != null) { var jk = jr.indexOf(t.dataset.jrole); if (jk > -1) jr.splice(jk, 1); else jr.push(t.dataset.jrole); var nv = ($("jn") || {}).value; render(); if ($("jn")) $("jn").value = nv; return; }
+    if (t.dataset.jdel != null) { var jg = S.roster.splice(+t.dataset.jdel, 1)[0]; delete S.roles[jg]; render(); return; }
+    if (t.id === "jadd") { joinAdd(); return; }
+    if (t.id === "jgo") { if (S.roster.length >= 2) lockTeam(); return; }
     if (t.dataset.role != null) { var rp = t.dataset.role.split(":"), rn = S.roster[+rp[0]], rr = S.roles[rn] || [], ri = rr.indexOf(rp[1]); if (ri > -1) rr.splice(ri, 1); else rr.push(rp[1]); S.roles[rn] = rr; S.team = ($("tm") || {}).value || S.team; render(); return; }
     if (t.dataset.del != null) { var gone = S.roster.splice(+t.dataset.del, 1)[0]; delete S.roles[gone]; S.team = ($("tm") || {}).value || S.team; render(); return; }
     if (t.dataset.first != null) { S.next = t.dataset.first; S.phase = "accept"; render(); return; }
@@ -643,6 +675,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   });
 
   if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
-  if (restore()) { if (S.t0 && S.phase !== "done") startClock(); render(); } else render();
+  if (restore()) { if (S.t0 && S.phase !== "done") startClock(); }
+  applyEvent(); render();
 })();
 </script></body></html>

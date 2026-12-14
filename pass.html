@@ -88,7 +88,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
  .small,.cat,.who,.note,.meta,.panel h2,label.lab,.btn,.skip,.undo,.chip,input,textarea,.names button,.sum div,.badge,.brand h1,.brand h1 span{font-size:13px!important}
  .brand h1{font-size:12px!important}.top{min-height:44px}
 }
-@media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}}
+@media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}body.nopic .word{width:94vw;max-width:94vw;margin-left:auto;margin-right:auto}}
 @media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}.ph-word .correct{margin-top:auto}.ph-word .who{margin-bottom:calc(2*var(--u))}}
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(1,2,1,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw}
 #intro[hidden]{display:none}
@@ -301,7 +301,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // home, setup and choosing a player: only the drifting dots. A picture forms when a card is on screen.
   var lastPh = "", lastWord = "";
-  function catIcon() { return ({ "Characters & games": "gamepad", "People & studios": "person", "Industry & business": "briefcase", "African & emerging gaming": "africa" })[S.cat] || "gamepad"; }
+  function catIcon() { return ({ "People & studios": "person", "Industry & business": "briefcase", "African & emerging gaming": "africa" })[S.cat] || ""; }   // game titles get no stand-in picture: a generic controller says nothing about the game
   function shapeFor() {
     if (S.phase === "done") return "trophy";
     if (S.phase === "word") { var pic = window.PASS_PICS && window.PASS_PICS[S.word]; return pic ? "e:" + pic : catIcon(); }
@@ -313,7 +313,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- screens ----------
   function head() { meta.innerHTML = S.phase === "setup" ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? Date.now() : 0)) - (S.t0 || 0)) + "</span>"; }
-  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
+  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); }
   function totalTurns() { return S.roster.length * S.turnsEach; }
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
   function roundNo() { return Math.floor(S.played.length / Math.max(1, S.roster.length)); }

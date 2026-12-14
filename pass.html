@@ -106,6 +106,22 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-word .brand h1,.ph-word .meta span:not(.clock),.ph-word .tp,body.playing #fsb{display:none}
 .ph-word .who{opacity:.65}
 @media (max-width:640px){.meta span:not(.pill):not(.clock){display:none}}
+
+/* card screen: the word is the whole point; the clock sits top right; Wrong / Correct are quiet manual buttons at the bottom */
+.ph-word .word{background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(0,5,2,.62),rgba(0,5,2,0) 72%);text-shadow:0 2px 0 rgba(0,0,0,.4),0 10px 44px rgba(0,0,0,.65),0 0 70px rgba(53,224,122,.16);font-weight:800}
+.ph-word .clock{padding:.28em .8em;border:1px solid rgba(53,224,122,.38);border-radius:999px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 14px rgba(53,224,122,.1)}
+.ph-word .acts{display:flex;gap:calc(1.6*var(--u));width:96vw;max-width:880px;margin-top:auto}
+.ph-word .act{flex:1;display:flex;align-items:center;justify-content:center;gap:.65em;border:1px solid rgba(238,245,239,.16);background:rgba(255,255,255,.04);color:rgba(238,245,239,.66);border-radius:calc(2.2*var(--u));padding:calc(1.6*var(--u)) 2vw;font:700 clamp(12px,calc(2.7*var(--u)),20px) var(--sans);letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(5px);touch-action:manipulation;transition:background .12s,color .12s,border-color .12s,transform .08s}
+.ph-word .act i{font-style:normal;font-size:1.3em;line-height:1}
+.ph-word .act:active{background:rgba(53,224,122,.22);border-color:rgba(53,224,122,.6);color:#fff;transform:scale(.985)}
+.ph-word .act.wrong:active{background:rgba(255,122,100,.24);border-color:rgba(255,122,100,.6)}
+.ph-word .act[disabled]{opacity:.26}
+.ph-word .progress{height:2px;max-width:880px;opacity:.55}
+.ph-word .who{font-size:clamp(10px,calc(2*var(--u)),17px);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+@keyframes shk{0%,100%{transform:translateX(0)}18%{transform:translateX(-2.4%)}38%{transform:translateX(2.1%)}58%{transform:translateX(-1.4%)}78%{transform:translateX(.9%)}}
+.shake{animation:shk .38s ease-out;color:#ffb8aa}
+.ph-word .act{min-width:0;white-space:nowrap}
+@media (orientation:portrait){.ph-word .acts{gap:1.6vw}.ph-word .act{letter-spacing:.05em;padding:calc(1.6*var(--u)) .4vw;font-size:clamp(10px,3.1vw,15px);gap:.35em}}
 </style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
 <div id="app"><div class="top"><div class="brand"><span class="gds">GDS</span><img class="logo" src="assets/pass-logo.png" alt="Gold Coast Games"><h1>Pass the Controller<span>Gold Coast Games &middot; Leti Arts Game Summit</span></h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
@@ -182,7 +198,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 0, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && r.phase !== "setup" && r.roster && r.roster.length) { S = r; return true; } } catch (e) {} return false; }
   var timerId = 0;
@@ -407,7 +423,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (Math.abs(r) < 2.5) { tiltArmed = true; return; }
     if (!tiltArmed || now - tiltLast < 700) return;
     if (r > 5.5) { tiltArmed = false; tiltLast = now; correct(); }
-    else if (r < -5.5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else toast("Tilted back: not counted (no skips left)"); }
+    else if (r < -5.5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else wrongGuess(); }
   }
   setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("TILT: no sensor data. Use the Correct button", false); }, 1000);
   listenTilt();
@@ -439,7 +455,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function wordView() {
     var left = totalTurns() - S.played.length, rd = roundNo() + 1;
     view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress tp"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
-      '<button class="correct" id="ok">Correct</button>' + (S.skipsPer ? '<button class="skip" id="skip"' + (S.skipLeft ? "" : " disabled") + '>Skip (' + S.skipLeft + " left)</button>" : "");
+      '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button>' + (S.skipsPer ? '<button class="act" id="skip" type="button"' + (S.skipLeft ? "" : " disabled") + '><i>&#8631;</i> Pass (' + S.skipLeft + ')</button>' : '') + '<button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>';
     var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 19 : 11); el.style.fontSize = size + "vw"; var g = 0;
     while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }
     startLimit();
@@ -464,7 +480,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var per = {}, fastest = null;
     S.log.forEach(function (x) { var p = per[x.name] || (per[x.name] = { turns: 0, best: 1e12, total: 0 }); p.turns++; p.total += x.took; if (x.took < p.best) p.best = x.took; if (!fastest || x.took < fastest.took) fastest = x; });
     var rows = S.roster.map(function (n) { var p = per[n] || { turns: 0, best: 0, total: 0 }; return "<div><span>" + esc(n) + "</span><span>" + (S.turnsEach > 1 ? p.turns + " turns &middot; best " + fmt(p.best) : fmt(p.total)) + "</span></div>"; }).join("");
-    view.innerHTML = '<div class="small">' + esc(S.team) + '</div><div class="big pop"><em>Team complete</em></div><div class="clock" style="font-size:clamp(36px,calc(14*var(--u)),130px)">' + fmt(S.tEnd - S.t0) + '</div>' + (fastest ? '<div class="small" style="color:var(--cream)">Fastest answer &middot; ' + esc(fastest.name) + " &middot; " + fmt(fastest.took) + " &middot; " + esc(fastest.word) + "</div>" : "") + (S.lost ? '<div class="note">Lost turns: ' + S.lost + "</div>" : "") + '<div class="sum">' + rows + '</div><div class="note">Show this screen to the host</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div>';
+    view.innerHTML = '<div class="small">' + esc(S.team) + '</div><div class="big pop"><em>Team complete</em></div><div class="clock" style="font-size:clamp(36px,calc(14*var(--u)),130px)">' + fmt(S.tEnd - S.t0) + '</div>' + (fastest ? '<div class="small" style="color:var(--cream)">Fastest answer &middot; ' + esc(fastest.name) + " &middot; " + fmt(fastest.took) + " &middot; " + esc(fastest.word) + "</div>" : "") + (S.lost ? '<div class="note">Lost turns: ' + S.lost + "</div>" : "") + (S.wrongN ? '<div class="note">Wrong guesses: ' + S.wrongN + "</div>" : "") + '<div class="sum">' + rows + '</div><div class="note">Show this screen to the host</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div>';
   }
 
 
@@ -475,7 +491,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; render(); }
+  function lockTeam() { S.team = ($("tm").value || "").trim() || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; render(); }
   function acceptTurn() {
     actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
@@ -493,7 +509,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function skipCard() {   // a skip gives the same person a fresh card
     if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
-  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, tn = S.tno || 1, tl2 = S.tilt, lm = S.limit, vo = S.voice; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, tno: tn, tilt: tl2, limit: lm, voice: vo, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
+  // A wrong guess does not change the card: the team keeps going until it is right. It is only recorded, for the results and for the announcement.
+  function wrongGuess() {
+    if (S.phase !== "word") return; S.wrong = S.wrong || {}; S.wrongN = (S.wrongN || 0) + 1; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1;
+    tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12);
+    var w = $("wd"); if (w) { w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
+  }
+  function resetTeam(keep) { clearInterval(timerId); var r = keep ? S.roster.slice() : [], t = keep ? S.team : "", sk = S.skipsPer, te = S.turnsEach, tn = S.tno || 1, tl2 = S.tilt, lm = S.limit, vo = S.voice; S = { phase: "setup", team: t, roster: r, skipsPer: sk, turnsEach: te, tno: tn, tilt: tl2, wrong: {}, wrongN: 0, limit: lm, voice: vo, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "" }; render(); }
 
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
@@ -503,7 +525,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.dataset.next != null) { S.next = t.dataset.next; S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
-    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "undo") undo();
+    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") wrongGuess(); else if (id === "undo") undo();
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnm") { S.tno = Math.max(1, (S.tno || 1) - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }

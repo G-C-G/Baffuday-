@@ -247,14 +247,28 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   function mSize() { mc.width = Math.round(innerWidth * DPR); mc.height = Math.round(innerHeight * DPR); }
   function mCount() { var n = Math.round(innerWidth * innerHeight / 380); var weak = (navigator.hardwareConcurrency || 4) <= 2; return Math.max(700, Math.min(weak ? 800 : 1500, n)); }
-  function slot(p, tt) {   // a place on the screen border, moving round it; each pixel rides a little in and out like a visualiser bar
-    var W = innerWidth, H = innerHeight, Per = 2 * (W + H), u = ((p.s0 + tt * p.vel) % Per + Per) % Per, d = 3 + p.dep * 20 + Math.sin(u * .045 + tt * 2.2) * 6 * (.4 + p.dep); if (d < 2) d = 2;
-    if (u < W) return [u, d]; u -= W; if (u < H) return [W - d, u]; u -= H; if (u < W) return [W - u, H - d]; u -= W; return [d, H - u];
+  // Idle pixels fly as SCHOOLS (shoals). Each school is a spindle-shaped body that rides round the edge of the screen, tail wiggling like a fish,
+  // swells and thins as it goes, and cuts in towards the middle as it passes a corner, so the movement runs corner to corner and top to bottom.
+  // Tone runs dark green -> light green: lit from the top left, darker in the belly and tail, with a bright crest that travels along each school.
+  var NSCH = 9, RAMP = [[8, 48, 26], [14, 84, 46], [27, 130, 70], [53, 190, 108], [53, 224, 122], [125, 240, 169], [216, 255, 232]];
+  function ramp(v) { v = Math.max(0, Math.min(.9999, v)) * (RAMP.length - 1); var i = v | 0, f = v - i, a = RAMP[i], b = RAMP[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  function slot(p, tt) {
+    var W = innerWidth, H = innerHeight, Per = 2 * (W + H), k = p.sc, dir = k % 2 ? -1 : 1, spd = 38 + ((k * 17) % 31), len = Per * (.07 + .025 * ((k * 5) % 4)),
+        uc = k * Per / NSCH + dir * spd * tt, body = 1 - p.rs * p.rs,                       // 1 in the middle of the school, 0 at nose and tail
+        wig = Math.sin(p.rs * 6.5 - dir * tt * 3.4 + k) * (3 + 9 * (1 - body)) ,              // the tail end wiggles more
+        u = (((uc + p.rs * len * .5) % Per) + Per) % Per, thick = (5 + 24 * p.dep) * (.7 + .5 * Math.sin(tt * .55 + k * 1.7)) * Math.pow(body, .7);
+    var corner = Math.min(u % (W + H) < W ? Math.min(u % (W + H), W - u % (W + H)) : Math.min(u % (W + H) - W, H - (u % (W + H) - W)), 9999),   // distance to the nearest corner along the edge
+        swoop = Math.max(0, 1 - corner / (Math.min(W, H) * .5)), d = 4 + thick + wig * .5 + swoop * Math.min(W, H) * .26 * (.55 + .45 * Math.sin(k * 2.3 + tt * .4)) * body;
+    if (d < 2) d = 2; var x, y, uu = u;
+    if (uu < W) { x = uu; y = d; } else { uu -= W; if (uu < H) { x = W - d; y = uu; } else { uu -= H; if (uu < W) { x = W - uu; y = H - d; } else { uu -= W; x = d; y = H - uu; } } }
+    var lit = 1 - (x / W + y / H) / 2, crest = .5 + .5 * Math.sin(p.rs * 3.2 - dir * tt * 1.6 + k * 2),   // light from the top left, plus a travelling crest
+        L = .12 + .38 * lit + .34 * crest * body + .22 * (1 - p.dep) - .12 * (1 - body);
+    return [x, y, L];
   }
   function initParts() {
     mSize(); var n = mCount(); parts2 = [];
     for (var i = 0; i < n; i++) { var cor = i % 3, hx = cor === 0 ? innerWidth * (.72 + Math.random() * .28) : cor === 1 ? innerWidth * Math.random() * .3 : innerWidth * Math.random(), hy = cor === 0 ? innerHeight * Math.random() * .38 : cor === 1 ? innerHeight * (.7 + Math.random() * .3) : innerHeight * Math.random();
-      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1, al: .5, cr: 53, cg: 224, cb: 122, s0: Math.random() * 2 * (innerWidth + innerHeight), dep: Math.random(), vel: 14 + Math.random() * 34, it: (function (r) { return r < .55 ? [53, 224, 122] : r < .75 ? [125, 240, 169] : [27, 115, 62]; })(Math.random()) }); var s0 = slot(parts2[parts2.length - 1], 0); parts2[parts2.length - 1].x = s0[0]; parts2[parts2.length - 1].y = s0[1]; }
+      parts2.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, hx: hx, hy: hy, tx: null, ty: null, ph: Math.random() * 6.28, r: 1.3 + Math.random() * 1.2, a: Math.random() * 6.28, sp: 1, dir: Math.random() < .5 ? 1 : -1, al: .5, cr: 53, cg: 224, cb: 122, sc: i % NSCH, rs: Math.random() * 2 - 1, dep: Math.random(), vel: 14 + Math.random() * 34, it: (function (r) { return r < .55 ? [53, 224, 122] : r < .75 ? [125, 240, 169] : [27, 115, 62]; })(Math.random()) }); var s0 = slot(parts2[parts2.length - 1], 0); parts2[parts2.length - 1].x = s0[0]; parts2[parts2.length - 1].y = s0[1]; }
   }
   function sampleShape(name, done) {
     if (targets[name]) return done(targets[name]);
@@ -312,7 +326,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       } else {
         var sl = slot(p, reduce ? 0 : tt), ex = sl[0] - p.x, ey = sl[1] - p.y, ed = Math.sqrt(ex * ex + ey * ey);
         want = Math.atan2(ey, ex) + p.dir * Math.min(1, ed / 220) * .6; spd = Math.min(8, ed * .12 + p.vel / 60); turn = .22;     // when a picture lets go, the pixels sweep back out to the edge
-        p.al += (.55 - p.al) * .08 * dt; p.cr += (p.it[0] - p.cr) * .1 * dt; p.cg += (p.it[1] - p.cg) * .1 * dt; p.cb += (p.it[2] - p.cb) * .1 * dt;
+        var it2 = ramp(sl[2]); p.al += ((.35 + .5 * sl[2]) - p.al) * .08 * dt; p.cr += (it2[0] - p.cr) * .1 * dt; p.cg += (it2[1] - p.cg) * .1 * dt; p.cb += (it2[2] - p.cb) * .1 * dt;
         if (reduce) { p.x = sl[0]; p.y = sl[1]; }
       }
       if (reduce) { if (on) { p.x = PL.cx + p.qx * PL.s; p.y = PL.cy + p.qy * PL.s; p.al = 1; } want = p.a; spd = 0; }

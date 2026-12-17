@@ -8,8 +8,8 @@ def rep(o, n, cnt=1):
     assert c >= 1 and (cnt == 0 or c == cnt), (c, o[:70])
     a = a.replace(o, n)
 # --- identity, assets, storage
-rep('<title>Agoo!</title>', '<title>Agoo! Generic edition</title>')
-rep('content="Agoo!"', 'content="Agoo! Generic"')
+rep('<title>Agoo!</title>', '<title>Agoo!</title>')
+
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     rep('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
 rep('"pass-sw.js",{scope:"./pass.html"}', '"pop-sw.js",{scope:"./pop.html"}')
@@ -18,7 +18,7 @@ for k in ['gcg-pass-intro', 'gcg-pass-inst', 'gcg-pass-adv', 'gcg-pass-splash']:
     a = a.replace(k, k.replace('pass', 'pop'))
 a = a.replace('<span class="gds">GDS</span><h1>Agoo!</h1>', '<span class="gds">GCG</span><h1>Agoo! <small>Generic</small></h1>')
 a = a.replace('<div class="gdsb">GDS</div>', '<div class="gdsb">GCG</div>').replace('g3.fillText("GDS"', 'g3.fillText("GCG"')
-a = a.replace('name: "Agoo!", short_name: "Agoo!"', 'name: "Agoo! Generic", short_name: "Agoo!"').replace('open Agoo! from', 'open Agoo! Generic from')
+
 # --- words for a general crowd
 rep('<li>Everyone says their name and what they do in games, out loud.</li>', '<li>Everyone says their name and what they are into, out loud.</li>') if '<li>Everyone says their name and what they do in games, out loud.</li>' in a else None
 a = a.replace('what they do in games', 'what they are into').replace('what you do in games', 'what you are into')
@@ -168,7 +168,7 @@ assert a.count('data:image/png;base64') == 2 and 'href="assets/pop-icon-180.png"
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v10', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v11', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
@@ -176,13 +176,13 @@ sw = re.sub(r'"assets/pass-img/[^"]*",?\s*', '', sw).replace('assets/pass-logo.p
 sw = sw.replace('"assets/pop-logo.png"', '"assets/pop-logo.png", "assets/agoo-logo.png"')
 assert 'agoo-logo' in sw
 open('pop-sw.js', 'w').write(sw)
-m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('Agoo!', 'Agoo! Generic').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
+m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
 m = m.replace('#030704', '#3A1C70').replace('"src":"assets/pop-icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"', '"src":"assets/pop-icon-512-m.png","sizes":"512x512","type":"image/png","purpose":"maskable"')
 open('pop.webmanifest', 'w').write(m)
 ev = open('pass-event.html').read()
 ev = ev.replace('pass.html', 'pop.html').replace('gcg-pass-event', 'gcg-pop-event')
-ev = ev.replace('"pop.html"', '"pop.html"').replace('Agoo!', 'Agoo! Generic')
+ev = ev.replace('"pop.html"', '"pop.html"')
 ev = ev.replace('#35E07A', '#E34F38').replace('#050a07', '#F5EDDF').replace('rgba(53,224,122,', 'rgba(227,79,56,').replace('color:#eef5ef', 'color:#45265E').replace('color:#fff', 'color:#45265E').replace('color:#9bb7a4', 'color:#554A9B').replace('background:#0b140e', 'background:#FFFDF8').replace('color:#000', 'color:#fff')
-ev = ev.replace('<title>Agoo!: Host settings', '<title>Agoo! Generic: Host settings')
+
 open('pop-event.html', 'w').write(ev)
 print('ok', len(a))

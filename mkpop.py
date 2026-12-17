@@ -157,11 +157,14 @@ for o,n in [('dl: Math.random() * .7,','dl: Math.random() * .35,'),('(t - p.dl) 
             ('setTimeout(gone, 7400)','setTimeout(gone, 4300)'),('setTimeout(function () { stage2(1); }, 1200); setTimeout(stage3, 1400);','setTimeout(function () { stage2(1); }, 700); setTimeout(stage3, 900);'),
             ('setTimeout(gone, 4200)','setTimeout(gone, 2800)')]:
     assert a.count(o)==1,(a.count(o),o); a=a.replace(o,n)
+a = a.replace('<button class="btn" id="jhome" type="button">Play</button></div>', '<button class="btn" id="jhome" type="button">Play</button><a class="tvl" href="pop-tv.html">Projector version</a></div>', 1)
+assert 'pop-tv.html' in a
+a = a.replace('</style>', '.tvl{color:#FFF8EC;font:700 calc(2.2*var(--u)) var(--sans);opacity:.85;text-decoration:underline}</style>', 1)
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v8', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v9', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

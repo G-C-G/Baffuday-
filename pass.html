@@ -863,8 +863,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   var tickKey = "";
   function lostTurn() { missCard("time"); }
   // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 8 seconds, then the same player gets
-  // a fresh card of the same difficulty, until one is right. After MISSCAP misses the turn counts as lost, so one stuck player cannot stall a team.
-  var MISSCAP = 4, missId = 0;
+  // a fresh card of the same difficulty, until one is right. There is no cap on misses.
+  var MISSCAP = 1e9, missId = 0;   // no cap: every miss gets a new card and a fresh full timer until one is right (rule from the host)
   function factFor(w) { var F = window.PASS_FACTS; return (F && F[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
   function missCard(why) {
     if (S.pausedAt || S.phase !== "word") return;
@@ -923,7 +923,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var per = {}, fastest = null;
     S.log.forEach(function (x) { var p = per[x.name] || (per[x.name] = { turns: 0, best: 1e12, total: 0 }); p.turns++; p.total += x.took; if (x.took < p.best) p.best = x.took; if (!fastest || x.took < fastest.took) fastest = x; });
     var rows = S.roster.map(function (n) { var p = per[n] || { turns: 0, best: 0, total: 0 }; return "<div><span>" + esc(n) + "</span><span>" + (S.turnsEach > 1 ? p.turns + " turns &middot; best " + fmt(p.best) : fmt(p.total)) + "</span></div>"; }).join("");
-    var chips = (S.lost ? '<span class="chip">Lost turns ' + S.lost + "</span>" : "") + (S.wrongN ? '<span class="chip">Wrong guesses ' + S.wrongN + "</span>" : "");
+    var chips = (S.lost ? '<span class="chip">Timed-out cards ' + S.lost + "</span>" : "") + (S.wrongN ? '<span class="chip">Wrong guesses ' + S.wrongN + "</span>" : "");
     view.innerHTML = '<img class="logo rl" src="assets/pass-logo.png" alt="Gold Coast Games"><div class="rv"><div class="lc"><div class="small">Team complete</div><div class="tn">' + esc(S.team) + '</div><div class="tt pop">' + fmt(S.tEnd - S.t0) + '</div>' +
       (fastest ? '<div class="prize"><i>&#9889;</i><span>Fastest player</span><b>' + esc(fastest.name) + '</b><u>' + fmt(fastest.took) + '</u></div>' : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") +
       '</div><div class="rc"><div class="qrcard"><canvas id="qrc" width="10" height="10"></canvas></div><div class="note">Host: scan to log this result</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div></div></div>';

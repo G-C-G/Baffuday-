@@ -33,7 +33,7 @@ function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=nul
  T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});
  var c="";if(r.length)c+='<div class="card"><small>Winning team</small><b>'+esc(r[0].t)+'</b><span>'+fmt(r[0].ms)+'</span></div>';
  if(fast)c+='<div class="card"><small>Fastest player</small><b>'+esc(fast.f[0])+'</b><span>'+(fast.f[1]/1000).toFixed(1)+' s &middot; '+esc(fast.f[2])+' &middot; '+esc(fast.t)+'</span></div>';
- var cl=T.slice().sort(function(a,b){return(a.l+a.w)-(b.l+b.w)})[0];if(cl&&T.length>1)c+='<div class="card"><small>Cleanest team</small><b>'+esc(cl.t)+'</b><span>'+cl.l+' lost turns &middot; '+cl.w+' wrong guesses</span></div>';
+ var cl=T.slice().sort(function(a,b){return(a.l+a.w)-(b.l+b.w)})[0];if(cl&&T.length>1)c+='<div class="card"><small>Cleanest team</small><b>'+esc(cl.t)+'</b><span>'+cl.l+'  timed-out cards &middot; '+cl.w+' wrong guesses</span></div>';
  $("cards").innerHTML=c;
  var h="<tr><th>#</th><th>Team</th><th>Time</th><th>Players</th><th>Lost</th><th>Wrong</th><th></th></tr>";
  r.forEach(function(d,i){h+="<tr><td>"+(i+1)+"</td><td>"+esc(d.t)+"</td><td class='t'>"+fmt(d.ms)+"</td><td>"+d.p.length+"</td><td>"+d.l+"</td><td>"+d.w+"</td><td><button class='x' data-k='"+esc(d.k)+"'>remove</button></td></tr>"});

@@ -445,6 +445,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     fast: ["{n} no dey waste time. Clean one!", "Nice one, {n}! The team is smiling.", "{n} dey try! Small small, we are winning.", "Herh, {n}! You sabi this game.", "{n} answered like they have the cheat code.", "That was smooth, {n}. Chale, we move!", "{n}, sit down proudly. You did well.", "Eh, {n}! Respect!"],
     ok: ["{n} took the scenic route, but we arrived.", "Fine, {n}. Not slow, not fast, just vibes.", "{n} did the job. Pass the controller, abeg.", "Decent, {n}! Next person, show them how it is done.", "{n} answered. The team nods politely.", "Okay o, {n}. We move.", "Steady, {n}. Like Accra traffic, but we got there."],
     slow: ["{n}, are you buffering? The team is waiting.", "That was a long loading screen, {n}. But we got there.", "{n} was on dumsor time. Light don come back finally.", "Chale, {n}! We almost sent a search party.", "{n} took their time. The controller is getting cold.", "Eii {n}, even the clock got tired. Next person, please!", "{n} was playing in slow motion. Still counts!", "Go-slow in {n}'s head today. Traffic cleared, abeg pass it on."],
+    tough: ["{n} found it in the end. We take it!", "Slow start, strong finish, {n}. That counts.", "Not smooth, {n}, but the answer showed up.", "{n} did it the long way. Still arrived.", "Rough road, {n}, but you reached. We move.", "{n} got there eventually. The team claps."],
+    grit: ["{n} refused to quit. Respect.", "That was a fight, {n}. You won it.", "{n} survived the whole round. Heavy soldier.", "Chale {n}, that was a marathon. Water, please.", "{n} did not give up. Plenty respect.", "Hard card, harder {n}. Done!"],
     lost: ["{n}, the clock won this round. Abeg sit down small.", "Kai! {n} ran out of time. On to the next person!", "{n}, the timer showed no mercy. Wahala!", "Sorry {n}. Time don go. Pass it on!", "{n} was lagging. The turn disconnected!", "Eii, {n}! 30 seconds finish. Next player!", "{n}, dumsor hit at the wrong time. Controller moves on."],
     finish: ["Team complete! Everybody played their part. Respect!", "That is the whole team done. Chale, what a relay!", "All finished! Who is making the noise now?", "Done and dusted. Controller back to the host!"]
   };
@@ -453,7 +455,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     fast: ["CLEAN ONE!", "EII, SMOOTH!", "YOU SABI!", "WE MOVE!", "NICE TOUCH!", "NO DUMSOR!"],
     ok: ["WE GO AGAIN!", "FINE O!", "STEADY!", "KEEP IT MOVING!", "ABEG, NEXT!"],
     slow: ["BUFFERING...", "DUMSOR TIME!", "LOADING...", "WE ARRIVED!", "GO-SLOW!"],
-    lost: ["WAHALA!", "TIME DON GO!", "TRY AGAIN!", "LAGGED OUT!", "KAI!"]
+    lost: ["WAHALA!", "TIME DON GO!", "TRY AGAIN!", "LAGGED OUT!", "KAI!"],
+    tough: ["GOT IT!", "ARRIVED!", "THERE WE GO!"], grit: ["NEVER QUIT!", "HEAVY!", "WE MOVE!"]
   };
   function hypeFor(cat) { var l = HYPE[cat] || HYPE.ok; return l[Math.floor(Math.random() * l.length)]; }
   var lastLines = {};
@@ -966,7 +969,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.phase !== "word") return; ping();
     clearInterval(limitId); S.lastLost = false;
     S.lastCorrect = { name: S.current, took: Date.now() - S.startedAt, word: S.word, cat: S.cat }; S.log.push(S.lastCorrect); S.played.push(S.current);
-    var spd = speedCat(S.lastCorrect.took); S.comment = pickLine(S.played.length >= totalTurns() ? "finish" : spd, S.current); S.hype = hypeFor(spd); setTimeout(function () { playFx(S.played.length >= totalTurns() ? "finish" : spd); }, 220);
+    // The speed lines (lightning, fast) are only for a clean, quick answer. A player who missed first gets a line that fits what actually happened.
+    var mc = S.turnMiss || 0, spd = mc >= 3 ? "grit" : mc >= 1 ? "tough" : speedCat(S.lastCorrect.took), fin = S.played.length >= totalTurns();
+    S.comment = pickLine(fin ? "finish" : spd, S.current); S.hype = hypeFor(spd); setTimeout(function () { playFx(fin ? "finish" : (mc ? "ok" : spd)); }, 220);
     if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(120); setTimeout(function () { confetti(70); }, 800); return; }
     S.phase = "pick"; render(); speak(S.comment);
   }

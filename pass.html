@@ -231,7 +231,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   var KEY = "gcg-pass-v2";
   var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null, slots: null, desc: {} };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && r.roster && r.roster.length) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && ((r.roster && r.roster.length) || r.phase === "join")) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
   function syncPause() { var p = $("pz"); if (p) p.className = S.pausedAt && S.phase !== "done" ? "on" : ""; }
   function pauseGame() { if (S.pausedAt || S.phase === "setup" || S.phase === "join" || S.phase === "done") return; S.pausedAt = Date.now(); S.pauses = (S.pauses || 0) + 1; save(); syncPause(); }
   function resumeGame() { if (!S.pausedAt) return; var d = Date.now() - S.pausedAt; if (S.t0) S.t0 += d; if (S.startedAt) S.startedAt += d; S.pauseMs = (S.pauseMs || 0) + d; S.pausedAt = 0; save(); syncPause(); render(); if (S.phase === "word") startLimit(); }
@@ -519,15 +519,20 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     M.forEach(function (m) { if (m[1].test(t) && out.indexOf(m[0]) < 0) out.push(m[0]); });
     var specific = out.filter(function (k) { return k !== "dev" && k !== "gamer" && k !== "play"; }); return specific.length ? specific : out;
   }
+  // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
+  function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
+  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0 };
   function applyEvent() {
-    if (!EV || (S.ev && S.ev.id === EV.id)) return;
-    resetTeam(false); S.turnsEach = EV.n; S.limit = EV.l; S.limit30 = true; S.skipsPer = EV.k; S.tilt = 0; S.ev = EV; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
+    var cfg = EV;
+    if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
+    if (!cfg || (S.ev && S.ev.id === cfg.id)) return;
+    resetTeam(false); S.turnsEach = cfg.n; S.limit = cfg.l; S.limit30 = true; S.skipsPer = cfg.k; S.tilt = 0; S.ev = cfg; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
   }
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, h;
     if (!S.tno) {
       var tb = ""; for (var i = 1; i <= ev.t; i++) tb += '<button class="bub" data-team="' + i + '">Team ' + i + "</button>";
-      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div>'; return;
+      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div><button class="pzb" data-adv="1" type="button">Advanced setup</button>'; return;
     }
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "" }); }
     var rows = S.slots.map(function (s, k) {
@@ -661,6 +666,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "" }); render(); return; }
     if (t.dataset.sug != null) { var fi = $("jf") ? 0 : 0, ai = document.activeElement; var tgt = view.querySelector('input[data-f="d"][data-i="' + (window.__jfocus == null ? "" : window.__jfocus) + '"]'); if (!tgt) { toast("Tap a profession box first."); return; } var cur = tgt.value.trim(); if (cur.toLowerCase().indexOf(t.dataset.sug.toLowerCase()) < 0) tgt.value = cur ? cur + ", " + t.dataset.sug : t.dataset.sug; slotUpdate(+window.__jfocus, "d", tgt.value); return; }

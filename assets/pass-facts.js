@@ -275,5 +275,14 @@ window.PASS_FACTS = {
 "Red Dead":"Rockstar's Wild West series. Red Dead Redemption 2 came out in 2018.",
 "Sega Saturn":"Sega's console, launched in Japan in 1994.",
 "Commodore 64":"A home computer from 1982. One of the best-selling ever.",
-"Virtual Boy":"Nintendo's red 3D console from 1995. It flopped."
+"Virtual Boy":"Nintendo's red 3D console from 1995. It flopped.",
+"Organised Khaos":"A game studio from Ghana.",
+"Nubian VR":"A virtual reality studio from Ghana.",
+"Usiku Games":"A game studio from Kenya.",
+"Qene Games":"A game studio from Ethiopia.",
+"Kayfo Games":"A game studio from Senegal.",
+"Gamsole":"A game studio from Nigeria.",
+"Akofena":"A game made in Ghana.",
+"Soronko Academy":"A tech training academy in Ghana.",
+"iSpace":"A tech and innovation hub in Accra, Ghana."
 };

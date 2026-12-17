@@ -196,6 +196,15 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-word .act.wrong:active{background:rgba(255,122,100,.24);border-color:rgba(255,122,100,.6)}
 .ph-word .act[disabled]{opacity:.26}
 .ph-word .progress{height:2px;max-width:880px;opacity:.55}
+.ph-miss .miss{display:flex;align-items:center;gap:5vw;width:100%;max-width:960px;margin:auto 0}
+.ph-miss .ml{flex:1 1 46%;min-width:0}.ph-miss .mr{flex:1 1 54%;min-width:0}
+.ph-miss .ml small{display:block;color:#ff7a64;font:800 clamp(12px,calc(2.6*var(--u)),20px) var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:calc(1.2*var(--u))}
+.ph-miss .mw{font:800 clamp(26px,calc(11*var(--u)),80px)/1.05 var(--head);color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.ph-miss .mr p{margin:0;font:600 clamp(15px,calc(4.8*var(--u)),34px)/1.35 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);border-left:3px solid #ff7a64;padding-left:3vw}
+.ph-miss .mp{height:calc(.9*var(--u));max-width:960px;width:100%;margin:0 0 calc(1.6*var(--u));background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.ph-miss .mp i{display:block;height:100%;width:100%;background:#ff7a64;transition:width .1s linear}
+.ph-miss .top{border-color:rgba(255,122,100,.45)}
+@media (orientation:portrait){.ph-miss .miss{flex-direction:column;align-items:flex-start;gap:3vh}}
 .ph-word .who{font-size:clamp(10px,calc(2*var(--u)),17px);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 @keyframes shk{0%,100%{transform:translateX(0)}18%{transform:translateX(-2.4%)}38%{transform:translateX(2.1%)}58%{transform:translateX(-1.4%)}78%{transform:translateX(.9%)}}
 .shake{animation:shk .38s ease-out;color:#ffb8aa}
@@ -207,7 +216,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <canvas id="fx"></canvas><div id="toast"></div><div id="pz"><div><small>Everything stops</small><b>PAUSED</b><p>The host is sorting something out. Wait for the go-ahead. Your clock is stopped and the word is hidden.</p><button id="pzr" type="button">Resume</button></div></div>
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){try{navigator.serviceWorker.register("pass-sw.js",{scope:"./pass.html"}).catch(function(){})}catch(e){}})</script><script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-tiers.js"></script><script src="assets/pass-pics.js"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){try{navigator.serviceWorker.register("pass-sw.js",{scope:"./pass.html"}).catch(function(){})}catch(e){}})</script><script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-tiers.js"></script><script src="assets/pass-facts.js"></script><script src="assets/pass-pics.js"></script>
 <div id="tt" hidden><div class="card"><h3>Tilt test</h3><div id="ttst" class="note">Waiting for the phone&hellip;</div><div id="ttbig">HOLD UPRIGHT</div><div id="ttnum"></div><p class="note">Hold the phone upright as if on your forehead for a second. Then tilt it forward (screen toward the floor) and back (screen toward the ceiling). It should say FORWARD and BACK. If it never moves, your phone or browser is not sending tilt data.</p><button id="ttx" type="button">Close</button></div></div>
 <div id="fshelp" hidden><div class="card"><h3>Full screen on this phone</h3><div id="fshtxt"></div><button id="fshok" type="button">Got it</button></div></div>
 <div id="splash"><canvas id="spc"></canvas><img src="assets/pass-logo.png" alt="Gold Coast Games"><div class="gdsb">GDS</div></div><script>try{if(sessionStorage.getItem("gcg-pass-splash")==="1"||/[?&]test\b/.test(location.search))document.getElementById("splash").style.display="none"}catch(e){}</script>
@@ -515,8 +524,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     });
   }
   var SW = [[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1], [1, 0], [-1, 0]];
+  var redM = 0;
   function frame(t) {
-    requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t; var fxT0 = performance.now();
+    requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t; var fxT0 = performance.now(); redM += ((document.body.classList.contains("missing") ? 1 : 0) - redM) * .25;
     var nop = document.body.classList.contains("nopic") && document.body.classList.contains("playing"), calm = !document.body.classList.contains("playing"), tt = reduce ? 0 : t / 1000, W = GW, H = GH, land = innerWidth > innerHeight, d = idata.data, x, y, k = 0, el = t - trT;
     curE = reduce ? 1 : Math.min(1, el / 1000); var e = curE * curE * (3 - 2 * curE), pulse = reduce ? 0 : Math.max(0, 1 - (t - pulseT) / 1500), boost = 1 + pulse * 2.6;
     var el2 = el / 1000, hcx = PL.cx / CELL, hcy = PL.cy / CELL, hr = PL.s * .62 / CELL, hasPic = !!cur, ox = tt * 1.5 * boost, oy = tt * .9 * boost, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9,
@@ -541,6 +551,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         var lv = Math.floor((v + thr * .32) * 6); lv = lv < 0 ? 0 : lv > (g ? 6 : 5) ? (g ? 6 : 5) : lv; if (!g && lv > 5) lv = 5;
         var P = PAL[lv], r = P[0], gg = P[1], b = P[2];
         if (g && g.col && lv >= 2 && (g.r[k] || g.g[k] || g.b[k])) { var sh = .55 + .75 * lit, mix = .9; r = r + (Math.min(255, g.r[k] * sh) - r) * mix; gg = gg + (Math.min(255, g.g[k] * sh) - gg) * mix; b = b + (Math.min(255, g.b[k] * sh) - b) * mix; }
+        if (redM > .01) { var rr = Math.min(255, gg * 1.3 + r * .15), rg = r * .55, rb = b * .5; r = r + (rr - r) * redM; gg = gg + (rg - gg) * redM; b = b + (rb - b) * redM; }
         var o = k * 4; d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
       }
     }
@@ -582,7 +593,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // ---------- screens ----------
   function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
   var lastRP = "", lastPC = 0;
-  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
+  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : S.phase === "miss" ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, miss: missView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -629,7 +640,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     r = d - tiltBase; if (now - tiltChipT > 300) { tiltChipT = now; chip("Tilt ready", true); }
     if (now - tiltLast < 700) return;
     if (r > 5) { tiltArmed = false; tiltLast = now; correct(); }
-    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else wrongGuess(); }
+    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else missCard("wrong"); }
   }
   setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); else if (S.phase !== "word" && tchip && tchip.style.display !== "none") chip("", true); }, 400);
   listenTilt();
@@ -746,10 +757,43 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       if (left <= 0) lostTurn();
     }, 200);
   }
-  function lostTurn() { if (S.pausedAt) return;   // the time ran out: the turn does not count, so this person has to go again later
-    clearInterval(limitId); if (S.phase !== "word") return; S.lost++; S.lastLost = true; S.lastCorrect = null; S.played.push(S.current); S.comment = pickLine("lost", S.current); S.hype = hypeFor("lost"); playFx("lost");
-    if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(90); return; }
-    S.phase = "pick"; render(); speak(S.comment);
+  function lostTurn() { missCard("time"); }
+  // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 3 seconds, then the same player gets
+  // a fresh card of the same difficulty, until one is right. After MISSCAP misses the turn counts as lost, so one stuck player cannot stall a team.
+  var MISSCAP = 4, missId = 0;
+  function factFor(w) { var F = window.PASS_FACTS; return (F && F[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
+  function missCard(why) {
+    if (S.pausedAt || S.phase !== "word") return;
+    clearInterval(limitId);
+    if (why === "wrong") { S.wrongN = (S.wrongN || 0) + 1; S.wrong = S.wrong || {}; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1; } else S.lost = (S.lost || 0) + 1;
+    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 3000; S.phase = "miss";
+    playFx("lost"); tone(180, .22, "sawtooth", .1); render();
+  }
+  function missView() {
+    var fact = factFor(S.missWord);
+    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> &middot; try another</div><div class="miss"><div class="ml"><small>' + (S.missWhy === "time" ? "Time&rsquo;s up" : "Wrong") + '</small><div class="mw">' + esc(S.missWord) + '</div></div><div class="mr">' + (fact ? "<p>" + esc(fact) + "</p>" : "") + '</div></div><div class="mp"><i id="mb"></i></div>';
+    clearInterval(missId);
+    missId = setInterval(function () {
+      if (S.pausedAt || S.phase !== "miss") return;
+      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 30) + "%";
+      if (S.missMs <= 0) endMiss();
+    }, 100);
+  }
+  // a replacement of the same difficulty, taken from the far end of the shared order so the cards every team gets in sequence stay the same
+  function replacementCard(t) {
+    var o = window.PASS_ORDER, n = o.length, j, c;
+    for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0]) && tierOf(c[0]) === t) return c; }
+    for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0])) return c; }
+    return cardAt(S.idx % n);
+  }
+  function endMiss() {
+    clearInterval(missId); if (S.phase !== "miss") return;
+    if (S.turnMiss >= MISSCAP) {   // the turn counts as lost: on to the next person
+      S.lastLost = true; S.lastCorrect = null; S.played.push(S.current); S.comment = pickLine("lost", S.current); S.hype = hypeFor("lost");
+      if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(90); return; }
+      S.phase = "pick"; render(); speak(S.comment); return;
+    }
+    var c = replacementCard(tierOf(S.missWord)); S.seen.push(c[0]); S.word = c[0]; S.cat = c[1]; S.startedAt = Date.now(); S.phase = "word"; beep(); render();
   }
   function spyPlan(nx) {
     if (!S.spies || !S.spyOut || !S.current) return null;
@@ -810,7 +854,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); }
   function acceptTurn() {
-    actx(); ensureTilt(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
+    actx(); ensureTilt(); S.current = S.next; S.turnMiss = 0; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
   }
   function correct() { if (S.pausedAt) return;
@@ -859,7 +903,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.id === "nextbtn") { S.next = nextPlayer(); var spl = spyPlan(S.next); if (spl) S.spyOut = spl.out; S.spyStage = 1; S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
-    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") wrongGuess(); else if (id === "undo") undo();
+    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") missCard("wrong"); else if (id === "undo") undo();
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnm") { S.tno = Math.max(1, (S.tno || 1) - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }

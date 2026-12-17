@@ -160,11 +160,15 @@ for o,n in [('dl: Math.random() * .7,','dl: Math.random() * .35,'),('(t - p.dl) 
 a = a.replace('<button class="btn" id="jhome" type="button">Play</button></div>', '<button class="btn" id="jhome" type="button">Play</button><a class="tvl" href="pop-tv.html">Projector version</a></div>', 1)
 assert 'pop-tv.html' in a
 a = a.replace('</style>', '.tvl{color:#FFF8EC;font:700 calc(2.2*var(--u)) var(--sans);opacity:.85;text-decoration:underline}</style>', 1)
+import base64
+_ic = 'data:image/png;base64,' + base64.b64encode(open('assets/pop-icon-180.png', 'rb').read()).decode()
+a = a.replace('<link rel="apple-touch-icon" href="assets/pop-icon-180.png">', '<link rel="apple-touch-icon" sizes="180x180" href="' + _ic + '">')
+assert a.count('data:image/png;base64') == 2 and 'href="assets/pop-icon-180.png"' not in a
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v9', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v10', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

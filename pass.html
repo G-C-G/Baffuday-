@@ -136,6 +136,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .slot.open{padding:calc(.5*var(--u)) 0;border-top:1px solid rgba(53,224,122,.25)}
 .jdn{display:flex;justify-content:flex-end;padding:0 0 calc(.4*var(--u))}.btn.sm{font-size:clamp(12px,calc(2.1*var(--u)),16px);padding:calc(.6*var(--u)) 2.4vw}
 .spy{font:800 clamp(9px,calc(1.7*var(--u)),12px) var(--sans);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);background:transparent;color:#9bb7a4;border-radius:999px;padding:.4em .75em;min-height:30px;min-width:4.2em;touch-action:manipulation}
+.spw .spwhy{font:500 clamp(11px,calc(2.2*var(--u)),17px)/1.35 var(--sans);color:#cfe3d6;text-align:left}.spw .spwhy p{margin:0 0 calc(.7*var(--u))}.spw .spwhy b{color:var(--g)}.spw .spchips{display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));justify-content:center}.spy.big{font-size:clamp(12px,calc(2.6*var(--u)),20px);padding:.6em 1em;text-transform:none;letter-spacing:0;min-height:40px}.spy.big span{opacity:.75;text-transform:uppercase;font-size:.8em}
 .spy.on{background:var(--g);color:#000;border-color:var(--g)}
 .spynote{border:1px solid var(--g);border-radius:calc(1.6*var(--u));padding:calc(.8*var(--u)) 2vw;background:rgba(53,224,122,.1);font:600 clamp(12px,calc(2.4*var(--u)),20px)/1.35 var(--sans);color:#fff;max-width:90vw}
 .spynote b{color:var(--g);text-transform:uppercase;letter-spacing:.12em;margin-right:.5em}
@@ -754,11 +755,19 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       return;
     }
     S.slots.forEach(function (x, i2) { if (x.n.trim()) named.push(i2); });
+    if (S.jv === 4 && named.length) {
+      var chips = named.map(function (i2) { var x = S.slots[i2]; return '<button class="spy big" data-spyi="' + i2 + '" type="button">' + esc(x.n) + ' &middot; <span>' + spyLabel(x.sp) + "</span></button>"; }).join("");
+      view.innerHTML = '<div class="panel jp wz spw"><h2 class="wzh">Choose 2 spies</h2>' +
+        '<div class="spwhy"><p><b>What a spy does.</b> Goes to another team and watches them play. Checks they start on time, do not peek, and the count is honest.</p><p><b>Why.</b> The fastest team wins, so every team needs a neutral pair of eyes. Spy 2 plays first, then swaps with Spy 1, so another team is always watched.</p></div>' +
+        '<div class="spchips">' + chips + '</div><div class="note" id="jhint">Tap two names. First tap is Spy 1.</div>' +
+        '<div class="row wzb"><button class="btn ghost plain" id="jspyb" type="button">Back</button><button class="btn" id="jgo" type="button"' + (!joinReady() ? " disabled" : "") + '>Start</button></div></div>';
+      return;
+    }
     if (!named.length) { S.jv = 1; S.act = 0; joinView(); return; }
-    rows = named.map(function (i2) { var x = S.slots[i2]; return '<div class="srow"><button class="sc" data-edit="' + i2 + '" type="button"><b>' + (i2 + 1) + '</b><span class="cn">' + esc(x.n) + '</span><span class="cd">' + esc(x.d) + '</span></button><button class="spy' + (x.sp ? " on" : "") + '" data-spyi="' + i2 + '" type="button">' + spyLabel(x.sp) + "</button></div>"; }).join("");
+    rows = named.map(function (i2) { var x = S.slots[i2]; return '<div class="srow"><button class="sc" data-edit="' + i2 + '" type="button"><b>' + (i2 + 1) + '</b><span class="cn">' + esc(x.n) + '</span><span class="cd">' + esc(x.d) + '</span></button></div>'; }).join("");
     view.innerHTML = '<div class="panel jp"><div class="jh"><h2>Your team</h2><input id="tm" type="text" placeholder="Team name (make it unique)" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div>' +
       '<div class="jl" id="jl">' + rows + '<button class="btn ghost plain" id="jmore" type="button">+ Add another person</button></div>' +
-      '<div class="jf"><div class="note" id="jhint">Pick 2 spies. Tap a name to edit.</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + named.length + " people &middot; " + spyCount() + '/2 spies</span><button class="btn" id="jgo" type="button"' + (!joinReady() ? " disabled" : "") + '>Start</button></div></div></div>';
+      '<div class="jf"><div class="note" id="jhint">Tap a name to edit it.</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + named.length + ' people</span><button class="btn" id="jspy" type="button"' + (named.length < 2 || !String(S.team || "").trim() ? " disabled" : "") + '>Choose spies</button></div></div></div>';
   }
   function hintFor(i) { var s = S.slots && S.slots[i]; if (!s) return ""; var m = roleKeys(s.d).map(function (x) { return RSHORT[x] || ""; }).filter(Boolean).join(", "), nm = s.n.trim() || "Person " + (i + 1); return s.d.trim() ? (m ? nm + " gets " + m + " cards." : nm + ": that is new to us, so the cards stay shared. That is fine.") : "Type what you do in your own words, or tap a suggestion."; }
   function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = !joinReady(); if (jc) jc.textContent = c + " people \u00b7 " + spyCount() + "/2 spies"; save(); }
@@ -770,7 +779,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var s = S.slots[i], sl = S.slots, k; if (!s) return;
     if (s.sp) { var was = s.sp; s.sp = 0; sl.forEach(function (x) { if (x.sp > was) x.sp--; }); }
     else { if (spyCount() >= 2) { sl.forEach(function (x) { if (x.sp === 1) x.sp = 0; else if (x.sp === 2) x.sp = 1; }); } s.sp = spyCount() + 1; }
-    var btns = view.querySelectorAll("[data-spyi]"); for (k = 0; k < btns.length; k++) { var sx = sl[+btns[k].dataset.spyi]; if (!sx) continue; btns[k].className = "spy" + (sx.sp ? " on" : ""); btns[k].textContent = spyLabel(sx.sp); }
+    var btns = view.querySelectorAll("[data-spyi]"); for (k = 0; k < btns.length; k++) { var sx = sl[+btns[k].dataset.spyi]; if (!sx) continue; btns[k].className = "spy big" + (sx.sp ? " on" : ""); var spn = btns[k].querySelector("span"); if (spn) spn.textContent = spyLabel(sx.sp); }
     var a1 = null, b1 = null; sl.forEach(function (x) { if (x.sp === 1) a1 = x; if (x.sp === 2) b1 = x; });
     var h = $("jhint"); if (h) h.textContent = (a1 && b1) ? (a1.n.trim() || "Spy 1") + " goes to another team first. " + (b1.n.trim() || "Spy 2") + " plays first, then they swap." : "Pick 2 spies. They watch other teams so everyone plays fair.";
     var c = $("jcount"); if (c) c.textContent = sl.filter(function (x) { return x.n.trim(); }).length + " people \u00b7 " + spyCount() + "/2 spies";
@@ -981,6 +990,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.dataset.back != null) { try { sessionStorage.removeItem("gcg-pass-adv"); } catch (x) {} S.phase = "join"; S.tno = 0; S.team = ""; S.slots = null; S.roster = []; S.roles = {}; S.jv = 0; S.act = 0; S.fromRev = false; render(); return; }
     if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
+    if (t.id === "jspy") { keepTeamName(); S.jv = 4; render(); return; }
+    if (t.id === "jspyb") { S.jv = 2; render(); return; }
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "", sp: 0 }); S.act = S.slots.length - 1; S.jv = 1; S.fromRev = true; render(); wzFocus("n"); return; }
     if (t.dataset.other != null) { var oi = view.querySelector('input[data-f="d"]'); if (oi) { oi.classList.add("hl"); oi.placeholder = "Type what you do, in your own words"; var oh = $("jhint"); if (oh) oh.textContent = "Type what they do in the box. Anything goes."; try { oi.focus({ preventScroll: true }); } catch (x) { oi.focus(); } } return; }
     if (t.id === "jbegin") { S.jv = 3; S.first1 = true; render(); wzFocus("tm"); return; }

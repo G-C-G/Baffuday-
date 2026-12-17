@@ -206,7 +206,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-miss .mr p{margin:0;font:600 clamp(15px,calc(4.8*var(--u)),34px)/1.35 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);border-left:3px solid #ff7a64;padding-left:3vw}
 .ph-miss .mp{height:calc(.9*var(--u));max-width:960px;width:100%;margin:0 0 calc(1.6*var(--u));background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
 .ph-miss .mp i{display:block;height:100%;width:100%;background:#ff7a64;transition:width .1s linear}
-.ph-miss .top{border-color:rgba(255,122,100,.45)}
+.ph-miss .top,.ph-swap .top{border-color:rgba(255,122,100,.45)}
+.ph-swap .sw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(1.6*var(--u));margin:auto 0}
+.ph-swap .sw small{color:#ff7a64;font:800 clamp(12px,calc(2.8*var(--u)),20px) var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.ph-swap .sw1{font:800 clamp(24px,calc(9.5*var(--u)),84px)/1.05 var(--head);color:#ff7a64;text-transform:uppercase;text-shadow:0 2px 28px rgba(0,0,0,.75);overflow-wrap:anywhere;max-width:94vw}
+.ph-swap .sw2{font:600 clamp(14px,calc(3.8*var(--u)),30px)/1.3 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);max-width:30em}
+.ph-swap .btn{background:#ff7a64;color:#000;font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw;margin-top:calc(1.2*var(--u))}
 @media (orientation:portrait){.ph-miss .miss{flex-direction:column;align-items:flex-start;gap:3vh}}
 .ph-word .who{font-size:clamp(10px,calc(2*var(--u)),17px);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 @keyframes shk{0%,100%{transform:translateX(0)}18%{transform:translateX(-2.4%)}38%{transform:translateX(2.1%)}58%{transform:translateX(-1.4%)}78%{transform:translateX(.9%)}}
@@ -598,7 +603,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // ---------- screens ----------
   function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
   var lastRP = "", lastPC = 0;
-  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : S.phase === "miss" ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, miss: missView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
+  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap") ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, miss: missView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -807,9 +812,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     return null;
   }
   function spyNoteHtml() { var pl = spyPlan(nextPlayer()); return pl ? '<div class="spynote pop"><b>Spy swap</b>' + esc(pl.back) + " comes back. " + esc(pl.out) + " goes to another team as the spy.</div>" : ""; }
+  function swapView() {
+    var pl = S.swapPlan || {};
+    view.innerHTML = '<div class="sw"><small>Spy swap</small><div class="sw1">' + esc(pl.back) + ', come back!</div><div class="sw2">' + esc(pl.out) + ' runs to another team as the spy.</div><button class="btn" id="swapok" type="button">Swapped</button></div>';
+  }
   function pickView() {
     S.q = "";
-    view.innerHTML = '<div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div>' + spyNoteHtml() + '<div class="small" style="margin-top:calc(.4*var(--u))">Onto the next!</div><button class="btn" id="nextbtn" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw;margin-top:calc(1.6*var(--u))">Next</button>' + (S.lastLost ? "" : '<button class="undo" id="undo">Undo</button>');
+    view.innerHTML = '<div class="comment pop">&ldquo;' + esc(S.comment || "") + '&rdquo;</div><div class="big pop hype"><em>' + esc(S.hype || "NEXT!") + '</em></div>' + '<div class="small" style="margin-top:calc(.4*var(--u))">Onto the next!</div><button class="btn" id="nextbtn" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw;margin-top:calc(1.6*var(--u))">Next</button>' + (S.lastLost ? "" : '<button class="undo" id="undo">Undo</button>');
   }
   function nextPlayer() {   // the next person in team order who still has a turn to play
     var rem = remaining(), pick = null;
@@ -886,7 +895,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
-    if (Date.now() - lastPC < 450 && (t.id === "accept" || t.id === "nextbtn" || t.id === "spygo" || t.id === "ok" || t.id === "wrong" || t.id === "skip" || t.dataset.first != null)) return;   // a double tap must not run straight through the next screen
+    if (Date.now() - lastPC < 450 && (t.id === "accept" || t.id === "nextbtn" || t.id === "swapok" || t.id === "spygo" || t.id === "ok" || t.id === "wrong" || t.id === "skip" || t.dataset.first != null)) return;   // a double tap must not run straight through the next screen
     if (t.dataset.spyi != null) { spyTap(+t.dataset.spyi); return; }
     if (t.dataset.back != null) { try { sessionStorage.removeItem("gcg-pass-adv"); } catch (x) {} S.phase = "join"; S.tno = 0; S.team = ""; S.slots = null; S.roster = []; S.roles = {}; S.jv = 0; S.act = 0; S.fromRev = false; render(); return; }
     if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
@@ -905,7 +914,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.dataset.first != null) { S.next = t.dataset.first; S.phase = "accept"; render(); return; }
     if (t.dataset.next != null) { S.next = t.dataset.next; S.phase = "accept"; render(); return; }
     if (t.id === "spygo") { S.next = S.spies[1]; S.phase = "accept"; render(); return; }
-    if (t.id === "nextbtn") { S.next = nextPlayer(); var spl = spyPlan(S.next); if (spl) S.spyOut = spl.out; S.spyStage = 1; S.phase = "accept"; render(); return; }
+    if (t.id === "nextbtn") { S.next = nextPlayer(); var spl = spyPlan(S.next); if (spl) { S.swapPlan = spl; S.phase = "swap"; render(); return; } S.spyStage = 1; S.phase = "accept"; render(); return; }
+    if (t.id === "swapok") { if (S.swapPlan) S.spyOut = S.swapPlan.out; S.swapPlan = null; S.spyStage = 1; S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") missCard("wrong"); else if (id === "undo") undo();

@@ -756,7 +756,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }
     S.slots.forEach(function (x, i2) { if (x.n.trim()) named.push(i2); });
     if (S.jv === 4 && named.length) {
-      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0 spw"><div class="wzl"><h2 class="wzh hbig">Meet the spies</h2><p class="wzp">Each team sends 2.</p></div><ol class="hsteps"><li>A spy watches another team play.</li><li>They check: on time, no peeking.</li><li>Nobody says the word on the card. If they do, it is <b>Wrong</b>.</li></ol><div class="row wzb"><button class="btn ghost plain" id="jspyb" type="button">Back</button><button class="btn" id="jspy" type="button">Next</button></div></div></div>';
+      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0 spw"><div class="wzl"><h2 class="wzh hbig">Choose your spies</h2><p class="wzp">Each team sends 2.</p></div><ol class="hsteps"><li>A spy watches another team play.</li><li>They check: on time, no peeking.</li><li>Nobody says the word on the card. If they do, it is <b>Wrong</b>.</li></ol><div class="row wzb"><button class="btn ghost plain" id="jspyb" type="button">Back</button><button class="btn" id="jspy" type="button">Next</button></div></div></div>';
       return;
     }
     if (!named.length) { S.jv = 1; S.act = 0; joinView(); return; }

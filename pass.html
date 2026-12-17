@@ -390,9 +390,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 1, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null, slots: null, desc: {} };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 1, wrong: {}, wrongN: 0, limit: 45, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null, slots: null, desc: {} };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && ((r.roster && r.roster.length) || r.phase === "join")) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
+  function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && ((r.roster && r.roster.length) || r.phase === "join")) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 45; } S = r; return true; } } catch (e) {} return false; }
   function syncPause() { var p = $("pz"); if (p) p.className = S.pausedAt && S.phase !== "done" ? "on" : ""; }
   function pauseGame() { if (S.pausedAt || S.phase === "setup" || S.phase === "join" || S.phase === "done") return; S.pausedAt = Date.now(); S.pauses = (S.pauses || 0) + 1; save(); syncPause(); }
   function resumeGame() { if (!S.pausedAt) return; var d = Date.now() - S.pausedAt; if (S.t0) S.t0 += d; if (S.startedAt) S.startedAt += d; S.pauseMs = (S.pauseMs || 0) + d; S.pausedAt = 0; save(); syncPause(); render(); if (S.phase === "word") startLimit(); }
@@ -725,7 +725,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
   function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
-  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0, tl: 1, vo: 0, df: 0 };
+  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
   function applyEvent() {
     var cfg = EV;
     if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
@@ -859,7 +859,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   var tickKey = "";
   function lostTurn() { missCard("time"); }
-  // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 5 seconds, then the same player gets
+  // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 8 seconds, then the same player gets
   // a fresh card of the same difficulty, until one is right. After MISSCAP misses the turn counts as lost, so one stuck player cannot stall a team.
   var MISSCAP = 4, missId = 0;
   function factFor(w) { var F = window.PASS_FACTS; return (F && F[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
@@ -867,7 +867,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.pausedAt || S.phase !== "word") return;
     clearInterval(limitId);
     if (why === "wrong") { S.wrongN = (S.wrongN || 0) + 1; S.wrong = S.wrong || {}; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1; } else S.lost = (S.lost || 0) + 1;
-    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 5000; S.phase = "miss";
+    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 8000; S.phase = "miss";
     playFx("lost"); tone(180, .22, "sawtooth", .1); render();
   }
   function missView() {
@@ -876,7 +876,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     clearInterval(missId);
     missId = setInterval(function () {
       if (S.pausedAt || S.phase !== "miss") return;
-      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 50) + "%";
+      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 80) + "%";
       if (S.missMs <= 0) endMiss();
     }, 100);
   }

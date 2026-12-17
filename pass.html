@@ -179,6 +179,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #inst ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(1.1*var(--u));font:600 clamp(14px,calc(3.4*var(--u)),21px)/1.3 var(--sans);color:#fff;text-align:left;counter-reset:s}
 #inst li{counter-increment:s;display:flex;gap:.7em;align-items:flex-start}#inst li:before{content:counter(s);flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center;font-size:.85em}
 #inst p{margin:0;font:500 clamp(12px,calc(2.6*var(--u)),16px)/1.35 var(--sans);color:rgba(238,245,239,.7);max-width:30em}
+#inst .ico{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border:1.5px solid rgba(255,255,255,.85);border-radius:.45em;vertical-align:middle;margin:0 .15em;background:rgba(255,255,255,.08)}#inst .ico svg{width:1.15em;height:1.15em}#inst li b{color:var(--g)}
 #inst .row{display:flex;gap:calc(1.6*var(--u));flex-wrap:wrap;justify-content:center}
 #inst .ib{font:800 clamp(14px,calc(3.2*var(--u)),20px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(3.6*var(--u));cursor:pointer;touch-action:manipulation;min-height:44px}
 #inst .ib.p{background:var(--g);color:#000}#inst .ib.s{background:transparent;color:var(--white);border:1.5px solid rgba(238,245,239,.4)}
@@ -367,13 +368,15 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       var ml = document.querySelector('link[rel="manifest"]'); if (ml && !test) ml.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
     } catch (e) {}
     if (!el || test || stand || skipped) return;
-    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), steps, note = "Then open Agoo! from your home screen.";
-    if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) { steps = ["Open this page in Safari", "Tap the Share button", "Tap Add to Home Screen"]; }
-    else if (ios) { steps = ["Tap the Share button", "Tap Add to Home Screen", "Tap Add"]; }
-    else if (/SamsungBrowser/.test(ua)) { steps = ["Tap the menu button (three lines)", "Tap Add page to, then Home screen", "Tap Add"]; }
-    else if (/Android/.test(ua)) { steps = ["Tap the menu (three dots)", "Tap Install app, or Add to Home screen", "Tap Install"]; }
-    else { steps = ["Open your browser menu", "Choose Add to Home screen"]; note = "Or just skip and play in the browser."; }
-    $("isteps").innerHTML = steps.map(function (s) { return "<li>" + s + "</li>"; }).join(""); $("inote").textContent = note;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), steps, note = "Then open Agoo! from your home screen. Not working? Tap Skip. You can still play.";
+    var sv = function (p) { return '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg></span>"; },
+      I_SHARE = sv('<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>'), I_DOTS = sv('<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>'), I_LINES = sv('<path d="M4 6h16M4 12h16M4 18h16"/>'), I_PLUS = sv('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>');
+    if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) { steps = ["Open this link in <b>Safari</b>", "Tap " + I_SHARE + " at the bottom", "Tap <b>Add to Home Screen</b> " + I_PLUS]; }
+    else if (ios) { steps = ["Tap " + I_SHARE + " at the bottom", "Scroll down. Tap <b>Add to Home Screen</b> " + I_PLUS, "Tap <b>Add</b> at the top"]; }
+    else if (/SamsungBrowser/.test(ua)) { steps = ["Tap " + I_LINES + " at the bottom right", "Tap <b>Add page to</b>, then <b>Home screen</b>", "Tap <b>Add</b>"]; }
+    else if (/Android/.test(ua)) { steps = ["Tap " + I_DOTS + " at the top right", "Tap <b>Install app</b> (or <b>Add to Home screen</b>)", "Tap <b>Install</b>"]; }
+    else { steps = ["Open your browser menu", "Tap <b>Add to Home screen</b>"]; note = "Or tap Skip and play here."; }
+    $("isteps").innerHTML = steps.map(function (s) { return "<li><span>" + s + "</span></li>"; }).join(""); $("inote").textContent = note;
     el.hidden = false; $("app").style.visibility = "hidden";   // nothing behind the words
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; $("iinst").hidden = false; });
     $("iinst").addEventListener("click", function () { if (!dp) return; try { dp.prompt(); dp.userChoice.then(function () { el.hidden = true; $("app").style.visibility = ""; }); } catch (x) {} });

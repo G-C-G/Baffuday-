@@ -169,7 +169,7 @@ assert a.count('data:image/png;base64') == 2 and 'href="assets/pop-icon-180.png"
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v12', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v13', sw)
 sw = sw.replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

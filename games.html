@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agoo! Games</title><meta name="theme-color" content="#3A1C70"><link rel="icon" type="image/png" href="assets/pop-icon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#3A1C70;--cream:#FFF8EC;--plum:#45265E;--tomato:#E34F38;--lime:#D7E2A2;--gold:#E6C94F;--pink:#F4B5C6;--blue:#AFC8ED}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--deep);color:var(--plum);font:600 17px/1.35 Outfit,system-ui,sans-serif}
+body{padding:max(20px,env(safe-area-inset-top)) 18px 40px;background-image:radial-gradient(circle at 20% 10%,rgba(244,181,198,.25),transparent 45%),radial-gradient(circle at 85% 90%,rgba(175,200,237,.22),transparent 45%)}
+.wrap{max-width:880px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+.top img.ag{height:76px;width:auto}.top img.gc{height:52px;width:auto}
+h1{font:800 clamp(22px,5vw,34px)/1.1 Unbounded,sans-serif;color:var(--cream);margin:10px 0 4px}p.lead{color:var(--cream);opacity:.9;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--plum);background:var(--cream);border:2px solid var(--plum);border-radius:22px;padding:18px 18px 16px;min-height:170px;position:relative;transition:transform .15s}
+a.card:active{transform:scale(.98)}a.card b{padding-right:88px;font:800 clamp(18px,4.4vw,22px)/1.15 Unbounded,sans-serif}a.card span{opacity:.85}
+a.card i{margin-top:auto;font:800 13px Unbounded,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:var(--tomato);color:var(--cream);border-radius:999px;padding:9px 16px;align-self:flex-start}
+a.card .tag{position:absolute;top:14px;right:14px;font:700 12px Outfit;background:var(--c,var(--lime));border:1.5px solid var(--plum);border-radius:999px;padding:3px 10px}
+.sep{color:var(--cream);opacity:.75;margin:26px 0 10px;font:800 13px Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.small{color:var(--cream);opacity:.7;font-weight:600;font-size:14px;margin-top:26px}
+</style></head><body><div class="wrap">
+<div class="top"><img class="ag" src="assets/agoo-logo.png" alt="Agoo!"><img class="gc" src="assets/pop-logo.png" alt="Gold Coast Games"></div>
+<h1>Pick your game</h1><p class="lead">Each team plays on one phone. The host runs the night from the host board.</p>
+<div class="sep">Play</div>
+<div class="grid">
+ <a class="card" href="pop.html" style="--c:var(--lime)"><span class="tag">Phones</span><b>Agoo!</b><span>The party version. Words from food, music, places, Ghana life and more. One phone per team.</span><i>Play</i></a>
+ <a class="card" href="pop-tv.html" style="--c:var(--pink)"><span class="tag">Projector</span><b>Agoo! on the big screen</b><span>The board game version. Team names only, one screen for the whole room.</span><i>Open</i></a>
+ <a class="card" href="pass.html" style="--c:var(--gold)"><span class="tag">Phones</span><b>Agoo: GDS</b><span>The game industry version for the Game Summit. Games, studios and Africa's gaming scene.</span><i>Play</i></a>
+</div>
+<div class="sep">Host</div>
+<div class="grid"><a class="card" href="pass-host.html" style="--c:var(--blue)"><span class="tag">Host</span><b>Host board</b><span>Show the start code, scan each team's results, and announce the winners.</span><i>Open</i></a></div>
+<p class="small">Playing already? Your team's game stays saved on its phone while you look around.</p>
+</div></body></html>

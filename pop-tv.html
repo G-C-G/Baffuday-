@@ -146,9 +146,9 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
 .btn:not(.ghost){background:#E34F38;color:#FFF8EC;border-color:#45265E}.btn.ghost{border-color:#45265E}
 .top h1,#rules h2{font-style:normal;font-weight:800}.play .word,.bigcard .word,.turn .who,.msg .big,.tcard .tp2,.sr .ps{font-weight:800}.play .clock,.bigcard .clock{font-weight:800}
 .chip.on{background:#E34F38;border-color:#E34F38;color:#FFF8EC}.pc{background:#E34F38;color:#FFF8EC}
-body{background:#D7E2A2}html{background:#D7E2A2}</style></head><body>
+body{background:#D7E2A2}.hpill{font:700 calc(1.9*var(--u)) var(--sans);color:#45265E;border:2px solid #45265E;border-radius:999px;padding:calc(.6*var(--u)) 1.2vw;text-decoration:none;background:#FFF8EC;margin-left:1.4vw}html{background:#D7E2A2}</style></head><body>
 <div id="app">
-  <div class="top"><h1 id="ttl" style="display:none">Agoo!</h1><img class="agl" src="assets/agoo-logo.png" alt="Agoo!"><span class="sub" id="sub"></span><img class="gcl" src="assets/pop-logo.png" alt="Gold Coast Games"></div>
+  <div class="top"><h1 id="ttl" style="display:none">Agoo!</h1><img class="agl" src="assets/agoo-logo.png" alt="Agoo!"><span class="sub" id="sub"></span><a class="hpill" id="hpill" href="games.html">Home</a><img class="gcl" src="assets/pop-logo.png" alt="Gold Coast Games"></div>
   <div class="view" id="view"></div>
 </div>
 <div id="rules"><div class="rc"><span class="rn" id="rnum"></span><h2 id="rttl"></h2><div class="rb" id="rbody"></div><div class="rf"><span>&larr; back</span><span>Space / &rarr; next &middot; Esc closes</span></div></div></div>
@@ -778,4 +778,4 @@ body{background:#D7E2A2}html{background:#D7E2A2}</style></head><body>
   size(); window.addEventListener("resize", size);
   if (still) draw(8000); else requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script>document.getElementById("hpill").addEventListener("click",function(e){if(!window.confirm("Go back to the games home page? The game stays saved on this screen."))e.preventDefault()})</script></body></html>

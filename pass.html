@@ -791,6 +791,19 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function firstView() {
     if (S.spies) { view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Send <em>' + esc(S.spies[0]) + '</em> as the spy</div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px);max-width:34em">' + esc(S.spies[0]) + " goes to another team and watches that they play fair. See a problem? Tell the host. " + esc(S.spies[1]) + ' plays first, then you swap.</div><button class="btn" id="spygo" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">' + esc(S.spies[1]) + " plays first</button>"; return; }
     S.q = ""; view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Who goes <em>first</em>?</div>' + pickerHtml("first"); }
+  // The big word is sized to fit its box. Run it again whenever the screen turns or the fonts arrive: a card that was drawn
+  // upright must not stay sized for upright once the phone is turned sideways.
+  var fitSizes = [19, 11];
+  function fitWord(portraitVw, landVw) {
+    if (portraitVw) fitSizes = [portraitVw, landVw];
+    var el = $("wd"); if (!el) return;
+    var size = window.innerHeight > window.innerWidth ? fitSizes[0] : fitSizes[1], g = 0; el.style.fontSize = size + "vw";
+    while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 70) { size -= .5; el.style.fontSize = size + "vw"; }
+  }
+  function refit() { if (S.phase === "word" || S.phase === "practice") fitWord(); }
+  window.addEventListener("resize", function () { refit(); setTimeout(refit, 200); });
+  window.addEventListener("orientationchange", function () { setTimeout(refit, 150); setTimeout(refit, 500); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   function practiceHit(kind, src) {
     var p = S.pr || (S.pr = { f: 0, b: 0, u: 0, msg: "" });
     if (src === "btn") p.u = 1; else if (kind === "ok") p.f = 1; else p.b = 1;
@@ -806,8 +819,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       (need ? '<button class="btn" id="ptilt" type="button">Allow tilt</button>' : "") +
       '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button><button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>' +
       (t && !need ? '<button class="pflip" id="pflip" type="button">Up and down feel backwards? Tap to flip</button>' : "") + '<div class="prow"><button class="btn ghost plain" id="pskip" type="button">Skip practice</button><button class="btn" id="pgo" type="button"' + (any ? "" : " disabled") + '>Ready</button></div>';
-    var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 15 : 8), g = 0; el.style.fontSize = size + "vw";
-    while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }
+    fitWord(15, 8);
   }
   function acceptView() {
     view.innerHTML = '<div class="small">' + (S.played.length ? "Handover" : "First player") + '</div><div class="big pop"><em>' + esc(S.next) + '</em></div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px)">Take the phone, then press Accept</div><button class="btn" id="accept" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">Accept</button>';
@@ -816,8 +828,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var left = totalTurns() - S.played.length, rd = roundNo() + 1;
     view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress tp"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
       '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button>' + (S.skipsPer ? '<button class="act" id="skip" type="button"' + (S.skipLeft ? "" : " disabled") + '><i>&#8631;</i> Pass (' + S.skipLeft + ')</button>' : '') + '<button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>';
-    var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 19 : 11); el.style.fontSize = size + "vw"; var g = 0;
-    while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }
+    fitWord(19, 11);
     startLimit();
   }
   var limitId = 0;

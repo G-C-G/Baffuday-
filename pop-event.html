@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo! Generic: Host settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--g:#E34F38;--bg:#F5EDDF;--line:rgba(227,79,56,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#45265E;font:600 16px Outfit,sans-serif;padding:16px;max-width:1000px;margin:auto}
+h1{font:800 clamp(22px,5vw,38px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}@media(max-width:700px){.wrap{grid-template-columns:1fr}}
+.f{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:rgba(227,79,56,.05)}.f small{display:block;opacity:.65;font-weight:600;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:8px}.st b{min-width:44px;text-align:center;font:800 20px Unbounded}button{font:700 15px Outfit;border:1px solid var(--g);background:rgba(227,79,56,.12);color:#45265E;border-radius:999px;padding:8px 16px}button.go{background:var(--g);color:#fff}
+.qr{background:#fff;border-radius:18px;padding:14px;text-align:center}.qr canvas{width:100%;max-width:340px;height:auto;image-rendering:pixelated}.qr small{display:block;color:#222;margin-top:6px;font-weight:700}
+#plan{border:1px solid var(--g);border-radius:14px;padding:10px 14px;margin:10px 0;background:rgba(227,79,56,.08)}#lnk{width:100%;background:#FFFDF8;color:#554A9B;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px monospace}#msg{color:var(--g);min-height:20px;margin-top:6px}</style></head><body>
+<p style="margin:0 0 10px"><a href="pop.html" style="color:var(--g);font-weight:700;text-decoration:none">&larr; Back to the game</a></p>
+<h1>Host <em>settings</em></h1>
+<p>Set the rules for the whole room once. Every team scans the same code with their phone camera. Their game opens with these rules already in place. All they do is type a unique team name, then each person types their name and what they do.</p>
+<div class="wrap"><div>
+<div class="f"><span>Teams<small>2 to 10 (only for the time estimate)</small></span><span class="st"><button data-k="t" data-d="-1">&minus;</button><b id="t"></b><button data-k="t" data-d="1">+</button></span></div>
+<div class="f"><span>People per team<small>about how many</small></span><span class="st"><button data-k="s" data-d="-1">&minus;</button><b id="s"></b><button data-k="s" data-d="1">+</button></span></div>
+<div class="f"><span>Turns per player<small>right answers each, 1 to 5</small></span><span class="st"><button data-k="n" data-d="-1">&minus;</button><b id="n"></b><button data-k="n" data-d="1">+</button></span></div>
+<div class="f"><span>Seconds per question<small>The countdown on each card. 0 means no limit</small></span><span class="st"><button data-k="l" data-d="-1">&minus;</button><b id="l"></b><button data-k="l" data-d="1">+</button></span></div>
+<div class="f"><span>Skips each<small>0 to 3</small></span><span class="st"><button data-k="k" data-d="-1">&minus;</button><b id="k"></b><button data-k="k" data-d="1">+</button></span></div>
+<div class="f"><span>Tilt for Correct<small>down = correct, up = wrong</small></span><span class="st"><button data-k="tl" data-d="-1">&minus;</button><b id="tl"></b><button data-k="tl" data-d="1">+</button></span></div>
+<div class="f"><span>Difficulty<small>Shuffle = mostly easy and medium, one hard in ten</small></span><span class="st"><button data-k="df" data-d="-1">&minus;</button><b id="df"></b><button data-k="df" data-d="1">+</button></span></div>
+<div class="f"><span>Read the funny lines aloud<small>uses the phone's voice</small></span><span class="st"><button data-k="vo" data-d="-1">&minus;</button><b id="vo"></b><button data-k="vo" data-d="1">+</button></span></div>
+<div id="plan"></div><p><a href="pop.html?tilttest" style="color:var(--g)">Test tilt on this phone</a></p></div>
+<div><div class="qr"><canvas id="qc"></canvas><small>Every team scans this</small></div>
+<p style="margin:10px 0 4px">Or send this link:</p><input id="lnk" readonly><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="go" id="copy">Copy link</button><button id="newid">New event code</button></div><div id="msg"></div></div></div>
+<p style="margin-top:18px">Teams scan once with a signal, then add the game to their home screen so it works with no signal. If you change a setting, show the new code: teams who already scanned keep their old settings until they scan again.</p>
+<script src="assets/qrgen.js"></script>
+<script>
+(function(){var V={t:4,s:6,n:2,l:45,k:0,tl:1,vo:0,df:0},LS=[0,15,20,30,45,60,90],id=Math.random().toString(36).slice(2,6),KEY="gcg-pop-event";
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.V){for(var q in V)if(typeof sv.V[q]==="number")V[q]=sv.V[q];if(sv.id)id=sv.id;if(sv.v!==2)V.tl=1}}catch(e){}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify({V:V,id:id,v:2}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+var base=location.href.replace(/[^\/]*([?#].*)?$/,"")+"pop.html";
+function link(){return base+"?e=1&id="+id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo+"&df="+V.df}
+function draw(){var u=link();$("lnk").value=u;
+ var p=V.t*V.s,turns=V.s*V.n,sec=V.l||30,mins=Math.round(turns*(sec+8)/60);
+ $("plan").innerHTML="<b>"+p+" people</b> in "+V.t+" teams of "+V.s+". Each team plays <b>"+turns+" turns</b>. Whole game, start to finish: up to about <b>"+mins+" min</b> if every card runs the full "+sec+"s. Not a timer, just a guide.";
+ try{var q=qrcode(0,"L");q.addData(u,"Byte");q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px,c=$("qc");c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";
+  for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px)}catch(e){$("msg").textContent="Could not draw the code. Use the link."}
+ $("t").textContent=V.t;$("s").textContent=V.s;$("n").textContent=V.n;$("l").textContent=V.l?V.l+"s":"Off";$("k").textContent=V.k;$("tl").textContent=["Off","Down = correct","Up = correct"][V.tl];$("vo").textContent=V.vo?"On":"Off";$("df").textContent=["Shuffle","Easy","Medium","Hard"][V.df];keep()}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k){var k=b.dataset.k,d=+b.dataset.d;
+  if(k==="t")V.t=Math.max(2,Math.min(10,V.t+d));else if(k==="s")V.s=Math.max(2,Math.min(40,V.s+d));else if(k==="n")V.n=Math.max(1,Math.min(5,V.n+d));
+  else if(k==="k")V.k=Math.max(0,Math.min(3,V.k+d));else if(k==="tl")V.tl=Math.max(0,Math.min(2,V.tl+d));else if(k==="vo")V.vo=Math.max(0,Math.min(1,V.vo+d));else if(k==="df")V.df=Math.max(0,Math.min(3,V.df+d));else if(k==="l"){var i=LS.indexOf(V.l);i=Math.max(0,Math.min(LS.length-1,i+d));V.l=LS[i]}
+  draw()}
+ else if(b.id==="copy"){var u=link();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$("msg").textContent="Link copied."},function(){$("lnk").select();$("msg").textContent="Select and copy the link."});else{$("lnk").select();$("msg").textContent="Select and copy the link."}}
+ else if(b.id==="newid"){id=Math.random().toString(36).slice(2,6);draw();$("msg").textContent="New event code. Teams must scan again."}});
+draw()})();
+</script></body></html>

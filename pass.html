@@ -120,6 +120,14 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .wzh{font:800 clamp(15px,calc(3.8*var(--u)),28px)/1.15 var(--head);margin:0;text-transform:none}
 .wzp{font:500 clamp(12px,calc(2.6*var(--u)),18px)/1.4 var(--sans);color:rgba(238,245,239,.82);margin:0;max-width:42em}
 .wzin{display:grid;grid-template-columns:1fr 1.5fr;gap:1.4vw}.wzin .sin{padding:calc(.9*var(--u)) 1.4vw}
+.wz{max-width:880px}
+.wz0{display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:center;padding:calc(5*var(--u)) 4vw;max-width:780px}
+.wz0 .wzh{font:800 clamp(24px,calc(7.4*var(--u)),52px)/1.08 var(--head);color:#fff;letter-spacing:-.01em;text-transform:none;margin:calc(.8*var(--u)) 0}
+.wz0 .wzp{font-size:clamp(13px,calc(2.8*var(--u)),19px)}
+.wzr{display:flex;flex-direction:column;gap:calc(1.2*var(--u))}
+.wzr .lab{color:var(--g)}.wzr input{padding:calc(1.3*var(--u)) 1.6vw}
+.wzr .btn{width:100%;justify-content:center;gap:2vw;padding:calc(1.5*var(--u)) 2vw;font-size:clamp(15px,calc(3.4*var(--u)),24px)}
+@media (orientation:portrait){.wz0{grid-template-columns:1fr;gap:3vh;padding:4vh 6vw}}
 .wz #sugbox{padding-left:0}.bub.other{border-style:dashed}.sin.hl{border-color:var(--g);box-shadow:0 0 0 2px rgba(53,224,122,.35)}.wzb{justify-content:flex-end;gap:1.4vw}
 @media (orientation:portrait){.wzin{grid-template-columns:1fr}}
 .slot.open{padding:calc(.5*var(--u)) 0;border-top:1px solid rgba(53,224,122,.25)}
@@ -623,7 +631,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (r > 5) { tiltArmed = false; tiltLast = now; correct(); }
     else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else wrongGuess(); }
   }
-  setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); }, 1000);
+  setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); else if (S.phase !== "word" && tchip && tchip.style.display !== "none") chip("", true); }, 400);
   listenTilt();
   function totalTurns() { return S.roster.length * S.turnsEach; }
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
@@ -660,7 +668,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (!S.jv) S.jv = 0; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;
     if (S.jv === 0) {
-      view.innerHTML = '<div class="panel jp wz"><div class="small">You are the handler</div><h2 class="wzh">You hold the phone. You type.</h2><p class="wzp">Everyone says their name and what they do, out loud.</p><input id="tm" type="text" placeholder="Team name (make it unique)" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><div class="row" style="justify-content:flex-end"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
+      view.innerHTML = '<div class="panel jp wz wz0"><div class="wzl"><div class="small">You are the handler</div><h2 class="wzh">You hold the phone.<br>You type.</h2><p class="wzp">Everyone says their name and what they do, out loud.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
       return;
     }
     if (S.jv === 1) {

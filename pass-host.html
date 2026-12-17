@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pass the Controller: Host board</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo!: Host board</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--g:#35E07A;--bg:#050a07;--line:rgba(53,224,122,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef5ef;font:600 16px Outfit,sans-serif;padding:16px}
 h1{font:800 clamp(22px,5vw,40px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
@@ -25,8 +25,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return(m<10?"0":"")+m+":"+("0"+s%60).slice(-2)}
 function msg(t){$("msg").textContent=t}
-function add(txt){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Pass the Controller code.");return false}
- if(!d||d.v!==1||!d.t){msg("That is not a Pass the Controller code.");return false}
+function add(txt){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Agoo! code.");return false}
+ if(!d||d.v!==1||!d.t){msg("That is not a Agoo! code.");return false}
  var k=d.t+"|"+d.ms+"|"+d.n;for(var i=0;i<T.length;i++)if(T[i].k===k){msg(d.t+" is already on the board.");return false}var dupn=T.some(function(x){return String(x.t).trim().toLowerCase()===String(d.t).trim().toLowerCase()});
  d.k=k;T.push(d);save();render();msg(dupn?"Added "+d.t+", but another team already used that name. Check which is which.":"Added "+d.t+".");return true}
 function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;

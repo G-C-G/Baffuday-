@@ -55,12 +55,15 @@ function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=nul
 function people(){var out=[];T.slice().sort(function(a,b){return a.ms-b.ms}).forEach(function(d){var st={};(d.p||[]).forEach(function(q){st[String(q[0]).trim().toLowerCase()]=q});
  var rs=d.r&&d.r.length?d.r:(d.p||[]).map(function(q){return[q[0],"",0]});
  rs.forEach(function(q){var s=st[String(q[0]).trim().toLowerCase()];out.push({t:d.t,n:q[0],d:q[1]||"",sp:q[2]?1:0,c:s?s[1]:0,best:s&&s[2]<1e11?s[2]:0})})});return out}
-var RS=[],RI=0,RT=[],RPH="",AC=null,NB=null,FX=[],RAIN=0,FRAF=0;
+var RS=[],RI=0,RT=[],RPH="",AC=null,NB=null,FX=[],RAIN=0,FRAF=0,DR=null,RSRC=null;
 function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
 function tn(f,d,ty,v,at){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(at||0);o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
 function hit(v,fq){var c=ac();if(!c)return;if(!NB){NB=c.createBuffer(1,Math.round(c.sampleRate*.08),c.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;f.type="bandpass";f.frequency.value=fq;g.gain.value=v;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
 function drumroll(ms){var t0=Date.now();(function st(){var p=(Date.now()-t0)/ms;if(p>=1||RPH!=="wait")return;hit(.05+.4*p,1300+p*1400);if(Math.random()<.18)tn(70,.22,"sine",.35);RT.push(setTimeout(st,115-85*p))})()}
 function clr(){RT.forEach(clearTimeout);RT=[]}
+function loadDR(){if(DR||!ac())return;try{fetch("assets/drumroll.mp3").then(function(r){return r.arrayBuffer()}).then(function(b){AC.decodeAudioData(b,function(buf){DR=buf},function(){})}).catch(function(){})}catch(e){}}
+function stopRoll(){try{if(RSRC)RSRC.stop()}catch(e){}RSRC=null}
+loadDR();
 function fxc(){var c=$("rfx");if(!c)return null;if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}return c}
 function burst(x,y,n,pw,a0,sp){var cols=["#35E07A","#ffffff","#F5D76E","#9dffc4","#ff6fa3","#6fd0ff"];for(var i=0;i<n;i++){var a=a0+(Math.random()-.5)*sp,v=pw*(.45+Math.random()*.7);FX.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*8,h:4+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:0})}fxl()}
 function fxl(){if(FRAF)return;FRAF=requestAnimationFrame(function lp(){FRAF=0;var c=fxc();if(!c){FX=[];return}var g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
@@ -72,21 +75,21 @@ function reveal(){clr();var e=$("rev"),s=RS[RI];if(!s)return;RPH="shown";var win
  var crew=s[4]?'<em class="crew">'+s[4].split(" \u00b7 ").map(function(n,i){return'<u style="animation-delay:'+(1.1+i*.22)+'s">'+esc(n)+'</u>'}).join("")+'</em>':"";
  e.className="on show"+(win?" big":"");
  e.innerHTML='<canvas id="rfx"></canvas><div class="rin"><small>'+esc(s[0])+'</small><b class="'+(s[3]?"w":"")+'">'+esc(s[1])+'</b><span>'+esc(s[2])+'</span>'+crew+'</div><div id="flash"></div><i>Tap for next</i>';
- if(win){[0,.12,.24,.36,.48,.6].forEach(function(d,i){tn([392,523,659,784,1047,1319][i],.5,"triangle",.22,d)});tn(130,1.2,"sawtooth",.18,0);hit(.9,900);
+ if(win){[0,.12,.24,.36,.48,.6].forEach(function(d,i){tn([392,523,659,784,1047,1319][i],.5,"triangle",DR?.13:.22,d)});if(!DR){tn(130,1.2,"sawtooth",.18,0);hit(.9,900)}
   RAIN=Date.now()+6500;burst(0,innerHeight,90,24,-1.05,.7);burst(innerWidth,innerHeight,90,24,-2.1,.7);fxl()}
- else{tn(523,.35,"triangle",.2);tn(784,.5,"triangle",.2,.12);tn(1047,.6,"triangle",.16,.24);hit(.7,1100);burst(innerWidth/2,innerHeight*.45,70,15,-Math.PI/2,3.6)}}
+ else{if(!DR){tn(523,.35,"triangle",.2);tn(784,.5,"triangle",.2,.12);tn(1047,.6,"triangle",.16,.24);hit(.7,1100)}burst(innerWidth/2,innerHeight*.45,70,15,-Math.PI/2,3.6)}}
 function revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){e.className="";e.innerHTML="";RPH="";return}
- var win=s[0]==="Winning team",ms=win?2600:(s[0]==="Fastest player"?2000:2300);RPH="wait";ac();
+ var win=s[0]==="Winning team",off=win?0:(s[0]==="Fastest player"?2.6:3.0),ms;stopRoll();RPH="wait";ac();loadDR();ms=DR?Math.round(5550-off*1000):(win?4900:(s[0]==="Fastest player"?2000:2300));
  e.className="on wait"+(win?" big":"");
  e.innerHTML='<canvas id="rfx"></canvas><div class="rin"><small>'+esc(LBL[s[0]]||s[0])+'</small><div class="dots"><i></i><i></i><i></i></div><div class="cnt" id="cnt"></div></div><div id="flash"></div>';
- drumroll(ms+(win?2300:0));
- if(win){[0,1,2].forEach(function(k){RT.push(setTimeout(function(){var c=$("cnt");if(!c)return;c.textContent=3-k;c.style.animation="none";void c.offsetWidth;c.style.animation="";tn(k==2?880:660,.25,"square",.12);tn(65,.3,"sine",.5)},ms+k*760))})}
- RT.push(setTimeout(reveal,ms+(win?2300:0)))}
+ if(DR){var src=AC.createBufferSource();src.buffer=DR;src.connect(AC.destination);src.start(0,off);RSRC=src}else drumroll(ms);
+ if(win){[0,1,2].forEach(function(k){RT.push(setTimeout(function(){var c=$("cnt");if(!c)return;c.textContent=3-k;c.style.animation="none";void c.offsetWidth;c.style.animation="";tn(k==2?880:660,.25,"square",.12);tn(65,.3,"sine",.5)},ms-2340+k*780))})}
+ RT.push(setTimeout(reveal,ms))}
 $("ann").onclick=function(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;if(!r.length){msg("Scan at least one team first.");return}
  T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});RS=[];RI=0;
  if(r[2])RS.push(["Third place",r[2].t,fmt(r[2].ms)]);if(r[1])RS.push(["Second place",r[1].t,fmt(r[1].ms)]);
  RS.push(["Winning team",r[0].t,fmt(r[0].ms),1,(r[0].r||[]).map(function(q){return q[0]}).join(" · ")]);if(fast)RS.push(["Fastest player",fast.f[0],(fast.f[1]/1000).toFixed(1)+" s on "+fast.f[2]+" ("+fast.t+")",1]);revShow()};
-$("rev").onclick=function(){if(RPH==="wait"){reveal();return}if(RPH==="shown"){RI++;revShow()}};
+$("rev").onclick=function(){if(RPH==="wait"){stopRoll();reveal();return}if(RPH==="shown"){RI++;revShow()}};
 $("tb").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(!k)return;T=T.filter(function(d){return d.k!==k});save();render()};
 $("add").onclick=function(){if(add($("paste").value.trim()))$("paste").value=""};
 $("clr").onclick=function(){if(confirm("Clear every team from the board?")){T=[];save();render()}};

@@ -151,11 +151,17 @@ a = a.replace('</style>', '.homew{display:flex;flex-direction:column;align-items
 a = a.replace('<link rel="manifest" href="pop.webmanifest">', '<link rel="manifest" href="pop.webmanifest"><link rel="apple-touch-icon" href="assets/pop-icon-180.png"><link rel="icon" type="image/png" href="assets/pop-icon-64.png">', 1)
 a = a.replace('<meta name="apple-mobile-web-app-title" content="Pass">', '<meta name="apple-mobile-web-app-title" content="Agoo!">')
 assert 'apple-touch-icon' in a and 'content="Agoo!"' in a
+# --- faster splash (about 4 seconds in total)
+for o,n in [('dl: Math.random() * .7,','dl: Math.random() * .35,'),('(t - p.dl) / 1.4)','(t - p.dl) / .9)'),('if (t > 1.9) reveal(); if (t > 3.0) stage2(t);','if (t > 1.1) reveal(); if (t > 1.8) stage2(t);'),
+            ('(u - p.dl) / 1.0)','(u - p.dl) / .7)'),('if (u > 1.55) stage3();','if (u > 1.0) stage3();'),('fb = setTimeout(reveal, 3000)','fb = setTimeout(reveal, 1800)'),
+            ('setTimeout(gone, 7400)','setTimeout(gone, 4300)'),('setTimeout(function () { stage2(1); }, 1200); setTimeout(stage3, 1400);','setTimeout(function () { stage2(1); }, 700); setTimeout(stage3, 900);'),
+            ('setTimeout(gone, 4200)','setTimeout(gone, 2800)')]:
+    assert a.count(o)==1,(a.count(o),o); a=a.replace(o,n)
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v6', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v7', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

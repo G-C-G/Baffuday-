@@ -108,15 +108,47 @@ rep('var PAL = [[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 7
     'var PAL = [[247, 240, 228], [250, 228, 214], [247, 208, 208], [240, 190, 214], [214, 190, 232], [182, 200, 240], [231, 200, 79]];')
 a = re.sub(r'\n[ \t]*if \(redM > \.01\) \{[^\n]*\}[ \t]*(?=\n)', '', a)
 assert 'redM > .01' not in a
+# --- AGOO! wordmark: replaces the AGOO! tile in the splash and the text in the header; GCG logo moves top right
+a = a.replace('<div class="gdsb">AGOO!</div>', '<img class="agoo" src="assets/agoo-logo.png" alt="Agoo!">')
+a = a.replace('<div class="brand"><img class="gds" src="assets/pop-logo.png" alt="Gold Coast Games"><h1>Agoo! <small>Generic</small></h1></div><div class="meta" id="meta"></div></div>',
+              '<div class="brand"><img class="agoo-h" src="assets/agoo-logo.png" alt="Agoo!"></div><div class="meta" id="meta"></div><img class="gds" src="assets/pop-logo.png" alt="Gold Coast Games"></div>')
+assert 'agoo-h' in a and 'class="agoo"' in a
+i0 = a.index('// the GDS badge'); i1 = a.index('return P.length > 0 && Q.length > 0;')
+a = a[:i0] + """// the AGOO! wordmark, sampled with its own colours
+        var ag = window.__ag; if (!ag || !ag.complete || !ag.naturalWidth) return false;
+        var c3 = document.createElement("canvas"); c3.width = c3.height = G; var g3 = c3.getContext("2d"), ar = ag.naturalHeight / ag.naturalWidth;
+        g3.drawImage(ag, 0, (G - G * ar) / 2, G, G * ar);
+        var p3 = g3.getImageData(0, 0, G, G).data, side = Math.min(innerWidth * .78, 560, innerHeight * .46 / ar) * d, bx = (W - side) / 2, by = (H - side) / 2, sq;
+        for (y = 0; y < G; y++) for (x = 0; x < G; x++) { k = (y * G + x) * 4; if (p3[k + 3] < 140) continue; sq = P[Math.floor(Math.random() * P.length)];
+          Q.push({ sx: sq.tx, sy: sq.ty, tx: bx + (x + .5) / G * side, ty: by + (y + .5) / G * side, r: p3[k], g: p3[k + 1], b: p3[k + 2], dl: Math.random() * .4, ph: Math.random() * 6.283, s: Math.max(2, side / G * .95) }); }
+        """ + a[i1:]
+a = a.replace('cx.fillStyle = "rgb(" + Math.round(255 + (231 - 255) * z) + "," + Math.round(200 + (160 - 200) * z) + "," + Math.round(40 + (75 - 40) * z) + ")"; cx.globalAlpha = 1;',
+              'cx.fillStyle = "rgb(" + Math.round(255 + (p.r - 255) * z) + "," + Math.round(200 + (p.g - 200) * z) + "," + Math.round(40 + (p.b - 40) * z) + ")"; cx.globalAlpha = 1;')
+assert 'p.r - 255' in a
+a = a.replace('var sp = $("splash"); if (!sp || sp.style.display === "none") return;', 'var sp = $("splash"); if (!sp || sp.style.display === "none") return; window.__ag = new Image(); window.__ag.src = "assets/agoo-logo.png";')
+assert '__ag = new Image' in a
+a = a.replace('setTimeout(gone, 5800)', 'setTimeout(gone, 7400)').replace('setTimeout(gone, 2600)', 'setTimeout(gone, 4200)')
+css = (
+ '#splash img.agoo{position:absolute;width:min(78vw,560px,calc(46vh / .4733));height:auto;max-width:none;max-height:none;object-fit:contain;opacity:0}'
+ '#splash.show img.agoo,#splash.s2 img.agoo{opacity:0;transform:scale(.35)}'
+ '#splash.show.s2.s3 img.agoo{opacity:1;transform:none;animation:agPop .95s cubic-bezier(.2,.9,.3,1.3) both,agFloat 3.2s ease-in-out .95s infinite}'
+ '@keyframes agPop{0%{transform:scale(.35) rotate(-9deg)}55%{transform:scale(1.1) rotate(2.5deg)}100%{transform:scale(1) rotate(0)}}'
+ '@keyframes agFloat{50%{transform:translateY(-1.4vh) rotate(-1.2deg)}}'
+ 'img.agoo-h{height:calc(8*var(--u));max-height:52px;min-height:32px;width:auto;object-fit:contain;display:block}'
+ '.top img.gds{margin-left:auto}'
+)
+a = a.replace('</style>', css + '</style>', 1)
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v1', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v2', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
 sw = re.sub(r'"assets/pass-img/[^"]*",?\s*', '', sw).replace('assets/pass-logo.png', 'assets/pop-logo.png')
+sw = sw.replace('"assets/pop-logo.png"', '"assets/pop-logo.png", "assets/agoo-logo.png"')
+assert 'agoo-logo' in sw
 open('pop-sw.js', 'w').write(sw)
 m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('Agoo!', 'Agoo! Generic').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
 open('pop.webmanifest', 'w').write(m)

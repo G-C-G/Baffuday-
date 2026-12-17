@@ -1,7 +1,7 @@
 // Pass the Controller: keeps the game on the phone so it opens with no signal after one visit online.
 // Network first (you always get the newest version when there is signal), the saved copy when there is not.
-var CACHE = "gcg-pop-v1";
-var FILES = ["pop.html", "pop.webmanifest", "assets/pop-logo.png", "assets/pop-order.js", "assets/pop-pics.js", "assets/pop-imgs.js", "assets/pop-roles.js", "assets/pop-tiers.js", "assets/pop-facts.js", "assets/qrgen.js", ];
+var CACHE = "gcg-pop-v2";
+var FILES = ["pop.html", "pop.webmanifest", "assets/pop-logo.png", "assets/agoo-logo.png", "assets/pop-order.js", "assets/pop-pics.js", "assets/pop-imgs.js", "assets/pop-roles.js", "assets/pop-tiers.js", "assets/pop-facts.js", "assets/qrgen.js", ];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); })); }));

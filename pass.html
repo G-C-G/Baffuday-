@@ -569,7 +569,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function putPx(d, q, c, f) { var x = Math.round(q[0]), y = Math.round(q[1]); if (x < 0 || y < 0 || x >= GW || y >= GH) return; var o = (y * GW + x) * 4; d[o] += (c[0] - d[o]) * f; d[o + 1] += (c[1] - d[o + 1]) * f; d[o + 2] += (c[2] - d[o + 2]) * f; }
   // home, setup and choosing a player: only the drifting dots. A picture forms when a card is on screen.
   var lastPh = "", lastWord = "";
-  function catIcon() { return ({ "People & studios": "person", "Industry & business": "briefcase", "African & emerging gaming": "africa" })[S.cat] || ""; }   // game titles get no stand-in picture: a generic controller says nothing about the game
+  function catIcon() { return ({ "People & studios": "person", "African & emerging gaming": "africa" })[S.cat] || ""; }   // game titles get no stand-in picture: a generic controller says nothing about the game
   function shapeFor() {
     if (S.phase === "done") return "";
     if (S.phase === "word") { var pic = window.PASS_PICS && window.PASS_PICS[S.word]; return pic ? "e:" + pic : catIcon(); }
@@ -679,13 +679,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (!S.jv) S.jv = 0; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;
     if (S.jv === 0) {
-      view.innerHTML = '<div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh">You&rsquo;re the handler</h2><p class="wzp">Everyone says their name and job out loud. You type it in.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
+      view.innerHTML = '<div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh">You&rsquo;re the handler</h2><p class="wzp">Everyone says their name and what they do in games, out loud. You type it in.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
       return;
     }
     if (S.jv === 1) {
       s = S.slots[S.act]; sug = ROLEL.map(function (r) { return '<button class="bub sm" data-sug="' + r[1] + '" type="button">' + r[1] + "</button>"; }).join("") + '<button class="bub sm other" data-other="1" type="button">Other&hellip;</button>'; dots = "";
       for (k = 0; k < N; k++) dots += '<i class="' + (k < S.act ? "d" : (k === S.act ? "c" : "")) + '"></i>';
-      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div><h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and job?") + '</h2>' +
+      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div><h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and what you do?") + '</h2>' +
         '<div class="wzin"><input class="sin" data-f="n" data-i="' + S.act + '" type="text" placeholder="Name" maxlength="30" autocomplete="off" value="' + esc(s.n) + '"><input class="sin" data-f="d" data-i="' + S.act + '" type="text" placeholder="What do they do?" maxlength="60" autocomplete="off" value="' + esc(s.d) + '"></div>' +
         '<div id="sugbox" class="bubs">' + sug + '</div><div class="note" id="jhint">' + esc(hintFor(S.act)) + '</div>' +
         '<div class="row wzb">' + ((!S.fromRev && S.act > 0) ? '<button class="btn ghost plain" id="jprev" type="button">Back</button>' : "") + ((!S.fromRev && S.act > 0) ? '<button class="btn ghost" id="jall" type="button">That\'s everyone</button>' : "") + '<button class="btn" id="jnext" type="button">' + (S.fromRev ? "Done" : (S.act >= N - 1 ? "Review team" : "Next person")) + "</button></div></div>";
@@ -734,7 +734,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function pickerHtml(attr) { return '<div class="pick"><input id="q" type="text" placeholder="Type a name to find them (' + remaining().length + ' left)" value="' + esc(S.q || "") + '" autocomplete="off" spellcheck="false"><div class="names" id="nl">' + listFor(attr) + "</div></div>"; }
   function firstView() {
-    if (S.spies) { view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Send <em>' + esc(S.spies[0]) + '</em> as the spy</div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px);max-width:34em">' + esc(S.spies[0]) + " goes to another team and watches that they play fair. " + esc(S.spies[1]) + ' plays first, then you swap.</div><button class="btn" id="spygo" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">' + esc(S.spies[1]) + " plays first</button>"; return; }
+    if (S.spies) { view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Send <em>' + esc(S.spies[0]) + '</em> as the spy</div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px);max-width:34em">' + esc(S.spies[0]) + " goes to another team and watches that they play fair. See a problem? Tell the host. " + esc(S.spies[1]) + ' plays first, then you swap.</div><button class="btn" id="spygo" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">' + esc(S.spies[1]) + " plays first</button>"; return; }
     S.q = ""; view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Who goes <em>first</em>?</div>' + pickerHtml("first"); }
   function acceptView() {
     view.innerHTML = '<div class="small">' + (S.played.length ? "Handover" : "First player") + '</div><div class="big pop"><em>' + esc(S.next) + '</em></div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px)">Take the phone, then press Accept</div><button class="btn" id="accept" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">Accept</button>';

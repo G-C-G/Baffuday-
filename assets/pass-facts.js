@@ -167,7 +167,7 @@ window.PASS_FACTS = {
 "Gaming cafe":"A shop where you pay to play games.",
 "Cyber cafe":"A shop where people pay to use computers and the internet.",
 "Viewing centre":"A small venue to watch football on a big screen.",
-"Power cut":"Electricity goes off. A daily test for Ghana's developers.",
+"Power cut":"Electricity goes off. A real test for Ghana's developers.",
 "Slow internet":"Low bandwidth that makes online games lag.",
 "FIFA night":"Friends playing the FIFA football game together.",
 "Accra esports":"Competitive video gaming in Accra, Ghana's capital.",

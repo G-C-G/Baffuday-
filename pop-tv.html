@@ -590,8 +590,9 @@ body{background:#D7E2A2}html{background:#D7E2A2}</style></head><body>
   // ---------- spin bonus ----------
   function bonusIntro(t) {
     S.phase = "bspin";
-    boardView('<div class="who"><i>' + who(t) + '</i>Spin square &#8635;</div><div class="tip">You landed on a spin square by guessing. <b>Spin the arrow:</b> <b>blue</b> is a bonus (forward 2, or 3 on the narrow blue, or send another team back by the same). <b>Yellow and white</b> mean no bonus.</div><div class="hint">Press &#9654; to spin</div>');
-    setDock([["bspin", "Spin the arrow", ICON.play]]);
+    boardView('<div class="who"><i>' + who(t) + '</i>Spin square &#8635;</div><div class="tip">You landed on a spin square by guessing. <b>Spin the arrow:</b> <b>blue</b> is a bonus (forward 2, or 3 on the narrow blue, or send another team back by the same). <b>Yellow and white</b> mean no bonus.</div><div class="hint">Spinning in a moment. Watch the arrow!</div>');
+    setDock([["bspin", "Spin now", ICON.play]]);
+    setTimeout(function () { if (S.phase === "bspin" && !spinning) spin(); }, 2200);
   }
   function bonusResult(sl) {
     var t = S.teams[S.cur];

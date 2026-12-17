@@ -46,5 +46,9 @@ field = """<canvas id="pxf" style="position:fixed;inset:0;width:100%;height:100%
 })();
 </script>"""
 rep('</body>', field + '</body>')
+
+# --- the arrow spins by itself when it is that team's spin (everyone sees it go)
+rep('<div class="hint">Press &#9654; to spin</div>\');\n    setDock([["bspin", "Spin the arrow", ICON.play]]);',
+    '<div class="hint">Spinning in a moment. Watch the arrow!</div>\');\n    setDock([["bspin", "Spin now", ICON.play]]);\n    setTimeout(function () { if (S.phase === "bspin" && !spinning) spin(); }, 2200);')
 open('pop-tv.html', 'w').write(a)
 print('ok', len(a))

@@ -244,7 +244,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Every team gets the SAME words in the same blocks of 10. Inside each block the order is rotated by the team number,
   // so at any moment no two teams (up to 10) are on the same word. Team numbers 1..10 -> offsets 0,2,4,6,8,1,3,5,7,9.
   function teamOffset() { var t = Math.max(1, Math.min(10, S.tno || 1)) - 1; return t < 5 ? t * 2 : (t - 5) * 2 + 1; }
-  function cardAt(i) { var o = window.PASS_ORDER, b = Math.floor(i / 10), p = i % 10, base = b * 10, size = Math.min(10, o.length - base); if (size < 1) return o[i % o.length]; return o[base + ((p + (size < 10 ? (Math.max(1, S.tno || 1) - 1) : teamOffset())) % size)]; }
+  // Order inside each block of 10 comes from the team NAME (a seeded shuffle), so every team plays the same words per block, in its own order. A hand-set team number (old setup screen) still uses the fixed rotation.
+  function seedNow() { return S.seed != null ? S.seed : hashStr(String(S.team || "").trim().toLowerCase()); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function blockPerm(b, size) { var r = rng(seedNow() + b * 7919), arr = [], i, j, t; for (i = 0; i < size; i++) arr.push(i); for (i = size - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+  function cardAt(i) { var o = window.PASS_ORDER, b = Math.floor(i / 10), p = i % 10, base = b * 10, size = Math.min(10, o.length - base); if (size < 1) return o[i % o.length]; if (S.tno > 0) return o[base + ((p + (size < 10 ? (S.tno - 1) : teamOffset())) % size)]; return o[base + blockPerm(b, size)[p % size]]; }
   // Every third card is the same for every team (the fairness baseline). The rest are matched to whoever holds the phone, if they picked a role:
   // a developer gets game-development cards, a gamer gets games, and about one in three is Ghana or Africa for everybody.
   function seenHas(w) { return S.seen.indexOf(w) > -1; }
@@ -258,7 +262,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     // two role cards then one local card; a player with two labels alternates between them
     var kind = (n % 3 === 0) ? "local" : kinds[(n - 1 - Math.floor(n / 3)) % kinds.length];
     pool = R[kind]; if (!pool || !pool.length) return null;
-    start = hashStr(S.current + "|" + (S.tno || 1) + "|" + kind) % pool.length;
+    start = hashStr(S.current + "|" + seedNow() + "|" + kind) % pool.length;
     for (i = 0; i < pool.length; i++) { w = pool[(start + i) % pool.length]; if (!seenHas(w)) return [w, catOf(w)]; }
     return null;
   }
@@ -544,25 +548,22 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, h;
-    if (!S.tno) {
-      var tb = ""; for (var i = 1; i <= ev.t; i++) tb += '<button class="bub" data-team="' + i + '">Team ' + i + "</button>";
-      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div><button class="hostlink" id="hostlink" type="button">Host settings (hold)</button>'; return;
-    }
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "" }); }
     var rows = S.slots.map(function (s, k) {
       return '<div class="slot"><span class="sn">' + (k + 1) + '</span><input class="sin" data-f="n" data-i="' + k + '" type="text" placeholder="Name" maxlength="30" autocomplete="off" value="' + esc(s.n) + '"><input class="sin" data-f="d" data-i="' + k + '" type="text" placeholder="' + (k ? "What do you do?" : "What do you do? e.g. Unity developer") + '" maxlength="60" autocomplete="off" value="' + esc(s.d) + '"></div>';
     }).join("");
     var sug = ROLEL.map(function (r) { return '<button class="bub sm" data-sug="' + r[1] + '" type="button">' + r[1] + "</button>"; }).join("");
     var filled = S.slots.filter(function (s) { return s.n.trim(); }).length;
-    view.innerHTML = '<div class="panel jp"><div class="jh"><h2>Team ' + S.tno + ' <button class="pzb" data-team="0" type="button">change team</button></h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team || ("Team " + S.tno)) + '" maxlength="30" autocomplete="off"></div>' +
+    view.innerHTML = '<div class="panel jp"><div class="jh"><h2>Your team</h2><input id="tm" type="text" placeholder="Team name (make it unique)" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div>' +
       '<div class="jl">' + rows + '<button class="btn ghost plain" id="jmore" type="button">+ Add another person</button></div>' +
-      '<div class="jf"><div class="note" id="jhint">Type what you do in your own words, or tap a suggestion. We match cards to what we recognise.</div><div class="bubs sc">' + sug + '</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + filled + " of " + ev.s + ' named</span><button class="btn" id="jgo" type="button"' + (filled < 2 ? " disabled" : "") + '>Start</button></div></div></div>';
+      '<div class="jf"><div class="note" id="jhint">Type what you do in your own words, or tap a suggestion. We match cards to what we recognise.</div><div class="bubs sc">' + sug + '</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + filled + " of " + ev.s + ' named</span><button class="btn" id="jgo" type="button"' + (filled < 2 || !String(S.team || "").trim() ? " disabled" : "") + '>Start</button></div></div></div>';
   }
   function hintFor(i) { var s = S.slots && S.slots[i]; if (!s) return ""; var m = roleKeys(s.d).map(function (x) { return RSHORT[x] || ""; }).filter(Boolean).join(", "), nm = s.n.trim() || "Person " + (i + 1); return s.d.trim() ? (m ? nm + " gets " + m + " cards." : nm + ": not recognised yet, so shared cards. Try a suggestion.") : "Type what you do in your own words, or tap a suggestion."; }
-  function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = c < 2; if (jc) jc.textContent = c + " of " + ((S.ev || EV || { s: c }).s) + " named"; save(); }
+  function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = c < 2 || !String(S.team || "").trim(); if (jc) jc.textContent = c + " of " + ((S.ev || EV || { s: c }).s) + " named"; save(); }
   function joinStart() {
     keepTeamName(); var seen = {}, roster = [], roles = {}, desc = {};
     (S.slots || []).forEach(function (s) { var n = s.n.trim().replace(/\s+/g, " "); if (!n) return; var k = n.toLowerCase(), c = 2, base = n; while (seen[n.toLowerCase()]) { n = base + " " + c; c++; } seen[n.toLowerCase()] = 1; roster.push(n); var rk = roleKeys(s.d); if (rk.length) roles[n] = rk; if (s.d.trim()) desc[n] = s.d.trim(); });
+    if (!String(S.team || "").trim()) { toast("Give your team a name first."); return; }
     if (roster.length < 2) { toast("Add at least 2 people."); return; }
     S.roster = roster; S.roles = roles; S.desc = desc; S.slots = null; lockTeam();
   }
@@ -626,7 +627,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function resultsPayload() {
     var per = {}, fast = null;
     S.log.forEach(function (x) { var p = per[x.name] || (per[x.name] = [x.name, 0, 1e12, 0]); p[1]++; p[3] += x.took; if (x.took < p[2]) p[2] = x.took; if (!fast || x.took < fast[1]) fast = [x.name, x.took, x.word]; });
-    return JSON.stringify({ v: 1, t: S.team, n: S.tno || 1, ms: S.tEnd - S.t0, e: S.turnsEach, l: S.lost || 0, w: S.wrongN || 0, f: fast, p: Object.keys(per).map(function (k) { return per[k]; }) });
+    return JSON.stringify({ v: 1, t: S.team, n: S.tno || 0, ms: S.tEnd - S.t0, e: S.turnsEach, l: S.lost || 0, w: S.wrongN || 0, f: fast, p: Object.keys(per).map(function (k) { return per[k]; }) });
   }
   function drawQR() {
     var c = $("qrc"); if (!c || !window.qrcode) return;
@@ -651,7 +652,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; render(); }
+  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; render(); }
   function acceptTurn() {
     actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
@@ -707,7 +708,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (id === "sp") { S.skipsPer = Math.min(3, S.skipsPer + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "again") resetTeam(true); else if (id === "newteam") resetTeam(false);
   });
-  view.addEventListener("input", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
+  view.addEventListener("input", function (e) { var t = e.target; if (t && t.id === "tm" && S.phase === "join") { S.team = t.value; var c2 = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, g2 = $("jgo"); if (g2) g2.disabled = c2 < 2 || !t.value.trim(); save(); return; } if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
   view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
   var hlT = 0;
   view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pass-event.html"; }, 1100); });
@@ -720,7 +721,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
   if (/[?&]tilttest\b/.test(location.search)) setTimeout(function () { try { openTiltTest(); } catch (e) {} }, 700);
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); }
   applyEvent(); render();

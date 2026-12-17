@@ -21,8 +21,8 @@ function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return(m<10?"0":""
 function msg(t){$("msg").textContent=t}
 function add(txt){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Pass the Controller code.");return false}
  if(!d||d.v!==1||!d.t){msg("That is not a Pass the Controller code.");return false}
- var k=d.t+"|"+d.ms+"|"+d.n;for(var i=0;i<T.length;i++)if(T[i].k===k){msg(d.t+" is already on the board.");return false}
- d.k=k;T.push(d);save();render();msg("Added "+d.t+".");return true}
+ var k=d.t+"|"+d.ms+"|"+d.n;for(var i=0;i<T.length;i++)if(T[i].k===k){msg(d.t+" is already on the board.");return false}var dupn=T.some(function(x){return String(x.t).trim().toLowerCase()===String(d.t).trim().toLowerCase()});
+ d.k=k;T.push(d);save();render();msg(dupn?"Added "+d.t+", but another team already used that name. Check which is which.":"Added "+d.t+".");return true}
 function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;
  T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});
  var c="";if(r.length)c+='<div class="card"><small>Winning team</small><b>'+esc(r[0].t)+'</b><span>'+fmt(r[0].ms)+'</span></div>';

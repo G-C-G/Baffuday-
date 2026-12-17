@@ -122,7 +122,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .wzin{display:grid;grid-template-columns:1fr 1.5fr;gap:1.4vw}.wzin .sin{padding:calc(.9*var(--u)) 1.4vw}
 .wz{max-width:880px}
 .wz0{display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:center;padding:calc(5*var(--u)) 4vw;max-width:780px}
-.wz0 .wzh{font:800 clamp(24px,calc(7.4*var(--u)),52px)/1.08 var(--head);color:#fff;letter-spacing:-.01em;text-transform:none;margin:calc(.8*var(--u)) 0}
+.wz0 .wzh{font:700 clamp(17px,calc(4.4*var(--u)),28px)/1.15 var(--head);color:#fff;letter-spacing:-.01em;text-transform:none;margin:calc(.8*var(--u)) 0}
 .wz0 .wzp{font-size:clamp(13px,calc(2.8*var(--u)),19px)}
 .wzr{display:flex;flex-direction:column;gap:calc(1.2*var(--u))}
 .wzr .lab{color:var(--g)}.wzr input{padding:calc(1.3*var(--u)) 1.6vw}
@@ -668,7 +668,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (!S.jv) S.jv = 0; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;
     if (S.jv === 0) {
-      view.innerHTML = '<div class="panel jp wz wz0"><div class="wzl"><div class="small">You are the handler</div><h2 class="wzh">You hold the phone.<br>You type.</h2><p class="wzp">Everyone says their name and what they do, out loud.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
+      view.innerHTML = '<div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh">You&rsquo;re the handler</h2><p class="wzp">Everyone says their name and job out loud. You type it in.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div></div>';
       return;
     }
     if (S.jv === 1) {

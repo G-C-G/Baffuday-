@@ -672,26 +672,33 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var now = Date.now(); ttLast = now; if (!ttT0) ttT0 = now; $("ttst").textContent = "Receiving tilt data (" + src + ")";
     if (now - ttT0 < 900) { ttSum += d; ttN++; $("ttbig").textContent = "HOLD UPRIGHT"; return; }
     if (ttBase == null) ttBase = ttN ? ttSum / ttN : 0;
-    var r = d - ttBase; $("ttnum").textContent = (r > 0 ? "+" : "") + r.toFixed(1) + "   (counts at +/-5.5)"; $("ttbig").textContent = r > 5.5 ? "UP = CORRECT" : r < -5.5 ? "DOWN = WRONG" : "NEUTRAL";
+    var r = d - ttBase; $("ttnum").textContent = (r > 0 ? "+" : "") + r.toFixed(1) + "   (counts at +/-6.8)"; $("ttbig").textContent = r > 6.8 ? "DOWN = CORRECT" : r < -6.8 ? "UP = WRONG" : "NEUTRAL";
   }
   setInterval(function () { if (ttOpen && Date.now() - ttLast > 2000) $("ttst").textContent = "No tilt data from this phone or browser yet. On iPhone tap Allow when asked, and check Settings > Safari > Motion & Orientation Access. Open the page in Safari or Chrome itself, not inside another app."; }, 1000);
   var tiltBuf = [];
+  var TILT_AT = 6.8, tiltOver = 0, tiltDir = 0;
   function feed(d, src) {
     if (S.pausedAt) return;
-    if (ttOpen) ttFeed(S.tilt !== 2 ? -d : d, src);
+    if (ttOpen) ttFeed(S.tilt === 2 ? -d : d, src);
     if (!S.tilt) { if (tchip) chip("", true); return; }
-    if (S.tilt !== 2) d = -d; var now = Date.now(), i, lo = 1e9, hi = -1e9, sum = 0, r;
+    if (S.tilt === 2) d = -d; var now = Date.now(), i, lo = 1e9, hi = -1e9, sum = 0, r;
     if (S.phase !== "word" && S.phase !== "practice") { tiltBase = null; tiltArmed = false; tiltBuf = []; lastPh2 = S.phase; if (tchip) chip("", true); return; }
     if (lastWord2 !== S.phase + S.word + "|" + S.idx) { lastWord2 = S.phase + S.word + "|" + S.idx; tiltBase = null; tiltArmed = false; tiltBuf = []; tiltT0 = now; tiltLast = now; }
     tiltBuf.push({ t: now, d: d }); while (tiltBuf.length && tiltBuf[0].t < now - 700) tiltBuf.shift();
     for (i = 0; i < tiltBuf.length; i++) { lo = Math.min(lo, tiltBuf[i].d); hi = Math.max(hi, tiltBuf[i].d); sum += tiltBuf[i].d; }
     var steady = tiltBuf.length > 3 && tiltBuf[0].t <= now - 550 && (hi - lo) < 1.5;
-    if (steady) { var mean = sum / tiltBuf.length; if (!tiltArmed || tiltBase == null) { tiltBase = mean; tiltArmed = true; } else if (Math.abs(d - tiltBase) < 2.5) tiltBase = tiltBase * .9 + mean * .1; }
+    if (steady) { var mean = sum / tiltBuf.length; if (!tiltArmed || tiltBase == null) { tiltBase = mean; tiltArmed = true; } else if (Math.abs(d - tiltBase) < 1.5) tiltBase = tiltBase * .9 + mean * .1; }
     if (!tiltArmed) { if (now - tiltChipT > 300) { tiltChipT = now; chip("Hold steady", false); } return; }
     r = d - tiltBase; if (now - tiltChipT > 300) { tiltChipT = now; chip("Tilt ready", true); }
     if (now - tiltLast < 700) return;
-    if (r > 5) { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("ok", "tilt"); else correct(); }
-    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("wrong", "tilt"); else if (S.skipLeft) skipCard(); else missCard("wrong"); }
+    // Needs a big, deliberate tilt (about 45 degrees) held for a moment, so a wobble or a nudge never counts.
+    var sgn = r > TILT_AT ? 1 : r < -TILT_AT ? -1 : 0;
+    if (!sgn) { tiltOver = 0; tiltDir = 0; return; }
+    if (tiltDir !== sgn) { tiltDir = sgn; tiltOver = now; return; }
+    if (now - tiltOver < 220) return;
+    tiltOver = 0; tiltDir = 0;
+    if (sgn > 0) { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("ok", "tilt"); else correct(); }
+    else { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("wrong", "tilt"); else if (S.skipLeft) skipCard(); else missCard("wrong"); }
   }
   setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); else if (S.phase !== "word" && tchip && tchip.style.display !== "none") chip("", true); }, 400);
   listenTilt();
@@ -807,7 +814,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function practiceHit(kind, src) {
     var p = S.pr || (S.pr = { f: 0, b: 0, u: 0, msg: "" });
     if (src === "btn") p.u = 1; else if (kind === "ok") p.f = 1; else p.b = 1;
-    if (kind === "ok") { ping(); p.msg = "Correct " + (src === "tilt" ? "by tilting up" : "by button") + ". Works."; } else { tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12); p.msg = "Wrong " + (src === "tilt" ? "by tilting down" : "by button") + ". Works."; }
+    if (kind === "ok") { ping(); p.msg = "Correct " + (src === "tilt" ? "by tilting" : "by button") + ". Works."; } else { tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12); p.msg = "Wrong " + (src === "tilt" ? "by tilting" : "by button") + ". Works."; }
     practiceView();
   }
   function practiceView() {
@@ -815,7 +822,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t && !need) ensureTilt();
     function tk(v, s) { return '<span class="pk' + (v ? " on" : "") + '">' + (v ? "&#10003; " : "") + s + "</span>"; }
     view.innerHTML = '<div class="who"><b>Practice</b> &middot; not counted. Check your phone works.</div><div class="word pop" id="wd">Donkey Kong</div>' +
-      '<div class="pchk">' + (t ? tk(p.f, "Tilt UP = Correct") + tk(p.b, "Tilt DOWN = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt the screen up for Correct, down for Wrong. Or tap a button." : "Tap a button.")) + '</div>' +
+      '<div class="pchk">' + (t ? tk(p.f, "Tilt DOWN = Correct") + tk(p.b, "Tilt UP = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt the screen down for Correct, up for Wrong. Or tap a button." : "Tap a button.")) + '</div>' +
       (need ? '<button class="btn" id="ptilt" type="button">Allow tilt</button>' : "") +
       '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button><button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>' +
       (t && !need ? '<button class="pflip" id="pflip" type="button">Up and down feel backwards? Tap to flip</button>' : "") + '<div class="prow"><button class="btn ghost plain" id="pskip" type="button">Skip practice</button><button class="btn" id="pgo" type="button"' + (any ? "" : " disabled") + '>Ready</button></div>';

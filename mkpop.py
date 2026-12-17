@@ -138,11 +138,13 @@ css = (
  '.top img.gds{margin-left:auto}'
 )
 a = a.replace('</style>', css + '</style>', 1)
+a = a.replace('href="pass.webmanifest"', 'href="pop.webmanifest"').replace('"pass-event.html"', '"pop-event.html"')
+assert 'pass.webmanifest' not in a and 'pass-event' not in a
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v2', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v3', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

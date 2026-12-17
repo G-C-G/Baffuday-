@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pop.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pop-icon-64.png">
 <link rel="apple-touch-icon" href="assets/pop-icon-180.png">
@@ -1049,7 +1049,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("input", function (e) { var t = e.target; if (t && t.id === "tm" && S.phase === "join") { S.team = t.value; var c2 = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, g2 = $("jgo"), g3 = $("jbegin"), g4 = $("jname"); if (g2) g2.disabled = !joinReady(); if (g3) g3.disabled = !t.value.trim(); if (g4) g4.disabled = !t.value.trim(); save(); return; } if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
   view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var row = t.closest(".slot"), sb = $("sugbox"); if (row && sb && row.nextElementSibling !== sb) { row.parentNode.insertBefore(sb, row.nextSibling); } var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
   var hlT = 0;
-  view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pass-event.html"; }, 1100); });
+  view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pop-event.html"; }, 1100); });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { view.addEventListener(ev, function (e) { if (hlT && e.target.closest && e.target.closest("#hostlink")) { clearTimeout(hlT); hlT = 0; if (ev === "pointerup") toast("Hold it down for a second to open Host settings."); } }); });
   view.addEventListener("keydown", function (e) { e.stopPropagation(); });
   document.addEventListener("keydown", function (e) {

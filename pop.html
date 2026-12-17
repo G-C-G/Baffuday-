@@ -33,7 +33,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rv .chips{display:flex;gap:1vw;flex-wrap:wrap}.chip{font:600 clamp(10px,calc(1.8*var(--u)),14px) var(--sans);color:rgba(85,74,155,.92);border:1px solid var(--line);border-radius:999px;padding:.3em .9em}
 .rv .rc{display:flex;flex-direction:column;align-items:center;gap:calc(1.1*var(--u))}
 .qrcard{background:#fff;border-radius:calc(1.6*var(--u));padding:calc(1*var(--u));line-height:0;box-shadow:none}
-.qrcard canvas{height:min(34vh,36vw,210px);width:min(34vh,36vw,210px);image-rendering:pixelated;border-radius:calc(.8*var(--u))}
+.qrcard canvas{height:min(52vh,40vw,300px);width:min(52vh,40vw,300px);image-rendering:pixelated;border-radius:calc(.8*var(--u))}
 @media (orientation:portrait){.rv{grid-template-columns:1fr;gap:3vh}.rv .lc{align-items:center;text-align:center}.rv .prize{justify-content:center}.rv .chips{justify-content:center}}
 .logo.rl{top:calc(1*var(--u));bottom:auto;right:max(2.4vw,env(safe-area-inset-right));left:auto;height:calc(10.5*var(--u));width:calc(10.5*var(--u));max-height:62px;max-width:62px;-webkit-mask-image:none;mask-image:none}
 .ph-done .top{margin-right:calc(10.5*var(--u) + 2vw)}
@@ -953,7 +953,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function resultsPayload() {
     var per = {}, fast = null;
     S.log.forEach(function (x) { var p = per[x.name] || (per[x.name] = [x.name, 0, 1e12, 0]); p[1]++; p[3] += x.took; if (x.took < p[2]) p[2] = x.took; if (!fast || x.took < fast[1]) fast = [x.name, x.took, x.word]; });
-    return JSON.stringify({ v: 1, t: S.team, n: S.tno || 0, ms: S.tEnd - S.t0, e: S.turnsEach, l: S.lost || 0, w: S.wrongN || 0, f: fast, p: Object.keys(per).map(function (k) { return per[k]; }) });
+    var rr = (S.roster || []).map(function (nm) { return [nm, String((S.desc || {})[nm] || "").slice(0, 24), (S.spies || []).indexOf(nm) >= 0 ? 1 : 0]; });
+    return JSON.stringify({ v: 1, t: S.team, n: S.tno || 0, ms: S.tEnd - S.t0, e: S.turnsEach, l: S.lost || 0, w: S.wrongN || 0, f: fast, p: Object.keys(per).map(function (k) { return per[k]; }), r: rr });
   }
   function drawQR() {
     var c = $("qrc"); if (!c || !window.qrcode) return;

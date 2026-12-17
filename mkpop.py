@@ -161,7 +161,7 @@ for o,n in [('dl: Math.random() * .7,','dl: Math.random() * .35,'),('(t - p.dl) 
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v7', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v8', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

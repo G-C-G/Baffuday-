@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><link rel="apple-touch-icon" href="assets/pass-logo.png"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><link rel="apple-touch-icon" href="assets/pass-logo.png"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <title>Pass the Controller</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap">
@@ -8,7 +8,7 @@
 :root{--u:1dvh;--bg:#010201;--card:#04100A;--card2:#082015;--g:#35E07A;--g2:#7DF0A9;--gd:#1B733E;--white:#EEF5EF;--line:rgba(53,224,122,.22);--head:"Unbounded","Outfit",system-ui,sans-serif;--sans:"Outfit",system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:calc(100*var(--u));overflow:hidden;position:fixed;top:0;left:0;right:0;bottom:0;width:100%;background:var(--bg);color:var(--white);font-family:var(--sans);overscroll-behavior:none}
-button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* the pixel-dither glow behind everything */
 #morph{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -53,7 +53,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chip .rl.on{background:var(--g);border-color:var(--g);color:#031007}
 .chip .dl{border:0;color:var(--g);font-size:clamp(12px,calc(2*var(--u)),17px);padding:0 .3vw}
 .row{display:flex;gap:1vw;align-items:center;justify-content:center;flex-wrap:wrap}
-input,textarea{border:1px solid var(--line);background:rgba(0,0,0,.55);color:var(--white);border-radius:calc(1.4*var(--u));padding:calc(1.1*var(--u)) 1.4vw;font:600 clamp(13px,calc(2.4*var(--u)),20px) var(--sans);outline:none;min-width:0;width:100%;resize:none}
+input,textarea{border:1px solid var(--line);background:rgba(0,0,0,.55);color:var(--white);border-radius:calc(1.4*var(--u));padding:calc(1.1*var(--u)) 1.4vw;font:600 clamp(16px,calc(2.4*var(--u)),22px) var(--sans);outline:none;min-width:0;width:100%;resize:none}
 input::placeholder,textarea::placeholder{color:rgba(238,245,239,.4)}
 input:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(53,224,122,.18)}
 .stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -400,7 +400,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   var SW = [[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1], [1, 0], [-1, 0]];
   function frame(t) {
-    requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t;
+    requestAnimationFrame(frame); if (!mx || document.hidden || !idata) return; if (t - lastT < (weakDev ? 60 : 33)) return; lastT = t; var fxT0 = performance.now();
     var nop = document.body.classList.contains("nopic") && document.body.classList.contains("playing"), calm = !document.body.classList.contains("playing"), tt = reduce ? 0 : t / 1000, W = GW, H = GH, land = innerWidth > innerHeight, d = idata.data, x, y, k = 0, el = t - trT;
     curE = reduce ? 1 : Math.min(1, el / 1000); var e = curE * curE * (3 - 2 * curE), pulse = reduce ? 0 : Math.max(0, 1 - (t - pulseT) / 1500), boost = 1 + pulse * 2.6;
     var el2 = el / 1000, hcx = PL.cx / CELL, hcy = PL.cy / CELL, hr = PL.s * .62 / CELL, hasPic = !!cur, ox = tt * 1.5 * boost, oy = tt * .9 * boost, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9,
@@ -436,6 +436,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       }
     }
     mx.putImageData(idata, 0, 0);
+    if (window.__fxCost) window.__fxCost(performance.now() - fxT0);
   }
   function flyPos(p, s) { if (s < 0) s = 0; var e = s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2, w = Math.sin(Math.PI * e) * p.cv; return [p.sx + (p.ex - p.sx) * e + p.px * w, p.sy + (p.ey - p.sy) * e + p.py * w]; }
   function putPx(d, q, c, f) { var x = Math.round(q[0]), y = Math.round(q[1]); if (x < 0 || y < 0 || x >= GW || y >= GH) return; var o = (y * GW + x) * 4; d[o] += (c[0] - d[o]) * f; d[o + 1] += (c[1] - d[o + 1]) * f; d[o + 2] += (c[2] - d[o + 2]) * f; }
@@ -450,10 +451,22 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function syncShape() { var ph = S.phase, w = ph === "word" ? S.word : ""; var force = (ph !== lastPh && ph === "word") || (w && w !== lastWord); lastPh = ph; lastWord = w; setShape(shapeFor(), force); }
   window.addEventListener("resize", function () { initParts(); var s = curShape; curShape = ""; setShape(s); });
   if (mx) { initParts(); requestAnimationFrame(frame); }
+  // keep the screen awake during play (phones lock after 30 seconds without a touch, which would wreck a turn)
+  var wl = null;
+  function keepAwake() { try { if (!navigator.wakeLock || wl || document.hidden || S.phase === "setup" || S.phase === "done") return; navigator.wakeLock.request("screen").then(function (l) { wl = l; l.addEventListener("release", function () { wl = null; }); }).catch(function () {}); } catch (e) {} }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) keepAwake(); });
+  document.addEventListener("click", keepAwake, true);
+  setInterval(keepAwake, 15000);
+  // if a phone is too slow for the pixel animation, make it lighter, and if still slow, switch it off, so play never stutters
+  var slowEma = 0, slowStep = 0, slowN = 0;
+  window.__fxCost = function (ms) { slowEma = slowEma ? slowEma * .9 + ms * .1 : ms; if (++slowN < 40) return; if (slowEma > 18 && slowStep === 0) { slowStep = 1; weakDev = true; initParts(); var s = curShape; curShape = ""; setShape(s); slowN = 0; slowEma = 0; } else if (slowEma > 24 && slowStep === 1) { slowStep = 2; mx = null; mc.style.display = "none"; } };
+  // a stray error should never leave a blank screen mid-game: show a tap-to-recover note
+  window.addEventListener("error", function (e) { try { toast("Something hiccuped. Tap Pause, then Resume, if the screen looks stuck."); } catch (x) {} });
 
   // ---------- screens ----------
   function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button">Pause</button>'); }
-  function render() { $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
+  var lastRP = "", lastPC = 0;
+  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -666,6 +679,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("input", function (e) { if (e.target.id === "q") { S.q = e.target.value; var nl = $("nl"); if (nl) nl.innerHTML = listFor(S.phase === "first" ? "first" : "next"); } });
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
+    if (Date.now() - lastPC < 450 && (t.id === "accept" || t.id === "nextbtn" || t.id === "ok" || t.id === "wrong" || t.id === "skip" || t.dataset.first != null)) return;   // a double tap must not run straight through the next screen
     if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "" }); render(); return; }

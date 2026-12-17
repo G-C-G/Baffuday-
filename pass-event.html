@@ -17,6 +17,7 @@ h1{font:800 clamp(22px,5vw,38px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);f
 <div class="f"><span>Seconds per turn<small>0 means no limit</small></span><span class="st"><button data-k="l" data-d="-1">&minus;</button><b id="l"></b><button data-k="l" data-d="1">+</button></span></div>
 <div class="f"><span>Skips each<small>0 to 3</small></span><span class="st"><button data-k="k" data-d="-1">&minus;</button><b id="k"></b><button data-k="k" data-d="1">+</button></span></div>
 <div class="f"><span>Tilt for Correct<small>forward = correct, back = pass</small></span><span class="st"><button data-k="tl" data-d="-1">&minus;</button><b id="tl"></b><button data-k="tl" data-d="1">+</button></span></div>
+<div class="f"><span>Difficulty<small>Shuffle = mostly easy and medium, one hard in ten</small></span><span class="st"><button data-k="df" data-d="-1">&minus;</button><b id="df"></b><button data-k="df" data-d="1">+</button></span></div>
 <div class="f"><span>Read the funny lines aloud<small>uses the phone's voice</small></span><span class="st"><button data-k="vo" data-d="-1">&minus;</button><b id="vo"></b><button data-k="vo" data-d="1">+</button></span></div>
 <div id="plan"></div><p><a href="pass.html?tilttest" style="color:var(--g)">Test tilt on this phone</a></p></div>
 <div><div class="qr"><canvas id="qc"></canvas><small>Every team scans this</small></div>
@@ -24,22 +25,22 @@ h1{font:800 clamp(22px,5vw,38px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);f
 <p style="margin-top:18px">Teams scan once with a signal, then add the game to their home screen so it works with no signal. If you change a setting, show the new code: teams who already scanned keep their old settings until they scan again.</p>
 <script src="assets/qrgen.js"></script>
 <script>
-(function(){var V={t:4,s:6,n:2,l:30,k:0,tl:0,vo:0},LS=[0,15,20,30,45,60,90],id=Math.random().toString(36).slice(2,6),KEY="gcg-pass-event";
+(function(){var V={t:4,s:6,n:2,l:30,k:0,tl:0,vo:0,df:0},LS=[0,15,20,30,45,60,90],id=Math.random().toString(36).slice(2,6),KEY="gcg-pass-event";
 try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.V){for(var q in V)if(typeof sv.V[q]==="number")V[q]=sv.V[q];if(sv.id)id=sv.id}}catch(e){}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify({V:V,id:id}))}catch(e){}}
 function $(i){return document.getElementById(i)}
 var base=location.href.replace(/[^\/]*([?#].*)?$/,"")+"pass.html";
-function link(){return base+"?e=1&id="+id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo}
+function link(){return base+"?e=1&id="+id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo+"&df="+V.df}
 function draw(){var u=link();$("lnk").value=u;
  var p=V.t*V.s,turns=V.s*V.n,sec=V.l||30,mins=Math.round(turns*(sec+8)/60);
  $("plan").innerHTML="<b>"+p+" people</b> in "+V.t+" teams of "+V.s+". Each team plays <b>"+turns+" turns</b>, about <b>"+mins+" minutes</b> ("+sec+"s a turn plus handovers). That is my estimate, not a measured time.";
  try{var q=qrcode(0,"L");q.addData(u,"Byte");q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px,c=$("qc");c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";
   for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px)}catch(e){$("msg").textContent="Could not draw the code. Use the link."}
- $("t").textContent=V.t;$("s").textContent=V.s;$("n").textContent=V.n;$("l").textContent=V.l?V.l+"s":"Off";$("k").textContent=V.k;$("tl").textContent=["Off","On","Flip"][V.tl];$("vo").textContent=V.vo?"On":"Off";keep()}
+ $("t").textContent=V.t;$("s").textContent=V.s;$("n").textContent=V.n;$("l").textContent=V.l?V.l+"s":"Off";$("k").textContent=V.k;$("tl").textContent=["Off","On","Flip"][V.tl];$("vo").textContent=V.vo?"On":"Off";$("df").textContent=["Shuffle","Easy","Medium","Hard"][V.df];keep()}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.k){var k=b.dataset.k,d=+b.dataset.d;
   if(k==="t")V.t=Math.max(2,Math.min(10,V.t+d));else if(k==="s")V.s=Math.max(2,Math.min(40,V.s+d));else if(k==="n")V.n=Math.max(1,Math.min(5,V.n+d));
-  else if(k==="k")V.k=Math.max(0,Math.min(3,V.k+d));else if(k==="tl")V.tl=Math.max(0,Math.min(2,V.tl+d));else if(k==="vo")V.vo=Math.max(0,Math.min(1,V.vo+d));else if(k==="l"){var i=LS.indexOf(V.l);i=Math.max(0,Math.min(LS.length-1,i+d));V.l=LS[i]}
+  else if(k==="k")V.k=Math.max(0,Math.min(3,V.k+d));else if(k==="tl")V.tl=Math.max(0,Math.min(2,V.tl+d));else if(k==="vo")V.vo=Math.max(0,Math.min(1,V.vo+d));else if(k==="df")V.df=Math.max(0,Math.min(3,V.df+d));else if(k==="l"){var i=LS.indexOf(V.l);i=Math.max(0,Math.min(LS.length-1,i+d));V.l=LS[i]}
   draw()}
  else if(b.id==="copy"){var u=link();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$("msg").textContent="Link copied."},function(){$("lnk").select();$("msg").textContent="Select and copy the link."});else{$("lnk").select();$("msg").textContent="Select and copy the link."}}
  else if(b.id==="newid"){id=Math.random().toString(36).slice(2,6);draw();$("msg").textContent="New event code. Teams must scan again."}});

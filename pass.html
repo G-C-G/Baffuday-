@@ -93,10 +93,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .bubs{display:flex;flex-wrap:wrap;gap:calc(.9*var(--u)) 1vw}.bubs.big .bub{padding:calc(1.4*var(--u)) 3vw;font-size:clamp(14px,calc(3.2*var(--u)),26px)}
 .ph-join .chips{max-height:calc(26*var(--u))}
 .jp{gap:calc(.8*var(--u))}.jh{display:flex;gap:1.2vw;align-items:center;flex-wrap:wrap}.jh h2{display:flex;align-items:center;gap:1vw;white-space:nowrap}.jh input{flex:1;min-width:30vw;padding-top:calc(.7*var(--u));padding-bottom:calc(.7*var(--u))}
-.jl{display:flex;flex-direction:column;gap:calc(.5*var(--u));overflow:auto;padding-right:.6vw}.bubs.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.bubs.sc .bub{white-space:nowrap;flex:0 0 auto}#jhint{min-height:1.4em;color:var(--g)}
+.jp{max-height:calc(100dvh - 15*var(--u))}.jl{display:flex;flex-direction:column;gap:calc(.5*var(--u));overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;padding-right:.6vw;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}#sugbox{padding:.1em 0 .5em calc(4*var(--u));gap:calc(.5*var(--u)) .8vw}.bubs.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.bubs.sc .bub{white-space:nowrap;flex:0 0 auto}#jhint{min-height:1.4em;color:var(--g)}
 .slot{display:grid;grid-template-columns:calc(3*var(--u)) 1fr 1.5fr;gap:calc(.6*var(--u)) 1vw;align-items:center}.slot .sn{font:800 calc(2.2*var(--u)) var(--head);color:var(--g);text-align:center}
 .slot .sin{padding:calc(.55*var(--u)) 1.2vw}.slot .mh{grid-column:2/4;color:var(--g);font:600 clamp(9px,calc(1.5*var(--u)),12px) var(--sans);margin-top:-.2em;min-height:0}.slot .mh:empty{display:none}
-.bub.sm{padding:calc(.4*var(--u)) 1.3vw;font-size:clamp(10px,calc(1.8*var(--u)),14px)}.jf{display:flex;flex-direction:column;gap:calc(.7*var(--u))}
+.bub.sm{padding:calc(.4*var(--u)) 1.5vw;font-size:clamp(12px,calc(2*var(--u)),15px);min-height:30px;line-height:1.1}.jf{display:flex;flex-direction:column;gap:calc(.7*var(--u))}
 #pz{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(2,6,3,.97);padding:4vw}
 #pz.on{display:flex}#pz small{display:block;color:var(--g);font:800 clamp(11px,2.4vw,16px) var(--head);letter-spacing:.2em;text-transform:uppercase}
 #pz b{display:block;font:800 clamp(40px,12vw,110px)/1 var(--head);color:#fff;margin:.15em 0}#pz p{max-width:34em;margin:0 auto 1.2em;color:#cfe7d6;font:600 clamp(14px,2.6vw,20px) var(--sans)}
@@ -154,7 +154,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <canvas id="fx"></canvas><div id="toast"></div><div id="pz"><div><small>Everything stops</small><b>PAUSED</b><p>The host is sorting something out. Wait for the go-ahead. Your clock is stopped and the word is hidden.</p><button id="pzr" type="button">Resume</button></div></div>
 <button id="closeb" class="fab" type="button" title="Back">&#10005;</button>
 <button id="fsb" class="fab" type="button" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){try{navigator.serviceWorker.register("pass-sw.js",{scope:"./pass.html"}).catch(function(){})}catch(e){}})</script><script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-pics.js"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){try{navigator.serviceWorker.register("pass-sw.js",{scope:"./pass.html"}).catch(function(){})}catch(e){}})</script><script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-tiers.js"></script><script src="assets/pass-pics.js"></script>
 <div id="tt" hidden><div class="card"><h3>Tilt test</h3><div id="ttst" class="note">Waiting for the phone&hellip;</div><div id="ttbig">HOLD UPRIGHT</div><div id="ttnum"></div><p class="note">Hold the phone upright as if on your forehead for a second. Then tilt it forward (screen toward the floor) and back (screen toward the ceiling). It should say FORWARD and BACK. If it never moves, your phone or browser is not sending tilt data.</p><button id="ttx" type="button">Close</button></div></div>
 <div id="fshelp" hidden><div class="card"><h3>Full screen on this phone</h3><div id="fshtxt"></div><button id="fshok" type="button">Got it</button></div></div>
 <div id="intro" hidden><div class="ph"></div><h2><span class="tp">Turn your phone sideways</span><span class="tl">Phone sideways: perfect</span></h2><p><span class="tp">Pass the Controller plays best in landscape, with the word big on the left. Flip your phone, then go full screen.</span><span class="tl">Go full screen for the best view, then start.</span></p><div class="row"><button class="ib p" id="ifs" type="button">Full screen</button><button class="ib s" id="igo" type="button">Start</button></div></div>
@@ -252,10 +252,20 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Every third card is the same for every team (the fairness baseline). The rest are matched to whoever holds the phone, if they picked a role:
   // a developer gets game-development cards, a gamer gets games, and about one in three is Ghana or Africa for everybody.
   function seenHas(w) { return S.seen.indexOf(w) > -1; }
-  function sharedCard() { var o = window.PASS_ORDER, n = o.length, c, k = 0; do { c = cardAt(S.sidx % n); S.sidx++; k++; } while (seenHas(c[0]) && k < n); return c; }
+  function tierOf(w) { var T = window.PASS_TIER; return (T && T[w]) || 2; }
+  function tierFor(i) { var s = window.PASS_TSLOT || [2]; return s[i % s.length]; }
+  // Same difficulty slot for every team: card 1 is easy, card 4 is hard, and so on. Shared cards walk the master order (same cards, per-team order inside each block of 10).
+  function sharedCard(t) {
+    var o = window.PASS_ORDER, n = o.length, c, j, pass;
+    S.sp = S.sp || {};
+    for (pass = 0; pass < 2; pass++) {
+      for (j = pass ? 0 : (S.sp[t] || 0); j < n; j++) { c = cardAt(j); if (!seenHas(c[0]) && (pass || tierOf(c[0]) === t)) { if (!pass) S.sp[t] = j + 1; return c; } }
+    }
+    return cardAt(S.idx % n);
+  }
   function hashStr(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return Math.abs(h); }
   function catOf(w) { var o = window.PASS_ORDER, i; for (i = 0; i < o.length; i++) if (o[i][0] === w) return o[i][1]; return ""; }
-  function matchedCard() {
+  function matchedCard(t) {
     var R = window.PASS_ROLES, my = (S.roles && S.roles[S.current]) || [], n = (S.mn[S.current] = (S.mn[S.current] || 0) + 1), kinds = [], i, pool, start, w;
     my.forEach(function (r) { if (R && R[r]) kinds.push(r); });
     if (!R || !kinds.length) return null;
@@ -263,10 +273,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var kind = (n % 3 === 0) ? "local" : kinds[(n - 1 - Math.floor(n / 3)) % kinds.length];
     pool = R[kind]; if (!pool || !pool.length) return null;
     start = hashStr(S.current + "|" + seedNow() + "|" + kind) % pool.length;
-    for (i = 0; i < pool.length; i++) { w = pool[(start + i) % pool.length]; if (!seenHas(w)) return [w, catOf(w)]; }
+    for (i = 0; i < pool.length; i++) { w = pool[(start + i) % pool.length]; if (!seenHas(w) && tierOf(w) === t) return [w, catOf(w)]; }
     return null;
   }
-  function nextCard() { var c = null; if (S.idx % 3 !== 2) c = matchedCard(); if (!c) c = sharedCard(); S.idx++; S.seen.push(c[0]); S.word = c[0]; S.cat = c[1]; }
+  function nextCard() { var c = null, t; if (S.idx === 0) S.sp = {}; t = tierFor(S.idx); if (S.idx % 3 !== 2) c = matchedCard(t); if (!c) c = sharedCard(t); S.idx++; S.seen.push(c[0]); S.word = c[0]; S.cat = c[1]; }
 
   // ---------- commentary and sounds: said about the player who just went, as the controller is passed on ----------
   // {n} is the player's name. Edit freely: keep it kind, funny and the way your crowd talks.
@@ -553,10 +563,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       return '<div class="slot"><span class="sn">' + (k + 1) + '</span><input class="sin" data-f="n" data-i="' + k + '" type="text" placeholder="Name" maxlength="30" autocomplete="off" value="' + esc(s.n) + '"><input class="sin" data-f="d" data-i="' + k + '" type="text" placeholder="' + (k ? "What do you do?" : "What do you do? e.g. Unity developer") + '" maxlength="60" autocomplete="off" value="' + esc(s.d) + '"></div>';
     }).join("");
     var sug = ROLEL.map(function (r) { return '<button class="bub sm" data-sug="' + r[1] + '" type="button">' + r[1] + "</button>"; }).join("");
+    var sugbox = '<div id="sugbox" class="bubs">' + sug + '</div>';
+    var rowsHtml = rows.replace(/(<div class="slot">(?:(?!<div class="slot">).)*?<\/div>)/, function (m) { return m + sugbox; });
     var filled = S.slots.filter(function (s) { return s.n.trim(); }).length;
     view.innerHTML = '<div class="panel jp"><div class="jh"><h2>Your team</h2><input id="tm" type="text" placeholder="Team name (make it unique)" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div>' +
-      '<div class="jl">' + rows + '<button class="btn ghost plain" id="jmore" type="button">+ Add another person</button></div>' +
-      '<div class="jf"><div class="note" id="jhint">Type what you do in your own words, or tap a suggestion. We match cards to what we recognise.</div><div class="bubs sc">' + sug + '</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + filled + " of " + ev.s + ' named</span><button class="btn" id="jgo" type="button"' + (filled < 2 || !String(S.team || "").trim() ? " disabled" : "") + '>Start</button></div></div></div>';
+      '<div class="jl">' + rowsHtml + '<button class="btn ghost plain" id="jmore" type="button">+ Add another person</button></div>' +
+      '<div class="jf"><div class="note" id="jhint">Type what you do in your own words, or tap a suggestion. We match cards to what we recognise.</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + filled + " of " + ev.s + ' named</span><button class="btn" id="jgo" type="button"' + (filled < 2 || !String(S.team || "").trim() ? " disabled" : "") + '>Start</button></div></div></div>';
   }
   function hintFor(i) { var s = S.slots && S.slots[i]; if (!s) return ""; var m = roleKeys(s.d).map(function (x) { return RSHORT[x] || ""; }).filter(Boolean).join(", "), nm = s.n.trim() || "Person " + (i + 1); return s.d.trim() ? (m ? nm + " gets " + m + " cards." : nm + ": not recognised yet, so shared cards. Try a suggestion.") : "Type what you do in your own words, or tap a suggestion."; }
   function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = c < 2 || !String(S.team || "").trim(); if (jc) jc.textContent = c + " of " + ((S.ev || EV || { s: c }).s) + " named"; save(); }
@@ -709,7 +721,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (id === "again") resetTeam(true); else if (id === "newteam") resetTeam(false);
   });
   view.addEventListener("input", function (e) { var t = e.target; if (t && t.id === "tm" && S.phase === "join") { S.team = t.value; var c2 = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, g2 = $("jgo"); if (g2) g2.disabled = c2 < 2 || !t.value.trim(); save(); return; } if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
-  view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
+  view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var row = t.closest(".slot"), sb = $("sugbox"); if (row && sb && row.nextElementSibling !== sb) { row.parentNode.insertBefore(sb, row.nextSibling); } var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
   var hlT = 0;
   view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pass-event.html"; }, 1100); });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { view.addEventListener(ev, function (e) { if (hlT && e.target.closest && e.target.closest("#hostlink")) { clearTimeout(hlT); hlT = 0; if (ev === "pointerup") toast("Hold it down for a second to open Host settings."); } }); });
@@ -721,7 +733,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { draw: function (team, who, roles, n) { var o = [], i; S.team = team; S.seed = hashStr(team.trim().toLowerCase()); S.roles = roles; S.current = who; S.seen = []; S.mn = {}; S.idx = 0; S.sidx = 0; S.sp = {}; for (i = 0; i < n; i++) { nextCard(); o.push([S.word, tierOf(S.word)]); } return o; }, cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
   if (/[?&]tilttest\b/.test(location.search)) setTimeout(function () { try { openTiltTest(); } catch (e) {} }, 700);
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); }
   applyEvent(); render();

@@ -1,4 +1,4 @@
-// Real logos, box art and console photos for cards (from Wikipedia), drawn as the dot picture.
+// Real logos, character art, box art and console photos for cards (mostly from Wikipedia and studio websites), drawn as the dot picture.
 window.PASS_IMGS = {
 "Anger Foot": "anger-foot",
 "Tales of Kenzera": "tales-of-kenzera",
@@ -10,6 +10,7 @@ window.PASS_IMGS = {
 "FIFA": "fifa",
 "PUBG Mobile": "pubg-mobile",
 "Sonic": "sonic",
+"Mario Kart": "mario-kart",
 "Street Fighter": "street-fighter",
 "Castlevania": "castlevania",
 "Pokémon": "pok-mon",
@@ -21,6 +22,7 @@ window.PASS_IMGS = {
 "Donkey Kong": "donkey-kong",
 "Doodle Jump": "doodle-jump",
 "Hill Climb Racing": "hill-climb-racing",
+"Pokémon Go": "pok-mon-go",
 "Rocket League": "rocket-league",
 "League of Legends": "league-of-legends",
 "Valorant": "valorant",
@@ -29,6 +31,12 @@ window.PASS_IMGS = {
 "Commodore 64": "commodore-64",
 "Virtual Boy": "virtual-boy",
 "Gran Turismo": "gran-turismo",
+"Leti Arts": "leti-arts",
+"Carry1st": "carry1st",
+"Free Lives": "free-lives",
+"MEST Africa": "mest-africa",
+"Impact Hub": "impact-hub",
+"Surgent Studios": "surgent-studios",
 "Atari": "atari",
 "Neo Geo": "neo-geo",
 "Xbox": "xbox",
@@ -38,5 +46,8 @@ window.PASS_IMGS = {
 "Nintendo 64": "nintendo-64",
 "Unreal Engine": "unreal-engine",
 "Sega Genesis": "sega-genesis",
-"Dreamcast": "dreamcast"
+"Dreamcast": "dreamcast",
+"Gold Coast Games": "gold-coast-games",
+"Kumasi Hive": "kumasi-hive",
+"Soronko Academy": "soronko-academy"
 };

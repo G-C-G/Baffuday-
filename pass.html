@@ -88,6 +88,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .sum div span:last-child{color:var(--g);font-variant-numeric:tabular-nums;font-weight:700}
 #fx{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:80}
 .bub{border:1px solid var(--line);background:rgba(53,224,122,.08);color:var(--white);border-radius:999px;padding:calc(.9*var(--u)) 2vw;font:700 clamp(12px,calc(2.4*var(--u)),20px) var(--sans)}
+.hostlink{position:fixed;left:2.4vw;bottom:calc(1.6*var(--u));z-index:30;font:600 clamp(9px,calc(1.5*var(--u)),12px) var(--sans);background:transparent;border:0;color:rgba(238,245,239,.28);padding:.6em .8em;text-decoration:underline}
 .bub.on{background:var(--g);border-color:var(--g);color:#031007}
 .bubs{display:flex;flex-wrap:wrap;gap:calc(.9*var(--u)) 1vw}.bubs.big .bub{padding:calc(1.4*var(--u)) 3vw;font-size:clamp(14px,calc(3.2*var(--u)),26px)}
 .ph-join .chips{max-height:calc(26*var(--u))}
@@ -524,7 +525,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
 
   // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
-  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)) }; })();
+  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: Math.max(0, Math.min(2, +g("tl", 0) || 0)), vo: +g("vo", 0) ? 1 : 0 }; })();
   var ROLEL = [["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["biz", "Producer or business"], ["comp", "Esports or streaming"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["student", "Student"], ["play", "Just here to play"]], jr = [], RSHORT = { dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
   // read roles typed or pasted, e.g. "Kofi (programmer, esports)"
   function roleKeys(str) {
@@ -534,18 +535,18 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
   function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
-  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0 };
+  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0, tl: 0, vo: 0 };
   function applyEvent() {
     var cfg = EV;
     if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
     if (!cfg || (S.ev && S.ev.id === cfg.id)) return;
-    resetTeam(false); S.turnsEach = cfg.n; S.limit = cfg.l; S.limit30 = true; S.skipsPer = cfg.k; S.tilt = 0; S.ev = cfg; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
+    resetTeam(false); S.turnsEach = cfg.n; S.limit = cfg.l; S.limit30 = true; S.skipsPer = cfg.k; S.tilt = cfg.tl || 0; S.voice = !!cfg.vo; S.ev = cfg; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
   }
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, h;
     if (!S.tno) {
       var tb = ""; for (var i = 1; i <= ev.t; i++) tb += '<button class="bub" data-team="' + i + '">Team ' + i + "</button>";
-      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div><button class="pzb" data-adv="1" type="button">Advanced setup</button>'; return;
+      view.innerHTML = '<div class="small">Welcome</div><div class="big">Which <em>team</em> are you?</div><div class="bubs big" style="justify-content:center;max-width:90vw">' + tb + '</div><div class="note">One phone per team. Everyone on your team uses this phone to sign in.</div><button class="hostlink" id="hostlink" type="button">Host settings (hold)</button>'; return;
     }
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "" }); }
     var rows = S.slots.map(function (s, k) {
@@ -568,7 +569,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function keepTeamName() { var t = $("tm"); if (t && S.phase === "join") S.team = t.value; }
   function setupView() {
     var chips = S.roster.map(function (n, i) { var ro = S.roles[n] || []; return '<span class="chip rc"><b>' + esc(n) + '</b><button class="rl' + (ro.indexOf("dev") > -1 ? " on" : "") + '" data-role="' + i + ':dev">Dev</button><button class="rl' + (ro.indexOf("gamer") > -1 ? " on" : "") + '" data-role="' + i + ':gamer">Gamer</button><button class="dl" data-del="' + i + '">&times;</button></span>'; }).join("");
-    view.innerHTML = '<div class="panel"><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Tap Dev and/or Gamer on a name (both is fine): that player gets matching cards. Or paste "Kofi (dev, gamer)". One card in three is the same for every team, in a different order per team number, so shouting a word does not help another team. The rest match the role of the person holding the phone. Paste a whole list for big teams.</div></div>' +
+    view.innerHTML = '<div class="panel"><div><button class="pzb" data-back="1" type="button">&larr; Back to team sign-in</button></div><div class="cols"><div class="col"><h2>Team name</h2><input id="tm" type="text" placeholder="Team name" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"><h2>Add players</h2><textarea id="paste" rows="3" placeholder="Type or paste names: one per line, or separated by commas"></textarea><div class="row" style="justify-content:flex-start"><button class="btn" id="addall">Add names</button><button class="btn ghost plain" id="sort">A to Z</button></div><div class="note">Tap Dev and/or Gamer on a name (both is fine): that player gets matching cards. Or paste "Kofi (dev, gamer)". One card in three is the same for every team, in a different order per team number, so shouting a word does not help another team. The rest match the role of the person holding the phone. Paste a whole list for big teams.</div></div>' +
       '<div class="col"><h2>Team (' + S.roster.length + ')</h2><div class="chips">' + (chips || '<span class="note">Nobody yet. Tap a name to remove it.</span>') + '</div><div class="row" style="justify-content:space-between"><label class="lab">Team number <span class="stp"><button id="tnm">&minus;</button><b>' + (S.tno || 1) + '</b><button id="tnp">+</button></span></label><label class="lab">Turns each <span class="stp"><button id="tm2">&minus;</button><b>' + S.turnsEach + '</b><button id="tp2">+</button></span></label><label class="lab">Time per turn <span class="stp"><button id="lm">&minus;</button><b style="min-width:calc(7*var(--u))">' + (S.limit ? S.limit + "s" : "Off") + '</b><button id="lp">+</button></span></label><label class="lab">Tilt <span class="stp"><button id="tlt" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (["Off", "On", "Flip"][S.tilt | 0]) + '</button><button id="tltest" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">Test</button></span></label><label class="lab">Voice <span class="stp"><button id="vo" style="width:auto;padding:0 2vw;font-size:calc(2*var(--u))">' + (S.voice ? "On" : "Off") + '</button></span></label><label class="lab">Skips each <span class="stp"><button id="sm">&minus;</button><b>' + S.skipsPer + '</b><button id="sp">+</button></span></label><button class="btn" id="go"' + (S.roster.length < 2 ? " disabled" : "") + '>Lock the team</button></div></div></div></div>';
   }
   function listFor(attr) {
@@ -680,6 +681,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   view.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
     if (Date.now() - lastPC < 450 && (t.id === "accept" || t.id === "nextbtn" || t.id === "ok" || t.id === "wrong" || t.id === "skip" || t.dataset.first != null)) return;   // a double tap must not run straight through the next screen
+    if (t.dataset.back != null) { try { sessionStorage.removeItem("gcg-pass-adv"); } catch (x) {} S.phase = "join"; S.tno = 0; S.team = ""; S.slots = null; S.roster = []; S.roles = {}; render(); return; }
     if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "" }); render(); return; }
@@ -707,6 +709,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   });
   view.addEventListener("input", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
   view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
+  var hlT = 0;
+  view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pass-event.html"; }, 1100); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { view.addEventListener(ev, function (e) { if (hlT && e.target.closest && e.target.closest("#hostlink")) { clearTimeout(hlT); hlT = 0; if (ev === "pointerup") toast("Hold it down for a second to open Host settings."); } }); });
   view.addEventListener("keydown", function (e) { e.stopPropagation(); });
   document.addEventListener("keydown", function (e) {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
@@ -716,6 +721,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   });
 
   if (/[?&]test\b/.test(location.search)) window.__pass = { S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
+  if (/[?&]tilttest\b/.test(location.search)) setTimeout(function () { try { openTiltTest(); } catch (e) {} }, 700);
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); }
   applyEvent(); render();
 })();

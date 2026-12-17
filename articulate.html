@@ -33,6 +33,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .teamsprev{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(1*var(--u)) .8vw;overflow:auto;flex:1;min-height:0;align-content:start}
 .tp{border:2px solid var(--n);border-radius:10px;padding:calc(.8*var(--u)) .8vw;background:var(--w)}
 .tp b{display:flex;gap:.5vw;align-items:center;font:800 clamp(11px,calc(1.8*var(--u)),16px) var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.tp{min-width:0}.tnin{flex:1 1 0;width:0;min-width:0;border:0;border-bottom:2px dashed var(--n);background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:.2dvh 0;outline:0;border-radius:0}.tnin:focus{border-bottom-style:solid}.tnin::placeholder{color:inherit;opacity:.5}
 .tp span.m{display:block;font:500 clamp(12px,calc(1.9*var(--u)),18px)/1.25 var(--serif);font-family:var(--sans)}
 .pc{display:inline-grid;place-items:center;width:calc(3.6*var(--u));height:calc(3.6*var(--u));border-radius:50%;background:var(--n);color:var(--y);font:800 calc(2*var(--u))/1 var(--sans)}
 .foot{display:flex;gap:1vw;justify-content:flex-end;margin-top:calc(1.4*var(--u))}
@@ -168,7 +169,7 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
     { g: "\uD83D\uDC06", n: "Leopards" }, { g: "\uD83E\uDD9B", n: "Hippos" }, { g: "\uD83E\uDD9C", n: "Parrots" }, { g: "\uD83D\uDC22", n: "Tortoises" }
   ];
   var SHAPES = TOTEMS.map(function (t) { return t.g; });
-  function tname(t) { return TOTEMS[t.id % 8].n; }
+  function tname(t) { return t.nm || TOTEMS[t.id % 8].n; }
   var CATS = ["Person", "World", "Object", "Action", "Nature", "Random"];
   var CYCLE = ["Object", "Action", "Control", "World", "Person", "Random", "Nature"];   // the order of the segments round the board, repeated. Everyone starts on Object.
   var SPINSQ = { Action: 1, Random: 1 };   // the orange and red segments carry the bonus spin
@@ -244,10 +245,10 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
   function selectedNames() { var out = []; people().forEach(function (p) { if (S.sel[p.id]) out.push(p.name); }); return out; }
   function stp(label, m, v, id, p) { return '<label>' + label + ' <span class="stp"><button id="' + m + '">&minus;</button><b id="' + id + '">' + v + '</b><button id="' + p + '">+</button></span></label>'; }
   function renderTeamsOnly() {
-    var tiles = ""; for (var i = 0; i < S.nteams; i++) tiles += '<div class="tp"><b><span class="pc">' + SHAPES[i] + "</span>" + TOTEMS[i].n + "</b></div>";
+    var tiles = ""; for (var i = 0; i < S.nteams; i++) tiles += '<div class="tp"><b><span class="pc">' + SHAPES[i] + '</span><input class="tnin" data-tn="' + i + '" maxlength="18" placeholder="' + TOTEMS[i].n + '" value="' + ((S.tn && S.tn[i]) || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") + '" autocomplete="off" autocapitalize="words" spellcheck="false"></b></div>';
     view.innerHTML = '<div class="setup" style="grid-template-columns:1fr"><div class="panel"><h2>Pick the teams</h2><div class="opts" style="margin:0 0 1vh">' + stp("Teams", "tm", S.nteams, "tc", "tpl") + stp("Seconds", "sm", S.secs, "sc", "sp") + stp("Passes", "pm", S.passMax, "pc2", "pp") + stp("Warnings", "xm", S.xMax, "xc", "xp") + '</div>' +
-      '<div class="teamsprev" style="grid-template-columns:repeat(' + Math.min(4, S.nteams) + ',1fr)">' + tiles + '</div>' +
-      '<p class="micro" style="margin:1.2dvh 0 0">No names needed. Each team decides who describes, and takes turns. Official rules: a broken rule loses the turn. Warnings are optional leniency (0 is the real thing).</p><div class="foot"><button class="btn ghost" id="wnames">Use names instead</button><button class="btn ghost" id="howto">How to play</button><button class="btn" id="go">Start the game</button></div></div></div>';
+      '<div class="teamsprev" style="grid-template-columns:repeat(' + Math.min(4, S.nteams) + ',minmax(0,1fr))">' + tiles + '</div>' +
+      '<p class="micro" style="margin:1.2dvh 0 0">Type your own team name, or keep the animal. Each team decides who describes, and takes turns. Official rules: a broken rule loses the turn. Warnings are optional leniency (0 is the real thing).</p><div class="foot"><button class="btn ghost" id="wnames">Use names instead</button><button class="btn ghost" id="howto">How to play</button><button class="btn" id="go">Start the game</button></div></div></div>';
     setDock([["close", "Close", ICON.x]]);
     $("sub").textContent = "Set up";
   }
@@ -350,10 +351,11 @@ html.short .turn .tip.rl{display:none}html.short .stack{width:calc(19*var(--u));
   }
   document.addEventListener("pointerup", endDrag); document.addEventListener("pointercancel", endDrag);
   view.addEventListener("click", function (e) { if (S.phase === "setup" && Date.now() - justDragged > 350) setupClick(e); });
+  view.addEventListener("input", function (e) { var d = e.target && e.target.getAttribute && e.target.getAttribute("data-tn"); if (d !== null && d !== undefined) { S.tn = S.tn || []; S.tn[+d] = e.target.value; } });
   view.addEventListener("keydown", function (e) { if (e.target.id === "nn" && e.key === "Enter") { e.preventDefault(); addNew(); } e.stopPropagation(); });
 
   function startGame() {
-    if (S.teamsOnly) { S.teams = []; for (var q = 0; q < S.nteams; q++) S.teams.push({ id: q, members: [], pos: 0, turns: 0, shape: SHAPES[q] }); S.cur = 0; S.winner = -1; decks = {}; needle = 0; goReady(); return; }
+    if (S.teamsOnly) { S.teams = []; for (var q = 0; q < S.nteams; q++) S.teams.push({ id: q, members: [], pos: 0, turns: 0, shape: SHAPES[q], nm: ((S.tn && S.tn[q]) || "").trim().slice(0, 18) }); S.cur = 0; S.winner = -1; decks = {}; needle = 0; goReady(); return; }
     var t = previewTeams().filter(function (m) { return m.length; });
     if (t.length < 2) { toast("Two teams need at least one person each."); return; }
     S.teams = t.map(function (m, i) { return { id: i, members: m, pos: 0, turns: 0, shape: SHAPES[i] }; });

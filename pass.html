@@ -1053,11 +1053,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 })();
 </script><script>
 (function () {
-  var br = document.querySelector(".brand"); if (!br) return;
-  var a = document.createElement("a"); a.className = "homepill"; a.href = "games.html"; a.textContent = "Home"; a.setAttribute("aria-label", "Back to the games home page");
-  a.addEventListener("click", function (e) { if (!window.confirm("Leave this screen and go to the games home page? Your team's game stays saved on this phone.")) e.preventDefault(); });
-  br.appendChild(a);
-  var st = document.createElement("style"); st.textContent = ".homepill{margin-left:1.4vw;font:700 12px/1 Outfit,system-ui,sans-serif;color:var(--white,#eef5ef);border:1.5px solid currentColor;border-radius:999px;padding:6px 11px;text-decoration:none;opacity:.85;white-space:nowrap}.ph-word .homepill{display:none}";
-  document.head.appendChild(st);
+  var HOME = "gds.html", br = document.querySelector(".brand"); if (!br) return;
+  br.setAttribute("role", "link"); br.setAttribute("tabindex", "0"); br.setAttribute("aria-label", "Back to the home page"); br.style.cursor = "pointer";
+  function go() { if (window.confirm("Go back to the home page? Your team's game stays saved on this phone.")) location.href = HOME; }
+  br.addEventListener("click", go); br.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
 })();
 </script></body></html>

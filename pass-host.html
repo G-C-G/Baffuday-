@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 .s1{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.sq{background:#fff;border-radius:16px;padding:12px;text-align:center;flex:none}.sq canvas{width:min(62vw,300px);height:auto;image-rendering:pixelated;display:block}.sq small{display:block;color:#222;font-weight:700;margin-top:6px}
 .s1r{flex:1;min-width:220px}#rsum{margin-bottom:12px;line-height:1.5}#rsum b{color:var(--g)}#smsg{color:var(--g);min-height:20px;margin-top:6px}
 .x{background:none;border:0;color:#f88;padding:0}#msg{min-height:20px;color:var(--g)}</style></head><body>
-<p style="margin:0 0 10px"><a href="games.html" style="color:var(--g);font-weight:700;text-decoration:none">&larr; All games</a></p><h1>Host <em>board</em></h1><p>Follow the steps in order. Everything for the night is on this page.</p>
+<p style="margin:0 0 10px"><a id="homelk" href="gds.html" style="color:var(--g);font-weight:700;text-decoration:none">&larr; Home</a></p><h1>Host <em>board</em></h1><p>Follow the steps in order. Everything for the night is on this page.</p>
 <div id="rev"></div>
 <ol class="steps">
 <li class="step"><div class="sh"><b>1</b><h2>Set the rules and show the start code</h2></div>
@@ -123,13 +123,13 @@ $("scan").onclick=function(){if(stream){stop();return}
 load();render();})();
 </script><script>
 (function(){var ED="pass",V0={t:4,s:6,n:2,l:45,k:0,tl:1,vo:0,df:0};function $(i){return document.getElementById(i)}
-try{var e0=localStorage.getItem("gcg-host-ed");if(e0==="pop")ED="pop"}catch(e){}
+try{var e0=localStorage.getItem("gcg-host-ed");if(e0==="pop")ED="pop"}catch(e){}try{var q0=/[?&]ed=(pass|pop)/.exec(location.search);if(q0){ED=q0[1];localStorage.setItem("gcg-host-ed",ED)}}catch(e){}
 function st(){var V={},id="",k;for(k in V0)V[k]=V0[k];try{var sv=JSON.parse(localStorage.getItem("gcg-"+ED+"-event")||"null");if(sv&&sv.V){for(k in V0)if(typeof sv.V[k]==="number")V[k]=sv.V[k];if(sv.id)id=sv.id}}catch(e){}
  if(!id){id=Math.random().toString(36).slice(2,6);try{localStorage.setItem("gcg-"+ED+"-event",JSON.stringify({V:V,id:id,v:2}))}catch(e){}}return{V:V,id:id}}
 function link(S){var V=S.V;return location.href.replace(/[^\/]*([?#].*)?$/,"")+ED+".html?e=1&id="+S.id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo+"&df="+V.df}
 function draw(){var S=st(),V=S.V,u=link(S);
  [].forEach.call(document.querySelectorAll(".sg"),function(b){b.classList.toggle("on",b.dataset.ed===ED)});
- $("redit").href=ED+"-event.html";
+ $("redit").href=ED+"-event.html";$("homelk").href=ED==="pop"?"games.html":"gds.html";
  var turns=V.s*V.n,sec=V.l||30;
  $("rsum").innerHTML="<b>"+V.t+" teams</b> of about <b>"+V.s+"</b> people<br><b>"+V.n+" turn"+(V.n>1?"s":"")+"</b> each &middot; <b>"+(V.l?V.l+" s":"no limit")+"</b> per question<br>Tilt: <b>"+["off","down = correct","up = correct"][V.tl]+"</b> &middot; skips: <b>"+V.k+"</b><br>Up to about <b>"+Math.round(turns*(sec+8)/60)+" min</b> per team (a guide, not a timer)";
  try{var q=qrcode(0,"L");q.addData(u,"Byte");q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px,c=$("sqr");c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";for(var r=0;r<n;r++)for(var kk=0;kk<n;kk++)if(q.isDark(r,kk))g.fillRect((kk+m)*px,(r+m)*px,px,px)}catch(e){$("smsg").textContent="Could not draw the code. Use Copy link."}

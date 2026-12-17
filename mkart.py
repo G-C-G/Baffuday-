@@ -51,8 +51,8 @@ rep('</body>', field + '</body>')
 rep('<div class="hint">Press &#9654; to spin</div>\');\n    setDock([["bspin", "Spin the arrow", ICON.play]]);',
     '<div class="hint">Spinning in a moment. Watch the arrow!</div>\');\n    setDock([["bspin", "Spin now", ICON.play]]);\n    setTimeout(function () { if (S.phase === "bspin" && !spinning) spin(); }, 2200);')
 
-rep('<span class="sub" id="sub"></span><img class="gcl"', '<span class="sub" id="sub"></span><a class="hpill" id="hpill" href="games.html">Home</a><img class="gcl"')
+rep('<span class="sub" id="sub"></span><img class="gcl"', '<span class="sub" id="sub"></span><img class="gcl"')
 rep('body{background:#D7E2A2}', 'body{background:#D7E2A2}.hpill{font:700 calc(1.9*var(--u)) var(--sans);color:#45265E;border:2px solid #45265E;border-radius:999px;padding:calc(.6*var(--u)) 1.2vw;text-decoration:none;background:#FFF8EC;margin-left:1.4vw}')
-rep('</body>', '<script>document.getElementById("hpill").addEventListener("click",function(e){if(!window.confirm("Go back to the games home page? The game stays saved on this screen."))e.preventDefault()})</script></body>')
+rep('</body>', '<script>(function(){var l=document.querySelector(".agl");if(!l)return;l.style.cursor="pointer";l.setAttribute("role","link");l.addEventListener("click",function(){if(window.confirm("Go back to the home page? The game stays saved on this screen."))location.href="games.html"})})()</script></body>')
 open('pop-tv.html', 'w').write(a)
 print('ok', len(a))

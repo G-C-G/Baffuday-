@@ -166,10 +166,11 @@ _ic = 'data:image/png;base64,' + base64.b64encode(open('assets/pop-icon-180.png'
 a = a.replace('<link rel="apple-touch-icon" href="assets/pop-icon-180.png">', '<link rel="apple-touch-icon" sizes="180x180" href="' + _ic + '">')
 assert a.count('data:image/png;base64') == 2 and 'href="assets/pop-icon-180.png"' not in a
 # --- homepage-friendly extras
+a = a.replace('var HOME = "gds.html"', 'var HOME = "games.html"'); assert 'games.html"' in a
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v13', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v14', sw)
 sw = sw.replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

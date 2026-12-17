@@ -8,7 +8,8 @@ def rep(o, n, cnt=1):
     assert c >= 1 and (cnt == 0 or c == cnt), (c, o[:70])
     a = a.replace(o, n)
 # --- identity, assets, storage
-rep('<title>Agoo!</title>', '<title>Agoo!</title>')
+rep('<title>Agoo: GDS</title>', '<title>Agoo!</title>')
+a = a.replace('content="Agoo: GDS"', 'content="Agoo!"').replace('name: "Agoo: GDS", short_name: "Agoo: GDS"', 'name: "Agoo!", short_name: "Agoo!"').replace('open Agoo: GDS from', 'open Agoo! from')
 
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     rep('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
@@ -168,18 +169,18 @@ assert a.count('data:image/png;base64') == 2 and 'href="assets/pop-icon-180.png"
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v11', sw)
-sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v12', sw)
+sw = sw.replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
 sw = re.sub(r'"assets/pass-img/[^"]*",?\s*', '', sw).replace('assets/pass-logo.png', 'assets/pop-logo.png')
 sw = sw.replace('"assets/pop-logo.png"', '"assets/pop-logo.png", "assets/agoo-logo.png"')
 assert 'agoo-logo' in sw
 open('pop-sw.js', 'w').write(sw)
-m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
+m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
 m = m.replace('#030704', '#3A1C70').replace('"src":"assets/pop-icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"', '"src":"assets/pop-icon-512-m.png","sizes":"512x512","type":"image/png","purpose":"maskable"')
 open('pop.webmanifest', 'w').write(m)
-ev = open('pass-event.html').read()
+ev = open('pass-event.html').read().replace('Agoo: GDS', 'Agoo!')
 ev = ev.replace('pass.html', 'pop.html').replace('gcg-pass-event', 'gcg-pop-event')
 ev = ev.replace('"pop.html"', '"pop.html"')
 ev = ev.replace('#35E07A', '#E34F38').replace('#050a07', '#F5EDDF').replace('rgba(53,224,122,', 'rgba(227,79,56,').replace('color:#eef5ef', 'color:#45265E').replace('color:#fff', 'color:#45265E').replace('color:#9bb7a4', 'color:#554A9B').replace('background:#0b140e', 'background:#FFFDF8').replace('color:#000', 'color:#fff')

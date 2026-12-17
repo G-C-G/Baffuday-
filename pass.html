@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Agoo!"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Agoo!</title>
+<meta name="apple-mobile-web-app-title" content="Agoo: GDS"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Agoo: GDS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap">
 <style>
 /* Look: near-black, neon mint green, a pixel-dither glow, wide heavy headings and round pill buttons, in the spirit of the Leti Arts site. */
@@ -368,11 +368,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     try { skipped = sessionStorage.getItem("gcg-pass-inst") === "1"; } catch (e) {}
     // a manifest that remembers this exact address, so the home-screen icon opens with the host's rules and not the defaults
     try {
-      var base = location.origin + location.pathname.replace(/[^/]*$/, ""), m = { name: "Agoo!", short_name: "Agoo!", start_url: location.href.split("#")[0], scope: base, display: "fullscreen", display_override: ["fullscreen", "standalone"], orientation: "landscape", background_color: "#030704", theme_color: "#030704", icons: [{ src: base + "assets/pass-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+      var base = location.origin + location.pathname.replace(/[^/]*$/, ""), m = { name: "Agoo: GDS", short_name: "Agoo: GDS", start_url: location.href.split("#")[0], scope: base, display: "fullscreen", display_override: ["fullscreen", "standalone"], orientation: "landscape", background_color: "#030704", theme_color: "#030704", icons: [{ src: base + "assets/pass-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
       var ml = document.querySelector('link[rel="manifest"]'); if (ml && !test) ml.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
     } catch (e) {}
     if (!el || test || stand || skipped) return;
-    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), steps, note = "Then open Agoo! from your home screen. Not working? Tap Skip. You can still play.";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), steps, note = "Then open Agoo: GDS from your home screen. Not working? Tap Skip. You can still play.";
     var sv = function (p) { return '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg></span>"; },
       I_SHARE = sv('<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>'), I_DOTS = sv('<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>'), I_LINES = sv('<path d="M4 6h16M4 12h16M4 18h16"/>'), I_PLUS = sv('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>');
     if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) { steps = ["Open this link in <b>Safari</b>", "Tap " + I_SHARE + " at the bottom", "Tap <b>Add to Home Screen</b> " + I_PLUS]; }

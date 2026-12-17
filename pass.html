@@ -814,7 +814,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function spyNoteHtml() { var pl = spyPlan(nextPlayer()); return pl ? '<div class="spynote pop"><b>Spy swap</b>' + esc(pl.back) + " comes back. " + esc(pl.out) + " goes to another team as the spy.</div>" : ""; }
   function swapView() {
     var pl = S.swapPlan || {};
-    view.innerHTML = '<div class="sw"><small>Spy swap</small><div class="sw1">' + esc(pl.back) + ', come back!</div><div class="sw2">' + esc(pl.out) + ' runs to another team as the spy.</div><button class="btn" id="swapok" type="button">Swapped</button></div>';
+    view.innerHTML = '<div class="sw"><small>Spy swap</small><div class="sw1">' + esc(pl.back) + ', come back!</div><div class="sw2">' + esc(pl.out) + ' runs to take over ' + esc(pl.back) + '&rsquo;s mission.</div><button class="btn" id="swapok" type="button">Swapped</button></div>';
   }
   function pickView() {
     S.q = "";

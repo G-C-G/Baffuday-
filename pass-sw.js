@@ -1,6 +1,6 @@
 // Pass the Controller: keeps the game on the phone so it opens with no signal after one visit online.
 // Network first (you always get the newest version when there is signal), the saved copy when there is not.
-var CACHE = "gcg-pass-v15";
+var CACHE = "gcg-pass-v16";
 var FILES = ["pass.html", "pass.webmanifest", "assets/pass-logo.png", "assets/pass-order.js", "assets/pass-pics.js", "assets/pass-roles.js", "assets/pass-tiers.js", "assets/pass-facts.js", "assets/qrgen.js"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();

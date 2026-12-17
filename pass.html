@@ -756,18 +756,14 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }
     S.slots.forEach(function (x, i2) { if (x.n.trim()) named.push(i2); });
     if (S.jv === 4 && named.length) {
-      var chips = named.map(function (i2) { var x = S.slots[i2]; return '<button class="spy big" data-spyi="' + i2 + '" type="button">' + esc(x.n) + ' &middot; <span>' + spyLabel(x.sp) + "</span></button>"; }).join("");
-      view.innerHTML = '<div class="panel jp wz spw"><h2 class="wzh">Choose 2 spies</h2>' +
-        '<div class="spwhy"><p><b>The spy&rsquo;s job.</b> Go to another team and watch them play. Check three things:</p><ul><li>They start on time and do not peek.</li><li>Nobody <b>says the word on the card</b>. If they do, it is Wrong: the spy calls it and they go again.</li><li>The count is honest.</li></ul><p class="spok">Allowed: other words, acting, movement, sounds.</p><p><b>Why.</b> The fastest team wins, so every team needs a neutral pair of eyes. Spy 2 plays first, then swaps with Spy 1.</p></div>' +
-        '<div class="spchips">' + chips + '</div><div class="note" id="jhint">Tap two names. First tap is Spy 1.</div>' +
-        '<div class="row wzb"><button class="btn ghost plain" id="jspyb" type="button">Back</button><button class="btn" id="jgo" type="button"' + (!joinReady() ? " disabled" : "") + '>Start</button></div></div>';
+      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0 spw"><div class="wzl"><h2 class="wzh hbig">Meet the spies</h2><p class="wzp">Each team sends 2.</p></div><ol class="hsteps"><li>A spy watches another team play.</li><li>They check: on time, no peeking.</li><li>Nobody says the word on the card. If they do, it is <b>Wrong</b>.</li></ol><div class="row wzb"><button class="btn ghost plain" id="jspyb" type="button">Back</button><button class="btn" id="jspy" type="button">Next</button></div></div></div>';
       return;
     }
     if (!named.length) { S.jv = 1; S.act = 0; joinView(); return; }
-    rows = named.map(function (i2) { var x = S.slots[i2]; return '<div class="srow"><button class="sc" data-edit="' + i2 + '" type="button"><b>' + (i2 + 1) + '</b><span class="cn">' + esc(x.n) + '</span><span class="cd">' + esc(x.d) + '</span></button></div>'; }).join("");
+    rows = named.map(function (i2) { var x = S.slots[i2]; return '<div class="srow"><button class="sc" data-edit="' + i2 + '" type="button"><b>' + (i2 + 1) + '</b><span class="cn">' + esc(x.n) + '</span><span class="cd">' + esc(x.d) + '</span></button><button class="spy' + (x.sp ? " on" : "") + '" data-spyi="' + i2 + '" type="button">' + spyLabel(x.sp) + "</button></div>"; }).join("");
     view.innerHTML = '<div class="panel jp"><div class="jh"><h2>Your team</h2><input id="tm" type="text" placeholder="Team name (make it unique)" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div>' +
       '<div class="jl" id="jl">' + rows + '<button class="btn ghost plain" id="jmore" type="button">+ Add another person</button></div>' +
-      '<div class="jf"><div class="note" id="jhint">Tap a name to edit it.</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + named.length + ' people</span><button class="btn" id="jspy" type="button"' + (named.length < 2 || !String(S.team || "").trim() ? " disabled" : "") + '>Choose spies</button></div></div></div>';
+      '<div class="jf"><div class="note" id="jhint">Pick 2 spies. Tap a name to edit.</div><div class="row" style="justify-content:space-between"><span class="note" id="jcount">' + named.length + " people &middot; " + spyCount() + '/2 spies</span><button class="btn" id="jgo" type="button"' + (!joinReady() ? " disabled" : "") + '>Start</button></div></div></div>';
   }
   function hintFor(i) { var s = S.slots && S.slots[i]; if (!s) return ""; var m = roleKeys(s.d).map(function (x) { return RSHORT[x] || ""; }).filter(Boolean).join(", "), nm = s.n.trim() || "Person " + (i + 1); return s.d.trim() ? (m ? nm + " gets " + m + " cards." : nm + ": that is new to us, so the cards stay shared. That is fine.") : "Type what you do in your own words, or tap a suggestion."; }
   function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = !joinReady(); if (jc) jc.textContent = c + " people \u00b7 " + spyCount() + "/2 spies"; save(); }
@@ -779,7 +775,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var s = S.slots[i], sl = S.slots, k; if (!s) return;
     if (s.sp) { var was = s.sp; s.sp = 0; sl.forEach(function (x) { if (x.sp > was) x.sp--; }); }
     else { if (spyCount() >= 2) { sl.forEach(function (x) { if (x.sp === 1) x.sp = 0; else if (x.sp === 2) x.sp = 1; }); } s.sp = spyCount() + 1; }
-    var btns = view.querySelectorAll("[data-spyi]"); for (k = 0; k < btns.length; k++) { var sx = sl[+btns[k].dataset.spyi]; if (!sx) continue; btns[k].className = "spy big" + (sx.sp ? " on" : ""); var spn = btns[k].querySelector("span"); if (spn) spn.textContent = spyLabel(sx.sp); }
+    var btns = view.querySelectorAll("[data-spyi]"); for (k = 0; k < btns.length; k++) { var sx = sl[+btns[k].dataset.spyi]; if (!sx) continue; btns[k].className = "spy" + (sx.sp ? " on" : ""); btns[k].textContent = spyLabel(sx.sp); }
     var a1 = null, b1 = null; sl.forEach(function (x) { if (x.sp === 1) a1 = x; if (x.sp === 2) b1 = x; });
     var h = $("jhint"); if (h) h.textContent = (a1 && b1) ? (a1.n.trim() || "Spy 1") + " goes to another team first. " + (b1.n.trim() || "Spy 2") + " plays first, then they swap." : "Pick 2 spies. They watch other teams so everyone plays fair.";
     var c = $("jcount"); if (c) c.textContent = sl.filter(function (x) { return x.n.trim(); }).length + " people \u00b7 " + spyCount() + "/2 spies";
@@ -995,14 +991,14 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.dataset.back != null) { try { sessionStorage.removeItem("gcg-pass-adv"); } catch (x) {} S.phase = "join"; S.tno = 0; S.team = ""; S.slots = null; S.roster = []; S.roles = {}; S.jv = 0; S.act = 0; S.fromRev = false; render(); return; }
     if (t.dataset.adv != null) { try { sessionStorage.setItem("gcg-pass-adv", "1"); } catch (e) {} S.phase = "setup"; render(); return; }
     if (t.dataset.team != null) { S.tno = +t.dataset.team; S.team = S.tno ? "Team " + S.tno : ""; render(); return; }
-    if (t.id === "jspy") { keepTeamName(); S.jv = 4; render(); return; }
-    if (t.id === "jspyb") { S.jv = 2; render(); return; }
+    if (t.id === "jspy") { S.jv = 2; render(); return; }
+    if (t.id === "jspyb") { var li2 = 0; S.slots.forEach(function (x, q) { if (x.n.trim()) li2 = q; }); S.act = li2; S.jv = 1; S.fromRev = true; render(); return; }
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "", sp: 0 }); S.act = S.slots.length - 1; S.jv = 1; S.fromRev = true; render(); wzFocus("n"); return; }
     if (t.dataset.other != null) { var oi = view.querySelector('input[data-f="d"]'); if (oi) { oi.classList.add("hl"); oi.placeholder = "Type what you do, in your own words"; var oh = $("jhint"); if (oh) oh.textContent = "Type what they do in the box. Anything goes."; try { oi.focus({ preventScroll: true }); } catch (x) { oi.focus(); } } return; }
     if (t.id === "jbegin") { S.jv = 3; S.first1 = true; render(); wzFocus("tm"); return; }
-    if (t.id === "jnext") { var cs = S.slots[S.act]; if (!cs || !cs.n.trim()) { toast("Type their name first."); return; } if (S.fromRev || S.act >= S.slots.length - 1) { S.jv = 2; S.fromRev = false; render(); return; } S.act++; render(); wzFocus("n"); return; }
+    if (t.id === "jnext") { var cs = S.slots[S.act]; if (!cs || !cs.n.trim()) { toast("Type their name first."); return; } if (S.fromRev || S.act >= S.slots.length - 1) { S.jv = S.fromRev ? 2 : 4; S.fromRev = false; render(); return; } S.act++; render(); wzFocus("n"); return; }
     if (t.id === "jprev") { S.act = Math.max(0, S.act - 1); render(); wzFocus("n"); return; }
-    if (t.id === "jall") { S.jv = 2; S.fromRev = false; render(); return; }
+    if (t.id === "jall") { S.jv = 4; S.fromRev = false; render(); return; }
     if (t.id === "jname") { keepTeamName(); if (!String(S.team || "").trim()) { toast("Give your team a name first."); return; } if (S.first1) { S.first1 = false; S.jv = 1; S.act = 0; S.fromRev = false; render(); wzFocus("n"); return; } S.jv = 2; render(); return; }
     if (t.id === "jback3") { keepTeamName(); if (S.first1) { S.first1 = false; S.jv = 0; render(); return; } var li = 0; S.slots.forEach(function (x, q) { if (x.n.trim()) li = q; }); S.act = li; S.jv = 1; S.fromRev = false; render(); wzFocus("n"); return; }
     if (t.dataset.edit != null) { S.act = +t.dataset.edit; S.jv = 1; S.fromRev = true; render(); wzFocus("n"); return; }

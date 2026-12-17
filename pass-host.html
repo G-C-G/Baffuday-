@@ -23,14 +23,31 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;bor
 #rev.big.show{animation:shake .55s}@keyframes shake{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 #rev .crew u{display:inline-block;text-decoration:none;margin:0 .5em;opacity:0;animation:fup .5s ease-out forwards}@keyframes fup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 #rev.show i{opacity:0;animation:fin .5s 1.6s forwards}@keyframes fin{to{opacity:.5}}#rev.wait>i{display:none}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.step{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;background:rgba(53,224,122,.04)}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.sh b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center;font:800 17px Unbounded}.sh h2{font:800 clamp(16px,4.2vw,22px)/1.2 Unbounded;margin:0}
+.step p{margin:0 0 10px}.abtn{display:inline-block;text-decoration:none;font:700 15px Outfit;border:1px solid var(--g);border-radius:999px;padding:10px 18px;color:#fff;background:rgba(53,224,122,.12)}.abtn.go{background:var(--g);color:#000}
+.seg2{display:flex;gap:8px;margin:0 0 12px}.sg{padding:8px 16px}.sg.on{background:var(--g);color:#000}
+.s1{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.sq{background:#fff;border-radius:16px;padding:12px;text-align:center;flex:none}.sq canvas{width:min(62vw,300px);height:auto;image-rendering:pixelated;display:block}.sq small{display:block;color:#222;font-weight:700;margin-top:6px}
+.s1r{flex:1;min-width:220px}#rsum{margin-bottom:12px;line-height:1.5}#rsum b{color:var(--g)}#smsg{color:var(--g);min-height:20px;margin-top:6px}
 .x{background:none;border:0;color:#f88;padding:0}#msg{min-height:20px;color:var(--g)}</style></head><body>
-<h1>Host <em>board</em></h1><p>Scan each team's results code at the end. Rankings, the fastest player and the prizes update as you add teams.</p>
-<div class="row"><button class="go" id="scan">Scan a team code</button><button id="csv">Copy results (CSV)</button><button id="pcsv">Copy everyone (CSV)</button><button id="clr">Clear board</button></div>
-<div class="row"><button class="go" id="ann">Announce winners</button></div><div id="rev"></div>
-<video id="v" playsinline muted></video><canvas id="cv" style="display:none"></canvas><div id="msg"></div>
-<details><summary>No camera? Paste the code text instead</summary><textarea id="paste" placeholder="Paste a team code here"></textarea><div class="row" style="margin-top:8px"><button id="add">Add</button></div></details>
-<div class="cards" id="cards"></div><table id="tb"></table><h2 id="pph" style="font:800 18px Unbounded;margin:22px 0 6px;display:none">Everyone who played</h2><table id="pp"></table>
-<script src="assets/jsqr.js"></script>
+<h1>Host <em>board</em></h1><p>Follow the steps in order. Everything for the night is on this page.</p>
+<div id="rev"></div>
+<ol class="steps">
+<li class="step"><div class="sh"><b>1</b><h2>Set the rules and show the start code</h2></div>
+ <div class="seg2"><button class="sg on" data-ed="pass">Agoo!</button><button class="sg" data-ed="pop">Agoo! Generic</button></div>
+ <div class="s1"><div class="sq"><canvas id="sqr"></canvas><small>Every team scans this</small></div>
+ <div class="s1r"><div id="rsum"></div><div class="row"><a class="abtn go" id="redit" href="pass-event.html">Change the rules</a><button id="clink">Copy link</button></div><div id="smsg"></div></div></div></li>
+<li class="step"><div class="sh"><b>2</b><h2>Teams scan, sign in and play</h2></div><p>Each team scans the code, picks a handler, and plays. Spies check the other teams. When a team finishes, its phone shows a results code. Wait for every team before step 3.</p></li>
+<li class="step"><div class="sh"><b>3</b><h2>Scan each team's results code</h2></div>
+ <div class="row"><button class="go" id="scan">Scan a team code</button></div>
+ <video id="v" playsinline muted></video><canvas id="cv" style="display:none"></canvas><div id="msg"></div>
+ <details><summary>No camera? Paste the code text instead</summary><textarea id="paste" placeholder="Paste a team code here"></textarea><div class="row" style="margin-top:8px"><button id="add">Add</button></div></details></li>
+<li class="step"><div class="sh"><b>4</b><h2>Check the results</h2></div>
+ <div class="cards" id="cards"></div><table id="tb"></table><h2 id="pph" style="font:800 18px Unbounded;margin:22px 0 6px;display:none">Everyone who played</h2><table id="pp"></table>
+ <div class="row" style="margin-top:12px"><button id="csv">Copy results (CSV)</button><button id="pcsv">Copy everyone (CSV)</button><button id="clr">Clear board</button></div></li>
+<li class="step"><div class="sh"><b>5</b><h2>Announce the winners</h2></div><p>Plays a drum roll, then reveals third, second, the winning team and the fastest player. Tap to go on.</p><div class="row"><button class="go" id="ann">Announce winners</button></div></li>
+</ol>
+<script src="assets/jsqr.js"></script><script src="assets/qrgen.js"></script>
 <script>
 (function(){var KEY="gcg-pass-host",T=[];function load(){try{T=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){T=[]}}function save(){try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
 function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -104,4 +121,21 @@ $("scan").onclick=function(){if(stream){stop();return}
  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){stream=s;var v=$("v");v.srcObject=s;v.style.display="block";v.play();$("scan").textContent="Stop scanning";
   var cv=$("cv"),cx=cv.getContext("2d");(function tick(){if(!stream)return;if(v.readyState===4){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var im=cx.getImageData(0,0,cv.width,cv.height),q=window.jsQR&&jsQR(im.data,im.width,im.height);if(q&&q.data){if(add(q.data)){stop();return}}}raf=requestAnimationFrame(tick)})()},function(){msg("Camera blocked. Allow it in the browser, or paste the code text below.")})};
 load();render();})();
+</script><script>
+(function(){var ED="pass",V0={t:4,s:6,n:2,l:45,k:0,tl:1,vo:0,df:0};function $(i){return document.getElementById(i)}
+try{var e0=localStorage.getItem("gcg-host-ed");if(e0==="pop")ED="pop"}catch(e){}
+function st(){var V={},id="",k;for(k in V0)V[k]=V0[k];try{var sv=JSON.parse(localStorage.getItem("gcg-"+ED+"-event")||"null");if(sv&&sv.V){for(k in V0)if(typeof sv.V[k]==="number")V[k]=sv.V[k];if(sv.id)id=sv.id}}catch(e){}
+ if(!id){id=Math.random().toString(36).slice(2,6);try{localStorage.setItem("gcg-"+ED+"-event",JSON.stringify({V:V,id:id,v:2}))}catch(e){}}return{V:V,id:id}}
+function link(S){var V=S.V;return location.href.replace(/[^\/]*([?#].*)?$/,"")+ED+".html?e=1&id="+S.id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo+"&df="+V.df}
+function draw(){var S=st(),V=S.V,u=link(S);
+ [].forEach.call(document.querySelectorAll(".sg"),function(b){b.classList.toggle("on",b.dataset.ed===ED)});
+ $("redit").href=ED+"-event.html";
+ var turns=V.s*V.n,sec=V.l||30;
+ $("rsum").innerHTML="<b>"+V.t+" teams</b> of about <b>"+V.s+"</b> people<br><b>"+V.n+" turn"+(V.n>1?"s":"")+"</b> each &middot; <b>"+(V.l?V.l+" s":"no limit")+"</b> per question<br>Tilt: <b>"+["off","down = correct","up = correct"][V.tl]+"</b> &middot; skips: <b>"+V.k+"</b><br>Up to about <b>"+Math.round(turns*(sec+8)/60)+" min</b> per team (a guide, not a timer)";
+ try{var q=qrcode(0,"L");q.addData(u,"Byte");q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px,c=$("sqr");c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";for(var r=0;r<n;r++)for(var kk=0;kk<n;kk++)if(q.isDark(r,kk))g.fillRect((kk+m)*px,(r+m)*px,px,px)}catch(e){$("smsg").textContent="Could not draw the code. Use Copy link."}
+ return u}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ed){ED=b.dataset.ed;try{localStorage.setItem("gcg-host-ed",ED)}catch(x){}draw();return}
+ if(b.id==="clink"){var u=draw();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$("smsg").textContent="Link copied."},function(){$("smsg").textContent=u});else $("smsg").textContent=u}});
+draw()})();
 </script></body></html>

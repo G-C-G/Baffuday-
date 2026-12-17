@@ -179,7 +179,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #inst ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(1.1*var(--u));font:600 clamp(14px,calc(3.4*var(--u)),21px)/1.3 var(--sans);color:#fff;text-align:left;counter-reset:s}
 #inst li{counter-increment:s;display:flex;gap:.7em;align-items:flex-start}#inst li:before{content:counter(s);flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center;font-size:.85em}
 #inst p{margin:0;font:500 clamp(12px,calc(2.6*var(--u)),16px)/1.35 var(--sans);color:rgba(238,245,239,.7);max-width:30em}
-.hsteps{margin:calc(.6*var(--u)) 0 0;padding-left:1.3em;font:600 clamp(13px,calc(3*var(--u)),20px)/1.35 var(--sans);color:rgba(238,245,239,.92);display:grid;gap:calc(.7*var(--u))}.hsteps li::marker{color:var(--g);font-weight:800}.hbig{font:800 clamp(24px,calc(7*var(--u)),42px)/1.05 var(--head)!important;text-transform:uppercase;color:var(--g)}.hb{font:600 clamp(11px,calc(2.3*var(--u)),15px)/1.3 var(--sans);color:rgba(238,245,239,.85);margin:calc(.2*var(--u)) 0 calc(.3*var(--u))}.hb b{display:block;font:800 clamp(22px,calc(6*var(--u)),38px)/1.05 var(--head);letter-spacing:.01em;text-transform:uppercase;color:var(--g);margin-bottom:calc(.3*var(--u))}
+.pchk{display:flex;gap:calc(1*var(--u));flex-wrap:wrap;justify-content:center}.pk{font:700 clamp(10px,calc(2.2*var(--u)),15px) var(--sans);padding:.35em .9em;border-radius:999px;border:1px solid rgba(53,224,122,.25);color:rgba(238,245,239,.6)}.pk.on{color:#021;background:var(--g);border-color:var(--g)}.pmsg{font:600 clamp(12px,calc(2.6*var(--u)),18px) var(--sans);color:rgba(238,245,239,.9);text-align:center;min-height:1.3em}.prow{display:flex;justify-content:space-between;align-items:center;width:96vw;max-width:880px}.ph-practice .tp,.ph-practice #tb{display:none}@media (orientation:landscape){.ph-practice .pchk,.ph-practice .pmsg{width:50%;align-self:flex-start;margin-left:2vw}}@media (orientation:portrait){.ph-practice .word{height:14vh!important}.ph-practice .acts{margin-top:2vh!important}.ph-practice .prow{margin-top:1vh}}.hsteps{margin:calc(.6*var(--u)) 0 0;padding-left:1.3em;font:600 clamp(13px,calc(3*var(--u)),20px)/1.35 var(--sans);color:rgba(238,245,239,.92);display:grid;gap:calc(.7*var(--u))}.hsteps li::marker{color:var(--g);font-weight:800}.hbig{font:800 clamp(24px,calc(7*var(--u)),42px)/1.05 var(--head)!important;text-transform:uppercase;color:var(--g)}.hb{font:600 clamp(11px,calc(2.3*var(--u)),15px)/1.3 var(--sans);color:rgba(238,245,239,.85);margin:calc(.2*var(--u)) 0 calc(.3*var(--u))}.hb b{display:block;font:800 clamp(22px,calc(6*var(--u)),38px)/1.05 var(--head);letter-spacing:.01em;text-transform:uppercase;color:var(--g);margin-bottom:calc(.3*var(--u))}
 .wz3 .wzh{margin-bottom:calc(.4*var(--u))}.wz3 #tm{font-size:clamp(18px,calc(5*var(--u)),34px);padding:calc(1.8*var(--u)) 2vw;margin-top:calc(1.2*var(--u))}
 .wz3b{display:flex;justify-content:space-between;align-items:center;gap:2vw}.wz3b .btn:not(.ghost){width:auto;min-width:0;min-height:40px;justify-content:center;gap:1.2vw;padding:calc(.9*var(--u)) 2.4vw;font-size:clamp(13px,calc(2.6*var(--u)),19px)}
 #inst .ico{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border:1.5px solid rgba(255,255,255,.85);border-radius:.45em;vertical-align:middle;margin:0 .15em;background:rgba(255,255,255,.08)}#inst .ico svg{width:1.15em;height:1.15em}#inst li b{color:var(--g)}
@@ -622,10 +622,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function catIcon() { return ({ "People & studios": "person", "African & emerging gaming": "africa" })[S.cat] || ""; }   // game titles get no stand-in picture: a generic controller says nothing about the game
   function shapeFor() {
     if (S.phase === "done") return "";
-    if (S.phase === "word") { var im = window.PASS_IMGS && window.PASS_IMGS[S.word]; if (im) return "i:" + im; var pic = window.PASS_PICS && window.PASS_PICS[S.word]; return pic ? "e:" + pic : catIcon(); }
+    if (S.phase === "practice" && innerHeight > innerWidth) return "";
+    if (S.phase === "word" || S.phase === "practice") { var pw = S.phase === "practice" ? "Donkey Kong" : S.word, im = window.PASS_IMGS && window.PASS_IMGS[pw]; if (im) return "i:" + im; var pic = window.PASS_PICS && window.PASS_PICS[pw]; return pic ? "e:" + pic : catIcon(); }
     return "";
   }
-  function syncShape() { var ph = S.phase, w = ph === "word" ? S.word : ""; var force = (ph !== lastPh && ph === "word") || (w && w !== lastWord); lastPh = ph; lastWord = w; setShape(shapeFor(), force); }
+  function syncShape() { var ph = S.phase, w = ph === "word" ? S.word : ph === "practice" ? "Donkey Kong" : ""; var force = (ph !== lastPh && (ph === "word" || ph === "practice")) || (w && w !== lastWord); lastPh = ph; lastWord = w; setShape(shapeFor(), force); }
   window.addEventListener("resize", function () { initParts(); var s = curShape; curShape = ""; setShape(s); });
   if (mx) { initParts(); requestAnimationFrame(frame); }
   // keep the screen awake during play (phones lock after 30 seconds without a touch, which would wreck a turn)
@@ -641,9 +642,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   window.addEventListener("error", function (e) { try { toast("Something hiccuped. Tap Pause, then Resume, if the screen looks stuck."); } catch (x) {} });
 
   // ---------- screens ----------
-  function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
+  function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
   var lastRP = "", lastPC = 0;
-  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase; document.body.className = S.phase === "word" ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap") ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, miss: missView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
+  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase + (S.phase === "practice" ? " ph-word" : ""); document.body.className = (S.phase === "word" || S.phase === "practice") ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap") ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, practice: practiceView, miss: missView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
   // ---- tilt, Heads Up style: tilt the phone forward (screen toward the floor) = correct; tilt it back (screen toward the ceiling) = pass ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -680,8 +681,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (ttOpen) ttFeed(S.tilt === 2 ? -d : d, src);
     if (!S.tilt) { if (tchip) chip("", true); return; }
     if (S.tilt === 2) d = -d; var now = Date.now(), i, lo = 1e9, hi = -1e9, sum = 0, r;
-    if (S.phase !== "word") { tiltBase = null; tiltArmed = false; tiltBuf = []; lastPh2 = S.phase; if (tchip) chip("", true); return; }
-    if (lastWord2 !== S.word + "|" + S.idx) { lastWord2 = S.word + "|" + S.idx; tiltBase = null; tiltArmed = false; tiltBuf = []; tiltT0 = now; tiltLast = now; }
+    if (S.phase !== "word" && S.phase !== "practice") { tiltBase = null; tiltArmed = false; tiltBuf = []; lastPh2 = S.phase; if (tchip) chip("", true); return; }
+    if (lastWord2 !== S.phase + S.word + "|" + S.idx) { lastWord2 = S.phase + S.word + "|" + S.idx; tiltBase = null; tiltArmed = false; tiltBuf = []; tiltT0 = now; tiltLast = now; }
     tiltBuf.push({ t: now, d: d }); while (tiltBuf.length && tiltBuf[0].t < now - 700) tiltBuf.shift();
     for (i = 0; i < tiltBuf.length; i++) { lo = Math.min(lo, tiltBuf[i].d); hi = Math.max(hi, tiltBuf[i].d); sum += tiltBuf[i].d; }
     var steady = tiltBuf.length > 3 && tiltBuf[0].t <= now - 550 && (hi - lo) < 1.5;
@@ -689,8 +690,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (!tiltArmed) { if (now - tiltChipT > 300) { tiltChipT = now; chip("Hold steady", false); } return; }
     r = d - tiltBase; if (now - tiltChipT > 300) { tiltChipT = now; chip("Tilt ready", true); }
     if (now - tiltLast < 700) return;
-    if (r > 5) { tiltArmed = false; tiltLast = now; correct(); }
-    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else missCard("wrong"); }
+    if (r > 5) { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("ok", "tilt"); else correct(); }
+    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("wrong", "tilt"); else if (S.skipLeft) skipCard(); else missCard("wrong"); }
   }
   setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); else if (S.phase !== "word" && tchip && tchip.style.display !== "none") chip("", true); }, 400);
   listenTilt();
@@ -790,6 +791,24 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function firstView() {
     if (S.spies) { view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Send <em>' + esc(S.spies[0]) + '</em> as the spy</div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px);max-width:34em">' + esc(S.spies[0]) + " goes to another team and watches that they play fair. See a problem? Tell the host. " + esc(S.spies[1]) + ' plays first, then you swap.</div><button class="btn" id="spygo" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">' + esc(S.spies[1]) + " plays first</button>"; return; }
     S.q = ""; view.innerHTML = '<div class="small">' + esc(S.team) + " is locked &middot; " + S.roster.length + ' players</div><div class="big">Who goes <em>first</em>?</div>' + pickerHtml("first"); }
+  function practiceHit(kind, src) {
+    var p = S.pr || (S.pr = { f: 0, b: 0, u: 0, msg: "" });
+    if (src === "btn") p.u = 1; else if (kind === "ok") p.f = 1; else p.b = 1;
+    if (kind === "ok") { ping(); p.msg = "Correct " + (src === "tilt" ? "by tilt" : "by button") + ". Works."; } else { tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12); p.msg = "Wrong " + (src === "tilt" ? "by tilt" : "by button") + ". Works."; }
+    practiceView();
+  }
+  function practiceView() {
+    var p = S.pr || (S.pr = { f: 0, b: 0, u: 0, msg: "" }), t = S.tilt, any = p.f || p.b || p.u, need = !!(t && IOSD && !tiltAsked);
+    if (t && !need) ensureTilt();
+    function tk(v, s) { return '<span class="pk' + (v ? " on" : "") + '">' + (v ? "&#10003; " : "") + s + "</span>"; }
+    view.innerHTML = '<div class="who"><b>Practice</b> &middot; not counted. Check your phone works.</div><div class="word pop" id="wd">Donkey Kong</div>' +
+      '<div class="pchk">' + (t ? tk(p.f, "Tilt forward") + tk(p.b, "Tilt back") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt the phone forward or back, or tap a button." : "Tap a button.")) + '</div>' +
+      (need ? '<button class="btn" id="ptilt" type="button">Allow tilt</button>' : "") +
+      '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button><button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>' +
+      '<div class="prow"><button class="btn ghost plain" id="pskip" type="button">Skip practice</button><button class="btn" id="pgo" type="button"' + (any ? "" : " disabled") + '>Ready</button></div>';
+    var el = $("wd"), size = (window.innerHeight > window.innerWidth ? 15 : 8), g = 0; el.style.fontSize = size + "vw";
+    while ((el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) && size > 3 && g++ < 60) { size -= .5; el.style.fontSize = size + "vw"; }
+  }
   function acceptView() {
     view.innerHTML = '<div class="small">' + (S.played.length ? "Handover" : "First player") + '</div><div class="big pop"><em>' + esc(S.next) + '</em></div><div class="note" style="font-size:clamp(11px,calc(2.2*var(--u)),18px)">Take the phone, then press Accept</div><button class="btn" id="accept" style="font-size:clamp(16px,calc(4*var(--u)),34px);padding-left:6vw">Accept</button>';
   }
@@ -910,7 +929,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); if (window.__showIntro) window.__showIntro(); }
+  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = (/[?&]test\b/.test(location.search) && !/[?&]practice=1/.test(location.search)) ? "first" : "practice"; S.pr = null; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); if (window.__showIntro) window.__showIntro(); }
   function acceptTurn() {
     actx(); ensureTilt(); S.current = S.next; S.turnMiss = 0; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
@@ -964,7 +983,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.id === "swapok") { if (S.swapPlan) S.spyOut = S.swapPlan.out; S.swapPlan = null; S.spyStage = 1; S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
-    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") correct(); else if (id === "skip") skipCard(); else if (id === "wrong") missCard("wrong"); else if (id === "undo") undo();
+    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") { if (S.phase === "practice") practiceHit("ok", "btn"); else correct(); } else if (id === "skip") skipCard(); else if (id === "wrong") { if (S.phase === "practice") practiceHit("wrong", "btn"); else missCard("wrong"); } else if (id === "pgo" || id === "pskip") { S.pr = null; S.phase = "first"; render(); } else if (id === "ptilt") { tiltAsked = true; askTilt(); setTimeout(function () { if (S.phase === "practice") practiceView(); }, 900); } else if (id === "undo") undo();
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnm") { S.tno = Math.max(1, (S.tno || 1) - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }

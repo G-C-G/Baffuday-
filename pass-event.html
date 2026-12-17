@@ -14,7 +14,7 @@ h1{font:800 clamp(22px,5vw,38px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);f
 <div class="f"><span>Teams<small>2 to 10 (only for the time estimate)</small></span><span class="st"><button data-k="t" data-d="-1">&minus;</button><b id="t"></b><button data-k="t" data-d="1">+</button></span></div>
 <div class="f"><span>People per team<small>about how many</small></span><span class="st"><button data-k="s" data-d="-1">&minus;</button><b id="s"></b><button data-k="s" data-d="1">+</button></span></div>
 <div class="f"><span>Turns per player<small>right answers each, 1 to 5</small></span><span class="st"><button data-k="n" data-d="-1">&minus;</button><b id="n"></b><button data-k="n" data-d="1">+</button></span></div>
-<div class="f"><span>Seconds per turn<small>0 means no limit</small></span><span class="st"><button data-k="l" data-d="-1">&minus;</button><b id="l"></b><button data-k="l" data-d="1">+</button></span></div>
+<div class="f"><span>Seconds per question<small>The countdown on each card. 0 means no limit</small></span><span class="st"><button data-k="l" data-d="-1">&minus;</button><b id="l"></b><button data-k="l" data-d="1">+</button></span></div>
 <div class="f"><span>Skips each<small>0 to 3</small></span><span class="st"><button data-k="k" data-d="-1">&minus;</button><b id="k"></b><button data-k="k" data-d="1">+</button></span></div>
 <div class="f"><span>Tilt for Correct<small>down = correct, up = wrong</small></span><span class="st"><button data-k="tl" data-d="-1">&minus;</button><b id="tl"></b><button data-k="tl" data-d="1">+</button></span></div>
 <div class="f"><span>Difficulty<small>Shuffle = mostly easy and medium, one hard in ten</small></span><span class="st"><button data-k="df" data-d="-1">&minus;</button><b id="df"></b><button data-k="df" data-d="1">+</button></span></div>
@@ -33,7 +33,7 @@ var base=location.href.replace(/[^\/]*([?#].*)?$/,"")+"pass.html";
 function link(){return base+"?e=1&id="+id+"&t="+V.t+"&s="+V.s+"&n="+V.n+"&l="+V.l+"&k="+V.k+"&tl="+V.tl+"&vo="+V.vo+"&df="+V.df}
 function draw(){var u=link();$("lnk").value=u;
  var p=V.t*V.s,turns=V.s*V.n,sec=V.l||30,mins=Math.round(turns*(sec+8)/60);
- $("plan").innerHTML="<b>"+p+" people</b> in "+V.t+" teams of "+V.s+". Each team plays <b>"+turns+" turns</b>, about <b>"+mins+" minutes</b> ("+sec+"s a turn plus handovers). That is my estimate, not a measured time.";
+ $("plan").innerHTML="<b>"+p+" people</b> in "+V.t+" teams of "+V.s+". Each team plays <b>"+turns+" turns</b>. Whole game, start to finish: up to about <b>"+mins+" min</b> if every card runs the full "+sec+"s. Not a timer, just a guide.";
  try{var q=qrcode(0,"L");q.addData(u,"Byte");q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px,c=$("qc");c.width=c.height=W;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";
   for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px)}catch(e){$("msg").textContent="Could not draw the code. Use the link."}
  $("t").textContent=V.t;$("s").textContent=V.s;$("n").textContent=V.n;$("l").textContent=V.l?V.l+"s":"Off";$("k").textContent=V.k;$("tl").textContent=["Off","Down = correct","Up = correct"][V.tl];$("vo").textContent=V.vo?"On":"Off";$("df").textContent=["Shuffle","Easy","Medium","Hard"][V.df];keep()}

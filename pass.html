@@ -831,7 +831,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }, 200);
   }
   function lostTurn() { missCard("time"); }
-  // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 3 seconds, then the same player gets
+  // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 5 seconds, then the same player gets
   // a fresh card of the same difficulty, until one is right. After MISSCAP misses the turn counts as lost, so one stuck player cannot stall a team.
   var MISSCAP = 4, missId = 0;
   function factFor(w) { var F = window.PASS_FACTS; return (F && F[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
@@ -839,7 +839,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.pausedAt || S.phase !== "word") return;
     clearInterval(limitId);
     if (why === "wrong") { S.wrongN = (S.wrongN || 0) + 1; S.wrong = S.wrong || {}; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1; } else S.lost = (S.lost || 0) + 1;
-    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 3000; S.phase = "miss";
+    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 5000; S.phase = "miss";
     playFx("lost"); tone(180, .22, "sawtooth", .1); render();
   }
   function missView() {
@@ -848,7 +848,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     clearInterval(missId);
     missId = setInterval(function () {
       if (S.pausedAt || S.phase !== "miss") return;
-      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 30) + "%";
+      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 50) + "%";
       if (S.missMs <= 0) endMiss();
     }, 100);
   }

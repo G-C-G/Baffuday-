@@ -854,9 +854,14 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       if (S.pausedAt) return;
       var left = S.limit * 1000 - (Date.now() - S.startedAt), tl = $("tl"), tb = $("tb");
       if (tl) tl.textContent = Math.max(0, Math.ceil(left / 1000)) + "s"; if (tb) tb.style.width = Math.max(0, 100 * left / (S.limit * 1000)) + "%";
+      // Last 5 seconds: a clear tick every second that gets higher and louder, so the whole table hears the card is about to go.
+      var sc = Math.ceil(left / 1000), key = S.startedAt + ":" + sc;
+      if (sc > 0 && sc <= 5 && S.limit > 6 && key !== tickKey) { tickKey = key; var up = 5 - sc; tone(880 + up * 140, .14, "square", .16 + up * .03); if (sc === 1) tone(1320, .18, "square", .22, .12); }
+      if (tl) tl.style.color = (sc <= 5 && S.limit > 6) ? "#ff6a5a" : "";
       if (left <= 0) lostTurn();
     }, 200);
   }
+  var tickKey = "";
   function lostTurn() { missCard("time"); }
   // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 5 seconds, then the same player gets
   // a fresh card of the same difficulty, until one is right. After MISSCAP misses the turn counts as lost, so one stuck player cannot stall a team.

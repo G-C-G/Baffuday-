@@ -7,9 +7,15 @@ video{width:min(100%,360px);border-radius:14px;display:none;border:1px solid var
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}.card{border:1px solid var(--g);border-radius:16px;padding:14px;background:rgba(53,224,122,.08)}
 .card small{color:var(--g);text-transform:uppercase;letter-spacing:.1em;font-weight:800}.card b{display:block;font:800 26px Unbounded;margin:4px 0}.card span{opacity:.8}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--g);font-size:12px;text-transform:uppercase;letter-spacing:.08em}td.t{font-variant-numeric:tabular-nums;color:var(--g)}
+#rev{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 40%,#0c2a17,#050a07 70%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rev.on{display:flex}#rev small{color:var(--g);letter-spacing:.18em;text-transform:uppercase;font-weight:800;font-size:clamp(14px,3vw,22px)}
+#rev b{display:block;font:800 clamp(40px,11vw,120px)/1.05 Unbounded;margin:14px 0;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}#rev b.w{color:var(--g)}
+#rev span{font:700 clamp(20px,4vw,40px) Unbounded;color:var(--g)}#rev i{position:absolute;bottom:18px;opacity:.5;font-style:normal;font-size:14px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .x{background:none;border:0;color:#f88;padding:0}#msg{min-height:20px;color:var(--g)}</style></head><body>
 <h1>Host <em>board</em></h1><p>Scan each team's results code at the end. Rankings, the fastest player and the prizes update as you add teams.</p>
 <div class="row"><button class="go" id="scan">Scan a team code</button><button id="csv">Copy results (CSV)</button><button id="clr">Clear board</button></div>
+<div class="row"><button class="go" id="ann">Announce winners</button></div><div id="rev"></div>
 <video id="v" playsinline muted></video><canvas id="cv" style="display:none"></canvas><div id="msg"></div>
 <details><summary>No camera? Paste the code text instead</summary><textarea id="paste" placeholder="Paste a team code here"></textarea><div class="row" style="margin-top:8px"><button id="add">Add</button></div></details>
 <div class="cards" id="cards"></div><table id="tb"></table>
@@ -32,6 +38,13 @@ function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=nul
  var h="<tr><th>#</th><th>Team</th><th>Time</th><th>Players</th><th>Lost</th><th>Wrong</th><th></th></tr>";
  r.forEach(function(d,i){h+="<tr><td>"+(i+1)+"</td><td>"+esc(d.t)+"</td><td class='t'>"+fmt(d.ms)+"</td><td>"+d.p.length+"</td><td>"+d.l+"</td><td>"+d.w+"</td><td><button class='x' data-k='"+esc(d.k)+"'>remove</button></td></tr>"});
  $("tb").innerHTML=r.length?h:""}
+var RS=[],RI=0;function revShow(){var e=$("rev"),s=RS[RI];if(!s){e.classList.remove("on");return}
+ e.innerHTML='<small>'+s[0]+'</small><b class="'+(s[3]?"w":"")+'">'+esc(s[1])+'</b><span>'+esc(s[2])+'</span><i>Tap for next</i>';e.classList.add("on");if(s[3]&&window.confetti)window.confetti()}
+$("ann").onclick=function(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;if(!r.length){msg("Scan at least one team first.");return}
+ T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});RS=[];RI=0;
+ if(r[2])RS.push(["Third place",r[2].t,fmt(r[2].ms)]);if(r[1])RS.push(["Second place",r[1].t,fmt(r[1].ms)]);
+ RS.push(["Winning team",r[0].t,fmt(r[0].ms),1]);if(fast)RS.push(["Fastest player",fast.f[0],(fast.f[1]/1000).toFixed(1)+" s on "+fast.f[2]+" ("+fast.t+")",1]);revShow()};
+$("rev").onclick=function(){RI++;revShow()};
 $("tb").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(!k)return;T=T.filter(function(d){return d.k!==k});save();render()};
 $("add").onclick=function(){if(add($("paste").value.trim()))$("paste").value=""};
 $("clr").onclick=function(){if(confirm("Clear every team from the board?")){T=[];save();render()}};

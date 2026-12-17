@@ -335,9 +335,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go); img.addEventListener("error", function () { reveal(); }); }
   })();
   (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-pass-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
-    var appEl = $("app"); if (!seen) { intro.hidden = false; appEl.style.visibility = "hidden"; }
+    var appEl = $("app");
+    // The "turn your phone sideways" page comes after sign-in, just before the game starts: typing is easier upright.
+    window.__showIntro = function () { if (/[?&]test\b/.test(location.search)) return; if (seen && innerWidth > innerHeight) return; intro.hidden = false; appEl.style.visibility = "hidden"; };
     $("ifs").addEventListener("click", function () { toggleFs(); });
-    $("igo").addEventListener("click", function () { ensureTilt(); intro.hidden = true; appEl.style.visibility = ""; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
+    $("igo").addEventListener("click", function () { ensureTilt(); intro.hidden = true; appEl.style.visibility = ""; seen = true; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
   })();
   if (inFrame) { $("closeb").style.display = "grid"; $("closeb").addEventListener("click", function () { try { window.parent.postMessage({ gcgartclose: true }, "*"); } catch (e) {} }); }
 
@@ -855,7 +857,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.team = ($("tm") || {}).value || S.team; if (!added && !dup) { toast("Type or paste some names first."); return; }
     render(); if (dup) toast(added + " added. " + dup + " already on the team.");
   }
-  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); }
+  function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); if (window.__showIntro) window.__showIntro(); }
   function acceptTurn() {
     actx(); ensureTilt(); S.current = S.next; S.turnMiss = 0; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();

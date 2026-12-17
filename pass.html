@@ -173,6 +173,15 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #splash.s3 .gdsb{opacity:1;transform:none}
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:radial-gradient(ellipse 62% 72% at 50% 50%,rgba(0,4,2,.58),rgba(0,4,2,.05) 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 #intro[hidden]{display:none}
+#inst{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse 80% 90% at 50% 50%,rgba(1,5,3,.98),rgba(1,5,3,.9));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1.8*var(--u));text-align:center;padding:3vh 6vw;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#inst[hidden]{display:none}
+#inst h2{font:800 clamp(20px,calc(6*var(--u)),38px)/1.1 var(--head);color:#fff;margin:0}
+#inst ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(1.1*var(--u));font:600 clamp(14px,calc(3.4*var(--u)),21px)/1.3 var(--sans);color:#fff;text-align:left;counter-reset:s}
+#inst li{counter-increment:s;display:flex;gap:.7em;align-items:flex-start}#inst li:before{content:counter(s);flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center;font-size:.85em}
+#inst p{margin:0;font:500 clamp(12px,calc(2.6*var(--u)),16px)/1.35 var(--sans);color:rgba(238,245,239,.7);max-width:30em}
+#inst .row{display:flex;gap:calc(1.6*var(--u));flex-wrap:wrap;justify-content:center}
+#inst .ib{font:800 clamp(14px,calc(3.2*var(--u)),20px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(3.6*var(--u));cursor:pointer;touch-action:manipulation;min-height:44px}
+#inst .ib.p{background:var(--g);color:#000}#inst .ib.s{background:transparent;color:var(--white);border:1.5px solid rgba(238,245,239,.4)}
 #fshelp{position:fixed;inset:0;z-index:80;background:rgba(1,2,1,.96);display:flex;align-items:center;justify-content:center;padding:3vw}#fshelp[hidden]{display:none}
 #tt{position:fixed;inset:0;z-index:85;background:rgba(1,2,1,.97);display:flex;align-items:center;justify-content:center;padding:3vw}#tt[hidden]{display:none}#tt .card{max-width:34em;width:100%;text-align:center;color:rgba(238,245,239,.88);font:500 clamp(12px,calc(2.6*var(--u)),17px)/1.4 var(--sans)}#tt h3{margin:0 0 .4em;font:800 clamp(16px,calc(3.8*var(--u)),26px) var(--head);color:var(--g)}#ttbig{font:800 clamp(28px,calc(10*var(--u)),90px) var(--head);margin:.2em 0;color:#fff}#ttnum{font:700 clamp(14px,calc(3.4*var(--u)),24px) monospace;color:var(--g);margin-bottom:.6em}#tt button{font:800 clamp(14px,calc(3*var(--u)),19px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(4*var(--u));background:var(--g);color:#000;touch-action:manipulation}#fshelp .card{max-width:34em;width:100%;max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#07100a;padding:calc(2.6*var(--u)) calc(3*var(--u));text-align:left;color:rgba(238,245,239,.88);font:500 clamp(13px,calc(2.9*var(--u)),18px)/1.4 var(--sans)}#fshelp h3{margin:0 0 .5em;font:800 clamp(16px,calc(3.8*var(--u)),26px) var(--head);color:var(--g)}#fshelp ol{margin:.3em 0 .8em 1.2em;padding:0}#fshelp li{margin:.25em 0}#fshelp button{font:800 clamp(14px,calc(3*var(--u)),19px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(4*var(--u));background:var(--g);color:#000;cursor:pointer;touch-action:manipulation}
 #intro h2{font:800 clamp(18px,calc(5*var(--u)),34px)/1.1 var(--head);color:#fff;margin:0}
@@ -228,6 +237,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <div id="tt" hidden><div class="card"><h3>Tilt test</h3><div id="ttst" class="note">Waiting for the phone&hellip;</div><div id="ttbig">HOLD UPRIGHT</div><div id="ttnum"></div><p class="note">Hold the phone upright as if on your forehead for a second. Then tilt it forward (screen toward the floor) and back (screen toward the ceiling). It should say FORWARD and BACK. If it never moves, your phone or browser is not sending tilt data.</p><button id="ttx" type="button">Close</button></div></div>
 <div id="fshelp" hidden><div class="card"><h3>Full screen on this phone</h3><div id="fshtxt"></div><button id="fshok" type="button">Got it</button></div></div>
 <div id="splash"><canvas id="spc"></canvas><img src="assets/pass-logo.png" alt="Gold Coast Games"><div class="gdsb">GDS</div></div><script>try{if(sessionStorage.getItem("gcg-pass-splash")==="1"||/[?&]test\b/.test(location.search))document.getElementById("splash").style.display="none"}catch(e){}</script>
+<div id="inst" hidden><h2>Play it full screen</h2><ol id="isteps"></ol><p id="inote"></p><div class="row"><button class="ib p" id="iinst" type="button" hidden>Install</button><button class="ib s" id="iskip" type="button">Skip, play here</button></div></div>
 <div id="intro" hidden><div class="ph"></div><h2><span class="tp">Turn your phone sideways</span><span class="tl">Phone sideways: perfect</span></h2><p><span class="tp">Agoo! plays best in landscape, with the word big on the left. Flip your phone, then go full screen.</span><span class="tl">Go full screen for the best view, then start.</span></p><div class="row"><button class="ib p" id="ifs" type="button">Full screen</button><button class="ib s" id="igo" type="button">Start</button></div></div>
 <script>
 (function () {
@@ -345,6 +355,29 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     window.__showIntro = function () { if (/[?&]test\b/.test(location.search)) return; if (seen && innerWidth > innerHeight) return; intro.hidden = false; appEl.style.visibility = "hidden"; };
     $("ifs").addEventListener("click", function () { toggleFs(); });
     $("igo").addEventListener("click", function () { ensureTilt(); intro.hidden = true; appEl.style.visibility = ""; seen = true; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
+  })();
+  // First screen after the logos: add the game to the home screen so it opens full screen. Skipped when it is already running that way, or on Skip.
+  (function () {
+    var test = /[?&]test\b/.test(location.search), ua = navigator.userAgent, el = $("inst"), dp = null, stand = false, skipped = false;
+    try { stand = (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches)) || navigator.standalone === true; } catch (e) {}
+    try { skipped = sessionStorage.getItem("gcg-pass-inst") === "1"; } catch (e) {}
+    // a manifest that remembers this exact address, so the home-screen icon opens with the host's rules and not the defaults
+    try {
+      var base = location.origin + location.pathname.replace(/[^/]*$/, ""), m = { name: "Agoo!", short_name: "Agoo!", start_url: location.href.split("#")[0], scope: base, display: "fullscreen", display_override: ["fullscreen", "standalone"], orientation: "landscape", background_color: "#030704", theme_color: "#030704", icons: [{ src: base + "assets/pass-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }, { src: base + "assets/pass-icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+      var ml = document.querySelector('link[rel="manifest"]'); if (ml && !test) ml.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: "application/manifest+json" }));
+    } catch (e) {}
+    if (!el || test || stand || skipped) return;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), steps, note = "Then open Agoo! from your home screen.";
+    if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) { steps = ["Open this page in Safari", "Tap the Share button", "Tap Add to Home Screen"]; }
+    else if (ios) { steps = ["Tap the Share button", "Tap Add to Home Screen", "Tap Add"]; }
+    else if (/SamsungBrowser/.test(ua)) { steps = ["Tap the menu button (three lines)", "Tap Add page to, then Home screen", "Tap Add"]; }
+    else if (/Android/.test(ua)) { steps = ["Tap the menu (three dots)", "Tap Install app, or Add to Home screen", "Tap Install"]; }
+    else { steps = ["Open your browser menu", "Choose Add to Home screen"]; note = "Or just skip and play in the browser."; }
+    $("isteps").innerHTML = steps.map(function (s) { return "<li>" + s + "</li>"; }).join(""); $("inote").textContent = note;
+    el.hidden = false; $("app").style.visibility = "hidden";   // nothing behind the words
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; $("iinst").hidden = false; });
+    $("iinst").addEventListener("click", function () { if (!dp) return; try { dp.prompt(); dp.userChoice.then(function () { el.hidden = true; $("app").style.visibility = ""; }); } catch (x) {} });
+    $("iskip").addEventListener("click", function () { el.hidden = true; $("app").style.visibility = ""; try { sessionStorage.setItem("gcg-pass-inst", "1"); } catch (x) {} });
   })();
   if (inFrame) { $("closeb").style.display = "grid"; $("closeb").addEventListener("click", function () { try { window.parent.postMessage({ gcgartclose: true }, "*"); } catch (e) {} }); }
 

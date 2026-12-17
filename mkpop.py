@@ -148,11 +148,14 @@ a = a.replace('    if (S.jv === 0) {\n      view.innerHTML = \'<div class="wz0w"
 a = a.replace('    if (t.id === "jbegin") {', '    if (t.id === "jhome") { S.jv = 0; render(); return; }\n    if (t.id === "jbegin") {', 1)
 assert 'jhome' in a and 'homelogo' in a and 'S.jv = -1' in a
 a = a.replace('</style>', '.homew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2.4*var(--u));height:100%;text-align:center}.homelogo{height:calc(44*var(--u));max-width:82vw;width:auto;object-fit:contain;animation:agFloat 3.2s ease-in-out infinite}.homep{margin:0;font:700 clamp(14px,calc(3.2*var(--u)),24px) var(--head);color:#FFF8EC}</style>', 1)
+a = a.replace('<link rel="manifest" href="pop.webmanifest">', '<link rel="manifest" href="pop.webmanifest"><link rel="apple-touch-icon" href="assets/pop-icon-180.png"><link rel="icon" type="image/png" href="assets/pop-icon-64.png">', 1)
+a = a.replace('<meta name="apple-mobile-web-app-title" content="Pass">', '<meta name="apple-mobile-web-app-title" content="Agoo!">')
+assert 'apple-touch-icon' in a and 'content="Agoo!"' in a
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v5', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v6', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)
@@ -161,6 +164,7 @@ sw = sw.replace('"assets/pop-logo.png"', '"assets/pop-logo.png", "assets/agoo-lo
 assert 'agoo-logo' in sw
 open('pop-sw.js', 'w').write(sw)
 m = open('pass.webmanifest').read().replace('pass-icon-512-maskable', 'pop-icon-512').replace('pass-icon-', 'pop-icon-').replace('Agoo!', 'Agoo! Generic').replace('pass.html', 'pop.html').replace('#010201', '#F5EDDF').replace('#000000', '#F5EDDF')
+m = m.replace('#030704', '#3A1C70').replace('"src":"assets/pop-icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"', '"src":"assets/pop-icon-512-m.png","sizes":"512x512","type":"image/png","purpose":"maskable"')
 open('pop.webmanifest', 'w').write(m)
 ev = open('pass-event.html').read()
 ev = ev.replace('pass.html', 'pop.html').replace('gcg-pass-event', 'gcg-pop-event')

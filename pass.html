@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><link rel="apple-touch-icon" href="assets/pass-logo.png"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
+<link rel="apple-touch-icon" href="assets/pass-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Pass the Controller"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Pass the Controller</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap">
 <style>
@@ -152,6 +155,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #splash img{position:relative;height:min(58vh,58vw);width:min(58vh,58vw);max-height:340px;max-width:340px;object-fit:contain;opacity:0;transform:scale(.9);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.9,.3,1.25)}
 #splash.show img{opacity:1;transform:none}
 #splash.show canvas{opacity:0}
+#splash .gdsb{position:absolute;display:flex;align-items:center;justify-content:center;height:min(34vh,34vw);width:min(34vh,34vw);max-height:200px;max-width:200px;border-radius:22%;background:var(--g);color:#000;font:800 min(11vh,11vw)/1 var(--head);letter-spacing:-.03em;opacity:0;transform:scale(.8);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.9,.3,1.25)}
+#splash.s2 img{opacity:0;transform:scale(1.06)}
+#splash.s2 .gdsb{opacity:1;transform:none}
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(1,2,1,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));text-align:center;padding:3vh 6vw}
 #intro[hidden]{display:none}
 #fshelp{position:fixed;inset:0;z-index:80;background:rgba(1,2,1,.96);display:flex;align-items:center;justify-content:center;padding:3vw}#fshelp[hidden]{display:none}
@@ -194,7 +200,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 <script>if("serviceWorker"in navigator)window.addEventListener("load",function(){try{navigator.serviceWorker.register("pass-sw.js",{scope:"./pass.html"}).catch(function(){})}catch(e){}})</script><script src="assets/qrgen.js"></script><script src="assets/pass-order.js"></script><script src="assets/pass-roles.js"></script><script src="assets/pass-tiers.js"></script><script src="assets/pass-pics.js"></script>
 <div id="tt" hidden><div class="card"><h3>Tilt test</h3><div id="ttst" class="note">Waiting for the phone&hellip;</div><div id="ttbig">HOLD UPRIGHT</div><div id="ttnum"></div><p class="note">Hold the phone upright as if on your forehead for a second. Then tilt it forward (screen toward the floor) and back (screen toward the ceiling). It should say FORWARD and BACK. If it never moves, your phone or browser is not sending tilt data.</p><button id="ttx" type="button">Close</button></div></div>
 <div id="fshelp" hidden><div class="card"><h3>Full screen on this phone</h3><div id="fshtxt"></div><button id="fshok" type="button">Got it</button></div></div>
-<div id="splash"><canvas id="spc"></canvas><img src="assets/pass-logo.png" alt="Gold Coast Games"></div><script>try{if(sessionStorage.getItem("gcg-pass-splash")==="1"||/[?&]test\b/.test(location.search))document.getElementById("splash").style.display="none"}catch(e){}</script>
+<div id="splash"><canvas id="spc"></canvas><img src="assets/pass-logo.png" alt="Gold Coast Games"><div class="gdsb">GDS</div></div><script>try{if(sessionStorage.getItem("gcg-pass-splash")==="1"||/[?&]test\b/.test(location.search))document.getElementById("splash").style.display="none"}catch(e){}</script>
 <div id="intro" hidden><div class="ph"></div><h2><span class="tp">Turn your phone sideways</span><span class="tl">Phone sideways: perfect</span></h2><p><span class="tp">Pass the Controller plays best in landscape, with the word big on the left. Flip your phone, then go full screen.</span><span class="tl">Go full screen for the best view, then start.</span></p><div class="row"><button class="ib p" id="ifs" type="button">Full screen</button><button class="ib s" id="igo" type="button">Start</button></div></div>
 <script>
 (function () {
@@ -265,7 +271,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     function gone() { if (over) return; over = true; cancelAnimationFrame(raf); sp.className = "out"; try { sessionStorage.setItem("gcg-pass-splash", "1"); } catch (e) {} setTimeout(function () { sp.style.display = "none"; }, 500); }
     function reveal() { if (shown) return; shown = true; sp.className = "show"; }
     sp.addEventListener("click", gone);
-    var endT = setTimeout(gone, 3300), fb = setTimeout(reveal, 3000);
+    var endT = setTimeout(gone, 4700), fb = setTimeout(reveal, 3000), s2done = false;
+    function stage2() { if (s2done || over) return; s2done = true; sp.className = "show s2"; }
     function build() {
       try {
         var d = Math.min(2, window.devicePixelRatio || 1); W = cv.width = Math.round(innerWidth * d); H = cv.height = Math.round(innerHeight * d); cx = cv.getContext("2d");
@@ -283,21 +290,21 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         x = p.sx + (p.tx - p.sx) * z + Math.sin(t * 3 + p.ph) * m * 38; y = p.sy + (p.ty - p.sy) * z + Math.cos(t * 2.4 + p.ph) * m * 38;
         cx.fillStyle = "rgb(" + Math.round(53 + (p.r - 53) * z) + "," + Math.round(224 + (p.g - 224) * z) + "," + Math.round(122 + (p.b - 122) * z) + ")"; cx.globalAlpha = .25 + .75 * Math.min(1, e * 1.6); cx.fillRect(x, y, p.s, p.s); }
       cx.globalAlpha = 1;
-      if (t > 2.05) reveal(); raf = requestAnimationFrame(frame);
+      if (t > 1.9) reveal(); if (t > 3.0) stage2(); raf = requestAnimationFrame(frame);
     }
-    function go() { clearTimeout(fb); if (reduce || !build()) { setTimeout(reveal, 150); clearTimeout(endT); setTimeout(gone, 1500); return; } raf = requestAnimationFrame(frame); }
+    function go() { clearTimeout(fb); if (reduce || !build()) { setTimeout(reveal, 150); setTimeout(stage2, 1300); clearTimeout(endT); setTimeout(gone, 2500); return; } raf = requestAnimationFrame(frame); }
     if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go); img.addEventListener("error", function () { reveal(); }); }
   })();
   (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-pass-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
     if (!seen) intro.hidden = false;
     $("ifs").addEventListener("click", function () { toggleFs(); });
-    $("igo").addEventListener("click", function () { intro.hidden = true; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
+    $("igo").addEventListener("click", function () { ensureTilt(); intro.hidden = true; try { sessionStorage.setItem("gcg-pass-intro", "1"); } catch (e) {} });
   })();
   if (inFrame) { $("closeb").style.display = "grid"; $("closeb").addEventListener("click", function () { try { window.parent.postMessage({ gcgartclose: true }, "*"); } catch (e) {} }); }
 
   // ---------- state ----------
   var KEY = "gcg-pass-v2";
-  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 0, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null, slots: null, desc: {} };
+  var S = { phase: "setup", team: "", roster: [], skipsPer: 0, turnsEach: 1, tno: 1, tilt: 1, wrong: {}, wrongN: 0, limit: 30, voice: false, comment: "", lost: 0, lastLost: false, played: [], log: [], current: "", next: "", t0: 0, tEnd: 0, startedAt: 0, times: {}, skips: {}, handovers: 0, idx: 0, word: "", cat: "", skipLeft: 0, lastCorrect: null, q: "", roles: {}, seen: [], sidx: 0, mn: {}, pausedAt: 0, pauseMs: 0, pauses: 0, ev: null, slots: null, desc: {} };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function restore() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.phase && (RESTART || r.phase !== "setup") && ((r.roster && r.roster.length) || r.phase === "join")) { if (RESTART) { r.phase = "setup"; r.played = []; r.log = []; r.lost = 0; r.lastLost = false; r.times = {}; r.skips = {}; r.wrong = {}; r.wrongN = 0; r.handovers = 0; r.idx = 0; r.sidx = 0; r.seen = []; r.mn = {}; r.pausedAt = 0; r.pauseMs = 0; r.pauses = 0; r.t0 = 0; r.tEnd = 0; r.current = ""; r.next = ""; r.word = ""; r.cat = ""; r.q = ""; r.comment = ""; r.skipLeft = 0; r.lastCorrect = null; } r.roles = r.roles || {}; r.seen = r.seen || []; r.mn = r.mn || {}; r.sidx = r.sidx || 0; if (!r.limit30) { r.limit30 = true; if (!r.limit) r.limit = 30; } S = r; return true; } } catch (e) {} return false; }
   function syncPause() { var p = $("pz"); if (p) p.className = S.pausedAt && S.phase !== "done" ? "on" : ""; }
@@ -554,6 +561,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
   // Setup has Tilt: Off / On / Flip. Flip reverses forward and back if a phone reports them the other way round.
   var IOSD = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), tiltOn = false, tiltArmed = false, tiltLast = 0, tiltBase = null, tiltSum = 0, tiltN = 0, tiltT0 = 0, tiltSeen = 0, tiltChipT = 0, tchip = null, lastPh2 = "", lastWord2 = "";
+  var tiltAsked = false;
+  function ensureTilt() { if (S.tilt && !tiltAsked) { tiltAsked = true; askTilt(); } }
   function askTilt() {
     var rq = [window.DeviceOrientationEvent, window.DeviceMotionEvent].filter(function (E) { return E && typeof E.requestPermission === "function"; });
     if (!rq.length) { listenTilt(); return; }
@@ -577,22 +586,25 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var r = d - ttBase; $("ttnum").textContent = (r > 0 ? "+" : "") + r.toFixed(1) + "   (counts at +/-5.5)"; $("ttbig").textContent = r > 5.5 ? "FORWARD" : r < -5.5 ? "BACK" : "NEUTRAL";
   }
   setInterval(function () { if (ttOpen && Date.now() - ttLast > 2000) $("ttst").textContent = "No tilt data from this phone or browser yet. On iPhone tap Allow when asked, and check Settings > Safari > Motion & Orientation Access. Open the page in Safari or Chrome itself, not inside another app."; }, 1000);
+  var tiltBuf = [];
   function feed(d, src) {
     if (S.pausedAt) return;
     if (ttOpen) ttFeed(S.tilt === 2 ? -d : d, src);
     if (!S.tilt) { if (tchip) chip("", true); return; }
-    if (S.tilt === 2) d = -d; var now = Date.now();
-    if (S.phase !== "word") { tiltBase = null; tiltArmed = false; lastPh2 = S.phase; if (tchip) chip("", true); return; }
-    if (lastWord2 !== S.word + "|" + S.idx) { lastWord2 = S.word + "|" + S.idx; tiltBase = null; tiltSum = 0; tiltN = 0; tiltT0 = now; tiltArmed = false; }
-    if (now - tiltT0 < 500) { tiltSum += d; tiltN++; chip("TILT calibrating", true); return; }
-    if (tiltBase == null) { tiltBase = tiltN ? tiltSum / tiltN : 0; tiltArmed = true; }
-    var r = d - tiltBase; if (now - tiltChipT > 200) { tiltChipT = now; chip("TILT " + (r > 0 ? "+" : "") + r.toFixed(1) + (r > 5.5 ? " FORWARD" : r < -5.5 ? " BACK" : ""), true); }
-    if (Math.abs(r) < 2.5) { tiltArmed = true; return; }
-    if (!tiltArmed || now - tiltLast < 700) return;
-    if (r > 5.5) { tiltArmed = false; tiltLast = now; correct(); }
-    else if (r < -5.5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else wrongGuess(); }
+    if (S.tilt === 2) d = -d; var now = Date.now(), i, lo = 1e9, hi = -1e9, sum = 0, r;
+    if (S.phase !== "word") { tiltBase = null; tiltArmed = false; tiltBuf = []; lastPh2 = S.phase; if (tchip) chip("", true); return; }
+    if (lastWord2 !== S.word + "|" + S.idx) { lastWord2 = S.word + "|" + S.idx; tiltBase = null; tiltArmed = false; tiltBuf = []; tiltT0 = now; tiltLast = now; }
+    tiltBuf.push({ t: now, d: d }); while (tiltBuf.length && tiltBuf[0].t < now - 700) tiltBuf.shift();
+    for (i = 0; i < tiltBuf.length; i++) { lo = Math.min(lo, tiltBuf[i].d); hi = Math.max(hi, tiltBuf[i].d); sum += tiltBuf[i].d; }
+    var steady = tiltBuf.length > 3 && tiltBuf[0].t <= now - 550 && (hi - lo) < 1.5;
+    if (steady) { var mean = sum / tiltBuf.length; if (!tiltArmed || tiltBase == null) { tiltBase = mean; tiltArmed = true; } else if (Math.abs(d - tiltBase) < 2.5) tiltBase = tiltBase * .9 + mean * .1; }
+    if (!tiltArmed) { if (now - tiltChipT > 300) { tiltChipT = now; chip("Hold steady", false); } return; }
+    r = d - tiltBase; if (now - tiltChipT > 300) { tiltChipT = now; chip("Tilt ready", true); }
+    if (now - tiltLast < 700) return;
+    if (r > 5) { tiltArmed = false; tiltLast = now; correct(); }
+    else if (r < -5) { tiltArmed = false; tiltLast = now; if (S.skipLeft) skipCard(); else wrongGuess(); }
   }
-  setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("TILT: no sensor data. Use the Correct button", false); }, 1000);
+  setInterval(function () { if (S.tilt && S.phase === "word" && Date.now() - tiltSeen > 2500) chip("No tilt on this phone: use the buttons", false); }, 1000);
   listenTilt();
   function totalTurns() { return S.roster.length * S.turnsEach; }
   function countOf(n) { var c = 0; S.played.forEach(function (p) { if (p === n) c++; }); return c; }
@@ -606,7 +618,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
 
   // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
-  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: Math.max(0, Math.min(2, +g("tl", 0) || 0)), vo: +g("vo", 0) ? 1 : 0, df: Math.max(0, Math.min(3, +g("df", 0) || 0)) }; })();
+  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 6) || 6)), n: Math.max(1, Math.min(5, +g("n", 2) || 2)), l: +g("l", 30) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: (function () { var v = g("tl", null); if (v === null) return 1; v = +v; return v === 1 || v === 2 ? v : 0; })(), vo: +g("vo", 0) ? 1 : 0, df: Math.max(0, Math.min(3, +g("df", 0) || 0)) }; })();
   var ROLEL = [["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["biz", "Producer or business"], ["comp", "Esports or streaming"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["student", "Student"], ["play", "Just here to play"]], jr = [], RSHORT = { dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
   // read roles typed or pasted, e.g. "Kofi (programmer, esports)"
   function roleKeys(str) {
@@ -616,7 +628,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
   function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
-  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0, tl: 0, vo: 0, df: 0 };
+  var EVD = { id: "default", t: 5, s: 6, n: 2, l: 30, k: 0, tl: 1, vo: 0, df: 0 };
   function applyEvent() {
     var cfg = EV;
     if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
@@ -771,7 +783,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function lockTeam() { S.team = (($("tm") || {}).value || "").trim() || S.team || "Team"; S.seed = hashStr(S.team.trim().toLowerCase()); S.phase = "first"; S.played = []; S.log = []; S.lost = 0; S.lastLost = false; S.times = {}; S.skips = {}; S.wrong = {}; S.wrongN = 0; S.handovers = 0; S.t0 = 0; S.tEnd = 0; S.idx = 0; S.sidx = 0; S.seen = []; S.mn = {}; S.pausedAt = 0; S.pauseMs = 0; S.pauses = 0; if (S.spies && (S.roster.indexOf(S.spies[0]) < 0 || S.roster.indexOf(S.spies[1]) < 0)) S.spies = null; S.spyOut = S.spies ? S.spies[0] : ""; S.spyStage = 0; render(); }
   function acceptTurn() {
-    actx(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
+    actx(); ensureTilt(); S.current = S.next; S.skipLeft = S.skipsPer; S.startedAt = Date.now(); if (!S.t0) S.t0 = Date.now(); S.handovers++;
     nextCard(); S.phase = "word"; beep(); render(); startClock();
   }
   function correct() { if (S.pausedAt) return;

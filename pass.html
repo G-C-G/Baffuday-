@@ -179,6 +179,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 #inst ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(1.1*var(--u));font:600 clamp(14px,calc(3.4*var(--u)),21px)/1.3 var(--sans);color:#fff;text-align:left;counter-reset:s}
 #inst li{counter-increment:s;display:flex;gap:.7em;align-items:flex-start}#inst li:before{content:counter(s);flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--g);color:#000;font-weight:800;display:grid;place-items:center;font-size:.85em}
 #inst p{margin:0;font:500 clamp(12px,calc(2.6*var(--u)),16px)/1.35 var(--sans);color:rgba(238,245,239,.7);max-width:30em}
+.hb{font:600 clamp(11px,calc(2.3*var(--u)),15px)/1.3 var(--sans);color:rgba(238,245,239,.85);margin:calc(.4*var(--u)) 0 calc(.2*var(--u))}.hb b{color:var(--g)}
+.wz3 .wzh{margin-bottom:calc(.4*var(--u))}.wz3 #tm{font-size:clamp(18px,calc(5*var(--u)),34px);padding:calc(1.8*var(--u)) 2vw;margin-top:calc(1.2*var(--u))}
+.wz3b{display:flex;justify-content:space-between;align-items:center;gap:2vw}.wz3b .btn:not(.ghost){width:auto;min-width:0;min-height:40px;justify-content:center;gap:1.2vw;padding:calc(.9*var(--u)) 2.4vw;font-size:clamp(13px,calc(2.6*var(--u)),19px)}
 #inst .ico{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border:1.5px solid rgba(255,255,255,.85);border-radius:.45em;vertical-align:middle;margin:0 .15em;background:rgba(255,255,255,.08)}#inst .ico svg{width:1.15em;height:1.15em}#inst li b{color:var(--g)}
 #inst .row{display:flex;gap:calc(1.6*var(--u));flex-wrap:wrap;justify-content:center}
 #inst .ib{font:800 clamp(14px,calc(3.2*var(--u)),20px) var(--sans);border:0;border-radius:999px;padding:calc(1.4*var(--u)) calc(3.6*var(--u));cursor:pointer;touch-action:manipulation;min-height:44px}
@@ -722,8 +725,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, N, k, s, sug, dots, rows, named = [];
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "", sp: 0 }); }
-    if (!S.jv) S.jv = 0; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
+    if (!S.jv) S.jv = 1; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;
+    if (S.jv === 3) {
+      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz3"><h2 class="wzh">Name your team</h2><p class="wzp">Something only your team would call itself.</p><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div><div class="wz3b"><button class="btn ghost plain" id="jback3" type="button">Back</button><button class="btn" id="jname" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Next</button></div></div>';
+      return;
+    }
     if (S.jv === 0) {
       view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh">You&rsquo;re the handler</h2><p class="wzp">Everyone says their name and what they do in games, out loud. You type it in.</p></div><div class="wzr"><label class="lab" for="tm">Team name</label><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div></div><button class="btn" id="jbegin" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Start</button></div>';
       return;
@@ -731,7 +738,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.jv === 1) {
       s = S.slots[S.act]; sug = ROLEL.map(function (r) { return '<button class="bub sm" data-sug="' + r[1] + '" type="button">' + r[1] + "</button>"; }).join("") + '<button class="bub sm other" data-other="1" type="button">Other&hellip;</button>'; dots = "";
       for (k = 0; k < N; k++) dots += '<i class="' + (k < S.act ? "d" : (k === S.act ? "c" : "")) + '"></i>';
-      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div><h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and what you do?") + '</h2>' +
+      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div>' + (S.act === 0 ? '<div class="hb"><b>You&rsquo;re the handler.</b> You type for the team. Everyone says their name and what they do, out loud.</div>' : "") + '<h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and what you do?") + '</h2>' +
         '<div class="wzin"><input class="sin" data-f="n" data-i="' + S.act + '" type="text" placeholder="Name" maxlength="30" autocomplete="off" value="' + esc(s.n) + '"><input class="sin" data-f="d" data-i="' + S.act + '" type="text" placeholder="What do they do?" maxlength="60" autocomplete="off" value="' + esc(s.d) + '"></div>' +
         '<div id="sugbox" class="bubs">' + sug + '</div><div class="note" id="jhint">' + esc(hintFor(S.act)) + '</div>' +
         '<div class="row wzb">' + ((!S.fromRev && S.act > 0) ? '<button class="btn ghost plain" id="jprev" type="button">Back</button>' : "") + ((!S.fromRev && S.act > 0) ? '<button class="btn ghost" id="jall" type="button">That\'s everyone</button>' : "") + '<button class="btn" id="jnext" type="button">' + (S.fromRev ? "Done" : (S.act >= N - 1 ? "Review team" : "Next person")) + "</button></div></div>";
@@ -746,7 +753,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function hintFor(i) { var s = S.slots && S.slots[i]; if (!s) return ""; var m = roleKeys(s.d).map(function (x) { return RSHORT[x] || ""; }).filter(Boolean).join(", "), nm = s.n.trim() || "Person " + (i + 1); return s.d.trim() ? (m ? nm + " gets " + m + " cards." : nm + ": that is new to us, so the cards stay shared. That is fine.") : "Type what you do in your own words, or tap a suggestion."; }
   function slotUpdate(i, f, v) { var s = S.slots && S.slots[i]; if (!s) return; s[f] = v; var h = $("jhint"); if (h) h.textContent = hintFor(i); var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, jc = $("jcount"), jg = $("jgo"); if (jg) jg.disabled = !joinReady(); if (jc) jc.textContent = c + " people \u00b7 " + spyCount() + "/2 spies"; save(); }
-  function wzFocus(f) { var el = view.querySelector('input[data-f="' + (f || "n") + '"]'); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }
+  function wzFocus(f) { var el = f === "tm" ? $("tm") : view.querySelector('input[data-f="' + (f || "n") + '"]'); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }
   function spyLabel(n) { return n ? "Spy " + n : "Spy?"; }
   function spyCount() { return (S.slots || []).filter(function (x) { return x.sp; }).length; }
   function joinReady() { var c = (S.slots || []).filter(function (x) { return x.n.trim(); }).length; return c >= 2 && String(S.team || "").trim() !== "" && spyCount() === 2 && !(S.slots || []).some(function (x) { return x.sp && !x.n.trim(); }); }
@@ -939,9 +946,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.id === "jmore") { keepTeamName(); S.slots.push({ n: "", d: "", sp: 0 }); S.act = S.slots.length - 1; S.jv = 1; S.fromRev = true; render(); wzFocus("n"); return; }
     if (t.dataset.other != null) { var oi = view.querySelector('input[data-f="d"]'); if (oi) { oi.classList.add("hl"); oi.placeholder = "Type what you do, in your own words"; var oh = $("jhint"); if (oh) oh.textContent = "Type what they do in the box. Anything goes."; try { oi.focus({ preventScroll: true }); } catch (x) { oi.focus(); } } return; }
     if (t.id === "jbegin") { keepTeamName(); if (!String(S.team || "").trim()) { toast("Give your team a name first."); return; } S.jv = 1; S.act = 0; S.fromRev = false; render(); wzFocus("n"); return; }
-    if (t.id === "jnext") { var cs = S.slots[S.act]; if (!cs || !cs.n.trim()) { toast("Type their name first."); return; } if (S.fromRev || S.act >= S.slots.length - 1) { S.jv = 2; S.fromRev = false; render(); return; } S.act++; render(); wzFocus("n"); return; }
+    if (t.id === "jnext") { var cs = S.slots[S.act]; if (!cs || !cs.n.trim()) { toast("Type their name first."); return; } if (S.fromRev || S.act >= S.slots.length - 1) { S.jv = S.fromRev ? 2 : 3; S.fromRev = false; render(); if (S.jv === 3) wzFocus("tm"); return; } S.act++; render(); wzFocus("n"); return; }
     if (t.id === "jprev") { S.act = Math.max(0, S.act - 1); render(); wzFocus("n"); return; }
-    if (t.id === "jall") { S.jv = 2; S.fromRev = false; render(); return; }
+    if (t.id === "jall") { S.jv = 3; S.fromRev = false; render(); wzFocus("tm"); return; }
+    if (t.id === "jname") { keepTeamName(); if (!String(S.team || "").trim()) { toast("Give your team a name first."); return; } S.jv = 2; render(); return; }
+    if (t.id === "jback3") { keepTeamName(); var li = 0; S.slots.forEach(function (x, q) { if (x.n.trim()) li = q; }); S.act = li; S.jv = 1; S.fromRev = false; render(); wzFocus("n"); return; }
     if (t.dataset.edit != null) { S.act = +t.dataset.edit; S.jv = 1; S.fromRev = true; render(); wzFocus("n"); return; }
     if (t.dataset.sug != null) { var ai2 = S.act, tgt = view.querySelector('input[data-f="d"][data-i="' + ai2 + '"]'); if (!tgt) { toast("Tap a person first."); return; } var cur = tgt.value.trim(); if (cur.toLowerCase().indexOf(t.dataset.sug.toLowerCase()) < 0) tgt.value = cur ? cur + ", " + t.dataset.sug : t.dataset.sug; slotUpdate(ai2, "d", tgt.value); return; }
     if (t.id === "jgo") { joinStart(); return; }
@@ -967,8 +976,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (id === "sp") { S.skipsPer = Math.min(3, S.skipsPer + 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "again") resetTeam(true); else if (id === "newteam") resetTeam(false);
   });
-  view.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; var t = e.target; if (!t || !t.dataset || !t.dataset.f) return; e.preventDefault(); var i = +t.dataset.i; if (t.dataset.f === "n") { var d = view.querySelector('input[data-f="d"][data-i="' + i + '"]'); if (d) d.focus(); } else { var b = $("jnext"); if (b) b.click(); } });
-  view.addEventListener("input", function (e) { var t = e.target; if (t && t.id === "tm" && S.phase === "join") { S.team = t.value; var c2 = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, g2 = $("jgo"), g3 = $("jbegin"); if (g2) g2.disabled = !joinReady(); if (g3) g3.disabled = !t.value.trim(); save(); return; } if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
+  view.addEventListener("keydown", function (e) { if (e.key !== "Enter") return; var t = e.target; if (t && t.id === "tm" && S.jv === 3) { e.preventDefault(); var jn = $("jname"); if (jn && !jn.disabled) jn.click(); return; } if (!t || !t.dataset || !t.dataset.f) return; e.preventDefault(); var i = +t.dataset.i; if (t.dataset.f === "n") { var d = view.querySelector('input[data-f="d"][data-i="' + i + '"]'); if (d) d.focus(); } else { var b = $("jnext"); if (b) b.click(); } });
+  view.addEventListener("input", function (e) { var t = e.target; if (t && t.id === "tm" && S.phase === "join") { S.team = t.value; var c2 = (S.slots || []).filter(function (x) { return x.n.trim(); }).length, g2 = $("jgo"), g3 = $("jbegin"), g4 = $("jname"); if (g2) g2.disabled = !joinReady(); if (g3) g3.disabled = !t.value.trim(); if (g4) g4.disabled = !t.value.trim(); save(); return; } if (t && t.dataset && t.dataset.f) slotUpdate(+t.dataset.i, t.dataset.f, t.value); });
   view.addEventListener("focusin", function (e) { var t = e.target; if (t && t.dataset && t.dataset.f) { if (t.dataset.f === "d") window.__jfocus = t.dataset.i; var row = t.closest(".slot"), sb = $("sugbox"); if (row && sb && row.nextElementSibling !== sb) { row.parentNode.insertBefore(sb, row.nextSibling); } var h = $("jhint"); if (h) h.textContent = hintFor(+t.dataset.i); } });
   var hlT = 0;
   view.addEventListener("pointerdown", function (e) { var h = e.target.closest && e.target.closest("#hostlink"); if (!h) return; clearTimeout(hlT); hlT = setTimeout(function () { location.href = "pass-event.html"; }, 1100); });

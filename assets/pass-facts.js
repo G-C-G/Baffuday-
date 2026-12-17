@@ -276,13 +276,14 @@ window.PASS_FACTS = {
 "Sega Saturn":"Sega's console, launched in Japan in 1994.",
 "Commodore 64":"A home computer from 1982. One of the best-selling ever.",
 "Virtual Boy":"Nintendo's red 3D console from 1995. It flopped.",
-"Organised Khaos":"A game studio from Ghana.",
-"Nubian VR":"A virtual reality studio from Ghana.",
-"Usiku Games":"A game studio from Kenya.",
-"Qene Games":"A game studio from Ethiopia.",
-"Kayfo Games":"A game studio from Senegal.",
+"Organised Khaos":"A Ghanaian studio working on AR technology and Ghana's game culture.",
+"Nubian VR":"An Accra company, founded in 2015, that makes virtual reality lessons for schools.",
+"Usiku Games":"Nairobi studio behind Okoa Simba, the first Kenyan-made game published worldwide.",
+"Qene Games":"A studio in Addis Ababa, Ethiopia, founded in 2017.",
+"Kayfo Games":"A game studio from Dakar, Senegal.",
 "Gamsole":"A game studio from Nigeria.",
-"Akofena":"A game made in Ghana.",
+"Akofena":"A Ghanaian fighting game that turns local heroes and folk legends into playable characters.",
 "Soronko Academy":"A tech training academy in Ghana.",
-"iSpace":"A tech and innovation hub in Accra, Ghana."
+"iSpace":"A tech and innovation hub in Accra, Ghana.",
+"Lagos Life":"A free browser life-sim set in Lagos. Launched 1 Oct 2026 and passed a million players in days."
 };

@@ -140,11 +140,13 @@ css = (
 a = a.replace('</style>', css + '</style>', 1)
 a = a.replace('href="pass.webmanifest"', 'href="pop.webmanifest"').replace('"pass-event.html"', '"pop-event.html"')
 assert 'pass.webmanifest' not in a and 'pass-event' not in a
+a = a.replace('<meta name="theme-color" content="#010201">', '<meta name="theme-color" content="#3A1C70">')
+a = a.replace('</style>', 'html{background:#3A1C70!important}body{background:#3A1C70!important}</style>', 1)
 # --- homepage-friendly extras
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v3', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v4', sw)
 sw = sw.replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

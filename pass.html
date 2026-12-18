@@ -927,7 +927,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var rows = S.roster.map(function (n) { var p = per[n] || { turns: 0, best: 0, total: 0 }; return "<div><span>" + esc(n) + "</span><span>" + (S.turnsEach > 1 ? p.turns + " turns &middot; best " + fmt(p.best) : fmt(p.total)) + "</span></div>"; }).join("");
     var chips = (S.lost ? '<span class="chip">Timed-out cards ' + S.lost + "</span>" : "") + (S.wrongN ? '<span class="chip">Wrong guesses ' + S.wrongN + "</span>" : "");
     view.innerHTML = '<img class="logo rl" src="assets/pass-logo.png" alt="Gold Coast Games"><div class="rv"><div class="lc"><div class="small">Team complete</div><div class="tn">' + esc(S.team) + '</div><div class="tt pop">' + fmt(S.tEnd - S.t0) + '</div>' +
-      (fastest ? '<div class="prize"><i>&#9889;</i><span>Fastest player</span><b>' + esc(fastest.name) + '</b><u>' + fmt(fastest.took) + '</u></div>' : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") +
+      (fastest ? '<div class="prize"><span>Fastest player</span><b>' + esc(fastest.name) + '</b><u>' + fmt(fastest.took) + '</u></div>' : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") +
       '</div><div class="rc"><div class="qrcard"><canvas id="qrc" width="10" height="10"></canvas></div><div class="note">Host: scan to log this result</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div></div></div>';
     drawQR();
   }

@@ -481,7 +481,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (cat === "lost") { [330, 311, 294, 262].forEach(function (f, i) { tone(f, i === 3 ? .9 : .38, "sawtooth", .14, i * .34); }); }
     else if (cat === "finish") { fanfare(); }
   }
-  var SNDN = { lightning: 5, fast: 5, ok: 5, slow: 5, lost: 5, finish: 5 }, soundOk = {};
+  // no custom sound files are shipped yet, so none are requested (each missing file was a wasted 404 on venue wifi). To use your own, set these to the number of files you added (see assets/pass-sounds/README.txt).
+  var SNDN = { lightning: 0, fast: 0, ok: 0, slow: 0, lost: 0, finish: 0 }, soundOk = {};
   function playFx(cat) {
     var base = "assets/pass-sounds/", pool = [];
     for (var i = 1; i <= SNDN[cat]; i++) if (soundOk[cat + "-" + i] !== false) pool.push(i);

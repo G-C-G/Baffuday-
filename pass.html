@@ -220,6 +220,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-miss .mw{font:800 clamp(28px,calc(14*var(--u)),96px)/1.05 var(--head);color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.7)}
 .ph-miss .mr p{margin:0;font:600 clamp(16px,calc(5.4*var(--u)),38px)/1.35 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);border-top:3px solid #ff7a64;padding-top:calc(1.8*var(--u));max-width:30em;margin:0 auto}
 @media (orientation:portrait){.ph-miss .mw{font-size:clamp(24px,10vw,52px)!important;overflow-wrap:break-word}.ph-miss .mr p{font-size:clamp(16px,4.6vw,26px)!important}}.ph-miss .mp{height:calc(.9*var(--u));max-width:960px;width:100%;margin:0 0 calc(1.6*var(--u));background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.mundo{align-self:center;margin-top:calc(2*var(--u));background:transparent;color:#eef5ef;border:1.5px solid rgba(238,245,239,.5);border-radius:999px;padding:calc(1.4*var(--u)) calc(3*var(--u));font:700 clamp(12px,calc(2.6*var(--u)),20px) Outfit,sans-serif;cursor:pointer}.mundo:active{background:rgba(53,224,122,.2)}
 .ph-miss .mp i{display:block;height:100%;width:100%;background:#ff7a64;transition:width .1s linear}
 .ph-miss .top,.ph-swap .top{border-color:rgba(255,122,100,.45)}
 .ph-swap .sw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(1.6*var(--u));margin:auto 0}
@@ -824,6 +825,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   function practiceHit(kind, src) {
     var p = S.pr || (S.pr = { f: 0, b: 0, u: 0, msg: "" });
+    if (src === "tilt" && !p.cal) {   // the first tilt teaches the phone: whichever way you tilt first IS Correct, so it can never come out backwards
+      p.cal = 1; p.f = 1; if (kind === "wrong") { S.tilt = S.tilt === 2 ? 1 : 2; save(); }
+      ping(); p.msg = "Locked in: that is Correct. Now tilt the other way for Wrong."; practiceView(); return;
+    }
     if (src === "btn") p.u = 1; else if (kind === "ok") p.f = 1; else p.b = 1;
     if (kind === "ok") { ping(); p.msg = "Correct " + (src === "tilt" ? "by tilting" : "by button") + ". Works."; } else { tone(180, .22, "sawtooth", .1); tone(130, .3, "sawtooth", .08, .12); p.msg = "Wrong " + (src === "tilt" ? "by tilting" : "by button") + ". Works."; }
     practiceView();
@@ -833,7 +838,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t && !need) ensureTilt();
     function tk(v, s) { return '<span class="pk' + (v ? " on" : "") + '">' + (v ? "&#10003; " : "") + s + "</span>"; }
     view.innerHTML = '<div class="tbanner"><b>Test round</b><span>The game has not started yet. Nothing counts.</span></div><div class="word pop" id="wd">Donkey Kong</div>' +
-      '<div class="pchk">' + (t ? tk(p.f, "Tilt DOWN = Correct") + tk(p.b, "Tilt UP = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt the screen down for Correct, up for Wrong. Or tap a button." : "Tap a button.")) + '</div>' +
+      '<div class="pchk">' + (t ? tk(p.f, "Tilt DOWN = Correct") + tk(p.b, "Tilt UP = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt the phone DOWN (screen to the floor) for Correct. The game learns your way." : "Tap a button.")) + '</div>' +
       (need ? '<button class="btn" id="ptilt" type="button">Allow tilt</button>' : "") +
       '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button><button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>' +
       (t && !need ? '<button class="pflip" id="pflip" type="button">Up and down feel backwards? Tap to flip</button>' : "") + '<div class="prow"><button class="btn ghost plain" id="pskip" type="button">Skip test</button><button class="btn pplay" id="pgo" type="button"' + (any ? "" : " disabled") + '><i>&#9654;</i> Start the game</button></div>' + (any ? "" : '<div class="phint">Try a tilt or a button first, then start.</div>');
@@ -873,12 +878,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.pausedAt || S.phase !== "word") return;
     clearInterval(limitId);
     if (why === "wrong") { S.wrongN = (S.wrongN || 0) + 1; S.wrong = S.wrong || {}; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1; } else S.lost = (S.lost || 0) + 1;
-    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 8000; S.phase = "miss";
+    S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word; S.missWhy = why; S.missMs = 8000; S.missAt = Date.now(); S.phase = "miss";
     playFx("lost"); tone(180, .22, "sawtooth", .1); render();
   }
   function missView() {
     var fact = factFor(S.missWord);
-    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> &middot; try another</div><div class="miss"><div class="ml"><small>' + (S.missWhy === "time" ? "Time&rsquo;s up" : "Wrong") + '</small><div class="mw">' + esc(S.missWord) + '</div></div><div class="mr">' + (fact ? "<p>" + esc(fact) + "</p>" : "") + '</div></div><div class="mp"><i id="mb"></i></div>';
+    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> &middot; try another</div><div class="miss"><div class="ml"><small>' + (S.missWhy === "time" ? "Time&rsquo;s up" : "Wrong") + '</small><div class="mw">' + esc(S.missWord) + '</div></div><div class="mr">' + (fact ? "<p>" + esc(fact) + "</p>" : "") + '</div></div><div class="mp"><i id="mb"></i></div>' + (S.missWhy === "wrong" ? '<button class="mundo" id="mundo" type="button">Actually, we got it right</button>' : "");
     clearInterval(missId);
     missId = setInterval(function () {
       if (S.pausedAt || S.phase !== "miss") return;
@@ -979,6 +984,11 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.played.length >= totalTurns()) { S.tEnd = Date.now(); S.phase = "done"; render(); fanfare(); confetti(120); setTimeout(function () { confetti(70); }, 800); return; }
     S.phase = "pick"; render(); speak(S.comment);
   }
+  function missUndo() {   // the phone read a wrong but they had it: count it as correct and give back the seconds that went on the wrong screen
+    if (S.phase !== "miss" || S.missWhy !== "wrong") return; clearInterval(missId);
+    S.wrongN = Math.max(0, (S.wrongN || 1) - 1); if (S.wrong && S.wrong[S.current]) S.wrong[S.current]--; S.turnMiss = Math.max(0, (S.turnMiss || 1) - 1);
+    S.startedAt += Date.now() - (S.missAt || Date.now()); S.word = S.missWord; S.phase = "word"; correct();
+  }
   function undo() {   // a teammate tapped Correct by mistake: back to the same player and the same card
     if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
@@ -1023,7 +1033,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t.id === "swapok") { if (S.swapPlan) S.spyOut = S.swapPlan.out; S.swapPlan = null; S.spyStage = 1; S.phase = "accept"; render(); return; }
     var id = t.id;
     if (id === "addall") addNames(); else if (id === "sort") { S.roster.sort(function (a, b) { return a.localeCompare(b); }); S.team = ($("tm") || {}).value || S.team; render(); }
-    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "ok") { if (S.phase === "practice") practiceHit("ok", "btn"); else correct(); } else if (id === "skip") skipCard(); else if (id === "wrong") { if (S.phase === "practice") practiceHit("wrong", "btn"); else missCard("wrong"); } else if (id === "pgo" || id === "pskip") { S.pr = null; S.phase = "first"; render(); } else if (id === "pflip") { S.tilt = S.tilt === 2 ? 1 : 2; if (S.pr) { S.pr.f = 0; S.pr.b = 0; S.pr.msg = "Flipped. Try tilting up again."; } practiceView(); } else if (id === "ptilt") { tiltAsked = true; askTilt(); setTimeout(function () { if (S.phase === "practice") practiceView(); }, 900); } else if (id === "undo") undo();
+    else if (id === "go") lockTeam(); else if (id === "accept") acceptTurn(); else if (id === "mundo") missUndo(); else if (id === "ok") { if (S.phase === "practice") practiceHit("ok", "btn"); else correct(); } else if (id === "skip") skipCard(); else if (id === "wrong") { if (S.phase === "practice") practiceHit("wrong", "btn"); else missCard("wrong"); } else if (id === "pgo" || id === "pskip") { S.pr = null; S.phase = "first"; render(); } else if (id === "pflip") { S.tilt = S.tilt === 2 ? 1 : 2; if (S.pr) { S.pr.f = 0; S.pr.b = 0; S.pr.msg = "Flipped. Try tilting up again."; } practiceView(); } else if (id === "ptilt") { tiltAsked = true; askTilt(); setTimeout(function () { if (S.phase === "practice") practiceView(); }, 900); } else if (id === "undo") undo();
     else if (id === "tm2") { S.turnsEach = Math.max(1, S.turnsEach - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnm") { S.tno = Math.max(1, (S.tno || 1) - 1); S.team = ($("tm") || {}).value || S.team; render(); }
     else if (id === "tnp") { S.tno = Math.min(10, (S.tno || 1) + 1); S.team = ($("tm") || {}).value || S.team; render(); }

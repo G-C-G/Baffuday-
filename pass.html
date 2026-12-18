@@ -736,7 +736,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function applyEvent() {
     var cfg = EV;
     if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
-    if (!cfg || (S.ev && S.ev.id === cfg.id)) return;
+    if (!cfg) return;
+    // same event, same rules: keep the game going. Same event but the host changed a rule (teams, people, turns, seconds...): start again with the new rules
+    function sig(c) { return [c.t, c.s, c.n, c.l, c.k, c.tl, c.vo, c.df].join("|"); }
+    if (S.ev && S.ev.id === cfg.id && sig(S.ev) === sig(cfg)) return;
     resetTeam(false); S.turnsEach = cfg.n; S.limit = cfg.l; S.limit30 = true; S.skipsPer = cfg.k; S.tilt = cfg.tl || 0; S.voice = !!cfg.vo; S.df = cfg.df || 0; S.ev = cfg; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
   }
   function joinView() {

@@ -7,10 +7,13 @@
   var cv = document.createElement("canvas"); cv.id = "pxf"; cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated";
   body.insertBefore(cv, body.firstChild);
-  if (!window.FIELD_NOLOGO && !document.querySelector('img[src*="pass-logo"]')) {
+  if (!window.FIELD_NOLOGO && !document.querySelector('.top img[src*="pass-logo"]')) {
     var lg = document.createElement("img"); lg.src = "assets/pass-logo.png"; lg.alt = "Gold Coast Games";
     lg.style.cssText = "position:absolute;top:12px;right:14px;height:46px;width:46px;z-index:5;pointer-events:none;filter:drop-shadow(0 0 6px rgba(53,224,122,.25))";
     body.appendChild(lg);
+    var sm = document.createElement("div"); sm.textContent = "Game Development Summit 2026";
+    sm.style.cssText = "position:absolute;top:12px;right:68px;height:46px;display:flex;align-items:center;max-width:42vw;font:600 11px/1.2 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:rgba(190,255,215,.78);z-index:5;pointer-events:none";
+    if (innerWidth >= 560) body.appendChild(sm);
   }
   var g = cv.getContext("2d"), W = 0, H = 0, C = 8, cols = 0, rows = 0, last = 0, still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var B = [[0,8,4,12],[10,2,14,6],[3,11,1,9],[13,5,15,7]];

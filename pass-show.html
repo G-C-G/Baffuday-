@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run-through · Projector</title>
-<link rel="icon" type="image/png" href="assets/pass-icon-192.png">
+
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#030704;--ac:#35E07A;--ac2:#7DF0A9;--tx:#eef5ef;--mute:rgba(238,245,239,.72);--card:rgba(53,224,122,.09);--line:rgba(53,224,122,.45);--hot:#ff5a4a;--btn:#35E07A;--btnt:#031008}
@@ -37,7 +37,7 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
 .logos{position:fixed;top:calc(2.4vmin + env(safe-area-inset-top));left:calc(4vw + env(safe-area-inset-left));right:calc(4vw + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}.logos img{height:clamp(34px,8vmin,90px);width:auto}
 .stepn{font:800 clamp(14px,3vmin,38px) Unbounded;color:var(--ac)}
 @media (max-width:640px) and (orientation:portrait){.cols,.tilt{grid-template-columns:1fr}}
-</style></head><body><script src="assets/gds-splash.js"></script>
+</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"></head><body><script src="assets/gds-splash.js"></script>
 <div class="logos" id="logos"></div>
 <div id="stage"><div class="slide" id="slide"></div></div>
 <div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="more" aria-label="More" aria-expanded="false">&middot;&middot;&middot;</button></div><div id="menu"><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="pass-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>

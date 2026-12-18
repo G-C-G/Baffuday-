@@ -5,7 +5,7 @@
 :root{--bg:#030704;--ac:#35E07A;--ac2:#7DF0A9;--tx:#eef5ef;--mute:rgba(238,245,239,.72);--card:rgba(53,224,122,.09);--line:rgba(53,224,122,.45);--hot:#ff5a4a;--btn:#35E07A;--btnt:#031008}
 html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,248,236,.8);--card:rgba(255,248,236,.12);--line:rgba(255,248,236,.5);--hot:#E34F38;--btn:#E34F38;--btnt:#FFF8EC}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:600 clamp(16px,3.4vmin,40px)/1.35 Outfit,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-#stage{position:fixed;left:0;right:0;top:0;bottom:calc(max(46px,7vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;padding:calc(3.5vmin + env(safe-area-inset-top)) calc(4vw + env(safe-area-inset-right)) 2vmin calc(4vw + env(safe-area-inset-left));overflow:hidden}
+#stage{position:fixed;left:0;right:0;top:0;bottom:calc(max(46px,7vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 3.9vmin + clamp(34px,8vmin,90px)) calc(4vw + env(safe-area-inset-right)) 1.5vmin calc(4vw + env(safe-area-inset-left));overflow:hidden}
 .slide{width:100%;max-width:1560px;animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(1.5vmin)}to{opacity:1;transform:none}}
 .k{display:inline-block;font:800 clamp(12px,2.4vmin,30px) Unbounded,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:1.6vmin}
 .t{font:800 clamp(30px,8.6vmin,120px)/1.02 Unbounded,sans-serif;margin:0 0 2.2vmin;letter-spacing:-.01em}.t em{font-style:normal;color:var(--ac)}
@@ -152,8 +152,16 @@ html.pop #bar{background:rgba(30,10,70,.5)}
     $("cnt").textContent = (cur + 1) + " / " + S.length; $("prev").style.visibility = cur ? "visible" : "hidden"; $("next").style.visibility = cur < S.length - 1 ? "visible" : "hidden";
     [].forEach.call($("dots").children, function (d, k) { d.className = k === cur ? "on" : ""; });
     try { sessionStorage.setItem("gcg-show-" + ED, cur); } catch (e) {}
-    paintRules(); drawQR(); if ($("tmbig")) { tm.left = tm.run ? tm.left : tm.left; paintTimer(); } if ($("swbig")) { $("swbig").textContent = mmss(swNow()); $("swgo").textContent = sw.run ? "Pause" : "Start"; } if ($("tdn")) $("tdn").textContent = tdone + " / " + st().V.t;
+    paintRules(); drawQR(); fit(); if ($("tmbig")) { tm.left = tm.run ? tm.left : tm.left; paintTimer(); } if ($("swbig")) { $("swbig").textContent = mmss(swNow()); $("swgo").textContent = sw.run ? "Pause" : "Start"; } if ($("tdn")) $("tdn").textContent = tdone + " / " + st().V.t;
   }
+  function fit() {
+    var sl = $("slide"), st = $("stage"), nat = window.CSS && CSS.supports && CSS.supports("scale", "1"); sl.style.scale = ""; sl.style.transform = "";
+    var cs = getComputedStyle(st), ah = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), aw = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var k = Math.min(1, ah / Math.max(1, sl.scrollHeight), aw / Math.max(1, sl.scrollWidth));
+    if (k < .995) { sl.style.transformOrigin = "center center"; if (nat) sl.style.scale = k.toFixed(3); else sl.style.transform = "scale(" + k.toFixed(3) + ")"; }
+  }
+  window.addEventListener("resize", function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); });
   function go(d) { show(cur + d); }
   /* chrome */
   $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<span class="stepn">GDS</span><img src="assets/pass-logo.png" alt="Gold Coast Games">';

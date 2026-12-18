@@ -17,7 +17,7 @@
     function stage2(t) { if (s2t || over) return; s2t = t || 1; sp.className = "show s2"; }
     function stage3() { if (s3 || over) return; s3 = true; sp.className = "show s2 s3"; }
     sp.addEventListener("click", gone);
-    var endT = setTimeout(gone, 5800), fb = setTimeout(reveal, 3000);
+    var endT = setTimeout(gone, 3400), fb = setTimeout(reveal, 1700);
     function build() {
       try {
         var d = Math.min(2, window.devicePixelRatio || 1); W = cv.width = Math.round(innerWidth * d); H = cv.height = Math.round(innerHeight * d); cx = cv.getContext("2d");
@@ -36,7 +36,7 @@
       } catch (e) { return false; }
     }
     function frame(ts) {
-      if (over) return; if (!t0) t0 = ts; var t = (ts - t0) / 1000, i, p, e, z, x, y, m;
+      if (over) return; if (!t0) t0 = ts; var t = (ts - t0) / 1000 * 1.8, i, p, e, z, x, y, m;
       if (s3) { raf = requestAnimationFrame(frame); return; }
       cx.clearRect(0, 0, W, H);
       if (!s2t) {

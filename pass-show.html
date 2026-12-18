@@ -5,7 +5,7 @@
 :root{--bg:#030704;--ac:#35E07A;--ac2:#7DF0A9;--tx:#eef5ef;--mute:rgba(238,245,239,.72);--card:rgba(53,224,122,.09);--line:rgba(53,224,122,.45);--hot:#ff5a4a;--btn:#35E07A;--btnt:#031008}
 html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,248,236,.8);--card:rgba(255,248,236,.12);--line:rgba(255,248,236,.5);--hot:#E34F38;--btn:#E34F38;--btnt:#FFF8EC}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:600 clamp(16px,3.4vmin,40px)/1.35 Outfit,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-#stage{position:fixed;left:0;right:0;top:0;bottom:calc(max(46px,7vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 3.9vmin + clamp(34px,8vmin,90px)) calc(4vw + env(safe-area-inset-right)) 1.5vmin calc(4vw + env(safe-area-inset-left));overflow:hidden}
+#stage{position:fixed;left:0;right:0;top:0;bottom:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 3.9vmin + clamp(34px,8vmin,90px)) calc(4vw + env(safe-area-inset-right)) 1.5vmin calc(4vw + env(safe-area-inset-left));overflow:hidden}
 .slide{width:100%;max-width:1560px;animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(1.5vmin)}to{opacity:1;transform:none}}
 .k{display:inline-block;font:800 clamp(12px,2.4vmin,30px) Unbounded,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:1.6vmin}
 .t{font:800 clamp(30px,8.6vmin,120px)/1.02 Unbounded,sans-serif;margin:0 0 2.2vmin;letter-spacing:-.01em}.t em{font-style:normal;color:var(--ac)}
@@ -27,10 +27,11 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
 .tilt{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:2vmin 0}.tilt div{border:3px solid var(--line);border-radius:2.4vmin;padding:2.6vmin;text-align:center;background:var(--card)}.tilt b{display:block;font:800 clamp(24px,7vmin,90px) Unbounded,sans-serif}.tilt .ok b{color:var(--ac)}.tilt .no b{color:var(--hot)}
 .rowb{display:flex;flex-wrap:wrap;gap:1.4vmin;align-items:center;justify-content:center;margin-top:2vmin}.rowb .btn{padding:1.1vmin 2.6vmin}
 .tag{font:700 clamp(13px,2.6vmin,32px);color:var(--mute)}
-#bar{position:fixed;left:0;right:0;bottom:0;height:calc(max(46px,7vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:1.4vmin;padding:0 calc(3vw + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(3vw + env(safe-area-inset-left));background:rgba(0,0,0,.35);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:5}
-html.pop #bar{background:rgba(30,10,70,.5)}
-#bar button,#bar a{font:700 clamp(12px,2.2vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.7vmin 1.8vmin;cursor:pointer;text-decoration:none;white-space:nowrap}
-#dots{flex:1;display:flex;gap:.9vmin;justify-content:center;flex-wrap:wrap}#dots i{width:1.6vmin;height:1.6vmin;min-width:8px;min-height:8px;border-radius:50%;background:var(--line);cursor:pointer}#dots i.on{background:var(--ac);transform:scale(1.35)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:1.4vmin;padding:0 calc(3vw + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(3vw + env(safe-area-inset-left));background:transparent;border-top:0;z-index:5;transition:opacity .5s}#bar.idle{opacity:.28}#bar:hover,#bar:focus-within{opacity:1}
+
+#bar button,#bar a{font:700 clamp(12px,2.2vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.5vmin 1.6vmin;cursor:pointer;text-decoration:none;white-space:nowrap}
+#dots{flex:1;display:flex;gap:.9vmin;justify-content:center;flex-wrap:wrap}#dots i{width:1.1vmin;height:1.1vmin;min-width:6px;min-height:6px;border-radius:50%;background:var(--line);cursor:pointer}#dots i.on{background:var(--ac);transform:scale(1.35)}
+#menu{position:fixed;right:calc(3vw + env(safe-area-inset-right));bottom:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom) + 1vmin);display:none;flex-direction:column;gap:1vmin;padding:1.4vmin;border:1.5px solid var(--line);border-radius:2.4vmin;background:var(--bg,#04100a);z-index:6}#menu.on{display:flex}#menu button,#menu a{text-align:left;font:700 clamp(12px,2.4vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:0;padding:1vmin 1.6vmin;cursor:pointer;text-decoration:none;white-space:nowrap}#menu button:hover,#menu a:hover{color:var(--ac)}
 #cnt{font:700 clamp(12px,2.2vmin,20px);color:var(--mute);min-width:3.4em;text-align:center}
 .flash{animation:fl .6s ease both}@keyframes fl{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .logos{position:fixed;top:calc(2.4vmin + env(safe-area-inset-top));left:calc(4vw + env(safe-area-inset-left));right:calc(4vw + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}.logos img{height:clamp(34px,8vmin,90px);width:auto}
@@ -39,7 +40,7 @@ html.pop #bar{background:rgba(30,10,70,.5)}
 </style></head><body><script src="assets/gds-splash.js"></script>
 <div class="logos" id="logos"></div>
 <div id="stage"><div class="slide" id="slide"></div></div>
-<div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="pass-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>
+<div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="more" aria-label="More" aria-expanded="false">&middot;&middot;&middot;</button></div><div id="menu"><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="pass-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>
 <script src="assets/qrgen.js"></script>
 <script>
 (function () {
@@ -168,12 +169,17 @@ html.pop #bar{background:rgba(30,10,70,.5)}
   $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<span class="stepn">GDS</span><img src="assets/pass-logo.png" alt="Gold Coast Games">';
   S.forEach(function (_, k) { var d = document.createElement("i"); d.title = "Slide " + (k + 1); d.onclick = function () { show(k); }; $("dots").appendChild(d); });
   $("prev").onclick = function () { go(-1); }; $("next").onclick = function () { go(1); };
+  $("more").onclick = function (e) { e.stopPropagation(); var m = $("menu"); m.classList.toggle("on"); this.setAttribute("aria-expanded", m.classList.contains("on")); };
+  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && e.target.id !== "more") $("menu").classList.remove("on"); }, true);
+  if (!POP) $("ed").style.display = "none";
+  var idleT; function wake() { $("bar").classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(function () { if (!$("menu").classList.contains("on")) $("bar").classList.add("idle"); }, 3500); }
+  ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); }); wake();
   $("fs").onclick = function () { var e = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } catch (x) {} };
   $("snd").onclick = function () { muted = !muted; this.textContent = muted ? "Sound off" : "Sound on"; audio(); };
   $("hb").href = "pass-host.html?ed=" + ED; $("ed").href = "pass-show.html?ed=" + (POP ? "pass" : "pop"); $("ed").textContent = POP ? "Switch to Agoo: GDS" : "Switch to Agoo!";
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
-    if (t.closest("#bar") || t.closest("a")) return;
+    if (t.closest("#bar") || t.closest("#menu") || t.closest("a")) return;
     var b = t.closest("button"); if (b) {
       if (b.hasAttribute("data-k")) bump(b.getAttribute("data-k"), +b.getAttribute("data-d")); else if (b.id === "backr") go(-1); else if (b.id === "tmgo") tmStart(); else if (b.id === "tmrs") tmSet(tm.preset); else if (b.id === "tmm") tmSet(Math.max(5, tm.preset - 5)); else if (b.id === "tmp") tmSet(tm.preset + 5);
       else if (b.hasAttribute("data-pre")) tmSet(+b.getAttribute("data-pre"));

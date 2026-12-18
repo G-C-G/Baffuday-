@@ -1055,7 +1055,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 (function () {
   var HOME = "gds.html", br = document.querySelector(".brand"); if (!br) return;
   br.setAttribute("role", "link"); br.setAttribute("tabindex", "0"); br.setAttribute("aria-label", "Back to the home page"); br.style.cursor = "pointer";
-  function go() { if (window.confirm("Go back to the home page? Your team's game stays saved on this phone.")) location.href = HOME; }
+  function inEvent() {
+    if (/[?&]e=1/.test(location.search)) return true;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^gcg-(pass|pop)-v\d/.test(k)) { var m = /"ev":\{"id":"([^"]*)"/.exec(localStorage.getItem(k) || ""); if (m && m[1] !== "default") return true; } } } catch (e) {}
+    return false;
+  }
+  if (inEvent()) br.style.cursor = "default";
+  function go() { if (inEvent()) return; if (window.confirm("Go back to the home page? Your team's game stays saved on this phone.")) location.href = HOME; }
   br.addEventListener("click", go); br.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
 })();
 </script></body></html>

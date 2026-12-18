@@ -752,7 +752,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, N, k, s, sug, dots, rows, named = [];
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "", sp: 0 }); }
-    if (S.jv == null) S.jv = -1; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
+    if (S.jv == null) S.jv = (S.ev && S.ev.id !== "default") ? 0 : -1; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;
     if (S.jv === 3) {
       view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz3"><h2 class="wzh">Name your team</h2><p class="wzp">Something only your team would call itself.</p><input id="tm" type="text" placeholder="Make it unique" value="' + esc(S.team) + '" maxlength="30" autocomplete="off"></div><div class="wz3b"><button class="btn ghost plain" id="jback3" type="button">Back</button><button class="btn" id="jname" type="button"' + (String(S.team || "").trim() ? "" : " disabled") + '>Next</button></div></div>';
@@ -1074,7 +1074,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 (function () {
   var HOME = "games.html", br = document.querySelector(".brand"); if (!br) return;
   br.setAttribute("role", "link"); br.setAttribute("tabindex", "0"); br.setAttribute("aria-label", "Back to the home page"); br.style.cursor = "pointer";
-  function go() { if (window.confirm("Go back to the home page? Your team's game stays saved on this phone.")) location.href = HOME; }
+  function inEvent() {
+    if (/[?&]e=1/.test(location.search)) return true;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^gcg-(pass|pop)-v\d/.test(k)) { var m = /"ev":\{"id":"([^"]*)"/.exec(localStorage.getItem(k) || ""); if (m && m[1] !== "default") return true; } } } catch (e) {}
+    return false;
+  }
+  if (inEvent()) br.style.cursor = "default";
+  function go() { if (inEvent()) return; if (window.confirm("Go back to the home page? Your team's game stays saved on this phone.")) location.href = HOME; }
   br.addEventListener("click", go); br.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
 })();
 </script></body></html>

@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run-through · Projector</title>
+<link rel="icon" type="image/png" href="assets/pass-icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030704;--ac:#35E07A;--ac2:#7DF0A9;--tx:#eef5ef;--mute:rgba(238,245,239,.72);--card:rgba(53,224,122,.09);--line:rgba(53,224,122,.45);--hot:#ff5a4a;--btn:#35E07A;--btnt:#031008}
+html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,248,236,.8);--card:rgba(255,248,236,.12);--line:rgba(255,248,236,.5);--hot:#E34F38;--btn:#E34F38;--btnt:#FFF8EC}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:600 clamp(16px,3.4vmin,40px)/1.35 Outfit,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#stage{position:fixed;left:0;right:0;top:0;bottom:max(46px,7vmin);display:flex;align-items:center;justify-content:center;padding:3.5vmin 5vw 2vmin;overflow:hidden}
+.slide{width:100%;max-width:1560px;animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(1.5vmin)}to{opacity:1;transform:none}}
+.k{display:inline-block;font:800 clamp(12px,2.4vmin,30px) Unbounded,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:1.6vmin}
+.t{font:800 clamp(30px,8.6vmin,120px)/1.02 Unbounded,sans-serif;margin:0 0 2.2vmin;letter-spacing:-.01em}.t em{font-style:normal;color:var(--ac)}
+.lead{font:600 clamp(18px,4.3vmin,56px)/1.3 Outfit,sans-serif;max-width:30em;margin:0 0 2vmin}.lead b{color:var(--ac)}.mute{color:var(--mute)}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:1.8vmin}
+.list li{display:flex;gap:2vmin;align-items:flex-start;font:600 clamp(18px,4vmin,52px)/1.25 Outfit,sans-serif}
+.list li i{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--ac);color:var(--btnt);font:800 .8em/1.5em Unbounded,sans-serif;font-style:normal;text-align:center;margin-top:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:1.2vmin;margin:1.6vmin 0 2vmin}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.5vmin 2.2vmin;font:700 clamp(14px,3vmin,38px)}.chip b{color:var(--ac)}
+.btn,a.btn{display:inline-block;font:800 clamp(13px,2.6vmin,32px) Unbounded,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--btnt);background:var(--btn);border:0;border-radius:999px;padding:1.4vmin 3.4vmin;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--line)}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8vmin}.rc{border:2px solid var(--line);background:var(--card);border-radius:2vmin;padding:1.8vmin 1.4vmin;text-align:center;display:flex;flex-direction:column;gap:1vmin;justify-content:center;min-height:19vmin}.rc small{font:700 clamp(12px,2.4vmin,30px);color:var(--mute)}.rc .v{font:800 clamp(22px,6vmin,80px)/1.05 Unbounded,sans-serif;color:var(--ac);min-height:1.1em;display:flex;align-items:center;justify-content:center}.rc .v.sm{font-size:clamp(16px,3.6vmin,46px)}.rc .sb{display:flex;gap:1.2vmin;justify-content:center}.rc .sb button{font:800 clamp(18px,4vmin,50px) Unbounded,sans-serif;width:2.2em;height:1.7em;border-radius:1.2vmin;border:2px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}.rc .sb button:active{background:var(--ac);color:var(--btnt)}.rc.sum .v{font-size:clamp(22px,5vmin,64px)}
+.qrbox{background:#fff;padding:2vmin;border-radius:2vmin;justify-self:center;box-shadow:0 0 0 .8vmin var(--ac)}.qrbox canvas{display:block;width:min(46vmin,38vw);height:auto;image-rendering:pixelated}
+.qcap{text-align:center;margin-top:2vmin;font:700 clamp(14px,3.2vmin,40px)}
+.big{font:800 clamp(80px,34vmin,420px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.center{text-align:center}.go{color:var(--ac)}
+.tilt{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:2vmin 0}.tilt div{border:3px solid var(--line);border-radius:2.4vmin;padding:2.6vmin;text-align:center;background:var(--card)}.tilt b{display:block;font:800 clamp(24px,7vmin,90px) Unbounded,sans-serif}.tilt .ok b{color:var(--ac)}.tilt .no b{color:var(--hot)}
+.rowb{display:flex;flex-wrap:wrap;gap:1.4vmin;align-items:center;justify-content:center;margin-top:2vmin}.rowb .btn{padding:1.1vmin 2.6vmin}
+.tag{font:700 clamp(13px,2.6vmin,32px);color:var(--mute)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:max(46px,7vmin);display:flex;align-items:center;gap:1.4vmin;padding:0 3vw;background:rgba(0,0,0,.35);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:5}
+html.pop #bar{background:rgba(30,10,70,.5)}
+#bar button,#bar a{font:700 clamp(12px,2.2vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.7vmin 1.8vmin;cursor:pointer;text-decoration:none;white-space:nowrap}
+#dots{flex:1;display:flex;gap:.9vmin;justify-content:center;flex-wrap:wrap}#dots i{width:1.6vmin;height:1.6vmin;min-width:8px;min-height:8px;border-radius:50%;background:var(--line);cursor:pointer}#dots i.on{background:var(--ac);transform:scale(1.35)}
+#cnt{font:700 clamp(12px,2.2vmin,20px);color:var(--mute);min-width:3.4em;text-align:center}
+.flash{animation:fl .6s ease both}@keyframes fl{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.logos{position:fixed;top:2.4vmin;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}.logos img{height:clamp(34px,8vmin,90px);width:auto}
+.stepn{font:800 clamp(14px,3vmin,38px) Unbounded;color:var(--ac)}
+@media (max-width:640px) and (orientation:portrait){.cols,.tilt{grid-template-columns:1fr}}
+</style></head><body>
+<div class="logos" id="logos"></div>
+<div id="stage"><div class="slide" id="slide"></div></div>
+<div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="pass-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>
+<script src="assets/qrgen.js"></script>
+<script>
+(function () {
+  var ED = "pass", V0 = { t: 4, s: 6, n: 2, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
+  try { var e0 = localStorage.getItem("gcg-host-ed"); if (e0 === "pop") ED = "pop"; } catch (e) {}
+  try { var q0 = /[?&]ed=(pass|pop)/.exec(location.search); if (q0) { ED = q0[1]; localStorage.setItem("gcg-host-ed", ED); } } catch (e) {}
+  var POP = ED === "pop", NAME = POP ? "Agoo!" : "Agoo: GDS";
+  if (POP) document.documentElement.className = "pop";
+  window.FIELD_NOLOGO = true;
+  window.FIELD_PAL = POP ? { base: [58, 28, 112], acc: [[244,181,198],[175,200,237],[230,201,79],[244,181,198]] } : { base: [3, 8, 5], acc: [[53,224,122],[125,240,169],[27,140,74],[53,224,122]] };
+  document.title = NAME + " · Run-through";
+  function $(i) { return document.getElementById(i); }
+  function st() {
+    var V = {}, id = "", k;
+    for (k in V0) V[k] = V0[k];
+    try { var sv = JSON.parse(localStorage.getItem("gcg-" + ED + "-event") || "null"); if (sv && sv.V) { for (k in V0) if (typeof sv.V[k] === "number") V[k] = sv.V[k]; if (sv.id) id = sv.id; } } catch (e) {}
+    if (!id) { id = Math.random().toString(36).slice(2, 6); try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: V, id: id, v: 2 })); } catch (e) {} }
+    return { V: V, id: id };
+  }
+  function link(S) { var V = S.V; return location.href.replace(/[^\/]*([?#].*)?$/, "") + ED + ".html?e=1&id=" + S.id + "&t=" + V.t + "&s=" + V.s + "&n=" + V.n + "&l=" + V.l + "&k=" + V.k + "&tl=" + V.tl + "&vo=" + V.vo + "&df=" + V.df; }
+  var LS = [0, 15, 20, 30, 45, 60, 90];
+  function saveV(S0) { try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: S0.V, id: S0.id, v: 2 })); } catch (e) {} }
+  function bump(k, d) {
+    var S0 = st(), V = S0.V;
+    if (k === "t") V.t = Math.max(2, Math.min(10, V.t + d)); else if (k === "s") V.s = Math.max(2, Math.min(40, V.s + d)); else if (k === "n") V.n = Math.max(1, Math.min(5, V.n + d));
+    else if (k === "k") V.k = Math.max(0, Math.min(3, V.k + d)); else if (k === "tl") V.tl = Math.max(0, Math.min(2, V.tl + d)); else if (k === "df") V.df = Math.max(0, Math.min(3, V.df + d));
+    else if (k === "l") { var i = LS.indexOf(V.l); if (i < 0) i = 4; V.l = LS[Math.max(0, Math.min(LS.length - 1, i + d))]; }
+    saveV(S0); paintRules();
+  }
+  function paintRules() {
+    var V = st().V, vals = { t: V.t, s: V.s, n: V.n, l: V.l ? V.l + " s" : "Off", k: V.k, tl: ["Off", "Down = correct", "Up = correct"][V.tl], df: ["Shuffle", "Easy", "Medium", "Hard"][V.df] };
+    [].forEach.call(document.querySelectorAll("[data-v]"), function (e) { var k = e.getAttribute("data-v"); e.textContent = vals[k]; e.className = "v" + (k === "tl" || k === "df" ? " sm" : ""); });
+    var g = $("rguide"); if (g) g.textContent = "~" + Math.round(V.s * V.n * ((V.l || 30) + 8) / 60) + " min";
+  }
+  function mmss(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60); return m + ":" + ("0" + (s % 60)).slice(-2); }
+  function tiltText(V) { return V.tl === 2 ? ["up", "down"] : ["down", "up"]; }
+
+  /* ---- audio ---- */
+  var ac = null, muted = false;
+  function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === "suspended") ac.resume(); return ac; }
+  function beep(f, d, v) { if (muted) return; var a = audio(); if (!a) return; var o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = f; g.gain.value = v || .12; o.connect(g); g.connect(a.destination); var t = a.currentTime; g.gain.setValueAtTime(v || .12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.start(t); o.stop(t + d + .02); }
+  function goSound() { beep(660, .18); setTimeout(function () { beep(880, .18); }, 160); setTimeout(function () { beep(1320, .6, .16); }, 320); }
+
+  /* ---- timers (one shared engine, per-slide) ---- */
+  var tm = { run: false, end: 0, left: 45, preset: 60, last: -1, done: false };
+  var sw = { run: false, start: 0, base: 0 };
+  var tdone = 0;
+  var tick = setInterval(function () {
+    var el;
+    if (tm.run) {
+      var left = Math.max(0, (tm.end - Date.now()) / 1000), s = Math.ceil(left);
+      tm.left = left;
+      if (s !== tm.last) { tm.last = s; if (s <= 10 && s > 0) beep(s <= 3 ? 990 : 740, .09); }
+      if (left <= 0) { tm.run = false; tm.done = true; tm.last = -1; goSound(); }
+      el = $("tmbig"); if (el) { el.textContent = tm.done ? "GO!" : mmss(Math.ceil(left)); el.className = "big" + (tm.done ? " go flash" : (left <= 10 ? " go" : "")); }
+      var m = $("tmmsg"); if (m) m.textContent = tm.done ? "Everyone press START now!" : (left <= 10 ? "Get ready. Finger on START." : "When it hits zero, everyone presses START together.");
+      syncTmBtn();
+    }
+    if (sw.run) { el = $("swbig"); if (el) el.textContent = mmss(swNow()); }
+  }, 100);
+  function swNow() { return sw.base + (sw.run ? (Date.now() - sw.start) / 1000 : 0); }
+  function syncTmBtn() { var b = $("tmgo"); if (b) b.textContent = tm.run ? "Pause" : (tm.done ? "Again" : "Start countdown"); }
+  function tmStart() { audio(); if (tm.done) { tm.done = false; tm.left = tm.preset; } if (tm.run) { tm.left = Math.max(0, (tm.end - Date.now()) / 1000); tm.run = false; } else { if (tm.left <= 0) tm.left = tm.preset; tm.end = Date.now() + tm.left * 1000; tm.run = true; tm.last = -1; } paintTimer(); }
+  function tmSet(sec) { tm.preset = sec; tm.left = sec; tm.run = false; tm.done = false; tm.last = -1; paintTimer(); }
+  function paintTimer() { var el = $("tmbig"); if (el) { el.textContent = tm.done ? "GO!" : mmss(Math.ceil(tm.left)); el.className = "big" + (tm.done ? " go" : ""); } var m = $("tmmsg"); if (m && !tm.run) m.textContent = tm.done ? "Everyone press START now!" : "When it hits zero, everyone presses START together."; syncTmBtn(); [].forEach.call(document.querySelectorAll("[data-pre]"), function (b) { b.classList.toggle("ghost", +b.getAttribute("data-pre") !== tm.preset); }); }
+
+  /* ---- slides ---- */
+  var S = [
+    function () { return '<span class="k">Welcome</span><h1 class="t">' + (POP ? "Agoo<em>!</em>" : "Agoo<em>:</em> GDS") + '</h1><p class="lead"><b>Describe it. Guess it. Beat the clock.</b></p><ul class="list"><li><i>1</i><span>Meet the people on your team, and what they do.</span></li><li><i>2</i><span>' + (POP ? "Learn a fact about every card you miss." : "Learn a fact about games and Africa&rsquo;s gaming scene on every card you miss.") + '</span></li><li><i>3</i><span>Teams race. One winner, announced on this screen.</span></li></ul>'; },
+    function (S0) {
+      var cards = [["t", "Teams"], ["s", "People per team"], ["n", "Turns each"], ["l", "Seconds per card"], ["k", "Skips each"], ["tl", "Tilt"], ["df", "Difficulty"]], o = "";
+      cards.forEach(function (c) { o += '<div class="rc"><small>' + c[1] + '</small><div class="v" data-v="' + c[0] + '"></div><div class="sb"><button data-k="' + c[0] + '" data-d="-1">&minus;</button><button data-k="' + c[0] + '" data-d="1">+</button></div></div>'; });
+      return '<span class="k">Step 1 &middot; The rules</span><h1 class="t">Set the <em>rules</em></h1><div class="rg">' + o + '<div class="rc sum"><small>Guide</small><div class="v" id="rguide"></div></div></div><p class="lead mute" style="margin-top:2vmin">Pick the rules for the room. Then tap &rarr; and the code goes up.</p>';
+    },
+    function (S0) {
+      var V = S0.V;
+      return '<div class="cols"><div><span class="k">Step 1 &middot; Join</span><h1 class="t">Scan to <em>join</em></h1><div class="chips"><span class="chip"><b>' + V.t + '</b> teams</span><span class="chip">about <b>' + V.s + '</b> people each</span><span class="chip"><b>' + V.n + '</b> turn' + (V.n > 1 ? "s" : "") + ' each</span><span class="chip"><b>' + (V.l ? V.l + " s" : "no limit") + '</b> per card</span></div><p class="lead">Point your phone camera at the code. <b>One phone per team.</b> Nothing to install.</p><button class="btn ghost" id="backr">Change the rules</button></div><div><div class="qrbox"><canvas id="qr"></canvas></div><div class="qcap">Scan me</div></div></div>';
+    },
+    function () { return '<span class="k">Step 2 &middot; Your team</span><h1 class="t">One <em>handler</em> per team</h1><ul class="list"><li><i>1</i><span>The person whose phone it is becomes the <b>handler</b>.</span></li><li><i>2</i><span>The handler types for the whole team.</span></li><li><i>3</i><span>Handler: type <b>your own name</b> first, and what you do.</span></li></ul>'; },
+    function () { return '<span class="k">Step 3 &middot; Names</span><h1 class="t">Say it <em>out loud</em></h1><p class="lead">Everyone on the team says <b>their name</b> and <b>' + (POP ? "what they are into" : "what they do in games") + '</b>, out loud, one at a time.</p><p class="lead mute">The handler types each one in. By the end, your team knows each other.</p>'; },
+    function () { return '<span class="k">Step 4 &middot; Team name</span><h1 class="t">Pick a team <em>name</em></h1><p class="lead">Agree on one together. <b>Make it unique.</b></p><p class="lead mute">Something only your team would call itself. The handler types it in.</p>'; },
+    function () { return '<span class="k">Step 5 &middot; Spies</span><h1 class="t">Choose <em>2 spies</em></h1><ul class="list"><li><i>1</i><span>A spy goes and watches <b>another team</b> play.</span></li><li><i>2</i><span>They check: <b>on time</b>, <b>no peeking</b>.</span></li><li><i>3</i><span>Nobody says the word on the card. If they do, it is <b>wrong</b>.</span></li><li><i>4</i><span>After each turn: call your teammate back and <b>swap</b>.</span></li></ul>'; },
+    function (S0) {
+      var V = S0.V, t = tiltText(V);
+      return '<span class="k">How to play</span><h1 class="t">One turn. <em>One card.</em></h1><ul class="list"><li><i>1</i><span>Phone on your <b>forehead</b>, screen facing your team.</span></li><li><i>2</i><span>Your team describes the word. <b>Never say the word.</b> Use other words, acting, sounds.</span></li><li><i>3</i><span>' + (V.tl ? "Tilt <b>" + t[0] + "</b> = correct. Tilt <b>" + t[1] + "</b> = wrong." : "Tap the buttons for correct or wrong.") + '</span></li><li><i>4</i><span>Wrong or time up? New card, until you get one right. <b>' + (V.l || 45) + ' seconds</b> per card.</span></li></ul>';
+    },
+    function (S0) {
+      var V = S0.V, t = tiltText(V);
+      return '<span class="k">Test</span><h1 class="t">Tilt <em>test</em></h1><p class="lead">Your game shows a practice card first. Try it now. Everyone, all together.</p><div class="tilt"><div class="ok"><b>Tilt ' + t[0] + '</b>Correct</div><div class="no"><b>Tilt ' + t[1] + '</b>Wrong</div></div><p class="lead mute">Not reacting? Tell the host <b>now</b>. It cannot be fixed once the game starts.</p>';
+    },
+    function () { return '<span class="k">Ready?</span><h1 class="t">Start <em>together</em></h1><div class="center"><div class="big" id="tmbig"></div><p class="lead" id="tmmsg" style="margin:1vmin auto 0"></p><div class="rowb"><button class="btn" id="tmgo">Start countdown</button><button class="btn ghost" id="tmrs">Reset</button><span class="tag">Length</span><button class="btn ghost" data-pre="30">0:30</button><button class="btn ghost" data-pre="60">1:00</button><button class="btn ghost" data-pre="120">2:00</button><button class="btn ghost" data-pre="180">3:00</button><button class="btn ghost" id="tmm">&minus;10 s</button><button class="btn ghost" id="tmp">+10 s</button></div></div>'; },
+    function (S0) {
+      var V = S0.V, est = Math.round(V.s * V.n * ((V.l || 30) + 8) / 60);
+      return '<div class="cols"><div><span class="k">Playing</span><h1 class="t">Game <em>on</em></h1><p class="lead">Spies: watch, and <b>swap</b> after every turn. Teams: when your whole team has played, your screen shows a <b>results code</b>.</p><p class="lead mute">A guide, not a rule: about ' + est + ' minutes per team.</p></div><div class="center"><div class="tag">Game time</div><div class="big" id="swbig" style="font-size:clamp(60px,22vmin,300px)">0:00</div><div class="rowb"><button class="btn" id="swgo">Start</button><button class="btn ghost" id="swrs">Reset</button></div><div class="rowb"><span class="tag">Teams done</span><button class="btn ghost" id="tdm">&minus;</button><span class="stepn" id="tdn"></span><button class="btn ghost" id="tdp">+</button></div></div></div>';
+    },
+    function () { return '<span class="k">Finished?</span><h1 class="t">Bring your <em>code</em></h1><p class="lead">When your whole team has played, your phone shows a <b>results code</b>.</p><p class="lead mute">Bring it to the host. The host scans every team, then announces the winners.</p><a class="btn" href="pass-host.html" target="_blank" rel="noopener">Open the host board</a>'; },
+    function () { return '<span class="k">The winners</span><h1 class="t">And the winner <em>is&hellip;</em></h1><p class="lead">Host: scan every team on the host board, then tap <b>Announce winners</b> (step 5). Drum roll included.</p><a class="btn" href="pass-host.html" target="_blank" rel="noopener">Open the host board</a>'; }
+  ];
+  var cur = 0;
+  try { var sv = +sessionStorage.getItem("gcg-show-" + ED); if (sv >= 0 && sv < S.length) cur = sv; } catch (e) {}
+  function drawQR() {
+    var c = $("qr"); if (!c) return; var u = link(st());
+    try { var q = qrcode(0, "L"); q.addData(u, "Byte"); q.make(); var n = q.getModuleCount(), px = 8, m = 2, W = (n + m * 2) * px; c.width = c.height = W; var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.fillStyle = "#000"; for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + m) * px, (r + m) * px, px, px); } catch (e) {}
+  }
+  function show(i, nolog) {
+    cur = Math.max(0, Math.min(S.length - 1, i));
+    var sl = $("slide"), a = S[cur](st()); sl.style.animation = "none"; sl.offsetWidth; sl.style.animation = ""; sl.innerHTML = a;
+    $("cnt").textContent = (cur + 1) + " / " + S.length; $("prev").style.visibility = cur ? "visible" : "hidden"; $("next").style.visibility = cur < S.length - 1 ? "visible" : "hidden";
+    [].forEach.call($("dots").children, function (d, k) { d.className = k === cur ? "on" : ""; });
+    try { sessionStorage.setItem("gcg-show-" + ED, cur); } catch (e) {}
+    paintRules(); drawQR(); if ($("tmbig")) { tm.left = tm.run ? tm.left : tm.left; paintTimer(); } if ($("swbig")) { $("swbig").textContent = mmss(swNow()); $("swgo").textContent = sw.run ? "Pause" : "Start"; } if ($("tdn")) $("tdn").textContent = tdone + " / " + st().V.t;
+  }
+  function go(d) { show(cur + d); }
+  /* chrome */
+  $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<span class="stepn">GDS</span><img src="assets/pass-logo.png" alt="Gold Coast Games">';
+  S.forEach(function (_, k) { var d = document.createElement("i"); d.title = "Slide " + (k + 1); d.onclick = function () { show(k); }; $("dots").appendChild(d); });
+  $("prev").onclick = function () { go(-1); }; $("next").onclick = function () { go(1); };
+  $("fs").onclick = function () { var e = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } catch (x) {} };
+  $("snd").onclick = function () { muted = !muted; this.textContent = muted ? "Sound off" : "Sound on"; audio(); };
+  $("hb").href = "pass-host.html?ed=" + ED; $("ed").href = "pass-show.html?ed=" + (POP ? "pass" : "pop"); $("ed").textContent = POP ? "Switch to Agoo: GDS" : "Switch to Agoo!";
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.closest) return;
+    if (t.closest("#bar") || t.closest("a")) return;
+    var b = t.closest("button"); if (b) {
+      if (b.hasAttribute("data-k")) bump(b.getAttribute("data-k"), +b.getAttribute("data-d")); else if (b.id === "backr") go(-1); else if (b.id === "tmgo") tmStart(); else if (b.id === "tmrs") tmSet(tm.preset); else if (b.id === "tmm") tmSet(Math.max(10, tm.preset - 10)); else if (b.id === "tmp") tmSet(tm.preset + 10);
+      else if (b.hasAttribute("data-pre")) tmSet(+b.getAttribute("data-pre"));
+      else if (b.id === "swgo") { audio(); if (sw.run) { sw.base = swNow(); sw.run = false; } else { sw.start = Date.now(); sw.run = true; } b.textContent = sw.run ? "Pause" : "Start"; }
+      else if (b.id === "swrs") { sw.run = false; sw.base = 0; $("swbig").textContent = "0:00"; $("swgo").textContent = "Start"; }
+      else if (b.id === "tdm") { tdone = Math.max(0, tdone - 1); $("tdn").textContent = tdone + " / " + st().V.t; }
+      else if (b.id === "tdp") { tdone = Math.min(st().V.t, tdone + 1); $("tdn").textContent = tdone + " / " + st().V.t; }
+      return;
+    }
+    var x = e.clientX / innerWidth; if (x > .33) go(1); else go(-1);
+  });
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === " " && $("tmgo")) { e.preventDefault(); tmStart(); return; }
+    if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); go(1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(S.length - 1);
+    else if (k === "f" || k === "F") $("fs").click(); else if (k === "m" || k === "M") $("snd").click();
+  });
+  window.addEventListener("storage", function () { if ($("qr") || $("setr")) show(cur); });
+  window.addEventListener("focus", function () { show(cur); });
+  tm.left = tm.preset = 60;
+  show(cur);
+})();
+</script><script src="assets/gds-field.js"></script></body></html>

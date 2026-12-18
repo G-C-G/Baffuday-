@@ -57,19 +57,20 @@ function add(txt){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Agoo! 
  if(!d||d.v!==1||!d.t){msg("That is not a Agoo! code.");return false}
  var k=d.t+"|"+d.ms+"|"+d.n;for(var i=0;i<T.length;i++)if(T[i].k===k){msg(d.t+" is already on the board.");return false}var dupn=T.some(function(x){return String(x.t).trim().toLowerCase()===String(d.t).trim().toLowerCase()});
  d.k=k;T.push(d);save();render();msg(dupn?"Added "+d.t+", but another team already used that name. Check which is which.":"Added "+d.t+".");return true}
-function render(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;
+function fa(ms){return(ms/1000).toFixed(1)+" s"}function avg(d){return d.ms/Math.max(1,(d.p||[]).length*(d.e||1))}function byAvg(a,b){return avg(a)-avg(b)||(a.l+a.w)-(b.l+b.w)}
+function render(){var r=T.slice().sort(byAvg),fast=null;
  T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});
- var c="";if(r.length)c+='<div class="card"><small>Winning team</small><b>'+esc(r[0].t)+'</b><span>'+fmt(r[0].ms)+'</span></div>';
+ var c="";if(r.length)c+='<div class="card"><small>Winning team</small><b>'+esc(r[0].t)+'</b><span>'+fa(avg(r[0]))+' average per turn &middot; '+r[0].p.length+' players</span></div>';
  if(fast)c+='<div class="card"><small>Fastest player</small><b>'+esc(fast.f[0])+'</b><span>'+(fast.f[1]/1000).toFixed(1)+' s &middot; '+esc(fast.f[2])+' &middot; '+esc(fast.t)+'</span></div>';
  var cl=T.slice().sort(function(a,b){return(a.l+a.w)-(b.l+b.w)})[0];if(cl&&T.length>1)c+='<div class="card"><small>Cleanest team</small><b>'+esc(cl.t)+'</b><span>'+cl.l+'  timed-out cards &middot; '+cl.w+' wrong guesses</span></div>';
  $("cards").innerHTML=c;
- var h="<tr><th>#</th><th>Team</th><th>Time</th><th>Players</th><th>Lost</th><th>Wrong</th><th></th></tr>";
- r.forEach(function(d,i){h+="<tr><td>"+(i+1)+"</td><td>"+esc(d.t)+"</td><td class='t'>"+fmt(d.ms)+"</td><td>"+d.p.length+"</td><td>"+d.l+"</td><td>"+d.w+"</td><td><button class='x' data-k='"+esc(d.k)+"'>remove</button></td></tr>"});
+ var h="<tr><th>#</th><th>Team</th><th>Avg / turn</th><th>Total</th><th>Players</th><th>Lost</th><th>Wrong</th><th></th></tr>";
+ r.forEach(function(d,i){h+="<tr><td>"+(i+1)+"</td><td>"+esc(d.t)+"</td><td class='t'>"+fa(avg(d))+"</td><td>"+fmt(d.ms)+"</td><td>"+d.p.length+"</td><td>"+d.l+"</td><td>"+d.w+"</td><td><button class='x' data-k='"+esc(d.k)+"'>remove</button></td></tr>"});
  $("tb").innerHTML=r.length?h:"";
  var rows=people(),ph="<tr><th>Team</th><th>Name</th><th>What they do</th><th></th><th>Right</th><th>Fastest</th></tr>";
  rows.forEach(function(x){ph+="<tr><td>"+esc(x.t)+"</td><td>"+esc(x.n)+"</td><td>"+esc(x.d)+"</td><td>"+(x.sp?"spy":"")+"</td><td>"+x.c+"</td><td class='t'>"+(x.best?(x.best/1000).toFixed(1)+" s":"")+"</td></tr>"});
  $("pp").innerHTML=rows.length?ph:"";$("pph").style.display=rows.length?"block":"none"}
-function people(){var out=[];T.slice().sort(function(a,b){return a.ms-b.ms}).forEach(function(d){var st={};(d.p||[]).forEach(function(q){st[String(q[0]).trim().toLowerCase()]=q});
+function people(){var out=[];T.slice().sort(byAvg).forEach(function(d){var st={};(d.p||[]).forEach(function(q){st[String(q[0]).trim().toLowerCase()]=q});
  var rs=d.r&&d.r.length?d.r:(d.p||[]).map(function(q){return[q[0],"",0]});
  rs.forEach(function(q){var s=st[String(q[0]).trim().toLowerCase()];out.push({t:d.t,n:q[0],d:q[1]||"",sp:q[2]?1:0,c:s?s[1]:0,best:s&&s[2]<1e11?s[2]:0})})});return out}
 var RS=[],RI=0,RT=[],RPH="",AC=null,NB=null,FX=[],RAIN=0,FRAF=0,DR=null,RSRC=null;
@@ -102,10 +103,10 @@ function revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){e.className
  if(DR){var src=AC.createBufferSource();src.buffer=DR;src.connect(AC.destination);src.start(0,off);RSRC=src}else drumroll(ms);
  if(win){[0,1,2].forEach(function(k){RT.push(setTimeout(function(){var c=$("cnt");if(!c)return;c.textContent=3-k;c.style.animation="none";void c.offsetWidth;c.style.animation="";tn(k==2?880:660,.25,"square",.12);tn(65,.3,"sine",.5)},ms-2340+k*780))})}
  RT.push(setTimeout(reveal,ms))}
-$("ann").onclick=function(){var r=T.slice().sort(function(a,b){return a.ms-b.ms}),fast=null;if(!r.length){msg("Scan at least one team first.");return}
+$("ann").onclick=function(){var r=T.slice().sort(byAvg),fast=null;if(!r.length){msg("Scan at least one team first.");return}
  T.forEach(function(d){if(d.f&&(!fast||d.f[1]<fast.f[1]))fast=d});RS=[];RI=0;
- if(r[2])RS.push(["Third place",r[2].t,fmt(r[2].ms)]);if(r[1])RS.push(["Second place",r[1].t,fmt(r[1].ms)]);
- RS.push(["Winning team",r[0].t,fmt(r[0].ms),1,(r[0].r||[]).map(function(q){return q[0]}).join(" · ")]);if(fast)RS.push(["Fastest player",fast.f[0],(fast.f[1]/1000).toFixed(1)+" s on "+fast.f[2]+" ("+fast.t+")",1]);revShow()};
+ if(r[2])RS.push(["Third place",r[2].t,fa(avg(r[2]))+" avg per turn"]);if(r[1])RS.push(["Second place",r[1].t,fa(avg(r[1]))+" avg per turn"]);
+ RS.push(["Winning team",r[0].t,fa(avg(r[0]))+" avg per turn",1,(r[0].r||[]).map(function(q){return q[0]}).join(" · ")]);if(fast)RS.push(["Fastest player",fast.f[0],(fast.f[1]/1000).toFixed(1)+" s on "+fast.f[2]+" ("+fast.t+")",1]);revShow()};
 $("rev").onclick=function(){if(RPH==="wait"){stopRoll();reveal();return}if(RPH==="shown"){RI++;revShow()}};
 $("tb").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(!k)return;T=T.filter(function(d){return d.k!==k});save();render()};
 $("add").onclick=function(){if(add($("paste").value.trim()))$("paste").value=""};
@@ -113,7 +114,7 @@ $("clr").onclick=function(){if(confirm("Clear every team from the board?")){T=[]
 $("pcsv").onclick=function(){var l=["team,name,what_they_do,spy,right_answers,fastest_ms"],rs=people();if(!rs.length){msg("Scan at least one team first.");return}
  rs.forEach(function(x){l.push([x.t,x.n,x.d,x.sp?"yes":"",x.c,x.best||""].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(","))});
  var s=l.join("\n");if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){msg("Copied "+rs.length+" people. Paste into a sheet.")},function(){msg(s)});else msg(s)};
-$("csv").onclick=function(){var l=["rank,team,time,players,lost_turns,wrong_guesses,fastest_player,fastest_ms,fastest_word"];T.slice().sort(function(a,b){return a.ms-b.ms}).forEach(function(d,i){l.push([i+1,d.t,fmt(d.ms),d.p.length,d.l,d.w,d.f?d.f[0]:"",d.f?d.f[1]:"",d.f?d.f[2]:""].map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(","))});
+$("csv").onclick=function(){var l=["rank,team,avg_per_turn,total_time,players,lost_turns,wrong_guesses,fastest_player,fastest_ms,fastest_word"];T.slice().sort(byAvg).forEach(function(d,i){l.push([i+1,d.t,fa(avg(d)),fmt(d.ms),d.p.length,d.l,d.w,d.f?d.f[0]:"",d.f?d.f[1]:"",d.f?d.f[2]:""].map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(","))});
  var s=l.join("\n");if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){msg("Copied. Paste into a sheet.")},function(){msg(s)});else msg(s)};
 var stream=null,raf=0;function stop(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;$("v").style.display="none";$("scan").textContent="Scan a team code"}
 $("scan").onclick=function(){if(stream){stop();return}

@@ -15,6 +15,12 @@ def tag(path):
     s = re.sub(r'(window\.GCG_VERSION = ")[^"]*(";)', r'\g<1>' + stamp + r'\2', s)
     open(p, 'w').write(s)
 
+for f in ('pass.html', 'pass-show.html', 'pass-host.html', 'pass-event.html'):
+    p = root + f
+    s = open(p).read()
+    s = re.sub(r'(window\.GCG_BUILD=")[^"]*(")', r'\g<1>' + stamp + r'\2', s)
+    open(p, 'w').write(s)
+
 for f in ('host.html', 'screen.html', 'play.html', 'join.html'):
     try:
         tag(f)

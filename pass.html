@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612181331";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -220,6 +220,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-miss .mw{font:800 clamp(28px,calc(14*var(--u)),96px)/1.05 var(--head);color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.7)}
 .ph-miss .mr p{margin:0;font:600 clamp(16px,calc(5.4*var(--u)),38px)/1.35 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);border-top:3px solid #ff7a64;padding-top:calc(1.8*var(--u));max-width:30em;margin:0 auto}
 @media (orientation:portrait){.ph-miss .mw{font-size:clamp(24px,10vw,52px)!important;overflow-wrap:break-word}.ph-miss .mr p{font-size:clamp(16px,4.6vw,26px)!important}}.ph-miss .mp{height:calc(.9*var(--u));max-width:960px;width:100%;margin:0 0 calc(1.6*var(--u));background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.rcv{display:inline-block;margin-top:calc(1.4*var(--u));padding:calc(.8*var(--u)) calc(1.8*var(--u));border:1.5px solid rgba(53,224,122,.5);border-radius:999px;color:#7df0ab;font:700 clamp(11px,calc(2.2*var(--u)),17px) Outfit,sans-serif}
 .mundo{align-self:center;margin-top:calc(2*var(--u));background:transparent;color:#eef5ef;border:1.5px solid rgba(238,245,239,.5);border-radius:999px;padding:calc(1.4*var(--u)) calc(3*var(--u));font:700 clamp(12px,calc(2.6*var(--u)),20px) Outfit,sans-serif;cursor:pointer}.mundo:active{background:rgba(53,224,122,.2)}
 .ph-miss .mp i{display:block;height:100%;width:100%;background:#ff7a64;transition:width .1s linear}
 .ph-miss .top,.ph-swap .top{border-color:rgba(255,122,100,.45)}
@@ -752,7 +753,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       return;
     }
     if (S.jv === 0) {
-      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh hbig">You&rsquo;re the handler</h2><p class="wzp">The phone is yours. You type for the team.</p></div><ol class="hsteps"><li>Agree a team name together.</li><li>Everyone says their name and what they do in games, out loud.</li><li>You type each one in.</li></ol></div>' + ((EV || (S.ev && S.ev.id !== "default")) ? "" : '<button class="btn ghost plain" id="jb0" type="button">Back</button>') + '<button class="btn" id="jbegin" type="button">Next</button></div>';
+      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh hbig">You&rsquo;re the handler</h2><p class="wzp">The phone is yours. You type for the team.</p>' + (S.ev && S.ev.id !== "default" ? '<div class="rcv">Host rules: ' + S.ev.t + " teams, " + S.ev.s + " people each, " + S.ev.n + " turn" + (S.ev.n > 1 ? "s" : "") + " each, " + (S.ev.l ? S.ev.l + " s per card" : "no time limit") + "</div>" : "") + '</div><ol class="hsteps"><li>Agree a team name together.</li><li>Everyone says their name and what they do in games, out loud.</li><li>You type each one in.</li></ol></div>' + ((EV || (S.ev && S.ev.id !== "default")) ? "" : '<button class="btn ghost plain" id="jb0" type="button">Back</button>') + '<button class="btn" id="jbegin" type="button">Next</button></div>';
       return;
     }
     if (S.jv === 1) {

@@ -649,7 +649,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
   var lastRP = "", lastPC = 0;
   function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase + (S.phase === "practice" ? " ph-word" : ""); document.body.className = (S.phase === "word" || S.phase === "practice") ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap") ? "missing" : ""; head(); save(); ({ setup: setupView, join: joinView, first: firstView, accept: acceptView, word: wordView, practice: practiceView, miss: missView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); }
-  // ---- tilt: tilt the phone UP (screen toward the ceiling) = correct; tilt it DOWN (screen toward the floor) = wrong. Mode 2 (Flip) reverses both. ----
+  // ---- tilt: tilt the phone DOWN (screen toward the floor) = correct; tilt it UP (screen toward the ceiling) = wrong, like Heads Up. Mode 2 (Flip) reverses both. ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
   // Setup has Tilt: Off / On / Flip. Flip reverses up and down if a phone reports them the other way round.
@@ -662,9 +662,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     Promise.all(rq.map(function (E) { return E.requestPermission(); })).then(function (r) { if (r.indexOf("granted") < 0 && IOSD) { S.tilt = 0; render(); toast("Tilt needs motion access. In Settings > Safari turn on Motion & Orientation Access, then try again."); } else listenTilt(); })
       .catch(function () { if (IOSD) { S.tilt = 0; render(); toast("This phone would not allow tilt. Use the Correct button."); } });
   }
+  var tiltOriSeen = 0;
   function listenTilt() { if (tiltOn) return; tiltOn = true; window.addEventListener("deviceorientation", onOrient); window.addEventListener("devicemotion", onMotion); }
-  function onOrient(e) { if (e.beta == null || e.gamma == null) return; var up = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180); tiltSeen = Date.now(); feed(-9.8 * up, "orient"); }   // + = screen facing the floor
-  function onMotion(e) { if (Date.now() - tiltSeen < 1500) return; var g = e.accelerationIncludingGravity; if (!g || g.z == null) return; tiltSeen = Date.now() - 1000; feed((IOSD ? 1 : -1) * g.z, "motion"); }
+  function onOrient(e) { if (e.beta == null || e.gamma == null) return; var up = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180); tiltSeen = tiltOriSeen = Date.now(); feed(-9.8 * up, "orient"); }   // + = screen facing the floor
+  function onMotion(e) { if (Date.now() - tiltOriSeen < 1500) return; var g = e.accelerationIncludingGravity; if (!g || g.z == null) return; tiltSeen = Date.now(); feed((IOSD ? 1 : -1) * g.z, "motion"); }
   function chip(txt, ok) {
     if (!tchip) { tchip = document.createElement("div"); tchip.style.cssText = "position:fixed;left:1.6vw;bottom:calc(1.2*var(--u));z-index:55;font:700 11px/1 monospace;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.7);color:#35E07A;pointer-events:none"; document.body.appendChild(tchip); }
     tchip.style.display = txt ? "block" : "none"; tchip.style.color = ok ? "#35E07A" : "#ff8a6a"; tchip.textContent = txt;

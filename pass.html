@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612181458";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612181506";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -415,7 +415,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Every third card is the same for every team (the fairness baseline). The rest are matched to whoever holds the phone, if they picked a role:
   // a developer gets game-development cards, a gamer gets games, and about one in three is Ghana or Africa for everybody.
   function seenHas(w) { return S.seen.indexOf(w) > -1; }
-  function tierOf(w) { var T = window.PASS_TIER; return (T && T[w]) || 2; }
+  function tierOf(w) { var T = window.PASS_TIER, X = window.PASS_XT; return (T && T[w]) || (X && X[w]) || 2; }
   function tierFor(i) { var d = S.df | 0, s = [1, 2, 1, 2, 3, 1, 2, 1, 2, 2]; return d ? d : s[i % s.length]; }   // 0 = shuffle: 4 easy, 5 medium, 1 hard in every 10; 1/2/3 = all easy / all medium / all hard
   // Same difficulty slot for every team: card 1 is easy, card 4 is hard, and so on. Shared cards walk the master order (same cards, per-team order inside each block of 10).
   function sharedCard(t) {
@@ -427,7 +427,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     return cardAt(S.idx % n);
   }
   function hashStr(s) { var h = 5381, i; for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return Math.abs(h); }
-  function catOf(w) { var o = window.PASS_ORDER, i; for (i = 0; i < o.length; i++) if (o[i][0] === w) return o[i][1]; return ""; }
+  function catOf(w) { var o = window.PASS_ORDER, i; for (i = 0; i < o.length; i++) if (o[i][0] === w) return o[i][1]; return "Industry & business"; }
   function matchedCard(t) {
     var R = window.PASS_ROLES, my = (S.roles && S.roles[S.current]) || [], n = (S.mn[S.current] = (S.mn[S.current] || 0) + 1), kinds = [], i, pool, start, w;
     my.forEach(function (r) { if (R && R[r]) kinds.push(r); });
@@ -724,10 +724,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 
   // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
   var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 10) || 10)), n: Math.max(1, Math.min(5, +g("n", 1) || 1)), l: +g("l", 45) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: (function () { var v = g("tl", null); if (v === null) return 1; v = +v; return v === 1 || v === 2 ? v : 0; })(), vo: +g("vo", 0) ? 1 : 0, df: Math.max(0, Math.min(3, +g("df", 0) || 0)) }; })();
-  var ROLEL = [["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["biz", "Producer or business"], ["comp", "Esports or streaming"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["student", "Student"], ["play", "Just here to play"]], jr = [], RSHORT = { dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
+  var ROLEL = [["dev", "Game developer"], ["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["voice", "Voice actor"], ["write", "Writer or narrative"], ["biz", "Producer or manager"], ["biz", "Founder or studio owner"], ["biz", "Publisher"], ["market", "Marketer or community"], ["invest", "Investor or funder"], ["qa", "QA or tester"], ["comp", "Esports or streaming"], ["media", "Journalist or media"], ["student", "Educator or trainer"], ["student", "Student"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["play", "Just here to play"]], jr = [], RSHORT = { voice: "Voice", write: "Writer", qa: "QA", market: "Marketing", invest: "Investor", media: "Media", dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
   // read roles typed or pasted, e.g. "Kofi (programmer, esports)"
   function roleKeys(str) {
-    var out = [], t = String(str || "").toLowerCase(), M = [["code", /program|coder|coding|engineer|software|unity|unreal|godot|backend|frontend|web dev|app dev/], ["design", /designer|game design|level design|\bux\b|\bui\b|\bqa\b|tester|writer|narrative|story/], ["art", /\bart|animat|illustrat|3d|graphic|sketch/], ["audio", /sound|music|audio|composer|\bdj\b|voice/], ["biz", /produc|business|publish|invest|found|manage|market|\bpr\b|\bceo\b|consult|finance|\bngo\b|lawyer|entrepreneur|startup|community/], ["comp", /esport|stream|compet|caster|youtub|content|twitch|tournament/], ["mobile", /mobile/], ["plat", /console|\bpc\b|playstation|xbox|steam/], ["retro", /retro|classic|arcade/], ["student", /student|learn|teacher|lectur|educat|school|universit|trainer/], ["dev", /\bdev|game dev/], ["gamer", /\bgamer|enthusiast|\bplayer\b|\bfan\b|casual/], ["play", /^\s*play\s*$|just here|just playing/]];
+    var out = [], t = String(str || "").toLowerCase(), M = [["code", /program|coder|coding|engineer|software|\bunity\b|unreal|godot|backend|frontend|web dev|app dev/], ["design", /designer|game design|level design|\bux\b|\bui\b/], ["write", /writer|narrative|story|script|author|\blore\b/], ["qa", /\bqa\b|tester|testing|quality|\bbugs?\b/], ["art", /\bart|animat|illustrat|3d|graphic|sketch/], ["audio", /sound|music|audio|composer|\bdj\b/], ["voice", /voice|dubbing|narrator|vo artist/], ["biz", /produc|business|publish|found|manage|\bceo\b|consult|finance|\bngo\b|lawyer|entrepreneur|startup|studio owner/], ["market", /market|\bpr\b|community|brand|influenc|social media|growth|advertis|publicity|comms/], ["invest", /invest|venture|\bvc\b|funder|funding|angel|grant|philanthrop/], ["media", /journalis|\bmedia\b|podcast|blog|review|press|reporter|editor/], ["comp", /esport|stream|compet|caster|youtub|content|twitch|tournament/], ["mobile", /mobile/], ["plat", /console|\bpc\b|playstation|xbox|steam/], ["retro", /retro|classic|arcade/], ["student", /student|learn|teacher|lectur|educat|school|universit|trainer/], ["dev", /\bdev|game dev/], ["gamer", /\bgamer|enthusiast|\bplayer\b|\bfan\b|casual/], ["play", /^\s*play\s*$|just here|just playing/]];
     M.forEach(function (m) { if (m[1].test(t) && out.indexOf(m[0]) < 0) out.push(m[0]); });
     var specific = out.filter(function (k) { return k !== "dev" && k !== "gamer" && k !== "play"; }); return specific.length ? specific : out;
   }
@@ -884,7 +884,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // A miss (Wrong tapped, or the 30 seconds ran out) never passes the phone on: it shows the answer for 8 seconds, then the same player gets
   // a fresh card of the same difficulty, until one is right. There is no cap on misses.
   var MISSCAP = 1e9, missId = 0;   // no cap: every miss gets a new card and a fresh full timer until one is right (rule from the host)
-  function factFor(w) { var F = window.PASS_FACTS; return (F && F[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
+  function factFor(w) { var F = window.PASS_FACTS, X = window.PASS_XF; return (F && F[w]) || (X && X[w]) || ""; }   // no line is better than a wrong one: a card without a checked line shows just the word
   function missCard(why) {
     if (S.pausedAt || S.phase !== "word") return;
     clearInterval(limitId);
@@ -1071,7 +1071,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (S.phase === "accept" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); acceptTurn(); }
   });
 
-  if (/[?&]test\b/.test(location.search)) window.__pass = { setDf: function (d) { S.df = d; }, draw: function (team, who, roles, n) { var o = [], i; S.team = team; S.seed = hashStr(team.trim().toLowerCase()); S.roles = roles; S.current = who; S.seen = []; S.mn = {}; S.idx = 0; S.sidx = 0; S.sp = {}; for (i = 0; i < n; i++) { nextCard(); o.push([S.word, tierOf(S.word)]); } return o; }, cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
+  if (/[?&]test\b/.test(location.search)) window.__pass = { roleKeys: roleKeys, ROLEL: ROLEL, setDf: function (d) { S.df = d; }, draw: function (team, who, roles, n) { var o = [], i; S.team = team; S.seed = hashStr(team.trim().toLowerCase()); S.roles = roles; S.current = who; S.seen = []; S.mn = {}; S.idx = 0; S.sidx = 0; S.sp = {}; for (i = 0; i < n; i++) { nextCard(); o.push([S.word, tierOf(S.word)]); } return o; }, cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };
   if (/[?&]tilttest\b/.test(location.search)) setTimeout(function () { try { openTiltTest(); } catch (e) {} }, 700);
   if (restore()) { if (S.t0 && S.phase !== "done") startClock(); }
   applyEvent(); render();

@@ -34,4 +34,4 @@ $("go").onclick=function(){var L=parse($("in").value);if(L.length<N*2){$("msg").
  $("out").innerHTML=h;window.__T=T};
 $("out").onclick=function(e){var i=e.target.getAttribute&&e.target.getAttribute("data-t");if(i==null)return;var s=window.__T[+i].m.map(function(p){return p.n+(p.r.length?" ("+p.r.join(", ")+")":"")}).join("\n");
  if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$("msg").textContent="Copied Team "+(+i+1)+". Paste it into that team's phone."},function(){$("msg").textContent=s});else $("msg").textContent=s}})();
-</script></body></html>
+</script><script src="assets/gds-field.js"></script></body></html>

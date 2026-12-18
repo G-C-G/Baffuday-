@@ -45,4 +45,4 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
  else if(b.id==="copy"){var u=link();if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$("msg").textContent="Link copied."},function(){$("lnk").select();$("msg").textContent="Select and copy the link."});else{$("lnk").select();$("msg").textContent="Select and copy the link."}}
  else if(b.id==="newid"){id=Math.random().toString(36).slice(2,6);draw();$("msg").textContent="New event code. Teams must scan again."}});
 draw()})();
-</script></body></html>
+</script><script src="assets/gds-field.js"></script></body></html>

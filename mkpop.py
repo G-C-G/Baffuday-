@@ -146,6 +146,7 @@ a = a.replace('</style>', 'html{background:#3A1C70!important}body{background:#3A
 # --- home screen: the big AGOO! wordmark before the handler slide
 a = a.replace('if (S.jv == null) S.jv = 0; if (S.act == null', 'if (S.jv == null) S.jv = (S.ev && S.ev.id !== "default") ? 0 : -1; if (S.act == null', 1)
 a = a.replace('    if (S.jv === 0) {\n      view.innerHTML = \'<div class="wz0w">', '    if (S.jv === -1) {\n      view.innerHTML = \'<div class="homew"><img class="homelogo" src="assets/agoo-logo.png" alt="Agoo!"><p class="homep">Describe it. Guess it. Beat the clock.</p><button class="btn" id="jhome" type="button">Play</button></div>\';\n      return;\n    }\n    if (S.jv === 0) {\n      view.innerHTML = \'<div class="wz0w">', 1)
+a = a.replace('if (t.id === "jb0") { location.href = "gds.html"; return; }', 'if (t.id === "jb0") { S.jv = -1; render(); return; }'); assert 'S.jv = -1; render(); return; }' in a
 a = a.replace('    if (t.id === "jbegin") {', '    if (t.id === "jhome") { S.jv = 0; render(); return; }\n    if (t.id === "jbegin") {', 1)
 assert 'jhome' in a and 'homelogo' in a and 'S.jv = (S.ev' in a
 a = a.replace('</style>', '.homew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2.4*var(--u));height:100%;text-align:center}.homelogo{height:calc(44*var(--u));max-width:82vw;width:auto;object-fit:contain;animation:agFloat 3.2s ease-in-out infinite}.homep{margin:0;font:700 clamp(14px,calc(3.2*var(--u)),24px) var(--head);color:#FFF8EC}</style>', 1)
@@ -170,7 +171,7 @@ a = a.replace('var HOME = "gds.html"', 'var HOME = "games.html"'); assert 'games
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v16', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v17', sw)
 sw = sw.replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

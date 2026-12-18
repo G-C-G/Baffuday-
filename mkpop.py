@@ -171,7 +171,7 @@ a = a.replace('var HOME = "gds.html"', 'var HOME = "games.html"'); assert 'games
 open('pop.html', 'w').write(a)
 # service worker, manifest, event page
 sw = open('pass-sw.js').read()
-sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v17', sw)
+sw = re.sub(r'gcg-pass-v\d+', 'gcg-pop-v18', sw)
 sw = sw.replace('Agoo: GDS', 'Agoo!').replace('pass.html', 'pop.html').replace('pass.webmanifest', 'pop.webmanifest')
 for k in ['order', 'roles', 'tiers', 'facts', 'imgs', 'pics']:
     sw = sw.replace('assets/pass-%s.js' % k, 'assets/pop-%s.js' % k)

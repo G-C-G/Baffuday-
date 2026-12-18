@@ -35,6 +35,7 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
 #cnt{font:700 clamp(12px,2.2vmin,20px);color:var(--mute);min-width:3.4em;text-align:center}
 .flash{animation:fl .6s ease both}@keyframes fl{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .logos{position:fixed;top:calc(2.4vmin + env(safe-area-inset-top));left:calc(4vw + env(safe-area-inset-left));right:calc(4vw + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}.logos img{height:clamp(34px,8vmin,90px);width:auto}
+.gl{display:flex;align-items:center;gap:1.6vmin}.gsm{font:600 clamp(10px,1.9vmin,22px) Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 .stepn{font:800 clamp(14px,3vmin,38px) Unbounded;color:var(--ac)}
 @media (max-width:640px) and (orientation:portrait){.cols,.tilt{grid-template-columns:1fr}}
 </style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"></head><body><script src="assets/gds-splash.js"></script>
@@ -166,7 +167,7 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); });
   function go(d) { show(cur + d); }
   /* chrome */
-  $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<span class="stepn">GDS</span><img src="assets/pass-logo.png" alt="Gold Coast Games">';
+  $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<span class="gl"><span class="stepn">GDS</span><span class="gsm">Game Development Summit 2026</span></span><img src="assets/pass-logo.png" alt="Gold Coast Games">';
   S.forEach(function (_, k) { var d = document.createElement("i"); d.title = "Slide " + (k + 1); d.onclick = function () { show(k); }; $("dots").appendChild(d); });
   $("prev").onclick = function () { go(-1); }; $("next").onclick = function () { go(1); };
   $("more").onclick = function (e) { e.stopPropagation(); var m = $("menu"); m.classList.toggle("on"); this.setAttribute("aria-expanded", m.classList.contains("on")); };

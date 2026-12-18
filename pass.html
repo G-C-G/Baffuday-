@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612181331";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612181342";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -220,7 +220,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .ph-miss .mw{font:800 clamp(28px,calc(14*var(--u)),96px)/1.05 var(--head);color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 24px rgba(0,0,0,.7)}
 .ph-miss .mr p{margin:0;font:600 clamp(16px,calc(5.4*var(--u)),38px)/1.35 var(--sans);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);border-top:3px solid #ff7a64;padding-top:calc(1.8*var(--u));max-width:30em;margin:0 auto}
 @media (orientation:portrait){.ph-miss .mw{font-size:clamp(24px,10vw,52px)!important;overflow-wrap:break-word}.ph-miss .mr p{font-size:clamp(16px,4.6vw,26px)!important}}.ph-miss .mp{height:calc(.9*var(--u));max-width:960px;width:100%;margin:0 0 calc(1.6*var(--u));background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
-.rcv{display:inline-block;margin-top:calc(1.4*var(--u));padding:calc(.8*var(--u)) calc(1.8*var(--u));border:1.5px solid rgba(53,224,122,.5);border-radius:999px;color:#7df0ab;font:700 clamp(11px,calc(2.2*var(--u)),17px) Outfit,sans-serif}
+.rcv.warn{border-color:#ffb84d;color:#ffd08a}.rcv{display:inline-block;margin-top:calc(1.4*var(--u));padding:calc(.8*var(--u)) calc(1.8*var(--u));border:1.5px solid rgba(53,224,122,.5);border-radius:999px;color:#7df0ab;font:700 clamp(11px,calc(2.2*var(--u)),17px) Outfit,sans-serif}
 .mundo{align-self:center;margin-top:calc(2*var(--u));background:transparent;color:#eef5ef;border:1.5px solid rgba(238,245,239,.5);border-radius:999px;padding:calc(1.4*var(--u)) calc(3*var(--u));font:700 clamp(12px,calc(2.6*var(--u)),20px) Outfit,sans-serif;cursor:pointer}.mundo:active{background:rgba(53,224,122,.2)}
 .ph-miss .mp i{display:block;height:100%;width:100%;background:#ff7a64;transition:width .1s linear}
 .ph-miss .top,.ph-swap .top{border-color:rgba(255,122,100,.45)}
@@ -734,14 +734,21 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
   function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
   var EVD = { id: "default", t: 5, s: 6, n: 2, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
+  // the last host rules this phone was given by a start code. A home-screen icon or a reopened tab loses the link, so it falls back to these (for 12 hours), never to the 6-person default
+  if (EV) { try { localStorage.setItem("gcg-pass-lastev", JSON.stringify({ cfg: EV, at: Date.now() })); } catch (e) {} }
+  function lastEv() { try { var r = JSON.parse(localStorage.getItem("gcg-pass-lastev") || "null"); if (r && r.cfg && Date.now() - r.at < 43200000) return r.cfg; } catch (e) {} return null; }
   function applyEvent() {
-    var cfg = EV;
+    var cfg = EV || ((!/[?&]advanced/.test(location.search) && !advOn()) ? lastEv() : null);
     if (!cfg && S.phase === "setup" && !S.roster.length && !S.ev && !/[?&]advanced/.test(location.search) && !advOn()) cfg = EVD;
     if (!cfg) return;
     // same event, same rules: keep the game going. Same event but the host changed a rule (teams, people, turns, seconds...): start again with the new rules
     function sig(c) { return [c.t, c.s, c.n, c.l, c.k, c.tl, c.vo, c.df].join("|"); }
     if (S.ev && S.ev.id === cfg.id && sig(S.ev) === sig(cfg)) return;
     resetTeam(false); S.turnsEach = cfg.n; S.limit = cfg.l; S.limit30 = true; S.skipsPer = cfg.k; S.tilt = cfg.tl || 0; S.voice = !!cfg.vo; S.df = cfg.df || 0; S.ev = cfg; S.tno = 0; S.team = ""; S.phase = "join"; jr = []; save();
+  }
+  function rulesPill() {
+    var e = S.ev; if (e && e.id !== "default") return '<div class="rcv">Host rules: ' + e.t + " teams, " + e.s + " people each, " + e.n + " turn" + (e.n > 1 ? "s" : "") + " each, " + (e.l ? e.l + " s per card" : "no time limit") + "</div>";
+    return '<div class="rcv warn">No host rules on this phone. Scan the host&rsquo;s code with the Camera app.</div>';
   }
   function joinView() {
     var ev = S.ev || EV || { t: 4, s: 6 }, N, k, s, sug, dots, rows, named = [];
@@ -753,13 +760,13 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       return;
     }
     if (S.jv === 0) {
-      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh hbig">You&rsquo;re the handler</h2><p class="wzp">The phone is yours. You type for the team.</p>' + (S.ev && S.ev.id !== "default" ? '<div class="rcv">Host rules: ' + S.ev.t + " teams, " + S.ev.s + " people each, " + S.ev.n + " turn" + (S.ev.n > 1 ? "s" : "") + " each, " + (S.ev.l ? S.ev.l + " s per card" : "no time limit") + "</div>" : "") + '</div><ol class="hsteps"><li>Agree a team name together.</li><li>Everyone says their name and what they do in games, out loud.</li><li>You type each one in.</li></ol></div>' + ((EV || (S.ev && S.ev.id !== "default")) ? "" : '<button class="btn ghost plain" id="jb0" type="button">Back</button>') + '<button class="btn" id="jbegin" type="button">Next</button></div>';
+      view.innerHTML = '<div class="wz0w"><div class="panel jp wz wz0"><div class="wzl"><h2 class="wzh hbig">You&rsquo;re the handler</h2><p class="wzp">The phone is yours. You type for the team.</p>' + rulesPill() + '</div><ol class="hsteps"><li>Agree a team name together.</li><li>Everyone says their name and what they do in games, out loud.</li><li>You type each one in.</li></ol></div>' + ((EV || (S.ev && S.ev.id !== "default")) ? "" : '<button class="btn ghost plain" id="jb0" type="button">Back</button>') + '<button class="btn" id="jbegin" type="button">Next</button></div>';
       return;
     }
     if (S.jv === 1) {
       s = S.slots[S.act]; sug = ROLEL.map(function (r) { return '<button class="bub sm" data-sug="' + r[1] + '" type="button">' + r[1] + "</button>"; }).join("") + '<button class="bub sm other" data-other="1" type="button">Other&hellip;</button>'; dots = "";
       for (k = 0; k < N; k++) dots += '<i class="' + (k < S.act ? "d" : (k === S.act ? "c" : "")) + '"></i>';
-      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div>' + "" + '<h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and what you do?") + '</h2>' +
+      view.innerHTML = '<div class="panel jp wz"><div class="wzt"><span class="small">Person ' + (S.act + 1) + " of " + N + '</span><span class="dots">' + dots + '</span></div>' + "" + '<h2 class="wzh">' + (S.act === 0 ? "Your name and what you do" : "Person " + (S.act + 1) + ": name and what you do?") + '</h2>' + (S.act === 0 ? rulesPill() : "") +
         '<div class="wzin"><input class="sin" data-f="n" data-i="' + S.act + '" type="text" placeholder="Name" maxlength="30" autocomplete="off" value="' + esc(s.n) + '"><input class="sin" data-f="d" data-i="' + S.act + '" type="text" placeholder="What do they do?" maxlength="60" autocomplete="off" value="' + esc(s.d) + '"></div>' +
         '<div id="sugbox" class="bubs">' + sug + '</div><div class="note" id="jhint">' + esc(hintFor(S.act)) + '</div>' +
         '<div class="row wzb">' + (!S.fromRev ? '<button class="btn ghost plain" id="jprev" type="button">Back</button>' : "") + ((!S.fromRev && S.act > 0) ? '<button class="btn ghost" id="jall" type="button">That\'s everyone</button>' : "") + '<button class="btn" id="jnext" type="button">' + (S.fromRev ? "Done" : (S.act >= N - 1 ? "Review team" : "Next person")) + "</button></div></div>";

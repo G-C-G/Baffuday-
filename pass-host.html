@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612181506";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: GDS · Host board</title>
+<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612181541";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: GDS · Host board</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--g:#35E07A;--bg:#050a07;--line:rgba(53,224,122,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef5ef;font:600 16px Outfit,sans-serif;padding:16px}
 h1{font:800 clamp(22px,5vw,40px) Unbounded;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
@@ -62,7 +62,7 @@ function $(i){return document.getElementById(i)}function esc(s){return String(s)
 function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return(m<10?"0":"")+m+":"+("0"+s%60).slice(-2)}
 function msg(t){$("msg").textContent=t}
 var REV=false,TARGET=-1,PASTE=-1,KREV="gcg-host-rev";try{REV=localStorage.getItem(KREV)==="1"}catch(e){}
-function expected(){try{var ed=(location.search.match(/ed=(pop|pass)/)||[])[1]||localStorage.getItem("gcg-host-ed")||"pass",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||4))}catch(x){return 4}}
+function expected(){try{var ed=(location.search.match(/ed=(pop|pass)/)||[])[1]||localStorage.getItem("gcg-host-ed")||"pass",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||4))}catch(x){return 2}}
 function slotOf(i){for(var k=0;k<T.length;k++)if(T[k].slot===i)return T[k];return null}
 function fixSlots(){var used={};T.forEach(function(d){if(d.slot!=null)used[d.slot]=1});var n=0;T.forEach(function(d){if(d.slot==null){while(used[n])n++;d.slot=n;used[n]=1}})}
 function add(txt,slot){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Agoo! code.");return false}
@@ -168,7 +168,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
 document.addEventListener("change",function(e){if(e.target.id==="mvin"&&e.target.files[0]){var r=new FileReader();r.onload=function(){loadIn(r.result)};r.readAsText(e.target.files[0]);e.target.value=""}});
 load();render();})();
 </script><script>
-(function(){var ED="pass",V0={t:4,s:10,n:1,l:45,k:0,tl:1,vo:0,df:0};function $(i){return document.getElementById(i)}
+(function(){var ED="pass",V0={t:2,s:10,n:1,l:45,k:0,tl:1,vo:0,df:0};function $(i){return document.getElementById(i)}
 try{var e0=localStorage.getItem("gcg-host-ed");if(e0==="pop")ED="pop"}catch(e){}try{var q0=/[?&]ed=(pass|pop)/.exec(location.search);if(q0){ED=q0[1];localStorage.setItem("gcg-host-ed",ED)}}catch(e){}
 function st(){var V={},id="",k;for(k in V0)V[k]=V0[k];try{var sv=JSON.parse(localStorage.getItem("gcg-"+ED+"-event")||"null");if(sv&&sv.V){for(k in V0)if(typeof sv.V[k]==="number")V[k]=sv.V[k];if(sv.id)id=sv.id}}catch(e){}
  if(!id){id=Math.random().toString(36).slice(2,6);try{localStorage.setItem("gcg-"+ED+"-event",JSON.stringify({V:V,id:id,v:2}))}catch(e){}}return{V:V,id:id}}

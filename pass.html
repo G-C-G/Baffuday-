@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612181506";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612181541";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="pass.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#010201">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -723,7 +723,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
 
   // ---------- event link: the host sets teams, team size, turns and time once, and puts it in a QR ----------
-  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 4) || 4)), s: Math.max(2, Math.min(40, +g("s", 10) || 10)), n: Math.max(1, Math.min(5, +g("n", 1) || 1)), l: +g("l", 45) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: (function () { var v = g("tl", null); if (v === null) return 1; v = +v; return v === 1 || v === 2 ? v : 0; })(), vo: +g("vo", 0) ? 1 : 0, df: Math.max(0, Math.min(3, +g("df", 0) || 0)) }; })();
+  var EV = (function () { var q = location.search; if (!/[?&]e=1/.test(q)) return null; function g(k, d) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1]) : d; } return { id: g("id", "x"), t: Math.max(2, Math.min(10, +g("t", 2) || 2)), s: Math.max(2, Math.min(40, +g("s", 10) || 10)), n: Math.max(1, Math.min(5, +g("n", 1) || 1)), l: +g("l", 45) || 0, k: Math.max(0, Math.min(3, +g("k", 0) || 0)), tl: (function () { var v = g("tl", null); if (v === null) return 1; v = +v; return v === 1 || v === 2 ? v : 0; })(), vo: +g("vo", 0) ? 1 : 0, df: Math.max(0, Math.min(3, +g("df", 0) || 0)) }; })();
   var ROLEL = [["dev", "Game developer"], ["code", "Programmer"], ["design", "Game designer"], ["art", "Artist or animator"], ["audio", "Sound or music"], ["voice", "Voice actor"], ["write", "Writer or narrative"], ["biz", "Producer or manager"], ["biz", "Founder or studio owner"], ["biz", "Publisher"], ["market", "Marketer or community"], ["invest", "Investor or funder"], ["qa", "QA or tester"], ["comp", "Esports or streaming"], ["media", "Journalist or media"], ["student", "Educator or trainer"], ["student", "Student"], ["mobile", "Mobile gamer"], ["plat", "Console or PC gamer"], ["retro", "Retro gamer"], ["play", "Just here to play"]], jr = [], RSHORT = { voice: "Voice", write: "Writer", qa: "QA", market: "Marketing", invest: "Investor", media: "Media", dev: "Dev", gamer: "Gamer", code: "Programmer", design: "Designer", art: "Artist", audio: "Sound", biz: "Business", comp: "Esports", mobile: "Mobile", plat: "Console/PC", retro: "Retro", student: "Student", play: "Player" };
   // read roles typed or pasted, e.g. "Kofi (programmer, esports)"
   function roleKeys(str) {
@@ -733,7 +733,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   // Opened without an event code? Use a sensible default so everyone still gets the same name-and-profession sign-in. "Advanced setup" opens the old screen.
   function advOn() { try { return sessionStorage.getItem("gcg-pass-adv") === "1"; } catch (e) { return false; } }
-  var EVD = { id: "default", t: 4, s: 10, n: 1, l: 45, k: 0, tl: 1, vo: 0, df: 0 };   // the rules for the day: 4 teams of 10, 1 turn each, 45 s a card, tilt down = correct
+  var EVD = { id: "default", t: 2, s: 10, n: 1, l: 45, k: 0, tl: 1, vo: 0, df: 0 };   // the rules for the day: 2 teams of 10, 1 turn each, 45 s a card, tilt down = correct
   // the last host rules this phone was given by a start code. A home-screen icon or a reopened tab loses the link, so it falls back to these (for 12 hours), never to the 6-person default
   if (EV) { try { localStorage.setItem("gcg-pass-lastev", JSON.stringify({ cfg: EV, at: Date.now() })); } catch (e) {} }
   function lastEv() { try { var r = JSON.parse(localStorage.getItem("gcg-pass-lastev") || "null"); if (r && r.cfg && Date.now() - r.at < 43200000) return r.cfg; } catch (e) {} return null; }
@@ -751,7 +751,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     return '<div class="rcv warn">No host rules on this phone. Scan the host&rsquo;s code with the Camera app.</div>';
   }
   function joinView() {
-    var ev = S.ev || EV || { t: 4, s: 10 }, N, k, s, sug, dots, rows, named = [];
+    var ev = S.ev || EV || { t: 2, s: 10 }, N, k, s, sug, dots, rows, named = [];
     if (!S.slots || !S.slots.length) { S.slots = []; for (var q = 0; q < Math.min(ev.s, 12); q++) S.slots.push({ n: "", d: "", sp: 0 }); }
     if (S.jv == null) S.jv = 0; if (S.act == null || S.act < 0 || S.act >= S.slots.length) S.act = 0;
     N = S.slots.length;

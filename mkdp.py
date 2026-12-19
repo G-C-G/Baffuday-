@@ -57,6 +57,8 @@ SPECIAL = {
    ('top:12px;right:68px;height:46px', 'top:12px;left:14px;height:46px')],
  'pass-host.html': [
  ('e&&e.V&&e.V.t||4))}catch(x){return 2}', 'e&&e.V&&e.V.t||3))}catch(x){return 3}'),
+ ('i<Math.max(N,T.reduce(function(m,d){return Math.max(m,d.slot+1)},0));i++)', 'i<Math.min(99,Math.max(N,T.length+1,T.reduce(function(m,d){return Math.max(m,d.slot+1)},0)));i++)'),
+ ("g='<button class=\"go big\" id=\"revbtn\">All '+N+' teams are in. Show the results</button>'", "g='<button class=\"go big\" id=\"revbtn\">'+n+' teams are in. Show the results</button><div style=\"opacity:.8;margin-top:6px\">Played with more teams? Add the next result in the empty slot first.</div>'"),
  ('function expected(){', 'function expected(){try{var ov=+localStorage.getItem("gcg-dph-teams3");if(ov>=1&&ov<=99)return ov}catch(x){}'),
  (' $("slots").innerHTML=h;', ' h+=\'<div class="slot" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;justify-content:center"><small>Teams playing</small><button data-tn="-1">&minus;</button><b>\'+N+\'</b><button data-tn="1">+</button></div>\';$("slots").innerHTML=h;'),
  (' else if(b.dataset.redo!=null){', ' else if(b.dataset.tn!=null){var nn=Math.max(1,Math.min(99,expected()+ +b.dataset.tn));try{localStorage.setItem("gcg-dph-teams3",nn)}catch(x){}render()}\n else if(b.dataset.redo!=null){'),
@@ -146,7 +148,7 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 19), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 20), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)

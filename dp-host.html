@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191545";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: Design & Play · Host board</title>
+<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191555";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: Design & Play · Host board</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>:root{--g:#B8F52C;--bg:#082D68;--line:rgba(184,245,44,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#082d68;font:600 16px Manrope,sans-serif;padding:16px}
 h1{font:800 clamp(22px,5vw,40px) Manrope;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
@@ -67,7 +67,7 @@ function $(i){return document.getElementById(i)}function esc(s){return String(s)
 function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return(m<10?"0":"")+m+":"+("0"+s%60).slice(-2)}
 function msg(t){$("msg").textContent=t}
 var REV=false,TARGET=-1,PASTE=-1,KREV="gcg-dph-rev";try{REV=localStorage.getItem(KREV)==="1"}catch(e){}
-function expected(){try{var ed="dp",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event3")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||3))}catch(x){return 3}}
+function expected(){try{var ov=+localStorage.getItem("gcg-dph-teams3");if(ov>=1&&ov<=99)return ov}catch(x){}try{var ed="dp",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event3")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||3))}catch(x){return 3}}
 function slotOf(i){for(var k=0;k<T.length;k++)if(T[k].slot===i)return T[k];return null}
 function fixSlots(){var used={};T.forEach(function(d){if(d.slot!=null)used[d.slot]=1});var n=0;T.forEach(function(d){if(d.slot==null){while(used[n])n++;d.slot=n;used[n]=1}})}
 function add(txt,slot){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Agoo! code.");return false}
@@ -81,7 +81,7 @@ function slotsUI(){fixSlots();var N=expected(),h="",n=0;
  for(var i=0;i<Math.max(N,T.reduce(function(m,d){return Math.max(m,d.slot+1)},0));i++){var d=slotOf(i);
   if(d){n++;h+='<div class="slot on"><small>Team '+(i+1)+'</small><b>'+esc(d.t)+'</b><div class="st">&#10003; In. '+d.p.length+' players</div><div class="row"><button data-redo="'+i+'">Redo</button></div></div>'}
   else h+='<div class="slot"><small>Team '+(i+1)+'</small><b>Waiting</b><div class="st">Not scanned yet</div><div class="row"><button class="go" data-scan="'+i+'">'+(TARGET===i&&stream?"Stop":"Scan")+'</button><button data-paste="'+i+'">Paste</button></div>'+(PASTE===i?'<textarea id="pt" placeholder="Paste this team\'s code"></textarea><div class="row" style="margin-top:8px"><button data-padd="'+i+'">Add</button></div>':"")+'</div>'}
- $("slots").innerHTML=h;
+ h+='<div class="slot" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;justify-content:center"><small>Teams playing</small><button data-tn="-1">&minus;</button><b>'+N+'</b><button data-tn="1">+</button></div>';$("slots").innerHTML=h;
  var g="";if(!REV){if(n>=N)g='<button class="go big" id="revbtn">All '+N+' teams are in. Show the results</button>';else{g='<div style="opacity:.8">'+n+' of '+N+' teams in. '+(N-n)+' to go.</div>';if(n>0)g+='<button class="lk" id="revpart">Show results with the '+n+' I have</button>'}}
  else g='<div style="opacity:.8">Results are showing in step 4.</div><button class="lk" id="hidebtn">Hide them again</button>';
  $("gate").innerHTML=g}
@@ -155,6 +155,7 @@ function reveal2(){REV=true;try{localStorage.setItem(KREV,"1")}catch(e){}render(
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.scan!=null)startScan(+b.dataset.scan);else if(b.dataset.paste!=null){PASTE=PASTE===+b.dataset.paste?-1:+b.dataset.paste;render()}
  else if(b.dataset.padd!=null){var t=$("pt");if(t&&add(t.value.trim(),+b.dataset.padd)){}}
+ else if(b.dataset.tn!=null){var nn=Math.max(1,Math.min(99,expected()+ +b.dataset.tn));try{localStorage.setItem("gcg-dph-teams3",nn)}catch(x){}render()}
  else if(b.dataset.redo!=null){var i=+b.dataset.redo;T=T.filter(function(x){return x.slot!==i});save();render();msg("Team "+(i+1)+" cleared. Scan it again.")}
  else if(b.id==="revbtn"||b.id==="revpart")reveal2();else if(b.id==="hidebtn"){REV=false;try{localStorage.removeItem(KREV)}catch(x){}render()}});
 

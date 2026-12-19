@@ -30,7 +30,14 @@ SKY = '[[60,158,232],[69,169,237],[84,178,240],[104,190,243],[168,219,250],[247,
 LOGO_S = '<img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play">'
 BIGCSS = '.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}.gdsb img{width:100%;height:auto;display:block;border-radius:0}'
 SPECIAL = {
- 'pass.html': [('var PAL = [[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', 'var PAL = ' + SKY),
+ 'pass.html': [
+ ('assets/pass-roles.js', 'assets/dp-roles.js'),
+ ('["art", "Artist or animator"],', '["art", "Artist or animator"], ["creative", "Graphic designer"], ["creative", "UI/UX designer"], ["creative", "Illustrator"], ["creative", "Product designer"], ["creative", "Creative director"],'),
+ ('["biz", /produc|business', '["biz", /produc(?!t design)|business'),
+ ('RSHORT = { voice: "Voice",', 'RSHORT = { creative: "Creative", voice: "Voice",'),
+ ('["design", /designer|game design|level design|\\bux\\b|\\bui\\b/],', '["design", /designer|game design|level design|\\bux\\b|\\bui\\b/], ["creative", /graphic|ui\\/ux|\\bux\\b|\\bui\\b|illustrat|product design|creative director|art director|brand design|visual design|motion|figma|typograph/],'),
+ ('function catOf(w) { var o = window.PASS_ORDER, i;', 'function catOf(w) { var o = window.PASS_ORDER, i; if (window.PASS_XC && window.PASS_XC[w]) return window.PASS_XC[w];'),
+ ('var PAL = [[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', 'var PAL = ' + SKY),
    ('<span class="gds">GDS</span>', LOGO_S), ('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'),
    ('</style>', '.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}' + BIGCSS + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}</style>')],
  'assets/gds-splash.js': [('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'), ('#splash.s3 .gdsb{opacity:1;transform:none}', '#splash.s3 .gdsb{opacity:1;transform:none}' + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}')],
@@ -54,6 +61,24 @@ def splash_fix(s):
         assert a in s, a; s = s.replace(a, b)
     return s
 NAVY = {'gds.html', 'pass-host.html', 'pass-event.html', 'pass-teams.html', 'pass-show.html'}
+import json as _json, sys as _sys
+_sys.path.insert(0, '.')
+from dp_cards import CARDS as _CARDS
+def build_roles():
+    src = open('assets/pass-roles.js', encoding='utf-8').read()
+    names = [c[0] for g, l in _CARDS for c in l]
+    xt = {c[0]: c[1] for g, l in _CARDS for c in l}
+    xf = {c[0]: c[2] for g, l in _CARDS for c in l}
+    xc = {c[0]: g for g, l in _CARDS for c in l}
+    add = ('\n// Designers Edition (Design & Play): a pool of cards for graphic, UI/UX, product and brand designers, illustrators, animators and creative directors.\n'
+           'window.PASS_ROLES.creative = ' + _json.dumps(names) + ';\n'
+           '(function () { var T = ' + _json.dumps(xt) + ', F = ' + _json.dumps(xf) + ', C = ' + _json.dumps(xc) + ', k;\n'
+           '  window.PASS_XT = window.PASS_XT || {}; window.PASS_XF = window.PASS_XF || {}; window.PASS_XC = C;\n'
+           '  for (k in T) if (!(k in window.PASS_XT)) window.PASS_XT[k] = T[k];\n'
+           '  for (k in F) if (!(k in window.PASS_XF)) window.PASS_XF[k] = F[k]; })();\n')
+    open('assets/dp-roles.js', 'w', encoding='utf-8').write(src + add)
+build_roles()
+
 def conv(src, out):
     s = open(src, encoding='utf-8').read()
     for a, b in SPECIAL.get(src, []):
@@ -79,10 +104,11 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = s.replace('gcg-dp-v', 'gcg-dp-v').replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 3), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out == 'dp-play.html': s = s.replace('</body>', '<script src="assets/dp-ui.js" defer></script></body>', 1)
+    if src == 'pass-sw.js': s = s.replace('"assets/pass-roles.js"', '"assets/dp-roles.js"')
     if src == 'pass-sw.js': s = s.replace('"dp-play.html", ', '"dp-play.html", "assets/dp-ui.css", "assets/dp-ui.js", "assets/dp-logo.png", ', 1)
     open(out, 'w', encoding='utf-8').write(s)
 for a, b in FILES.items(): conv(a, b)

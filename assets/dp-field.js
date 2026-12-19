@@ -12,8 +12,8 @@
     lg.style.cssText = "position:absolute;top:12px;right:14px;height:46px;width:46px;z-index:5;pointer-events:none;filter:drop-shadow(0 0 6px rgba(181,242,59,.25))";
     body.appendChild(lg);
     var sm = document.createElement("div");
-    sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:46px;width:auto;border-radius:8px;display:block">';
-    sm.style.cssText = "position:absolute;top:12px;left:14px;height:46px;display:flex;align-items:center;gap:10px;max-width:60vw;font:600 11px/1.2 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:5;pointer-events:none";
+    sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';
+    sm.style.cssText = "position:absolute;top:12px;left:14px;height:46px;display:flex;align-items:center;gap:10px;max-width:60vw;font:600 11px/1.2 DM Sans,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:5;pointer-events:none";
     if (innerWidth >= 560) body.appendChild(sm);
   }
   // The same background as the game (assets: dp-play.html): a slow value-noise heat field, stepped into seven greens through an 8x8 ordered

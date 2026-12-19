@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agoo: Design & Play</title><meta name="theme-color" content="#0F1A2C"><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="manifest" href="dp.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agoo: Design & Play Host">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Agoo: Design & Play</title><meta name="theme-color" content="#14509E"><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="manifest" href="dp.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agoo: Design & Play Host">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#B5F23B;--bg:#0F1A2C;--line:rgba(181,242,59,.3)}*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:#f3f0e3;font:600 17px/1.35 Outfit,system-ui,sans-serif}
+:root{--g:#B5F23B;--bg:#14509E;--line:rgba(181,242,59,.3)}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#0a2a5e;font:600 17px/1.35 DM Sans,system-ui,sans-serif}
 body{padding:max(20px,env(safe-area-inset-top)) 18px 40px;background-image:radial-gradient(circle at 15% 8%,rgba(181,242,59,.16),transparent 45%),radial-gradient(circle at 90% 95%,rgba(181,242,59,.1),transparent 45%)}
 .wrap{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:flex-start;gap:12px}.top img{margin-left:auto;height:56px;width:auto}
-.top .sm{flex:1;text-align:left;font:600 11px/1.25 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
-.gds{font:800 13px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:var(--g);border-radius:8px;padding:6px 10px}
-h1{font:800 clamp(30px,8vw,52px)/1.05 Unbounded,sans-serif;margin:22px 0 4px}h1 em{color:var(--g);font-style:normal}p.lead{opacity:.8;margin:0 0 22px}
+.top .sm{flex:1;text-align:left;font:600 11px/1.25 DM Sans,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.gds{font:800 13px Archivo,sans-serif;letter-spacing:.12em;color:#000;background:var(--g);border-radius:8px;padding:6px 10px}
+h1{font:800 clamp(30px,8vw,52px)/1.05 Archivo,sans-serif;margin:22px 0 4px}h1 em{color:var(--g);font-style:normal}p.lead{opacity:.8;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#f3f0e3;border:1.5px solid var(--g);border-radius:20px;padding:18px;background:rgba(181,242,59,.08);min-height:160px}
-a.card b{font:800 clamp(18px,4.6vw,24px)/1.15 Unbounded,sans-serif}a.card span{opacity:.8}
-a.card i{margin-top:auto;align-self:flex-start;font:800 13px Unbounded,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:var(--g);color:#000;border-radius:999px;padding:9px 16px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#0a2a5e;border:1.5px solid var(--g);border-radius:20px;padding:18px;background:rgba(181,242,59,.08);min-height:160px}
+a.card b{font:800 clamp(18px,4.6vw,24px)/1.15 Archivo,sans-serif}a.card span{opacity:.8}
+a.card i{margin-top:auto;align-self:flex-start;font:800 13px Archivo,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:var(--g);color:#000;border-radius:999px;padding:9px 16px}
 .small{opacity:.6;font-size:14px;margin-top:26px}
-.top img.dpl{margin-left:0;height:96px;width:auto;border-radius:12px}</style><style id="dp-skin">h1,h2,h3,.lead,p.lead,.small,.note,.wzp,.wzh,.hbig,#word,.big,.tt,.tn{text-shadow:0 2px 0 rgba(10,40,22,.85),0 0 14px rgba(10,40,22,.55)}button,a.card,.card,.panel,.chip,input,textarea{text-shadow:none}</style></head><body><script src="assets/dp-splash.js"></script><div class="wrap">
+.top img.dpl{margin-left:0;height:110px;width:auto;border-radius:0}</style><style id="dp-skin">html body #view{--white:#0A2A5E;--g:#0F55B8;--g2:#0F55B8}html body :is(.panel,.top,.qrcard,#view button,#view .chip,#view .pill,#view .dots){--white:#F3F0E3;--g:#B5F23B;--g2:#D8F87F}html body .rv{--g:#0F55B8;--g2:#0F55B8;--white:#0A2A5E}html body :is(.rv button,.rv .chip,.rv .qrcard){--g:#B5F23B;--white:#F3F0E3}html body #view,html body #view *{text-shadow:none}html body #ok{background:#B5F23B!important;color:#0A3D22!important;border:0!important;opacity:1!important}html body #wrong{background:#fff!important;color:#0A2A5E!important;border:2px solid #0F55B8!important;opacity:1!important}html body .word,html body #wd{color:#0A2A5E!important;text-shadow:none!important;filter:none!important}html body #view :is(h1,h2,.hbig,#word){color:#0A2A5E}html body .panel :is(h1,h2,.hbig,.wzh){color:#fff}html body :is(h1,h2) em{color:#0F55B8}html body .top :is(h1,h2){color:#fff}html body :is(#ld,#rdy,#rev,#splash) :is(h1,h2,h3,p,b,span,div,label,small,em){color:#fff}#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style></head><body><script src="assets/dp-splash.js"></script><div class="wrap">
 <div class="top"><img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play"><span class="sm"></span><img src="assets/pass-logo.png" alt="Gold Coast Games" onerror="this.style.display='none'"></div>
 <h1>Agoo<em>:</em> Design & Play</h1><p class="lead">Agoo is a social game for real-life connection. This edition is custom-made for Design & Play 2026: every card is from games and the African games scene, so you meet the people in the room through the work you all love.</p>
 <div class="grid">

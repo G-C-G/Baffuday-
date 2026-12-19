@@ -33,6 +33,10 @@ LOGO_S = '<img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play">'
 BIGCSS = '.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}.gdsb img{width:100%;height:auto;display:block;border-radius:0}'
 SPECIAL = {
  'pass.html': [
+ ('return \'<div class="rcv warn">No host rules on this phone. Scan the host&rsquo;s code with the Camera app.</div>\';', "return '';"),
+ ('<h1>Agoo!</h1></div><div class="meta" id="meta">', '<h1>Agoo</h1></div><div class="meta" id="meta">'),
+ ('Agoo! plays best in landscape', 'Agoo plays best in landscape'),
+ 
  ('assets/pass-roles.js', 'assets/dp-roles.js'),
  ('["art", "Artist or animator"],', '["art", "Artist or animator"], ["creative", "Graphic designer"], ["creative", "UI/UX designer"], ["creative", "Illustrator"], ["creative", "Product designer"], ["creative", "Creative director"],'),
  ('["biz", /produc|business', '["biz", /produc(?!t design)|business'),
@@ -50,6 +54,7 @@ SPECIAL = {
    ("""sm.innerHTML = '<span style="font:800 12px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:#35e07a;border-radius:6px;padding:5px 8px">GDS</span><span>Game Development Summit 2026</span>';""", """sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';"""),
    ('top:12px;right:68px;height:46px', 'top:12px;left:14px;height:46px')],
  'pass-host.html': [
+ ('e&&e.V&&e.V.t||4))}catch(x){return 2}', 'e&&e.V&&e.V.t||3))}catch(x){return 3}'),
  ('function revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){', _fol.JS + 'function showFollow(){clr();FX=[];RAIN=0;var e=$("rev");RPH="follow";e.className="on follow";e.innerHTML=' + repr(_fol.HTML) + ';cloudRun()}\nfunction revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){if(RPH==="shown"){showFollow();return}'),
  ('$("rev").onclick=function(){if(RPH==="wait")', '$("rev").onclick=function(){if(RPH==="follow"){RPH="";revShow();return}if(RPH==="wait")'),
  ('#rev.on{display:flex}', '#rev.on{display:flex}' + _fol.CSS),
@@ -71,7 +76,7 @@ SPECIAL = {
  ('+ ED + ".html?e=1&id="', '+ "dp-play.html?e=1&id="'),
  ('Every card is from games and the African games scene', 'Every card is from games, design and the creative industry'), ('{ base: [3, 8, 5], acc: [[53,224,122],[125,240,169],[27,140,74],[53,224,122]] }', '{}'),
    ('<span class="gl"><span class="stepn">GDS</span><span class="gsm">Game Development Summit 2026</span></span>', LOGO_S), ('</style>', '.dpl{height:13vmin;max-height:128px;width:auto;border-radius:0;display:block}</style>')],
- 'pass-teams.html': [('g-c-g.github.io/Baffuday-/p</b>', 'g-c-g.github.io/Baffuday-/dp.html</b>')],
+ 'pass-teams.html': [('<b id="n">4</b>', '<b id="n">3</b>'), ('(function(){var N=4;', '(function(){var N=3;'), ('g-c-g.github.io/Baffuday-/p</b>', 'g-c-g.github.io/Baffuday-/dp.html</b>')],
  'gds.html': [('every card is from games and the African games scene, so you meet', 'every card is from games, design and the creative industry, so you meet'), ("The game itself. Games, studios and Africa's gaming scene. Describe it, guess it, beat the clock.", "The game itself. Games, design and creative culture. Describe it, guess it, beat the clock."), ('<span class="gds">GDS</span><span class="sm">Game Development Summit 2026</span>', LOGO_S + '<span class="sm"></span>'), ('</style>', '.top img.dpl{margin-left:0;height:110px;width:auto;border-radius:0}</style>')],
 }
 N = '#0B3F8A'
@@ -136,7 +141,7 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 12), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 17), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)

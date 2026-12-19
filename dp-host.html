@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191502";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: Design & Play · Host board</title>
+<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191544";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Agoo: Design & Play · Host board</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>:root{--g:#B8F52C;--bg:#082D68;--line:rgba(184,245,44,.3)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#082d68;font:600 16px Manrope,sans-serif;padding:16px}
 h1{font:800 clamp(22px,5vw,40px) Manrope;margin:0 0 4px}h1 em{color:var(--g);font-style:normal}p{opacity:.75;margin:4px 0 14px}
@@ -67,7 +67,7 @@ function $(i){return document.getElementById(i)}function esc(s){return String(s)
 function fmt(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return(m<10?"0":"")+m+":"+("0"+s%60).slice(-2)}
 function msg(t){$("msg").textContent=t}
 var REV=false,TARGET=-1,PASTE=-1,KREV="gcg-dph-rev";try{REV=localStorage.getItem(KREV)==="1"}catch(e){}
-function expected(){try{var ed="dp",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event3")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||4))}catch(x){return 2}}
+function expected(){try{var ed="dp",e=JSON.parse(localStorage.getItem("gcg-"+ed+"-event3")||"null");return Math.max(1,Math.min(10,e&&e.V&&e.V.t||3))}catch(x){return 3}}
 function slotOf(i){for(var k=0;k<T.length;k++)if(T[k].slot===i)return T[k];return null}
 function fixSlots(){var used={};T.forEach(function(d){if(d.slot!=null)used[d.slot]=1});var n=0;T.forEach(function(d){if(d.slot==null){while(used[n])n++;d.slot=n;used[n]=1}})}
 function add(txt,slot){var d;try{d=JSON.parse(txt)}catch(e){msg("That is not a Agoo! code.");return false}

@@ -11,11 +11,11 @@ textarea{width:100%;height:150px;background:#0b140e;color:#fff;border:1px solid 
 <h1>Team <em>splitter</em></h1>
 <p>Paste everyone, one per line. Add what they do in brackets: <b>Kofi (programmer)</b>, <b>Ama (esports, mobile)</b>, <b>Esi (artist, retro)</b>, or no brackets. Each team gets about the same mix of people who make games and people who play them.</p>
 <textarea id="in" placeholder="Kofi (programmer)&#10;Ama (esports, mobile)&#10;Esi (artist, retro)&#10;Yaw"></textarea>
-<div class="row"><span class="st">Teams <button id="m">&minus;</button><b id="n">4</b><button id="p">+</button></span><button class="go" id="go">Split into teams</button></div>
+<div class="row"><span class="st">Teams <button id="m">&minus;</button><b id="n">3</b><button id="p">+</button></span><button class="go" id="go">Split into teams</button></div>
 <div id="msg"></div><div class="teams" id="out"></div>
 <p style="margin-top:18px">Then on each team's phone: open the game, give the team its number (Team number in setup), paste that team's list, and the roles carry across. The game is at <b>g-c-g.github.io/Baffuday-/dp.html</b>.</p>
 <script>
-(function(){var N=4;function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+(function(){var N=3;function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 $("m").onclick=function(){N=Math.max(2,N-1);$("n").textContent=N};$("p").onclick=function(){N=Math.min(10,N+1);$("n").textContent=N};
 var MK=[["programmer",/program|coder|engineer/],["designer",/designer|game design|level design/],["artist",/\bart|animat|illustrat/],["sound",/sound|music|audio|composer/],["business",/produc|business|publish|invest|found|manage/],["esports",/esport|stream|compet|caster/],["mobile",/mobile/],["console",/console|\bpc\b|playstation|xbox/],["retro",/retro|classic/],["student",/student|learn/],["dev",/\bdev/],["gamer",/\bgamer|enthusiast|\bplayer\b/],["play",/^\s*play\s*$|just here/]],MAKER={programmer:1,designer:1,artist:1,sound:1,business:1,student:1,dev:1};
 function roles(s){var o=[],t=String(s||"").toLowerCase();MK.forEach(function(m){if(m[1].test(t)&&o.indexOf(m[0])<0)o.push(m[0])});return o}

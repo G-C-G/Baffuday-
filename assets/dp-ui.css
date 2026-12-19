@@ -120,3 +120,10 @@ html body .wrap .top,html body .top:not(#app .top){background:transparent!import
 html body .ph-first .big,html body .ph-accept .big{font-size:clamp(40px,min(11vw,22vh),170px)!important;line-height:.92}
 html body .ph-first .big::after{display:none}
 html body :is(.ph-first,.ph-accept) .note{font-size:clamp(13px,3.4vh,20px)!important;opacity:1}
+
+/* Projector polish for Design & Play: readable numbers on navy chips, a hero logo on the title slide */
+.chip b{color:#B8F52C}
+.ttl .hero{height:clamp(120px,34vmin,420px);width:auto;display:block;margin:0 auto 1.6vmin;filter:drop-shadow(0 0 18px rgba(255,255,255,.55))}
+.ttl{min-height:60vh}
+.ttl .t.big{font-size:clamp(40px,13vmin,190px)}
+.ttl .cust{opacity:1;color:#082D68;font-weight:700}

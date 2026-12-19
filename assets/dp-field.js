@@ -7,7 +7,7 @@
   var cv = document.createElement("canvas"); cv.id = "pxf"; cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated";
   body.insertBefore(cv, body.firstChild);
-  if (!window.FIELD_NOLOGO && !document.querySelector('.top img[src*="pass-logo"]')) {
+  if (!window.FIELD_NOLOGO && !document.querySelector('.top img[src*="dp-gcg"]')) {
     var lg = document.createElement("img"); lg.src = "assets/dp-gcg.png"; lg.alt = "Gold Coast Games";
     lg.style.cssText = "position:absolute;top:12px;right:14px;height:46px;width:46px;z-index:5;pointer-events:none;filter:drop-shadow(0 0 6px rgba(184,245,44,.25))";
     body.appendChild(lg);

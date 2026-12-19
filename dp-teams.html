@@ -7,13 +7,13 @@ textarea{width:100%;height:150px;background:#0b140e;color:#fff;border:1px solid 
 .st{display:inline-flex;align-items:center;gap:8px}.st b{min-width:26px;text-align:center;font:800 20px Manrope}.st button{padding:6px 14px}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.t{border:1px solid var(--g);border-radius:16px;padding:12px;background:rgba(184,245,44,.07)}
 .t h3{margin:0 0 2px;font:800 17px Manrope;color:var(--g)}.t small{opacity:.75;display:block;margin-bottom:8px}.t ul{margin:0;padding-left:18px}.t li{margin:2px 0}.t li i{font-style:normal;opacity:.6;font-size:13px}
-.t button{margin-top:10px;padding:8px 14px;font-size:14px}#msg{color:var(--g);min-height:20px}</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style></head><body>
+.t button{margin-top:10px;padding:8px 14px;font-size:14px}#msg{color:var(--g);min-height:20px}</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style><style>body{padding-top:68px!important}</style></head><body>
 <h1>Team <em>splitter</em></h1>
 <p>Paste everyone, one per line. Add what they do in brackets: <b>Kofi (programmer)</b>, <b>Ama (esports, mobile)</b>, <b>Esi (artist, retro)</b>, or no brackets. Each team gets about the same mix of people who make games and people who play them.</p>
 <textarea id="in" placeholder="Kofi (programmer)&#10;Ama (esports, mobile)&#10;Esi (artist, retro)&#10;Yaw"></textarea>
 <div class="row"><span class="st">Teams <button id="m">&minus;</button><b id="n">4</b><button id="p">+</button></span><button class="go" id="go">Split into teams</button></div>
 <div id="msg"></div><div class="teams" id="out"></div>
-<p style="margin-top:18px">Then on each team's phone: open the game, give the team its number (Team number in setup), paste that team's list, and the roles carry across. The game is at <b>g-c-g.github.io/Baffuday-/p</b>.</p>
+<p style="margin-top:18px">Then on each team's phone: open the game, give the team its number (Team number in setup), paste that team's list, and the roles carry across. The game is at <b>g-c-g.github.io/Baffuday-/dp.html</b>.</p>
 <script>
 (function(){var N=4;function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 $("m").onclick=function(){N=Math.max(2,N-1);$("n").textContent=N};$("p").onclick=function(){N=Math.min(10,N+1);$("n").textContent=N};

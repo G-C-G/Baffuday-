@@ -1,4 +1,6 @@
-import re as _re
+import re as _re, sys as _sys0
+_sys0.path.insert(0, '.')
+import dp_follow as _fol
 #!/usr/bin/env python3
 """Agoo: Design & Play. A re-skinned copy of the GDS edition: same game, new name, flyer colours (sky blue, lime, forest, stone).
 Reads the GDS files, writes the dp-* files. Re-run after changing the GDS sources."""
@@ -45,6 +47,10 @@ SPECIAL = {
    ("""sm.innerHTML = '<span style="font:800 12px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:#35e07a;border-radius:6px;padding:5px 8px">GDS</span><span>Game Development Summit 2026</span>';""", """sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';"""),
    ('top:12px;right:68px;height:46px', 'top:12px;left:14px;height:46px')],
  'pass-host.html': [
+ ('function revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){', _fol.JS + 'function showFollow(){clr();FX=[];RAIN=0;var e=$("rev");RPH="follow";e.className="on follow";e.innerHTML=' + repr(_fol.HTML) + ';cloudRun()}\nfunction revShow(){clr();FX=[];RAIN=0;var e=$("rev"),s=RS[RI];if(!s){if(RPH==="shown"){showFollow();return}'),
+ ('$("rev").onclick=function(){if(RPH==="wait")', '$("rev").onclick=function(){if(RPH==="follow"){RPH="";revShow();return}if(RPH==="wait")'),
+ ('#rev.on{display:flex}', '#rev.on{display:flex}' + _fol.CSS),
+ 
  ('(function(){var ED="pass",V0=', '(function(){var ED="dp",V0='),
  ('if(e0==="pop")ED="pop"', 'void 0'),
  ('var ed=(location.search.match(/ed=(pop|pass)/)||[])[1]||localStorage.getItem("gcg-host-ed")||"pass",e=', 'var ed="dp",e='),
@@ -52,6 +58,7 @@ SPECIAL = {
  ('+ED+".html?e=1&id="', '+"dp-play.html?e=1&id="'),
 ],
  'pass-show.html': [
+ 
  ('return \'<div class="ttl"><span class="k">\'', 'return \'<div class="ttl">\' + (POP ? "" : \'<img class="hero" src="assets/dp-logo.png" alt="Design & Play">\') + \'<span class="k">\''),
  ('what you do in games', 'what you do'),
  
@@ -123,7 +130,7 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 6), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 7), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)

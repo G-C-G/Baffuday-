@@ -33,6 +33,8 @@ LOGO_S = '<img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play">'
 BIGCSS = '.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}.gdsb img{width:100%;height:auto;display:block;border-radius:0}'
 SPECIAL = {
  'pass.html': [
+ ('closest(".chips,.names,.sum,textarea")', 'closest(".chips,.names,.sum,textarea,#sugbox,.jl,.jp")'),
+ ('var sgn = r > TILT_AT ? 1 : r < -TILT_AT ? -1 : 0;', 'var sgn = r > TILT_AT ? 1 : r < -4.4 ? -1 : 0;'),
  ('return \'<div class="rcv warn">No host rules on this phone. Scan the host&rsquo;s code with the Camera app.</div>\';', "return '';"),
  ('<h1>Agoo!</h1></div><div class="meta" id="meta">', '<h1>Agoo</h1></div><div class="meta" id="meta">'),
  ('Agoo! plays best in landscape', 'Agoo plays best in landscape'),
@@ -141,7 +143,7 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 17), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 18), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)

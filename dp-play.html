@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612191544";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612191545";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#45A9ED">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -252,7 +252,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   "use strict";
   function setU() { var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight; document.documentElement.style.setProperty("--u", (h / 100) + "px"); }
   setU(); window.addEventListener("resize", setU); window.addEventListener("orientationchange", function () { setTimeout(setU, 250); }); if (window.visualViewport) window.visualViewport.addEventListener("resize", setU);
-  document.addEventListener("touchmove", function (e) { if (!e.target.closest || !e.target.closest(".chips,.names,.sum,textarea")) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", function (e) { if (!e.target.closest || !e.target.closest(".chips,.names,.sum,textarea,#sugbox,.jl,.jp")) e.preventDefault(); }, { passive: false });
   var $ = function (id) { return document.getElementById(id); }, view = $("view"), meta = $("meta");
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), p2 = function (n) { return (n < 10 ? "0" : "") + n; }; return (h ? h + ":" + p2(m) : p2(m)) + ":" + p2(s % 60); }
@@ -700,7 +700,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     r = d - tiltBase; if (now - tiltChipT > 300) { tiltChipT = now; chip("Tilt ready", true); }
     if (now - tiltLast < 700) return;
     // Needs a big, deliberate tilt (about 45 degrees) held for a moment, so a wobble or a nudge never counts.
-    var sgn = r > TILT_AT ? 1 : r < -TILT_AT ? -1 : 0;
+    var sgn = r > TILT_AT ? 1 : r < -4.4 ? -1 : 0;
     if (!sgn) { tiltOver = 0; tiltDir = 0; return; }
     if (tiltDir !== sgn) { tiltDir = sgn; tiltOver = now; return; }
     if (now - tiltOver < 220) return;

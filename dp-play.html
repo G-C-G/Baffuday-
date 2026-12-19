@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612191316";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#082D68">
+<html lang="en"><head><script>window.GCG_BUILD="2612191328";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#45A9ED">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Agoo: Design & Play"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap">
 <style>
 /* Look: near-black, neon mint green, a pixel-dither glow, wide heavy headings and round pill buttons, in the spirit of the Leti Arts site. */
-:root{--u:1dvh;--bg:#082D68;--card:#0D3B80;--card2:#124A9E;--g:#B8F52C;--g2:#DCFB7B;--gd:#168B48;--white:#F7F5E9;--line:rgba(184,245,44,.22);--head:"Manrope","Manrope",system-ui,sans-serif;--sans:"Manrope",system-ui,Arial,sans-serif}
+:root{--u:1dvh;--bg:#45A9ED;--card:#0D3B80;--card2:#124A9E;--g:#B8F52C;--g2:#DCFB7B;--gd:#168B48;--white:#F7F5E9;--line:rgba(184,245,44,.22);--head:"Manrope","Manrope",system-ui,sans-serif;--sans:"Manrope",system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:calc(100*var(--u));overflow:hidden;position:fixed;top:0;left:0;right:0;bottom:0;width:100%;background:var(--bg);color:var(--white);font-family:var(--sans);overscroll-behavior:none}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -161,7 +161,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 }
 @media (orientation:landscape){.word{width:56vw;max-width:56vw;margin-left:3vw;margin-right:auto;text-align:center}body.nopic .word{width:94vw;max-width:94vw;margin-left:auto;margin-right:auto}}
 @media (orientation:portrait){.word{flex:0 0 auto;height:34vh;min-height:0}.progress{margin-top:auto}.ph-word .correct{margin-top:auto}.ph-word .who{margin-bottom:calc(2*var(--u))}}
-#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;background:#082D68;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;background:#45A9ED;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash canvas{position:absolute;top:0;left:0;width:100%;height:100%;transition:opacity .5s ease}
 #splash img{position:relative;height:min(58vh,58vw);width:min(58vh,58vw);max-height:340px;max-width:340px;object-fit:contain;opacity:0;transform:scale(.9);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.9,.3,1.25)}
@@ -235,7 +235,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
 .shake{animation:shk .38s ease-out;color:#ffb8aa}
 .ph-word .act{min-width:0;white-space:nowrap}
 @media (orientation:portrait){.ph-word .acts{gap:1.6vw}.ph-word .act{letter-spacing:.05em;padding:calc(1.6*var(--u)) .4vw;font-size:clamp(10px,3.1vw,15px);gap:.35em}}
-.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}.gdsb img{width:100%;height:auto;display:block;border-radius:0}.meta{text-shadow:0 1px 0 rgba(11,63,138,.9),0 0 8px rgba(11,63,138,.6)}</style><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style></head><body>
+.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}.gdsb img{width:100%;height:auto;display:block;border-radius:0}#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}</style><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style></head><body>
 <div id="glow"></div><canvas id="morph"></canvas>
 <div id="app"><div class="top"><div class="brand"><img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play"><h1>Agoo!</h1></div><div class="meta" id="meta"></div></div><div class="view" id="view"></div></div>
 <canvas id="fx"></canvas><div id="toast"></div><div id="pz"><div><small>Everything stops</small><b>PAUSED</b><p>The host is sorting something out. Wait for the go-ahead. Your clock is stopped and the word is hidden.</p><button id="pzr" type="button">Resume</button></div></div>
@@ -328,11 +328,10 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
           P.push({ tx: ox + (x + .5) / G * L, ty: oy + (y + .5) / G * L, sx: W / 2 + Math.cos(ang) * rad, sy: H / 2 + Math.sin(ang) * rad, r: px[k], g: px[k + 1], b: px[k + 2], dl: Math.random() * .7, ph: Math.random() * 6.283, s: Math.max(2, L / G * .9) }); }
         // the GDS badge: a green rounded square with the letters cut out, drawn once and sampled the same way
         var c3 = document.createElement("canvas"); c3.width = c3.height = G; var g3 = c3.getContext("2d"), m = G * .06, r3 = G * .2;
-        g3.fillStyle = "#B8F52C"; g3.beginPath(); g3.moveTo(m + r3, m); g3.arcTo(G - m, m, G - m, G - m, r3); g3.arcTo(G - m, G - m, m, G - m, r3); g3.arcTo(m, G - m, m, m, r3); g3.arcTo(m, m, G - m, m, r3); g3.closePath(); g3.fill();
-        g3.fillStyle = "#000"; g3.font = "800 " + Math.round(G * .34) + "px Manrope, Manrope, Arial Black, sans-serif"; g3.textAlign = "center"; g3.textBaseline = "middle"; g3.fillText("D&P", G / 2, G / 2 + G * .02);
-        var p3 = g3.getImageData(0, 0, G, G).data, side = Math.min(Math.min(innerWidth, innerHeight) * .34, 200) * d, bx = (W - side) / 2, by = (H - side) / 2, sq;
-        for (y = 0; y < G; y++) for (x = 0; x < G; x++) { k = (y * G + x) * 4; if (p3[k + 3] < 140 || p3[k + 1] < 120) continue; sq = P[Math.floor(Math.random() * P.length)];
-          Q.push({ sx: sq.tx, sy: sq.ty, tx: bx + (x + .5) / G * side, ty: by + (y + .5) / G * side, dl: Math.random() * .4, ph: Math.random() * 6.283, s: Math.max(2, side / G * .95) }); }
+        var li = sp.querySelector(".gdsb img"); if (!li || !li.naturalWidth) return false; g3.drawImage(li, 0, (G - G * li.naturalHeight / li.naturalWidth) / 2, G, G * li.naturalHeight / li.naturalWidth);
+        var p3 = g3.getImageData(0, 0, G, G).data, side = Math.min(Math.min(innerWidth, innerHeight) * .66, 420) * d, bx = (W - side) / 2, by = (H - side) / 2, sq;
+        for (y = 0; y < G; y++) for (x = 0; x < G; x++) { k = (y * G + x) * 4; if (p3[k + 3] < 140) continue; sq = P[Math.floor(Math.random() * P.length)];
+          Q.push({ sx: sq.tx, sy: sq.ty, tx: bx + (x + .5) / G * side, ty: by + (y + .5) / G * side, dl: Math.random() * .4, ph: Math.random() * 6.283, s: Math.max(2, side / G * .95), r: p3[k], g: p3[k + 1], b: p3[k + 2] }); }
         return P.length > 0 && Q.length > 0;
       } catch (e) { return false; }
     }
@@ -349,7 +348,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         var u = t - s2t;
         for (i = 0; i < Q.length; i++) { p = Q[i]; e = Math.min(1, Math.max(0, (u - p.dl) / 1.0)); z = e * e * (3 - 2 * e); m = Math.sin(z * 3.1416);
           x = p.sx + (p.tx - p.sx) * z + Math.sin(u * 5 + p.ph) * m * 26; y = p.sy + (p.ty - p.sy) * z + Math.cos(u * 4 + p.ph) * m * 26;
-          cx.fillStyle = "rgb(" + Math.round(255 + (53 - 255) * z) + "," + Math.round(200 + (224 - 200) * z) + "," + Math.round(40 + (122 - 40) * z) + ")"; cx.globalAlpha = 1; cx.fillRect(x, y, p.s, p.s); }
+          cx.fillStyle = "rgb(" + Math.round(255 + (p.r - 255) * z) + "," + Math.round(200 + (p.g - 200) * z) + "," + Math.round(40 + (p.b - 40) * z) + ")"; cx.globalAlpha = 1; cx.fillRect(x, y, p.s, p.s); }
         if (u > 1.55) stage3();
       }
       cx.globalAlpha = 1; raf = requestAnimationFrame(frame);

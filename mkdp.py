@@ -32,7 +32,7 @@ BIGCSS = '.gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto
 SPECIAL = {
  'pass.html': [('var PAL = [[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', 'var PAL = ' + SKY),
    ('<span class="gds">GDS</span>', LOGO_S), ('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'),
-   ('</style>', '.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}' + BIGCSS + '.meta{text-shadow:0 1px 0 rgba(10,40,22,.9),0 0 8px rgba(10,40,22,.6)}</style>')],
+   ('</style>', '.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}' + BIGCSS + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}</style>')],
  'assets/gds-splash.js': [('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'), ('#splash.s3 .gdsb{opacity:1;transform:none}', '#splash.s3 .gdsb{opacity:1;transform:none}' + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}')],
  'assets/gds-field.js': [('[[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', SKY), ('"#030704"', '"#2A70B5"'),
    ("""sm.innerHTML = '<span style="font:800 12px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:#35e07a;border-radius:6px;padding:5px 8px">GDS</span><span>Game Development Summit 2026</span>';""", """sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';"""),
@@ -58,7 +58,7 @@ def conv(src, out):
     s = open(src, encoding='utf-8').read()
     for a, b in SPECIAL.get(src, []):
         assert a in s, (src, a[:50]); s = s.replace(a, b)
-    if src.endswith('splash.js'): s = splash_fix(s)
+    if src.endswith('splash.js') or src == 'pass.html': s = splash_fix(s)
     s = s.replace('assets/pass-logo.png', 'assets/dp-gcg.png')
     s = _re.sub(r'https://fonts\.googleapis\.com/css2\?[^"\']*', 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap', s)
     s = s.replace('Outfit', 'Manrope').replace('Unbounded', 'Manrope')

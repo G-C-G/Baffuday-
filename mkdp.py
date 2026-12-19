@@ -44,7 +44,19 @@ SPECIAL = {
  'assets/gds-field.js': [('.top img[src*="pass-logo"]', '.top img[src*="dp-gcg"]'), ('[[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', SKY), ('"#030704"', '"#2A70B5"'),
    ("""sm.innerHTML = '<span style="font:800 12px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:#35e07a;border-radius:6px;padding:5px 8px">GDS</span><span>Game Development Summit 2026</span>';""", """sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';"""),
    ('top:12px;right:68px;height:46px', 'top:12px;left:14px;height:46px')],
- 'pass-show.html': [('Every card is from games and the African games scene', 'Every card is from games, design and the creative industry'), ('{ base: [3, 8, 5], acc: [[53,224,122],[125,240,169],[27,140,74],[53,224,122]] }', '{}'),
+ 'pass-host.html': [
+ ('(function(){var ED="pass",V0=', '(function(){var ED="dp",V0='),
+ ('if(e0==="pop")ED="pop"', 'void 0'),
+ ('var ed=(location.search.match(/ed=(pop|pass)/)||[])[1]||localStorage.getItem("gcg-host-ed")||"pass",e=', 'var ed="dp",e='),
+ ('if(q0){ED=q0[1];localStorage.setItem("gcg-host-ed",ED)}', 'void 0'),
+ ('+ED+".html?e=1&id="', '+"dp-play.html?e=1&id="'),
+],
+ 'pass-show.html': [
+ ('var ED = "pass", V0 =', 'var ED = "dp", V0 ='),
+ ('if (e0 === "pop") ED = "pop";', ''),
+ ('if (q0) { ED = q0[1]; localStorage.setItem("gcg-host-ed", ED); }', ''),
+ ('+ ED + ".html?e=1&id="', '+ "dp-play.html?e=1&id="'),
+ ('Every card is from games and the African games scene', 'Every card is from games, design and the creative industry'), ('{ base: [3, 8, 5], acc: [[53,224,122],[125,240,169],[27,140,74],[53,224,122]] }', '{}'),
    ('<span class="gl"><span class="stepn">GDS</span><span class="gsm">Game Development Summit 2026</span></span>', LOGO_S), ('</style>', '.dpl{height:13vmin;max-height:128px;width:auto;border-radius:0;display:block}</style>')],
  'pass-teams.html': [('g-c-g.github.io/Baffuday-/p</b>', 'g-c-g.github.io/Baffuday-/dp.html</b>')],
  'gds.html': [('every card is from games and the African games scene, so you meet', 'every card is from games, design and the creative industry, so you meet'), ("The game itself. Games, studios and Africa's gaming scene. Describe it, guess it, beat the clock.", "The game itself. Games, design and creative culture. Describe it, guess it, beat the clock."), ('<span class="gds">GDS</span><span class="sm">Game Development Summit 2026</span>', LOGO_S + '<span class="sm"></span>'), ('</style>', '.top img.dpl{margin-left:0;height:110px;width:auto;border-radius:0}</style>')],
@@ -84,6 +96,9 @@ def conv(src, out):
     s = open(src, encoding='utf-8').read()
     for a, b in SPECIAL.get(src, []):
         assert a in s, (src, a[:50]); s = s.replace(a, b)
+    if src == 'pass.html':
+        assert 'function go() { clearTimeout(fb); if (reduce' in s; s = s.replace('function go() { clearTimeout(fb); if (reduce', 'function go() { clearTimeout(fb); clearTimeout(endT); endT = setTimeout(gone, 3600); if (reduce')
+        assert 'if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go);' in s; s = s.replace('if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go);', 'var li0 = sp.querySelector(".gdsb img"), went = false; function both() { return img.complete && img.naturalWidth && li0 && li0.complete && li0.naturalWidth; } function chk() { if (!went && both()) { went = true; go(); } } if (both()) chk(); else { img.addEventListener("load", chk); if (li0) li0.addEventListener("load", chk);')
     if src.endswith('splash.js') or src == 'pass.html': s = splash_fix(s)
     s = s.replace('assets/pass-logo.png', 'assets/dp-gcg.png')
     s = _re.sub(r'https://fonts\.googleapis\.com/css2\?[^"\']*', 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap', s)
@@ -105,9 +120,10 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 4), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 5), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
+        if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)
         if out in ('dp-host.html', 'dp-event.html', 'dp-teams.html'): s = s.replace('</head>', '<style>body{padding-top:68px!important}</style></head>', 1)
         if out == 'dp-play.html': s = s.replace('</body>', '<script src="assets/dp-ui.js" defer></script></body>', 1)
     if src == 'pass-sw.js': s = s.replace('"assets/pass-roles.js"', '"assets/dp-roles.js"')

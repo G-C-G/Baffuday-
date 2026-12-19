@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191350";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run-through · Projector</title>
+<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612191358";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run-through · Projector</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -39,16 +39,16 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
 .gl{display:flex;align-items:center;gap:1.6vmin}.gsm{font:600 clamp(10px,1.9vmin,22px) Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 .stepn{font:800 clamp(14px,3vmin,38px) Manrope;color:#0F55B8}
 @media (max-width:640px) and (orientation:portrait){.cols,.tilt,.hs3{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}}
-.dpl{height:13vmin;max-height:128px;width:auto;border-radius:0;display:block}</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style></head><body><script src="assets/dp-splash.js"></script>
+.dpl{height:13vmin;max-height:128px;width:auto;border-radius:0;display:block}</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><link rel="stylesheet" href="assets/dp-ui.css"><style id="dp-skin">#glow{background:radial-gradient(ellipse 70% 55% at 100% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(ellipse 55% 45% at 0% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important}</style><style>.seg2,#ed{display:none!important}</style></head><body><script src="assets/dp-splash.js"></script>
 <div class="logos" id="logos"></div>
 <div id="stage"><div class="slide" id="slide"></div></div>
 <div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="more" aria-label="More" aria-expanded="false">&middot;&middot;&middot;</button></div><div id="menu"><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="dp-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>
 <script src="assets/qrgen.js"></script>
 <script>
 (function () {
-  var ED = "pass", V0 = { t: 2, s: 10, n: 1, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
-  try { var e0 = localStorage.getItem("gcg-dph-ed"); if (e0 === "pop") ED = "pop"; } catch (e) {}
-  try { var q0 = /[?&]ed=(pass|pop)/.exec(location.search); if (q0) { ED = q0[1]; localStorage.setItem("gcg-dph-ed", ED); } } catch (e) {}
+  var ED = "dp", V0 = { t: 2, s: 10, n: 1, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
+  try { var e0 = localStorage.getItem("gcg-dph-ed");  } catch (e) {}
+  try { var q0 = /[?&]ed=(pass|pop)/.exec(location.search);  } catch (e) {}
   var POP = ED === "pop", NAME = POP ? "Agoo!" : "Agoo: Design & Play";
   if (POP) document.documentElement.className = "pop";
   window.FIELD_NOLOGO = true;
@@ -62,7 +62,7 @@ html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,24
     if (!id) { id = Math.random().toString(36).slice(2, 6); try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: V, id: id, v: 2 })); } catch (e) {} }
     return { V: V, id: id };
   }
-  function link(S) { var V = S.V; return location.href.replace(/[^\/]*([?#].*)?$/, "") + ED + ".html?e=1&id=" + S.id + "&t=" + V.t + "&s=" + V.s + "&n=" + V.n + "&l=" + V.l + "&k=" + V.k + "&tl=" + V.tl + "&vo=" + V.vo + "&df=" + V.df + "&b=" + window.GCG_BUILD; }
+  function link(S) { var V = S.V; return location.href.replace(/[^\/]*([?#].*)?$/, "") + "dp-play.html?e=1&id=" + S.id + "&t=" + V.t + "&s=" + V.s + "&n=" + V.n + "&l=" + V.l + "&k=" + V.k + "&tl=" + V.tl + "&vo=" + V.vo + "&df=" + V.df + "&b=" + window.GCG_BUILD; }
   var LS = [0, 15, 20, 30, 45, 60, 90];
   function saveV(S0) { try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: S0.V, id: S0.id, v: 2 })); } catch (e) {} }
   function bump(k, d) {

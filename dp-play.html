@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><script>window.GCG_BUILD="2612191350";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><script>window.GCG_BUILD="2612191358";(function(){var q=location.search,m=q.match(/[?&]b=([^&]*)/);if(m&&m[1]!==window.GCG_BUILD&&!/[?&]_r=/.test(q)){location.replace(location.pathname+q+"&_r="+Date.now())}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content"><link rel="manifest" href="dp-play.webmanifest"><meta name="apple-mobile-web-app-title" content="Pass"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#45A9ED">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pass-favicon-64.png">
 <link rel="apple-touch-icon" href="assets/pass-icon-180.png">
@@ -353,8 +353,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       }
       cx.globalAlpha = 1; raf = requestAnimationFrame(frame);
     }
-    function go() { clearTimeout(fb); if (reduce || !build()) { setTimeout(reveal, 150); setTimeout(function () { stage2(1); }, 1200); setTimeout(stage3, 1400); clearTimeout(endT); setTimeout(gone, 2600); return; } raf = requestAnimationFrame(frame); }
-    if (img.complete && img.naturalWidth) go(); else { img.addEventListener("load", go); img.addEventListener("error", function () { reveal(); }); }
+    function go() { clearTimeout(fb); clearTimeout(endT); endT = setTimeout(gone, 3600); if (reduce || !build()) { setTimeout(reveal, 150); setTimeout(function () { stage2(1); }, 1200); setTimeout(stage3, 1400); clearTimeout(endT); setTimeout(gone, 2600); return; } raf = requestAnimationFrame(frame); }
+    var li0 = sp.querySelector(".gdsb img"), went = false; function both() { return img.complete && img.naturalWidth && li0 && li0.complete && li0.naturalWidth; } function chk() { if (!went && both()) { went = true; go(); } } if (both()) chk(); else { img.addEventListener("load", chk); if (li0) li0.addEventListener("load", chk); img.addEventListener("error", function () { reveal(); }); }
   })();
   (function () { var intro = $("intro"), seen = false; try { seen = sessionStorage.getItem("gcg-dp-intro") === "1"; } catch (e) {} if (/[?&]test\b/.test(location.search)) seen = true;
     var appEl = $("app");

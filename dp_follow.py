@@ -1,7 +1,7 @@
 # The closing card of the winners announcement (Design & Play): follow Gold Coast Games for game nights and the Agoo Play Store release.
 HTML = ('<canvas id="cld" aria-hidden="true"></canvas><div class="rin fol"><div class="fq"><img src="assets/dp-follow.jpg" alt="Scan to follow @gold_coast_games on Instagram"></div>'
         '<div class="ft"><small>Thank you for playing</small><h2>Follow us for what is next</h2>'
-        '<ul><li>Game nights near you</li><li>The day Agoo lands on the Play Store</li><li>Custom games made for you</li></ul>'
+        '<ul><li>Epic game nights</li><li>Launching of new social games like Agoo!</li><li>Custom games made for you</li></ul>'
         '<p class="fh">@gold_coast_games</p><p class="fs">Scan the code, or search the name</p></div></div><i>Tap to close</i>')
 CSS = ('#rev.follow{background:radial-gradient(circle at 28% 45%,#124A9E,#082D68 78%)!important}'
        '#rev .fol{display:flex;align-items:center;justify-content:center;gap:5vw;width:min(1100px,94vw);text-align:left;flex-wrap:wrap}'

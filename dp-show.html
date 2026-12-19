@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><script>window.GCG_BUILD="2612181550";</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run-through · Projector</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1A2C;--ac:#B5F23B;--ac2:#D8F87F;--tx:#f3f0e3;--mute:rgba(243,240,227,.72);--card:rgba(181,242,59,.09);--line:rgba(181,242,59,.45);--hot:#ff5a4a;--btn:#B5F23B;--btnt:#14233A}
+html.pop{--bg:#3A1C70;--ac:#D7E2A2;--ac2:#F4B5C6;--tx:#FFF8EC;--mute:rgba(255,248,236,.8);--card:rgba(255,248,236,.12);--line:rgba(255,248,236,.5);--hot:#E34F38;--btn:#E34F38;--btnt:#FFF8EC}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:600 clamp(16px,3.4vmin,40px)/1.35 Outfit,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#stage{position:fixed;left:0;right:0;top:0;bottom:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 3.9vmin + clamp(34px,8vmin,90px)) calc(4vw + env(safe-area-inset-right)) 1.5vmin calc(4vw + env(safe-area-inset-left));overflow:hidden}
+.slide{width:100%;max-width:1560px;animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(1.5vmin)}to{opacity:1;transform:none}}
+.k{display:inline-block;font:800 clamp(12px,2.4vmin,30px) Unbounded,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:1.6vmin}
+.t{font:800 clamp(30px,8.6vmin,120px)/1.02 Unbounded,sans-serif;margin:0 0 2.2vmin;letter-spacing:-.01em}.t em{font-style:normal;color:var(--ac)}
+.lead{font:600 clamp(18px,4.3vmin,56px)/1.3 Outfit,sans-serif;max-width:30em;margin:0 0 2vmin}.lead b{color:var(--ac)}.mute{color:var(--mute)}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.ttl{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56vh}.ttl .t.big{font-size:clamp(44px,17vmin,230px);margin:0 0 3vmin}.ttl .lead{max-width:none;margin:0 0 2.4vmin}.ttl .cust{font:500 clamp(15px,3vmin,40px)/1.35 Outfit,sans-serif;opacity:.75;max-width:26em;margin:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:1.8vmin}
+.list li{display:flex;gap:2vmin;align-items:flex-start;font:600 clamp(18px,4vmin,52px)/1.25 Outfit,sans-serif}
+.list li i{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--ac);color:var(--btnt);font:800 .8em/1.5em Unbounded,sans-serif;font-style:normal;text-align:center;margin-top:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:1.2vmin;margin:1.6vmin 0 2vmin}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.5vmin 2.2vmin;font:700 clamp(14px,3vmin,38px)}.chip b{color:var(--ac)}
+.btn,a.btn{display:inline-block;font:800 clamp(13px,2.6vmin,32px) Unbounded,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--btnt);background:var(--btn);border:0;border-radius:999px;padding:1.4vmin 3.4vmin;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--line)}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8vmin}.rc{border:2px solid var(--line);background:var(--card);border-radius:2vmin;padding:1.8vmin 1.4vmin;text-align:center;display:flex;flex-direction:column;gap:1vmin;justify-content:center;min-height:19vmin}.rc small{font:700 clamp(12px,2.4vmin,30px);color:var(--mute)}.rc .v{font:800 clamp(22px,6vmin,80px)/1.05 Unbounded,sans-serif;color:var(--ac);min-height:1.1em;display:flex;align-items:center;justify-content:center}.rc .v.sm{font-size:clamp(16px,3.6vmin,46px)}.rc .sb{display:flex;gap:1.2vmin;justify-content:center}.rc .sb button{font:800 clamp(18px,4vmin,50px) Unbounded,sans-serif;width:2.2em;height:1.7em;border-radius:1.2vmin;border:2px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}.rc .sb button:active{background:var(--ac);color:var(--btnt)}.rc.sum .v{font-size:clamp(22px,5vmin,64px)}
+.slide.narrow{max-width:min(1200px,90vw);margin:0 auto}.slide.narrow .t{font-size:clamp(34px,10.5vmin,150px)}.slide.narrow .lead,.slide.narrow .list li{font-size:clamp(20px,5vmin,64px)}.slide.narrow .k{font-size:clamp(13px,2.8vmin,34px)}
+.qrbox{background:#fff;padding:2vmin;border-radius:2vmin;justify-self:center;box-shadow:0 0 0 .8vmin var(--ac)}.qrbox canvas{display:block;width:min(46vmin,38vw);height:auto;image-rendering:pixelated}
+.qcap{text-align:center;margin-top:2vmin;font:700 clamp(14px,3.2vmin,40px)}
+.big{font:800 clamp(80px,34vmin,420px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.center{text-align:center}.go{color:var(--ac)}
+.hs3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin:1.6vmin 0}.hs3>div{border:3px solid var(--line);border-radius:2.4vmin;padding:2.4vmin;background:var(--card)}.hs3 h3{margin:0 0 1.2vmin;font:800 clamp(16px,3.6vmin,46px) Unbounded,sans-serif;color:var(--ac)}.hs3 ol{margin:0;padding-left:1.3em;display:grid;gap:1vmin;font:600 clamp(14px,3vmin,38px)/1.25 Outfit,sans-serif}
+.tilt{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:2vmin 0}.tilt div{border:3px solid var(--line);border-radius:2.4vmin;padding:2.6vmin;text-align:center;background:var(--card)}.tilt b{display:block;font:800 clamp(24px,7vmin,90px) Unbounded,sans-serif}.tilt .ok b{color:var(--ac)}.tilt .no b{color:var(--hot)}
+.rowb{display:flex;flex-wrap:wrap;gap:1.4vmin;align-items:center;justify-content:center;margin-top:2vmin}.rowb .btn{padding:1.1vmin 2.6vmin}
+.tag{font:700 clamp(13px,2.6vmin,32px);color:var(--mute)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:1.4vmin;padding:0 calc(3vw + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(3vw + env(safe-area-inset-left));background:transparent;border-top:0;z-index:5;transition:opacity .5s}#bar.idle{opacity:.28}#bar:hover,#bar:focus-within{opacity:1}
+
+#bar button,#bar a{font:700 clamp(12px,2.2vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:.5vmin 1.6vmin;cursor:pointer;text-decoration:none;white-space:nowrap}
+#dots{flex:1;display:flex;gap:.9vmin;justify-content:center;flex-wrap:wrap}#dots i{width:1.1vmin;height:1.1vmin;min-width:6px;min-height:6px;border-radius:50%;background:var(--line);cursor:pointer}#dots i.on{background:var(--ac);transform:scale(1.35)}
+#menu{position:fixed;right:calc(3vw + env(safe-area-inset-right));bottom:calc(max(34px,5.2vmin) + env(safe-area-inset-bottom) + 1vmin);display:none;flex-direction:column;gap:1vmin;padding:1.4vmin;border:1.5px solid var(--line);border-radius:2.4vmin;background:var(--bg,#04100a);z-index:6}#menu.on{display:flex}#menu button,#menu a{text-align:left;font:700 clamp(12px,2.4vmin,20px) Outfit,sans-serif;color:var(--tx);background:transparent;border:0;padding:1vmin 1.6vmin;cursor:pointer;text-decoration:none;white-space:nowrap}#menu button:hover,#menu a:hover{color:var(--ac)}
+#cnt{font:700 clamp(12px,2.2vmin,20px);color:var(--mute);min-width:3.4em;text-align:center}
+.flash{animation:fl .6s ease both}@keyframes fl{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.logos{position:fixed;top:calc(2.4vmin + env(safe-area-inset-top));left:calc(4vw + env(safe-area-inset-left));right:calc(4vw + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}.logos img{height:clamp(34px,8vmin,90px);width:auto}
+.gl{display:flex;align-items:center;gap:1.6vmin}.gsm{font:600 clamp(10px,1.9vmin,22px) Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.stepn{font:800 clamp(14px,3vmin,38px) Unbounded;color:var(--ac)}
+@media (max-width:640px) and (orientation:portrait){.cols,.tilt,.hs3{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}}
+.dpl{height:13vmin;max-height:128px;width:auto;border-radius:12px;display:block}</style><link rel="icon" type="image/png" href="assets/pass-icon-192.png"><link rel="apple-touch-icon" href="assets/pass-icon-180.png"><style id="dp-skin">h1,h2,h3,.lead,p.lead,.small,.note,.wzp,.wzh,.hbig,#word,.big,.tt,.tn{text-shadow:0 2px 0 rgba(10,40,22,.85),0 0 14px rgba(10,40,22,.55)}button,a.card,.card,.panel,.chip,input,textarea{text-shadow:none}</style></head><body><script src="assets/dp-splash.js"></script>
+<div class="logos" id="logos"></div>
+<div id="stage"><div class="slide" id="slide"></div></div>
+<div id="bar"><button id="prev" aria-label="Back">&larr;</button><div id="dots"></div><span id="cnt"></span><button id="next" aria-label="Next">&rarr;</button><button id="more" aria-label="More" aria-expanded="false">&middot;&middot;&middot;</button></div><div id="menu"><button id="snd" title="Sound">Sound on</button><button id="fs">Full screen</button><a id="hb" href="dp-host.html" target="_blank" rel="noopener">Host board</a><a id="ed" href="#"></a></div>
+<script src="assets/qrgen.js"></script>
+<script>
+(function () {
+  var ED = "pass", V0 = { t: 2, s: 10, n: 1, l: 45, k: 0, tl: 1, vo: 0, df: 0 };
+  try { var e0 = localStorage.getItem("gcg-dph-ed"); if (e0 === "pop") ED = "pop"; } catch (e) {}
+  try { var q0 = /[?&]ed=(pass|pop)/.exec(location.search); if (q0) { ED = q0[1]; localStorage.setItem("gcg-dph-ed", ED); } } catch (e) {}
+  var POP = ED === "pop", NAME = POP ? "Agoo!" : "Agoo: Design & Play";
+  if (POP) document.documentElement.className = "pop";
+  window.FIELD_NOLOGO = true;
+  window.FIELD_PAL = POP ? { base: [58, 28, 112], acc: [[244,181,198],[175,200,237],[230,201,79],[244,181,198]] } : {};
+  document.title = NAME + " · Run-through";
+  function $(i) { return document.getElementById(i); }
+  function st() {
+    var V = {}, id = "", k;
+    for (k in V0) V[k] = V0[k];
+    try { var sv = JSON.parse(localStorage.getItem("gcg-" + ED + "-event") || "null"); if (sv && sv.V) { for (k in V0) if (typeof sv.V[k] === "number") V[k] = sv.V[k]; if (sv.id) id = sv.id; } } catch (e) {}
+    if (!id) { id = Math.random().toString(36).slice(2, 6); try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: V, id: id, v: 2 })); } catch (e) {} }
+    return { V: V, id: id };
+  }
+  function link(S) { var V = S.V; return location.href.replace(/[^\/]*([?#].*)?$/, "") + ED + ".html?e=1&id=" + S.id + "&t=" + V.t + "&s=" + V.s + "&n=" + V.n + "&l=" + V.l + "&k=" + V.k + "&tl=" + V.tl + "&vo=" + V.vo + "&df=" + V.df + "&b=" + window.GCG_BUILD; }
+  var LS = [0, 15, 20, 30, 45, 60, 90];
+  function saveV(S0) { try { localStorage.setItem("gcg-" + ED + "-event", JSON.stringify({ V: S0.V, id: S0.id, v: 2 })); } catch (e) {} }
+  function bump(k, d) {
+    var S0 = st(), V = S0.V;
+    if (k === "t") V.t = Math.max(2, Math.min(10, V.t + d)); else if (k === "s") V.s = Math.max(2, Math.min(40, V.s + d)); else if (k === "n") V.n = Math.max(1, Math.min(5, V.n + d));
+    else if (k === "k") V.k = Math.max(0, Math.min(3, V.k + d)); else if (k === "tl") V.tl = Math.max(0, Math.min(2, V.tl + d)); else if (k === "df") V.df = Math.max(0, Math.min(3, V.df + d));
+    else if (k === "l") { var i = LS.indexOf(V.l); if (i < 0) i = 4; V.l = LS[Math.max(0, Math.min(LS.length - 1, i + d))]; }
+    saveV(S0); paintRules();
+  }
+  function paintRules() {
+    var V = st().V, vals = { t: V.t, s: V.s, n: V.n, l: V.l ? V.l + " s" : "Off", k: V.k, tl: ["Off", "Down = correct", "Up = correct"][V.tl], df: ["Shuffle", "Easy", "Medium", "Hard"][V.df] };
+    [].forEach.call(document.querySelectorAll("[data-v]"), function (e) { var k = e.getAttribute("data-v"); e.textContent = vals[k]; e.className = "v" + (k === "tl" || k === "df" ? " sm" : ""); });
+    var g = $("rguide"); if (g) g.textContent = "~" + Math.round(V.s * V.n * ((V.l || 30) + 8) / 60) + " min";
+  }
+  function tfmt(s) { s = Math.max(0, Math.ceil(s)); return s < 60 ? String(s) : mmss(s); }
+  function mmss(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60); return m + ":" + ("0" + (s % 60)).slice(-2); }
+  function tiltText(V) { return V.tl === 2 ? ["up", "down"] : ["down", "up"]; }
+
+  /* ---- audio ---- */
+  var ac = null, muted = false;
+  function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === "suspended") ac.resume(); return ac; }
+  function beep(f, d, v) { if (muted) return; var a = audio(); if (!a) return; var o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = f; g.gain.value = v || .12; o.connect(g); g.connect(a.destination); var t = a.currentTime; g.gain.setValueAtTime(v || .12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.start(t); o.stop(t + d + .02); }
+  function goSound() { beep(660, .18); setTimeout(function () { beep(880, .18); }, 160); setTimeout(function () { beep(1320, .6, .16); }, 320); }
+
+  /* ---- timers (one shared engine, per-slide) ---- */
+  var tm = { run: false, end: 0, left: 10, preset: 10, last: -1, done: false };
+  var sw = { run: false, start: 0, base: 0 };
+  var tdone = 0;
+  var tick = setInterval(function () {
+    var el;
+    if (tm.run) {
+      var left = Math.max(0, (tm.end - Date.now()) / 1000), s = Math.ceil(left);
+      tm.left = left;
+      if (s !== tm.last) { tm.last = s; if (s <= 10 && s > 0) beep(s <= 3 ? 990 : 740, .09); }
+      if (left <= 0) { tm.run = false; tm.done = true; tm.last = -1; goSound(); }
+      el = $("tmbig"); if (el) { el.textContent = tm.done ? "GO!" : tfmt(left); el.className = "big" + (tm.done ? " go flash" : (left <= 10 ? " go" : "")); }
+      var m = $("tmmsg"); if (m) m.textContent = tm.done ? "Everyone press START now!" : (left <= 10 ? "Get ready. Finger on START." : "Press START on your phone when it says GO.");
+      syncTmBtn();
+    }
+    if (sw.run) { el = $("swbig"); if (el) el.textContent = mmss(swNow()); }
+  }, 100);
+  function swNow() { return sw.base + (sw.run ? (Date.now() - sw.start) / 1000 : 0); }
+  function syncTmBtn() { var b = $("tmgo"); if (b) b.textContent = tm.run ? "Pause" : (tm.done ? "Again" : (tm.left < tm.preset ? "Resume" : "Start")); }
+  function tmStart() { audio(); if (tm.done) { tm.done = false; tm.left = tm.preset; } if (tm.run) { tm.left = Math.max(0, (tm.end - Date.now()) / 1000); tm.run = false; } else { if (tm.left <= 0) tm.left = tm.preset; tm.end = Date.now() + tm.left * 1000; tm.run = true; tm.last = -1; } paintTimer(); }
+  function tmSet(sec) { tm.preset = sec; tm.left = sec; tm.run = false; tm.done = false; tm.last = -1; paintTimer(); }
+  function paintTimer() { var el = $("tmbig"); if (el) { el.textContent = tm.done ? "GO!" : tfmt(tm.left); el.className = "big" + (tm.done ? " go" : ""); } var m = $("tmmsg"); if (m && !tm.run) m.textContent = tm.done ? "Everyone press START now!" : "Press START on your phone when it says GO."; syncTmBtn(); [].forEach.call(document.querySelectorAll("[data-pre]"), function (b) { b.classList.toggle("ghost", +b.getAttribute("data-pre") !== tm.preset); }); }
+
+  /* ---- slides ---- */
+  var S = [
+    function () { return '<div class="ttl"><span class="k">' + "A social game for real-life connection" + '</span><h1 class="t big">' + (POP ? "Agoo<em>!</em>" : "Agoo<em>:</em> Design & Play") + '</h1><p class="lead"><b>Describe it. Guess it. Beat the clock.</b></p>' + (POP ? "" : '<p class="cust">Custom-made for Design & Play 2026. Every card is from games and the African games scene.</p>') + '</div>'; },
+    function (S0) {
+      var cards = [["t", "Teams"], ["s", "People per team"], ["n", "Turns each"], ["l", "Seconds per card"], ["k", "Skips each"], ["tl", "Tilt"], ["df", "Difficulty"]], o = "";
+      cards.forEach(function (c) { o += '<div class="rc"><small>' + c[1] + '</small><div class="v" data-v="' + c[0] + '"></div><div class="sb"><button data-k="' + c[0] + '" data-d="-1">&minus;</button><button data-k="' + c[0] + '" data-d="1">+</button></div></div>'; });
+      return '<span class="k">Step 1 &middot; The rules</span><h1 class="t">Set the <em>rules</em></h1><div class="rg">' + o + '<div class="rc sum"><small>Guide</small><div class="v" id="rguide"></div></div></div><p class="lead mute" style="margin-top:2vmin">Pick the rules, then tap &rarr;.</p>';
+    },
+    function (S0) {
+      var V = S0.V;
+      return '<div class="cols"><div><span class="k">Step 1 &middot; Join</span><h1 class="t">Scan to <em>join</em></h1><div class="chips"><span class="chip"><b>' + V.t + '</b> teams</span><span class="chip">about <b>' + V.s + '</b> people each</span><span class="chip"><b>' + V.n + '</b> turn' + (V.n > 1 ? "s" : "") + ' each</span><span class="chip"><b>' + (V.l ? V.l + " s" : "no limit") + '</b> per card</span></div><p class="lead">Scan with the <b>Camera app</b>, not a saved icon. <b>One phone per team.</b></p><button class="btn ghost" id="backr">Change the rules</button></div><div><div class="qrbox"><canvas id="qr"></canvas></div><div class="qcap">Scan me</div></div></div>';
+    },
+    function () { return '<span class="k">Step 2 &middot; Full screen</span><h1 class="t">Add it to your <em>screen</em></h1><p class="lead">Full screen, one tap to reopen. 10 seconds.</p><div class="hs3"><div><h3>iPhone</h3><ol><li>Tap <b>Share</b> (the square with the arrow) at the bottom</li><li>Scroll down. Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol></div><div><h3>Samsung</h3><ol><li>Tap the <b>three lines</b> at the bottom right</li><li>Tap <b>Add page to</b>, then <b>Home screen</b></li><li>Tap <b>Add</b></li></ol></div><div><h3>Other Android</h3><ol><li>Tap the <b>three dots</b> at the top right</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b></li><li>Tap <b>Install</b></li></ol></div></div><p class="lead mute">Then open <b>' + NAME + '</b> from your home screen. Not working? Tap <b>Skip</b>. You can still play.</p>'; },
+    function () { return '<span class="k">Step 3 &middot; Your team</span><h1 class="t">Meet your <em>team</em></h1><ul class="list"><li><i>1</i><span>One <b>handler</b> holds the phone and types.</span></li><li><i>2</i><span>Agree a <b>team name</b>. Make it unique.</span></li><li><i>3</i><span>Say your <b>name</b> and <b>' + (POP ? "what you are into" : "what you do in games") + '</b>, out loud. The handler types it.</span></li></ul>'; },
+    function () { return '<span class="k">Step 4 &middot; Spies</span><h1 class="t">Pick <em>2 spies</em></h1><ul class="list"><li><i>1</i><span>Tap <b>SPY?</b> next to two names. A spy watches <b>another team</b>.</span></li><li><i>2</i><span>Spies check: <b>on time</b>, <b>no peeking</b>, and nobody says the word. If they do, it is <b>wrong</b>.</span></li><li><i>3</i><span><b>Swap</b> after every turn.</span></li></ul>'; },
+    function (S0) {
+      var V = S0.V, t = tiltText(V);
+      return '<span class="k">How to play</span><h1 class="t">One turn. <em>One card.</em></h1><ul class="list"><li><i>1</i><span>Phone on your <b>forehead</b>, screen facing your team.</span></li><li><i>2</i><span>Your team describes it. <b>Never say the word.</b></span></li><li><i>3</i><span>' + (V.tl ? "Tilt <b>" + t[0] + "</b> = correct. Tilt <b>" + t[1] + "</b> = wrong. Or tap the buttons." : "Tap the buttons for correct or wrong.") + '</span></li><li><i>4</i><span>Wrong or time up: a new card. <b>' + (V.l || 45) + ' seconds</b> per card.</span></li></ul>';
+    },
+    function (S0) {
+      var V = S0.V, t = tiltText(V);
+      return '<span class="k">Test</span><h1 class="t">Tilt <em>test</em></h1><p class="lead">Try the practice card now, all together.</p><div class="tilt"><div class="ok"><b>Tilt ' + t[0] + '</b>Correct</div><div class="no"><b>Tilt ' + t[1] + '</b>Wrong</div></div><p class="lead mute">Not working? Tap the buttons. This game is brand new, thank you for your patience.</p>';
+    },
+    function () { return '<span class="k">Ready?</span><h1 class="t">Start <em>together</em></h1><div class="center"><div class="big" id="tmbig"></div><p class="lead" id="tmmsg" style="margin:1vmin auto 0"></p><div class="rowb"><button class="btn" id="tmgo">Start</button><button class="btn ghost" id="tmrs">Reset</button><span class="tag">Length</span><button class="btn ghost" data-pre="5">5</button><button class="btn ghost" data-pre="10">10</button><button class="btn ghost" data-pre="20">20</button><button class="btn ghost" data-pre="30">30</button><button class="btn ghost" id="tmm">&minus;5 s</button><button class="btn ghost" id="tmp">+5 s</button></div></div>'; },
+    function (S0) {
+      var V = S0.V, est = Math.round(V.s * V.n * ((V.l || 30) + 8) / 60);
+      return '<div class="cols"><div><span class="k">Playing</span><h1 class="t">Game <em>on</em></h1><p class="lead">Spies: <b>swap</b> after every turn. When your team is done, your phone shows a <b>results code</b>.</p><p class="lead mute">About ' + est + ' minutes per team.</p></div><div class="center"><div class="tag">Game time</div><div class="big" id="swbig" style="font-size:clamp(60px,22vmin,300px)">0:00</div><div class="rowb"><button class="btn" id="swgo">Start</button><button class="btn ghost" id="swrs">Reset</button></div><div class="rowb"><span class="tag">Teams done</span><button class="btn ghost" id="tdm">&minus;</button><span class="stepn" id="tdn"></span><button class="btn ghost" id="tdp">+</button></div></div></div>';
+    },
+    function () { return '<span class="k">Finished?</span><h1 class="t">Bring your <em>code</em></h1><p class="lead">Take your results code to the host. The host scans every team, then <b>announces the winner here</b>.</p><a class="btn" href="dp-host.html" target="_blank" rel="noopener">Open the host board</a>'; }
+  ];
+  var cur = 0;
+  try { var sv = +sessionStorage.getItem("gcg-dps-" + ED); if (sv >= 0 && sv < S.length) cur = sv; } catch (e) {}
+  function drawQR() {
+    var c = $("qr"); if (!c) return; var u = link(st());
+    try { var q = qrcode(0, "L"); q.addData(u, "Byte"); q.make(); var n = q.getModuleCount(), px = 8, m = 2, W = (n + m * 2) * px; c.width = c.height = W; var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.fillStyle = "#000"; for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + m) * px, (r + m) * px, px, px); } catch (e) {}
+  }
+  function show(i, nolog) {
+    cur = Math.max(0, Math.min(S.length - 1, i));
+    var sl = $("slide"), a = S[cur](st()); sl.style.animation = "none"; sl.offsetWidth; sl.style.animation = ""; sl.innerHTML = a; sl.className = "slide" + (sl.querySelector(".cols,.hs3,.rg,.tilt,.center") ? "" : " narrow");
+    $("cnt").textContent = (cur + 1) + " / " + S.length; $("prev").style.visibility = cur ? "visible" : "hidden"; $("next").style.visibility = cur < S.length - 1 ? "visible" : "hidden";
+    [].forEach.call($("dots").children, function (d, k) { d.className = k === cur ? "on" : ""; });
+    try { sessionStorage.setItem("gcg-dps-" + ED, cur); } catch (e) {}
+    paintRules(); drawQR(); fit(); if ($("tmbig")) { tm.left = tm.run ? tm.left : tm.left; paintTimer(); } if ($("swbig")) { $("swbig").textContent = mmss(swNow()); $("swgo").textContent = sw.run ? "Pause" : "Start"; } if ($("tdn")) $("tdn").textContent = tdone + " / " + st().V.t;
+  }
+  function fit() {
+    var sl = $("slide"), st = $("stage"), nat = window.CSS && CSS.supports && CSS.supports("scale", "1"); sl.style.scale = ""; sl.style.transform = "";
+    var cs = getComputedStyle(st), ah = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), aw = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var k = Math.min(1, ah / Math.max(1, sl.scrollHeight), aw / Math.max(1, sl.scrollWidth));
+    if (k < .995) { sl.style.transformOrigin = "center center"; if (nat) sl.style.scale = k.toFixed(3); else sl.style.transform = "scale(" + k.toFixed(3) + ")"; }
+  }
+  window.addEventListener("resize", function () { setTimeout(fit, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); });
+  function go(d) { show(cur + d); }
+  /* chrome */
+  $("logos").innerHTML = POP ? '<img src="assets/agoo-logo.png" alt="Agoo!"><img src="assets/pop-logo.png" alt="Gold Coast Games">' : '<img class="dpl" src="assets/dp-logo-s.png" alt="Design & Play"><img src="assets/pass-logo.png" alt="Gold Coast Games">';
+  S.forEach(function (_, k) { var d = document.createElement("i"); d.title = "Slide " + (k + 1); d.onclick = function () { show(k); }; $("dots").appendChild(d); });
+  $("prev").onclick = function () { go(-1); }; $("next").onclick = function () { go(1); };
+  $("more").onclick = function (e) { e.stopPropagation(); var m = $("menu"); m.classList.toggle("on"); this.setAttribute("aria-expanded", m.classList.contains("on")); };
+  document.addEventListener("click", function (e) { if (!e.target.closest("#menu") && e.target.id !== "more") $("menu").classList.remove("on"); }, true);
+  if (!POP) $("ed").style.display = "none";
+  var idleT; function wake() { $("bar").classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(function () { if (!$("menu").classList.contains("on")) $("bar").classList.add("idle"); }, 3500); }
+  ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); }); wake();
+  $("fs").onclick = function () { var e = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } catch (x) {} };
+  $("snd").onclick = function () { muted = !muted; this.textContent = muted ? "Sound off" : "Sound on"; audio(); };
+  $("hb").href = "dp-host.html?ed=" + ED; $("ed").href = "dp-show.html?ed=" + (POP ? "pass" : "pop"); $("ed").textContent = POP ? "Switch to Agoo: Design & Play" : "Switch to Agoo!";
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.closest) return;
+    if (t.closest("#bar") || t.closest("#menu") || t.closest("a")) return;
+    var b = t.closest("button"); if (b) {
+      if (b.hasAttribute("data-k")) bump(b.getAttribute("data-k"), +b.getAttribute("data-d")); else if (b.id === "backr") go(-1); else if (b.id === "tmgo") tmStart(); else if (b.id === "tmrs") tmSet(tm.preset); else if (b.id === "tmm") tmSet(Math.max(5, tm.preset - 5)); else if (b.id === "tmp") tmSet(tm.preset + 5);
+      else if (b.hasAttribute("data-pre")) tmSet(+b.getAttribute("data-pre"));
+      else if (b.id === "swgo") { audio(); if (sw.run) { sw.base = swNow(); sw.run = false; } else { sw.start = Date.now(); sw.run = true; } b.textContent = sw.run ? "Pause" : "Start"; }
+      else if (b.id === "swrs") { sw.run = false; sw.base = 0; $("swbig").textContent = "0:00"; $("swgo").textContent = "Start"; }
+      else if (b.id === "tdm") { tdone = Math.max(0, tdone - 1); $("tdn").textContent = tdone + " / " + st().V.t; }
+      else if (b.id === "tdp") { tdone = Math.min(st().V.t, tdone + 1); $("tdn").textContent = tdone + " / " + st().V.t; }
+      return;
+    }
+    var x = e.clientX / innerWidth; if (x > .33) go(1); else go(-1);
+  });
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === " " && $("tmgo")) { e.preventDefault(); tmStart(); return; }
+    if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); go(1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); go(-1); }
+    else if (k === "Home") show(0); else if (k === "End") show(S.length - 1);
+    else if (k === "f" || k === "F") $("fs").click(); else if (k === "m" || k === "M") $("snd").click();
+  });
+  window.addEventListener("storage", function () { if ($("qr") || $("setr")) show(cur); });
+  window.addEventListener("focus", function () { show(cur); });
+  tm.left = tm.preset = 10;
+  show(cur);
+})();
+</script><script src="assets/dp-field.js"></script></body></html>

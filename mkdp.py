@@ -43,7 +43,10 @@ SPECIAL = {
    ('<span class="gds">GDS</span>', LOGO_S), ('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'),
    ('</style>', '.dpl{height:calc(8*var(--u));max-height:46px;min-height:30px;width:auto;display:block;border-radius:0;flex:0 0 auto}' + BIGCSS + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}</style>')],
  'assets/gds-splash.js': [('<div class="gdsb">GDS</div>', '<div class="gdsb"><img src="assets/dp-logo.png" alt="Design & Play"></div>'), ('#splash.s3 .gdsb{opacity:1;transform:none}', '#splash.s3 .gdsb{opacity:1;transform:none}' + '#splash .gdsb{background:none;width:min(62vh,64vw);max-width:420px;height:auto;max-height:none;border-radius:0}#splash .gdsb img{opacity:1!important;transform:none!important;position:static;height:auto;width:100%;max-width:none;max-height:none;display:block;border-radius:0}')],
- 'assets/gds-field.js': [('.top img[src*="pass-logo"]', '.top img[src*="dp-gcg"]'), ('[[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', SKY), ('"#030704"', '"#2A70B5"'),
+ 'assets/gds-field.js': [
+ ('function loop(ts) { requestAnimationFrame(loop); if (document.hidden || ts - lastT < (weak ? 60 : 33)) return; lastT = ts; draw(ts); }', 'var FI = weak ? 80 : 50, SCR = 0, dsum = 0, dn = 0, adapted = false; window.addEventListener("scroll", function () { SCR = performance.now(); }, { passive: true }); window.addEventListener("touchmove", function () { SCR = performance.now(); }, { passive: true }); function loop(ts) { requestAnimationFrame(loop); if (document.hidden || ts - lastT < FI || performance.now() - SCR < 220) return; lastT = ts; var a0 = performance.now(); draw(ts); dsum += performance.now() - a0; if (++dn === 20) { if (!adapted && dsum / dn > 6) { adapted = true; FI = 100; window.__qs = 1.7; size(); } dsum = 0; dn = 0; } }'),
+ ('Math.round(Math.min(W, H) / (weak ? 96 : 128))', 'Math.round(Math.min(W, H) / (weak ? 96 : 128) * (window.__qs || 1))'),
+ ('.top img[src*="pass-logo"]', '.top img[src*="dp-gcg"]'), ('[[4, 10, 7], [8, 26, 17], [12, 48, 29], [17, 84, 49], [28, 130, 74], [53, 224, 122], [170, 252, 200]]', SKY), ('"#030704"', '"#2A70B5"'),
    ("""sm.innerHTML = '<span style="font:800 12px Unbounded,sans-serif;letter-spacing:.12em;color:#000;background:#35e07a;border-radius:6px;padding:5px 8px">GDS</span><span>Game Development Summit 2026</span>';""", """sm.innerHTML = '<img src="assets/dp-logo-s.png" alt="Design & Play" style="height:52px;width:auto;display:block">';"""),
    ('top:12px;right:68px;height:46px', 'top:12px;left:14px;height:46px')],
  'pass-host.html': [
@@ -118,6 +121,9 @@ def conv(src, out):
     if src in NAVY: 
         for a, b in [('#EEF5EF', '#082D68'), ('#eef5ef', '#082d68'), ('238,245,239', '8,45,104'), ('238, 245, 239', '8, 45, 104')]: s = s.replace(a, b)
     for a, b in KEYS: s = s.replace(a, b)
+    for a, b in [('t:2,s:10,n:1,', 't:3,s:8,n:1,'), ('t: 2, s: 10, n: 1,', 't: 3, s: 8, n: 1,'), ('+g("t", 2) || 2', '+g("t", 3) || 3'), ('+g("s", 10) || 10', '+g("s", 8) || 8'), ('t: 2, s: 10 }', 't: 3, s: 8 }')]: s = s.replace(a, b)
+    s = s.replace('gcg-dp-event', 'gcg-dp-event3')
+    if src in ('pass-host.html', 'pass-show.html'): s = s.replace('"-event"', '"-event3"')
     for a, b in LINKS: s = s.replace(a, b)
     for a, b in COL: s = s.replace(a, b)
     s = s.replace('rgba(5,10,7,', 'rgba(8,45,104,').replace('rgba(10,40,22,', 'rgba(11,63,138,')
@@ -130,7 +136,7 @@ def conv(src, out):
     def _glow(m):  # no grey or black halos around boards: a light white glow instead
         return _re.sub(r'rgba\(\s*(?:14\s*,\s*58\s*,\s*120|22\s*,\s*84\s*,\s*160|11\s*,\s*63\s*,\s*138)\s*,\s*([.\d]+)\)', lambda k: 'rgba(255,255,255,%.2f)' % min(.6, float(k.group(1))), m.group(0))
     s = _re.sub(r'(?:box-shadow|filter):[^;}"]*', _glow, s)
-    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 11), s).replace('"pass.html"', '"dp-play.html"')
+    if src.endswith('.js') and 'sw' in src: s = _re.sub(r'gcg-dp-v(\d+)', lambda m: 'gcg-dp-v%d' % (int(m.group(1)) + 12), s).replace('"pass.html"', '"dp-play.html"')
     if out.endswith('.html'):
         s = s.replace('</head>', SKIN + '</head>', 1)
         if out in ('dp-host.html', 'dp-show.html'): s = s.replace('</head>', '<style>.seg2,#ed{display:none!important}</style></head>', 1)

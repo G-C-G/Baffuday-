@@ -29,7 +29,7 @@
     var a = NT[((iy & 63) << 6) | (ix & 63)], b = NT[((iy & 63) << 6) | ((ix + 1) & 63)], c = NT[(((iy + 1) & 63) << 6) | (ix & 63)], d = NT[(((iy + 1) & 63) << 6) | ((ix + 1) & 63)];
     return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
   var SW = [[1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1], [1, 0], [-1, 0]];
-  function size() { var W = innerWidth, H = innerHeight; CELL = Math.max(3, Math.round(Math.min(W, H) / (weak ? 96 : 128))); GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL); cv.width = GW; cv.height = GH; idata = g.createImageData(GW, GH); draw(performance.now()); }
+  function size() { var W = innerWidth, H = innerHeight; CELL = Math.max(3, Math.round(Math.min(W, H) / (weak ? 96 : 128) * (window.__qs || 1))); GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL); cv.width = GW; cv.height = GH; idata = g.createImageData(GW, GH); draw(performance.now()); }
   function draw(t) {
     if (!idata) return; var tt = still ? 0 : t / 1000, d = idata.data, x, y, k = 0, ox = tt * 1.5, oy = tt * .9, per = 9, si = Math.floor(tt / per), sd = SW[(si * 3 + 1) % SW.length], sp = (tt % per) / per, spos = sp < .45 ? -.25 + sp / .45 * 1.5 : -9;
     for (y = 0; y < GH; y++) { var ny = y / GH;
@@ -39,7 +39,7 @@
         var lv = Math.floor((v + BAY[y & 7][x & 7] * .32) * 6); lv = lv < 0 ? 0 : lv > 5 ? 5 : lv; var P = LV[lv], o = k * 4; d[o] = P[0]; d[o + 1] = P[1]; d[o + 2] = P[2]; d[o + 3] = 255; } }
     g.putImageData(idata, 0, 0);
   }
-  function loop(ts) { requestAnimationFrame(loop); if (document.hidden || ts - lastT < (weak ? 60 : 33)) return; lastT = ts; draw(ts); }
+  var FI = weak ? 80 : 50, SCR = 0, dsum = 0, dn = 0, adapted = false; window.addEventListener("scroll", function () { SCR = performance.now(); }, { passive: true }); window.addEventListener("touchmove", function () { SCR = performance.now(); }, { passive: true }); function loop(ts) { requestAnimationFrame(loop); if (document.hidden || ts - lastT < FI || performance.now() - SCR < 220) return; lastT = ts; var a0 = performance.now(); draw(ts); dsum += performance.now() - a0; if (++dn === 20) { if (!adapted && dsum / dn > 6) { adapted = true; FI = 100; window.__qs = 1.7; size(); } dsum = 0; dn = 0; } }
   window.addEventListener("resize", size); size();
   if (!still) requestAnimationFrame(loop);
 })();

@@ -18,17 +18,17 @@ CSS = ('#rev.follow{background:radial-gradient(circle at 28% 45%,#124A9E,#082D68
 
 # Pixel clouds: white clouds drifting across a sky, drawn at low resolution and scaled up so every cell is a visible pixel.
 JS = (
- 'function cloudRun(){var c=$("cld");if(!c)return;var cw=Math.ceil(innerWidth/9),ch=Math.ceil(innerHeight/9);c.width=cw;c.height=ch;var g=c.getContext("2d"),im=g.createImageData(cw,ch),d=im.data,t0=performance.now();'
- 'function h(x,y){var n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)}'
- 'function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);return h(xi,yi)*(1-u)*(1-v)+h(xi+1,yi)*u*(1-v)+h(xi,yi+1)*(1-u)*v+h(xi+1,yi+1)*u*v}'
- 'function f(){if(RPH!=="follow"||!$("cld"))return;var t=(performance.now()-t0)/1000,x,y,k,n,r,gg,b,e;'
- 'for(y=0;y<ch;y++)for(x=0;x<cw;x++){n=.55*vn(x*.06+t*.1,y*.1)+.3*vn(x*.13+t*.17+9,y*.2+4)+.15*vn(x*.26+t*.26+3,y*.4+7);n+=((x+y)&1)?.012:-.012;'
- 'e=y/ch;r=62+e*62;gg=155+e*41;b=232+e*14;'
- 'if(n>.74){r=255;gg=255;b=255}else if(n>.67){r=232;gg=245;b=254}else if(n>.61){r=196;gg=228;b=250}'
- 'k=(y*cw+x)*4;d[k]=r;d[k+1]=gg;d[k+2]=b;d[k+3]=255}'
- 'g.putImageData(im,0,0);requestAnimationFrame(f)}f()}\n'
+ 'var NT=null;function cloudRun(){var c=$("cld");if(!c)return;var cw=Math.ceil(innerWidth/12),ch=Math.ceil(innerHeight/12);c.width=cw;c.height=ch;var g=c.getContext("2d"),im=g.createImageData(cw,ch),d=im.data,t0=performance.now(),last=0,s=777,i;'
+ 'if(!NT){NT=new Float32Array(4096);for(i=0;i<4096;i++){s=(s*1664525+1013904223)>>>0;NT[i]=s/4294967296}}'
+ 'function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=NT[((yi&63)<<6)|(xi&63)],b=NT[((yi&63)<<6)|((xi+1)&63)],c2=NT[(((yi+1)&63)<<6)|(xi&63)],e2=NT[(((yi+1)&63)<<6)|((xi+1)&63)];return a+(b-a)*u+(c2-a)*v+(a-b-c2+e2)*u*v}'
+ 'function f(ts){if(RPH!=="follow"||!$("cld"))return;requestAnimationFrame(f);if(document.hidden||ts-last<50)return;last=ts;var t=(performance.now()-t0)/1000,x,y,k,n,r,gg,b,e;'
+ 'for(y=0;y<ch;y++){e=y/ch;for(x=0;x<cw;x++){n=.6*vn(x*.08+t*.12,y*.13)+.4*vn(x*.19+t*.2+9,y*.27+4);n+=((x+y)&1)?.012:-.012;'
+ 'r=62+e*62;gg=155+e*41;b=232+e*14;'
+ 'if(n>.7){r=255;gg=255;b=255}else if(n>.63){r=232;gg=245;b=254}else if(n>.57){r=196;gg=228;b=250}'
+ 'k=(y*cw+x)*4;d[k]=r;d[k+1]=gg;d[k+2]=b;d[k+3]=255}}'
+ 'g.putImageData(im,0,0)}requestAnimationFrame(f)}\n'
 )
 CSS += ('#rev.follow{background:#45A9ED!important}'
-        '#rev #cld{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}'
+        '#rev #cld{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0;will-change:transform}'
         '#rev .fol{position:relative;z-index:1;background:#082D68;border-radius:34px;padding:5vh 4.5vw;box-shadow:0 10px 0 rgba(8,45,104,.35),0 0 0 4px #fff}'
         '#rev.follow i{position:absolute;z-index:1;color:#082D68;opacity:.9;font-weight:700}')

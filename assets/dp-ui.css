@@ -127,3 +127,9 @@ html body :is(.ph-first,.ph-accept) .note{font-size:clamp(13px,3.4vh,20px)!impor
 .ttl{min-height:60vh}
 .ttl .t.big{font-size:clamp(40px,13vmin,190px)}
 .ttl .cust{opacity:1;color:#082D68;font-weight:700}
+
+/* Sign-in on short phone screens: the role pills scroll inside the panel, the hint and Back/Next stay on screen */
+html body .jp{overflow:hidden}
+html body .jp #sugbox{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:.6em}
+html body .jp .wzb{flex:0 0 auto;position:relative;z-index:2;background:var(--dp-navy);padding-top:.5em}
+html body .jp #jhint{flex:0 0 auto}

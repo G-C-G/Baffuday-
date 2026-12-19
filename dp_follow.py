@@ -1,11 +1,13 @@
 # The closing card of the winners announcement (Design & Play): follow Gold Coast Games for game nights and the Agoo Play Store release.
-HTML = ('<canvas id="cld" aria-hidden="true"></canvas><div class="rin fol"><div class="fq"><img src="assets/dp-follow.jpg" alt="Scan to follow @gold_coast_games on Instagram"></div>'
+HTML = ('<canvas id="cld" aria-hidden="true"></canvas><div class="rin fol"><div class="fq"><img src="assets/dp-follow.jpg" alt="Scan to follow @gold_coast_games on Instagram"><p class="fn">GOLD COAST GAMES</p></div>'
         '<div class="ft"><small>Thank you for playing</small><h2>Follow us for what is next</h2>'
         '<ul><li>Game nights near you</li><li>The day Agoo lands on the Play Store</li><li>Custom games made for you</li></ul>'
         '<p class="fh">@gold_coast_games</p><p class="fs">Scan the code, or search the name</p></div></div><i>Tap to close</i>')
 CSS = ('#rev.follow{background:radial-gradient(circle at 28% 45%,#124A9E,#082D68 78%)!important}'
        '#rev .fol{display:flex;align-items:center;justify-content:center;gap:5vw;width:min(1100px,94vw);text-align:left;flex-wrap:wrap}'
-       '#rev .fol .fq img{display:block;width:min(52vh,38vw);min-width:220px;height:auto;border-radius:24px;background:#fff;padding:10px;box-shadow:0 0 0 4px #B8F52C,0 0 60px rgba(255,255,255,.6)}'
+       '#rev .fol .fq{background:#fff;border-radius:24px;padding:12px 12px 16px;text-align:center;box-shadow:0 0 0 4px #B8F52C,0 0 60px rgba(255,255,255,.6)}'
+       '#rev .fol .fq img{display:block;width:min(46vh,36vw);min-width:200px;height:auto;margin:0 auto}'
+       '#rev .fol .fn{margin:6px 0 0;font:800 clamp(24px,3.6vw,48px)/1 "Barlow Condensed",Manrope,sans-serif;letter-spacing:.05em;color:#D0171B;opacity:1}'
        '#rev .fol .ft{flex:1 1 300px;max-width:560px}#rev .fol small{display:block;margin-bottom:1.4vh}'
        '#rev .fol h2{margin:0 0 2.4vh;font:800 clamp(30px,5.6vw,72px)/1.05 "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.005em}'
        '#rev .fol ul{list-style:none;margin:0 0 3vh;padding:0;display:grid;gap:1.2vh}'

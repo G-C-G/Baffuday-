@@ -26,7 +26,7 @@ VOICE = r'''
       return false;
     }
     // "Agoo" is the only word that means move on. It must be (nearly) the whole utterance, so "a week ago" in a clue never skips a card.
-    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(alts[k]).split(" ").filter(Boolean); if (!t.length || t.length > 2) continue; sq = t.join(""); if (/^(a|ah|ar)g+(o+|u+)h?$/.test(sq)) return true; } return false; }
+    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(alts[k]).split(" ").filter(Boolean); if (!t.length || t.length > 2) continue; sq = t.join(""); if (/^h?(a|ah|ar|ay|ai|eh|e|i|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
     function answerNow() { return S.phase === "practice" ? "Donkey Kong" : S.phase === "word" ? S.word : ""; }
     function wanted() { return on && !S.pausedAt && (S.phase === "word" || S.phase === "practice"); }
     function voiceDo(kind) {

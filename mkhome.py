@@ -31,6 +31,8 @@ rep('function seenHas(w) { return S.seen.indexOf(w) > -1; }', 'function seenHas(
 rep('else if (id === "pgo" || id === "pskip") { S.pr = null; S.phase = "first"; render(); }', 'else if (id === "pgo" || id === "pskip") { hmSet(HML, 1); S.pr = null; S.phase = "first"; render(); }')
 rep('<i>&#9654;</i> Start the game</button>', '<i>&#9654;</i> We are ready. Start for real</button>')
 rep('(S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? ""', '(S.phase === "setup" || S.phase === "join" || S.phase === "practice" || S.phase === "rules") ? ""')
+rep('if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--;', 'if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.t0 -= 5000;')
+rep("Agoo! (' + S.skipLeft + ')</button>", "Agoo! +5s</button>")
 rep('pill.textContent = t;', 'pill.style.display = (S.phase === "word" || S.phase === "practice") ? "block" : "none"; pill.textContent = t;')
 # the finished screen: no host QR. Send the result to whoever keeps score, or add it to the scoreboard on this phone.
 OLD_RC = '</div><div class="rc"><div class="qrcard"><canvas id="qrc" width="10" height="10"></canvas></div><div class="note">Host: scan to log this result</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div></div></div>'
@@ -59,7 +61,7 @@ HOME = r'''
   function hmSplit() { HM.order = null; var p = hmShuffle(HM.names), n = HM.teams, base = Math.floor(p.length / n), rem = p.length % n, out = [], i, at = 0, sz; for (i = 0; i < n; i++) { sz = base + (i < rem ? 1 : 0); out.push(p.slice(at, at + sz)); at += sz; } HM.split = out; HM.sel = null; }
   function hmTop() { var T = 0; HM.split.forEach(function (t) { T = Math.max(T, t.length); }); return T; }
   function hmPlayers(i) { var T = hmTop(), t = HM.split[i].slice(), k = 0; while (t.length < T && HM.split[i].length) { t.push(HM.split[i][k % HM.split[i].length] + " (again)"); k++; } return t; }
-  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: HM.k, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
+  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
     resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
@@ -116,7 +118,7 @@ HOME = r'''
       '<li><b>One person guesses.</b> They hold the phone up to their forehead, screen facing their team.</li>' +
       '<li><b>The team explains the word on the screen</b> without saying it.</li>' +
       '<li><b>Got it?</b> The guesser says the word. It scores and the next card comes up.</li>' +
-      '<li><b>Stuck?</b> Say "Agoo" to skip to the next card. You can also tilt the phone down for correct and up to move on, or tap the buttons.</li>' +
+      '<li><b>Stuck?</b> Say "Agoo" to swap the card. It adds 5 seconds to the team time, so save it for a card that is too hard. Tilt down is correct, tilt up also swaps the card, or tap the buttons.</li>' +
       '<li><b>The clock runs for the whole team.</b> Everyone on the team gets a turn. The fastest team wins.</li></ol>' +
       '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
   }
@@ -138,7 +140,7 @@ HOME = r'''
     var i = HM.order[HM.at], rest = HM.order.slice(HM.at + 1).map(hmLbl);
     return '<h2>' + esc(hmLbl(i)) + (HM.at === 0 ? " goes first" : " are up") + '</h2><p>' + (HM.at === 0 ? "We picked at random. " : "") + esc(HM.split[i].join(", ")) + '.' + (rest.length ? " Then " + esc(rest.join(", then ")) + "." : "") + ' One phone: the other teams watch.</p>' +
       '<button class="hb" data-h="startteam" type="button">Start ' + esc(hmLbl(i)) + '</button>' + (HM.at === 0 ? '<button class="hb ghost" data-h="reorder" type="button">Pick the order again</button>' : '') +
-      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" data-h="kc" type="button">' + HM.k + ' Agoo' + (HM.k === 1 ? "" : "s") + ' a turn</button></div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
       '<button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep7() {
@@ -148,7 +150,7 @@ HOME = r'''
         '<button class="hb" data-h="play" data-i="' + i + '" type="button">Play on this phone</button><div class="hrow"><button class="hb ghost" data-h="share" data-i="' + i + '" type="button">Send link</button><button class="hb ghost" data-h="copy" data-i="' + i + '" type="button">Copy link</button></div></div>';
     });
     return '<h2>Each team on its own phone</h2><p>Send each team its link. They open it and play. Send the result back to this phone to fill the scoreboard.</p>' + h +
-      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" data-h="kc" type="button">' + HM.k + ' Agoo' + (HM.k === 1 ? "" : "s") + ' a turn</button></div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
       '<button class="hb ghost" data-h="to4" type="button">Scoreboard</button><button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
   function hmStep4() {

@@ -863,7 +863,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function wordView() {
     var left = totalTurns() - S.played.length, rd = roundNo() + 1;
     view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> is guessing &middot; ' + left + ' to go' + (S.turnsEach > 1 ? ' &middot; round ' + rd + ' of ' + S.turnsEach : '') + (S.limit ? ' &middot; <span id="tl">' + S.limit + 's</span>' : '') + '</div><div class="word pop" id="wd">' + esc(S.word) + '</div><div class="progress tp"><i style="width:' + (100 * S.played.length / totalTurns()) + '%"></i></div>' + (S.limit ? '<div class="progress" style="height:calc(.5*var(--u))"><i id="tb" style="width:100%;background:var(--g2)"></i></div>' : '') +
-      '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button>' + (S.skipsPer ? '<button class="act" id="skip" type="button"' + (S.skipLeft ? "" : " disabled") + '><i>&#8631;</i> Agoo! (' + S.skipLeft + ')</button>' : '') + '<button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>';
+      '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button>' + (S.skipsPer ? '<button class="act" id="skip" type="button"' + (S.skipLeft ? "" : " disabled") + '><i>&#8631;</i> Agoo! +5s</button>' : '') + '<button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>';
     fitWord(19, 11);
     startLimit();
   }
@@ -1001,7 +1001,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
   function skipCard() { if (S.pausedAt) return;   // a skip gives the same person a fresh card
-    if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
+    if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.t0 -= 5000; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
   // A wrong guess does not change the card: the team keeps going until it is right. It is only recorded, for the results and for the announcement.
   function wrongGuess() { if (S.pausedAt) return;
     if (S.phase !== "word") return; S.wrong = S.wrong || {}; S.wrongN = (S.wrongN || 0) + 1; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1;
@@ -1167,7 +1167,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function hmSplit() { HM.order = null; var p = hmShuffle(HM.names), n = HM.teams, base = Math.floor(p.length / n), rem = p.length % n, out = [], i, at = 0, sz; for (i = 0; i < n; i++) { sz = base + (i < rem ? 1 : 0); out.push(p.slice(at, at + sz)); at += sz; } HM.split = out; HM.sel = null; }
   function hmTop() { var T = 0; HM.split.forEach(function (t) { T = Math.max(T, t.length); }); return T; }
   function hmPlayers(i) { var T = hmTop(), t = HM.split[i].slice(), k = 0; while (t.length < T && HM.split[i].length) { t.push(HM.split[i][k % HM.split[i].length] + " (again)"); k++; } return t; }
-  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: HM.k, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
+  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
     resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
@@ -1224,7 +1224,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       '<li><b>One person guesses.</b> They hold the phone up to their forehead, screen facing their team.</li>' +
       '<li><b>The team explains the word on the screen</b> without saying it.</li>' +
       '<li><b>Got it?</b> The guesser says the word. It scores and the next card comes up.</li>' +
-      '<li><b>Stuck?</b> Say "Agoo" to skip to the next card. You can also tilt the phone down for correct and up to move on, or tap the buttons.</li>' +
+      '<li><b>Stuck?</b> Say "Agoo" to swap the card. It adds 5 seconds to the team time, so save it for a card that is too hard. Tilt down is correct, tilt up also swaps the card, or tap the buttons.</li>' +
       '<li><b>The clock runs for the whole team.</b> Everyone on the team gets a turn. The fastest team wins.</li></ol>' +
       '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
   }
@@ -1246,7 +1246,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var i = HM.order[HM.at], rest = HM.order.slice(HM.at + 1).map(hmLbl);
     return '<h2>' + esc(hmLbl(i)) + (HM.at === 0 ? " goes first" : " are up") + '</h2><p>' + (HM.at === 0 ? "We picked at random. " : "") + esc(HM.split[i].join(", ")) + '.' + (rest.length ? " Then " + esc(rest.join(", then ")) + "." : "") + ' One phone: the other teams watch.</p>' +
       '<button class="hb" data-h="startteam" type="button">Start ' + esc(hmLbl(i)) + '</button>' + (HM.at === 0 ? '<button class="hb ghost" data-h="reorder" type="button">Pick the order again</button>' : '') +
-      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" data-h="kc" type="button">' + HM.k + ' Agoo' + (HM.k === 1 ? "" : "s") + ' a turn</button></div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
       '<button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep7() {
@@ -1256,7 +1256,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         '<button class="hb" data-h="play" data-i="' + i + '" type="button">Play on this phone</button><div class="hrow"><button class="hb ghost" data-h="share" data-i="' + i + '" type="button">Send link</button><button class="hb ghost" data-h="copy" data-i="' + i + '" type="button">Copy link</button></div></div>';
     });
     return '<h2>Each team on its own phone</h2><p>Send each team its link. They open it and play. Send the result back to this phone to fill the scoreboard.</p>' + h +
-      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" data-h="kc" type="button">' + HM.k + ' Agoo' + (HM.k === 1 ? "" : "s") + ' a turn</button></div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
       '<button class="hb ghost" data-h="to4" type="button">Scoreboard</button><button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
   function hmStep4() {

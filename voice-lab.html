@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agoo! voice lab</title>
+<style>
+:root{--plum:#45265E;--cream:#FFF8EC;--coral:#E34F38;--soft:#6B4B8F;--line:#C9B6E4}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#3A1C70;color:var(--plum);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px 28px}
+.wrap{max-width:480px;margin:0 auto}
+.logo{display:block;height:46px;margin:6px auto 12px}
+.card{background:var(--cream);border-radius:22px;padding:20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.28)}
+h1{margin:0 0 6px;font-size:26px;line-height:1.1;text-align:center}
+h2{margin:0 0 6px;font-size:22px;line-height:1.15;text-align:center}
+p{margin:6px 0}
+.small{font-size:13px;color:var(--soft)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+select,input[type=text]{width:100%;padding:11px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--plum);font:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px}
+.check input{margin-top:3px;width:20px;height:20px;flex:none}
+button{display:block;width:100%;margin:10px 0 0;padding:14px;border-radius:14px;border:2px solid var(--coral);background:var(--coral);color:#fff;font:800 17px system-ui,sans-serif;cursor:pointer}
+button.ghost{background:var(--cream);color:var(--plum);border-color:var(--plum)}
+button:disabled{opacity:.45;cursor:default}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--coral);width:0}
+.say{font:800 36px/1.05 system-ui,sans-serif;text-align:center;margin:12px 0 4px}
+.tag{display:inline-block;background:var(--plum);color:var(--cream);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.center{text-align:center}
+.meter{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}.meter i{display:block;height:100%;width:0;background:var(--coral);transition:width .06s}
+.rec{color:var(--coral);font-weight:800}
+.err{color:#B6402C;font-weight:700}
+ol{padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img class="logo" src="assets/pop-logo.png" alt="Agoo!">
+<div class="card" id="app"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, app = $("app");
+  var BANDS = ["3 to 5", "6 to 8", "9 to 12", "13 to 17", "18 to 29", "30 to 49", "50 and over"];
+  var COUNTRIES = ["Ghana", "Nigeria", "Cote d'Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania", "Another country"];
+  // What each person records. "agoo" clips are the word; "other" clips are everything the game must NOT mistake for it.
+  var PLAN = [
+    { cls: "agoo", style: "normal", dist: "near", n: 4, sec: 2.4, say: "Agoo", hint: "Your normal voice, like talking across a table." },
+    { cls: "agoo", style: "loud", dist: "near", n: 4, sec: 2.4, say: "AGOO!", hint: "Loud, like you want your team to hear you." },
+    { cls: "agoo", style: "scream", dist: "near", n: 4, sec: 2.4, say: "AGOOO!!!", hint: "Scream it, like in the game when you are stuck." },
+    { cls: "agoo", style: "far", dist: "far", n: 3, sec: 2.6, say: "Agoo", hint: "Put the phone down and say it loudly from across the room, about 2 metres away." },
+    { cls: "other", style: "clue", dist: "near", n: 2, sec: 6, say: "Describe something", hint: "Talk for a few seconds, like giving a clue: \"it is yellow, monkeys love it, you peel it\". Do not say Agoo." },
+    { cls: "other", style: "shout", dist: "near", n: 4, sec: 2.4, say: "Shout anything else", hint: "Shout: Yes! / Correct! / No no no! / Come on! One for each recording. Not Agoo." },
+    { cls: "other", style: "guess", dist: "near", n: 3, sec: 2.4, say: "Guess an answer", hint: "Say a guess out loud, for example: Jollof. Banjul. Kente." },
+    { cls: "other", style: "cheer", dist: "near", n: 2, sec: 3, say: "Laugh and cheer", hint: "Laugh, clap and cheer like a team that just won." },
+    { cls: "other", style: "room", dist: "far", n: 1, sec: 6, say: "Stay quiet", hint: "Record the room as it is: music, TV or people talking in the background is fine. Do not say Agoo." }
+  ];
+  var CLIPS = []; PLAN.forEach(function (p) { for (var i = 0; i < p.n; i++) CLIPS.push({ p: p, i: i + 1, of: p.n }); });
+  var st = { step: "start", idx: 0, meta: {}, rec: [], busy: false, err: "" };
+  var ctx = null, stream = null, proc = null, src = null, recording = false, bufs = [], level = 0;
+
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function opts(a) { return a.map(function (x) { return "<option>" + h(x) + "</option>"; }).join(""); }
+
+  function view() {
+    if (st.step === "start") {
+      app.innerHTML = '<h1>Agoo! voice lab</h1><p class="center">Help the game learn to hear <b>Agoo</b> from every voice: kids, grandparents, quiet and screaming. It takes about 3 minutes per person.</p>' +
+        '<label for="age">How old is the speaker?</label><select id="age"><option value="">Choose</option>' + opts(BANDS) + '</select>' +
+        '<label for="cty">Where are they from?</label><select id="cty"><option value="">Choose</option>' + opts(COUNTRIES) + '</select>' +
+        '<label for="acc">How would you describe the accent? (optional)</label><input type="text" id="acc" maxlength="40" placeholder="e.g. Accra, Lagos, Dakar, British">' +
+        '<div class="check"><input type="checkbox" id="ok"><span>I am the speaker, or I am the parent or guardian of a speaker under 18 and I agree. The recordings stay on this phone. Nothing is uploaded. I choose whether to send the file.</span></div>' +
+        '<p class="small">No names are collected. The file only says an age band, a country, and how each clip was said.</p>' +
+        '<p class="err" id="e"></p><button id="go" type="button">Start</button>';
+      $("go").onclick = function () {
+        var a = $("age").value, c = $("cty").value;
+        if (!a || !c) { $("e").textContent = "Choose an age band and a country."; return; }
+        if (!$("ok").checked) { $("e").textContent = "Please tick the box to agree."; return; }
+        st.meta = { speaker: Math.random().toString(36).slice(2, 7), age: a, country: c, accent: $("acc").value.trim() };
+        st.rec = []; st.idx = 0; st.err = ""; st.step = "mic"; view();
+      };
+    } else if (st.step === "mic") {
+      app.innerHTML = '<h2>Turn on the microphone</h2><p class="center">Tap the button, then choose Allow. Find a spot where you can be loud. Keep the phone a normal distance away, about an arm.</p><p class="err" id="e">' + h(st.err) + '</p><button id="mic" type="button">Allow the microphone</button>';
+      $("mic").onclick = function () { setupMic().then(function () { st.step = "clip"; view(); }, function (e) { st.err = "The microphone did not start: " + (e && e.message ? e.message : e) + ". Allow it in the browser settings and try again."; view(); }); };
+    } else if (st.step === "clip") {
+      var c = CLIPS[st.idx], done = st.rec[st.idx];
+      app.innerHTML = '<div class="prog"><i style="width:' + Math.round(100 * st.idx / CLIPS.length) + '%"></i></div><p class="center small">' + (st.idx + 1) + " of " + CLIPS.length + (c.of > 1 ? " &middot; part " + c.i + " of " + c.of : "") + '</p>' +
+        '<div class="center"><span class="tag">' + (c.p.cls === "agoo" ? "Say it" : "Do not say Agoo") + '</span></div><div class="say">' + h(c.p.say) + '</div><p class="center">' + h(c.p.hint) + '</p>' +
+        '<div class="meter"><i id="lv"></i></div><p class="center rec" id="msg">' + (done ? "Recorded. Play it, redo it, or go on." : "Tap Record, then do it.") + '</p><p class="err center" id="e">' + h(st.err) + '</p>' +
+        (done ? '<button id="play" type="button" class="ghost">Play it back</button><button id="redo" type="button" class="ghost">Redo</button><button id="next" type="button">' + (st.idx + 1 < CLIPS.length ? "Next" : "Finish") + '</button>' : '<button id="r" type="button">Record</button>') +
+        (st.idx > 0 && !done ? '<button id="back" type="button" class="ghost">Back</button>' : "");
+      if ($("r")) $("r").onclick = function () { st.err = ""; capture(c.p.sec); };
+      if ($("play")) $("play").onclick = function () { playWav(st.rec[st.idx].wav); };
+      if ($("redo")) $("redo").onclick = function () { st.rec[st.idx] = null; view(); };
+      if ($("next")) $("next").onclick = function () { st.idx++; if (st.idx >= CLIPS.length) { st.step = "done"; } view(); };
+      if ($("back")) $("back").onclick = function () { st.idx--; view(); };
+    } else if (st.step === "done") {
+      var z = buildZip(), sizeMb = (z.size / 1048576).toFixed(1);
+      st.zip = z;
+      app.innerHTML = '<h2>All done. Thank you.</h2><p class="center">' + CLIPS.length + ' recordings, about ' + sizeMb + ' MB. Save the file, then send it to the person who asked you to record.</p>' +
+        '<button id="save" type="button">Save or send the file</button><button id="again" type="button" class="ghost">Next person</button><p class="small center" id="e"></p>' +
+        '<p class="small">Tip: the file is a .zip. On a phone, "Save or send" opens the share sheet. Choose WhatsApp, email or Files.</p>';
+      $("save").onclick = function () { shareZip(z); };
+      $("again").onclick = function () { if (confirm("Start the next person? Make sure you saved this file first.")) { st.step = "start"; view(); } };
+    }
+  }
+
+  // ---------- microphone ----------
+  function setupMic() {
+    if (ctx) return Promise.resolve();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error("this browser has no microphone access"));
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (s) {
+      stream = s; ctx = new (window.AudioContext || window.webkitAudioContext)();
+      src = ctx.createMediaStreamSource(stream); proc = ctx.createScriptProcessor(4096, 1, 1);
+      proc.onaudioprocess = function (e) {
+        var d = e.inputBuffer.getChannelData(0), i, m = 0; for (i = 0; i < d.length; i++) { var a = Math.abs(d[i]); if (a > m) m = a; }
+        level = m; var lv = $("lv"); if (lv) lv.style.width = Math.min(100, Math.round(m * 140)) + "%";
+        if (recording) bufs.push(new Float32Array(d));
+      };
+      var mute = ctx.createGain(); mute.gain.value = 0; src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+      if (ctx.state === "suspended") return ctx.resume();
+    });
+  }
+  function capture(sec) {
+    if (st.busy) return; st.busy = true; bufs = []; recording = true; var t0 = Date.now(), msg = $("msg"), btn = $("r"); if (btn) btn.disabled = true;
+    var tick = setInterval(function () { var left = Math.max(0, sec - (Date.now() - t0) / 1000); if (msg) msg.textContent = "Recording... " + left.toFixed(1); }, 100);
+    setTimeout(function () {
+      clearInterval(tick); recording = false; st.busy = false;
+      var n = 0, i, all, o = 0; bufs.forEach(function (b) { n += b.length; }); all = new Float32Array(n); bufs.forEach(function (b) { all.set(b, o); o += b.length; });
+      var pcm = down(all, ctx.sampleRate, 16000), peak = 0, clip = 0;
+      for (i = 0; i < pcm.length; i++) { var a = Math.abs(pcm[i]); if (a > peak) peak = a; if (a > 0.98) clip++; }
+      if (peak < 0.02) { st.err = "That was too quiet, or the microphone is off. Try again, a bit closer."; view(); return; }
+      st.rec[st.idx] = { wav: wav16(pcm, 16000), peak: +peak.toFixed(3), clip: +(100 * clip / pcm.length).toFixed(2), ms: Math.round(1000 * pcm.length / 16000) };
+      view();
+    }, sec * 1000);
+  }
+  function down(a, from, to) {
+    if (from === to) return a; var r = from / to, n = Math.floor(a.length / r), out = new Float32Array(n), i, j, s, e, sum;
+    for (i = 0; i < n; i++) { s = Math.floor(i * r); e = Math.max(s + 1, Math.floor((i + 1) * r)); sum = 0; for (j = s; j < e; j++) sum += a[j]; out[i] = sum / (e - s); }
+    return out;
+  }
+  function wav16(pcm, rate) {
+    var n = pcm.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i;
+    function w(o, s) { for (var k = 0; k < s.length; k++) v.setUint8(o + k, s.charCodeAt(k)); }
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    for (i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
+    return new Uint8Array(b);
+  }
+  function playWav(u8) { try { var a = new Audio(URL.createObjectURL(new Blob([u8], { type: "audio/wav" }))); a.play(); } catch (e) {} }
+
+  // ---------- the zip (stored, no compression) ----------
+  var CRC = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF, i; for (i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], cen = [], off = 0;
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, f.data);
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + f.data.length;
+    });
+    var cs = 0; cen.forEach(function (x) { cs += x.length; });
+    var e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(cen, [new Uint8Array(e.buffer)]), { type: "application/zip" });
+  }
+  function buildZip() {
+    var files = [], clips = [], enc = new TextEncoder();
+    CLIPS.forEach(function (c, k) {
+      var r = st.rec[k]; if (!r) return;
+      var nm = (c.p.cls + "_" + c.p.style + "_" + (k + 1 < 10 ? "0" : "") + (k + 1) + ".wav");
+      files.push({ name: nm, data: r.wav });
+      clips.push({ file: nm, class: c.p.cls, style: c.p.style, distance: c.p.dist, ms: r.ms, peak: r.peak, clippedPercent: r.clip });
+    });
+    var meta = { tool: "agoo-voice-lab-1", speaker: st.meta.speaker, ageBand: st.meta.age, country: st.meta.country, accent: st.meta.accent, recordedAt: new Date().toISOString(), sampleRate: 16000, micRate: ctx ? ctx.sampleRate : 0, userAgent: navigator.userAgent, clips: clips };
+    files.push({ name: "metadata.json", data: enc.encode(JSON.stringify(meta, null, 1)) });
+    var blob = zip(files); blob.fileName = "agoo-voice-" + st.meta.speaker + "-" + st.meta.age.replace(/ /g, "") + ".zip";
+    return blob;
+  }
+  function shareZip(z) {
+    var name = z.fileName, f; try { f = new File([z], name, { type: "application/zip" }); } catch (e) { f = null; }
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: "Agoo voice recordings" }).catch(function () {}); return; }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(z); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    var e = $("e"); if (e) e.textContent = "Saved to your downloads as " + name + ".";
+  }
+  window.__lab = { st: st, clips: CLIPS };
+  view();
+})();
+</script>
+</body>
+</html>

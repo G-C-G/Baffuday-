@@ -33,7 +33,7 @@ rep('<i>&#9654;</i> Start the game</button>', '<i>&#9654;</i> We are ready. Star
 rep('(S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? ""', '(S.phase === "setup" || S.phase === "join" || S.phase === "practice" || S.phase === "rules") ? ""')
 rep('if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--;', 'if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.t0 -= 5000;')
 rep("Agoo! (' + S.skipLeft + ')</button>", "Agoo! +5s</button>")
-rep('<script src="assets/pop-order.js"></script>', '<script src="assets/pop-order.js"></script><script src="assets/wa-deck.js"></script>')
+rep('<script src="assets/pop-order.js"></script>', '<script src="assets/pop-order.js"></script><script src="assets/wa-deck.js"></script><script src="assets/recap-2026.js"></script>')
 rep('pill.textContent = t;', 'pill.style.display = (S.phase === "word" || S.phase === "practice") ? "block" : "none"; pill.textContent = t;')
 # the finished screen: no host QR. Send the result to whoever keeps score, or add it to the scoreboard on this phone.
 OLD_RC = '</div><div class="rc"><div class="qrcard"><canvas id="qrc" width="10" height="10"></canvas></div><div class="note">Host: scan to log this result</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div></div></div>'
@@ -116,14 +116,23 @@ HOME = r'''
   var HMD0 = null;
   var HMW = [["Everyday", "Everyday life", ["local"], 1], ["Food & Drink", "Food and drink", ["food"], 0], ["Music & Film", "Music and film", ["music", "screen"], 0], ["Internet", "Internet and social media", ["tech"], 0], ["Culture", "Culture and identity", ["local"], 0], ["Social", "Parties and friends", ["play"], 1], ["Sports & Play", "Sports and games", ["sport", "play"], 0], ["Places", "Places and landmarks", ["travel"], 0], ["Lifestyle", "Lifestyle", ["local"], 1]];
   var HMC = ["Ghana", "Nigeria", "C\u00f4te d\u2019Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania"];
+  var HMR = [["Music", "music"], ["Film & TV", "screen"], ["Sports", "sport"], ["Internet & Viral", "tech"], ["Fashion & Style", "local"], ["News & Events", "local"], ["Tech & Business", "tech"]];
+  function hmRc(k) { var R = window.RC_2026 || {}; return (R[k] || []).map(function (c) { return typeof c === "string" ? [c, 2] : [c[0], c[1] || 2]; }); }
+  function hmShuf(a, seed) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { seed = (seed * 1664525 + 1013904223) >>> 0; var j = seed % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function hmDeck(cats) {
     if (!HMD0) HMD0 = { o: window.PASS_ORDER, t: window.PASS_TIER, r: window.PASS_ROLES };
     if (!window.WA_ORDER || !cats || !cats.length) { window.PASS_ORDER = HMD0.o; window.PASS_TIER = HMD0.t; window.PASS_ROLES = HMD0.r; return; }
-    var ok = {}, keep = {}, o, r = {};
-    cats.forEach(function (c) { ok[c] = 1; });
-    o = window.WA_ORDER.filter(function (x) { return ok[x[1]]; }); o.forEach(function (x) { keep[x[0]] = 1; });
+    var ok = {}, keep = {}, o, r = {}, t = {}, rc = [];
+    cats.forEach(function (c) { if (c.indexOf("2026: ") === 0) rc.push(c.slice(6)); else ok[c] = 1; });
+    o = window.WA_ORDER.filter(function (x) { return ok[x[1]]; });
+    Object.keys(window.WA_TIER).forEach(function (w) { t[w] = window.WA_TIER[w]; });
+    o.forEach(function (x) { keep[x[0]] = 1; });
     Object.keys(window.WA_ROLES).forEach(function (k) { r[k] = window.WA_ROLES[k].filter(function (w) { return keep[w]; }); });
-    window.PASS_ORDER = o; window.PASS_TIER = window.WA_TIER; window.PASS_ROLES = r;
+    if (rc.length) {
+      HMR.forEach(function (m) { if (rc.indexOf(m[0]) < 0) return; hmRc(m[0]).forEach(function (c) { if (keep[c[0]]) return; keep[c[0]] = 1; o.push([c[0], "2026: " + m[0]]); t[c[0]] = c[1]; (r[m[1]] = r[m[1]] || []).push(c[0]); }); });
+      o = hmShuf(o, 2026);
+    }
+    window.PASS_ORDER = o; window.PASS_TIER = t; window.PASS_ROLES = r;
   }
   // how well a theme fits the people in the room: a theme fits someone who picked a matching interest. Everyday life and parties fit everybody.
   function hmFit(w) {
@@ -146,8 +155,9 @@ HOME = r'''
         var f = hmFit(w), on = HM.cats.indexOf(w[0]) > -1, note = !any ? "" : (f.asked && f.hit < f.asked ? "Fits " + f.hit + " of " + f.asked : "Fits everyone");
         return '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc(w[0]) + '" type="button"><b>' + w[1] + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
       }).join("") + '</div>' +
-      '<div class="hrow"><button class="hb ghost" data-h="catall" type="button">All themes</button><button class="hb ghost" data-h="catfit" type="button">Best for this room</button></div>' +
-      '<p class="hnote">More packs are on the way: ' + (HM.country ? esc(HM.country) + ", " : "") + 'your country, Ghana music, 2026 recap and 2026 around the world.</p>' +
+      '<h3 class="hq">2026 recap</h3><div class="hcats">' + HMR.map(function (m) { var n = hmRc(m[0]).length, on = HM.cats.indexOf("2026: " + m[0]) > -1; return n ? '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc("2026: " + m[0]) + '" type="button"><b>' + esc(m[0]) + '</b><small>' + n + ' cards</small></button>' : '<div class="hcat soon"><b>' + esc(m[0]) + '</b><small>Soon</small></div>'; }).join("") + '</div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="catall" type="button">All West Africa</button><button class="hb ghost" data-h="catfit" type="button">Best for this room</button></div>' +
+      '<p class="hnote">More packs are on the way: ' + (HM.country ? esc(HM.country) + ", " : "") + 'your country, Ghana music and 2026 around the world.</p>' +
       '<button class="hb" data-h="catgo" type="button">Next</button><button class="hb ghost" data-h="catback" type="button">Back</button>';
     return h;
   }
@@ -181,7 +191,7 @@ HOME = r'''
     return '<h2>' + esc(hmLbl(i)) + (HM.at === 0 ? " goes first" : " are up") + '</h2><p>' + (HM.at === 0 ? "We picked at random. " : "") + esc(HM.split[i].join(", ")) + '.' + (rest.length ? " Then " + esc(rest.join(", then ")) + "." : "") + ' One phone: the other teams watch.</p>' +
       '<button class="hb" data-h="startteam" type="button">Start ' + esc(hmLbl(i)) + '</button>' + (HM.at === 0 ? '<button class="hb ghost" data-h="reorder" type="button">Pick the order again</button>' : '') +
       '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
-      '<div class="hnote" style="margin:0 0 6px">Cards: ' + esc(HM.cats.length === HMW.length ? "all West Africa themes" : HM.cats.join(", ")) + '</div><button class="hb ghost" data-h="to8" type="button">Change the themes</button><button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
+      '<div class="hnote" style="margin:0 0 6px">Cards: ' + esc(HM.cats.length === HMW.length ? "all West Africa themes" : HM.cats.map(function (c) { return c.replace(/^2026: /, "2026 "); }).join(", ")) + '</div><button class="hb ghost" data-h="to8" type="button">Change the themes</button><button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep7() {
     var h = "";
@@ -266,7 +276,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  '.hb{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:15px 16px;margin:10px 0 0;font:800 17px/1.1 var(--sans,system-ui);background:#E34F38;color:#fff;cursor:pointer;text-align:center}'
  '.hb.ghost{background:transparent;color:#45265E;border:2px solid #45265E}.hb[disabled]{opacity:.35}.hb.hbig{font-size:34px;padding:18px 0;background:#fff;color:#45265E;border:2px solid #B9A8D3}.hb.hbig.on{background:#45265E;color:#fff;border-color:#45265E}'
  '.hrow{display:flex;gap:10px}.hrow .hb{margin-top:10px}.hcount{font:700 14px var(--sans,system-ui);color:#554A9B;margin:8px 2px 0}'
- '.hcats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.hcat{border:2px solid #C9B6E4;background:#fff;color:#45265E;border-radius:14px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer}.hcat b{display:block;font-size:14px;line-height:1.15}.hcat small{display:block;margin-top:3px;font-size:11px;color:#6B4B8F}.hcat.sel{background:#45265E;border-color:#45265E;color:#FFF8EC}.hcat.sel small{color:#E9D9FF}.hq{margin:14px 0 4px;font-size:15px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.hrules{text-align:left;margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.35}.hrules li{margin:0 0 8px}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
+ '.hcats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.hcat{border:2px solid #C9B6E4;background:#fff;color:#45265E;border-radius:14px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer}.hcat b{display:block;font-size:14px;line-height:1.15}.hcat small{display:block;margin-top:3px;font-size:11px;color:#6B4B8F}.hcat.soon{opacity:.55;border-style:dashed;cursor:default}.hcat.sel{background:#45265E;border-color:#45265E;color:#FFF8EC}.hcat.sel small{color:#E9D9FF}.hq{margin:14px 0 4px;font-size:15px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.hrules{text-align:left;margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.35}.hrules li{margin:0 0 8px}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
  '.hnm{display:inline-block;border:2px solid #B9A8D3;background:#FFF8EC;color:#45265E;border-radius:999px;padding:9px 14px;margin:3px 4px 3px 0;font:700 15px var(--sans,system-ui);cursor:pointer}.hnm.sel{background:#45265E;color:#fff;border-color:#45265E}'
  '.hnote{font-size:14px;line-height:1.4;color:#554A9B;margin:8px 0}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')

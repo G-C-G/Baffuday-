@@ -43,8 +43,9 @@ HOME = r'''
   var HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup";
   var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0 };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
-  function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v || HMT[i]; }
-  function hmFixNames() { var seen = {}, out = [], i, n, b, c; for (i = 0; i < HM.split.length; i++) { n = b = hmTN(i); c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); } HM.tn = out; }
+  function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
+  function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
+  function hmFixNames() { var seen = {}, out = [], i, n, b, c; for (i = 0; i < HM.split.length; i++) { n = b = hmLbl(i); c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); } HM.tn = out; }
   function hmGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function hmSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function hmSave() { try { sessionStorage.setItem(HMS, JSON.stringify(HM)); } catch (e) {} }
@@ -94,10 +95,10 @@ HOME = r'''
   function hmStep2() {
     var T = hmTop(), h = "", notes = "";
     HM.split.forEach(function (t, i) {
-      h += '<div class="hteam"><h3><input class="htn" data-h="tn" data-i="' + i + '" value="' + esc(hmTN(i)) + '" maxlength="20" autocomplete="off" aria-label="Team ' + (i + 1) + ' name"><span>' + t.length + '</span></h3>' + t.map(function (nm, j) { return '<button class="hnm' + (HM.sel && HM.sel[0] === i && HM.sel[1] === j ? " sel" : "") + '" data-h="nm" data-i="' + i + '" data-j="' + j + '" type="button">' + esc(nm) + "</button>"; }).join("") + "</div>";
-      if (t.length < T) notes += "<p class=\"hnote\">" + hmTN(i) + " has " + t.length + " player" + (t.length > 1 ? "s" : "") + ", so " + esc(t[0]) + " goes twice. Every team gets " + T + " turns.</p>";
+      h += '<div class="hteam"><h3><input class="htn" data-h="tn" data-i="' + i + '" value="' + esc(hmTN(i)) + '" placeholder="Type your team name" maxlength="20" autocomplete="off" aria-label="Team ' + (i + 1) + ' name"><span>' + t.length + '</span></h3>' + t.map(function (nm, j) { return '<button class="hnm' + (HM.sel && HM.sel[0] === i && HM.sel[1] === j ? " sel" : "") + '" data-h="nm" data-i="' + i + '" data-j="' + j + '" type="button">' + esc(nm) + "</button>"; }).join("") + "</div>";
+      if (t.length < T) notes += "<p class=\"hnote\">" + esc(hmLbl(i)) + " has " + t.length + " player" + (t.length > 1 ? "s" : "") + ", so " + esc(t[0]) + " goes twice. Every team gets " + T + " turns.</p>";
     });
-    return '<h2>Your teams</h2><p>Tap a team name to rename it. Tap one player, then another, to swap them.</p>' + h + notes + '<button class="hb ghost" data-h="shuffle" type="button">Shuffle again</button><button class="hb" data-h="to5" type="button">Next</button><button class="hb ghost" data-h="to1" type="button">Back</button>';
+    return '<h2>Your teams</h2><p>Give your team a name: type it in the box. Tap one player, then another, to swap them.</p>' + h + notes + '<button class="hb ghost" data-h="shuffle" type="button">Shuffle again</button><button class="hb" data-h="to5" type="button">Next</button><button class="hb ghost" data-h="to1" type="button">Back</button>';
   }
   var HMA = [["k1", "4 to 7"], ["k2", "8 to 12"], ["t", "13 to 17"], ["a", "18 to 59"], ["e", "60 and over"]];
   function hmStep5() {
@@ -152,7 +153,7 @@ HOME = r'''
     else if (a === "split" || a === "shuffle") { hmSplit(); HM.step = 2; hmSave(); render(); }
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
     else if (a === "to2") { HM.step = 2; hmSave(); render(); }
-    else if (a === "to5") { hmFixNames(); var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
+    else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
     else if (a === "pro") { HM.pi = 0; HM.step = 6; hmSave(); render(); }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }

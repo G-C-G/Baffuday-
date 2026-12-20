@@ -41,7 +41,7 @@ HOME = r'''
   // One person types the names and picks the number of teams. The game splits them. Each team plays on its own phone from a link
   // (or the teams take the same phone in turn). Every team gets the same turns: if a team is a player short, one of its players goes twice.
   var HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup";
-  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0 };
+  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0 };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
   function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
@@ -50,7 +50,7 @@ HOME = r'''
   function hmSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function hmSave() { try { sessionStorage.setItem(HMS, JSON.stringify(HM)); } catch (e) {} }
   try { var hmR = JSON.parse(sessionStorage.getItem(HMS) || "null"); if (hmR && hmR.step != null) HM = hmR; } catch (e) {}
-  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.tn = HM.tn || [];
+  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.round = HM.round || 0; HM.tn = HM.tn || [];
   function hmB64(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function hmUn(s) { try { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
   function hmNames(t) { var seen = {}, out = []; String(t || "").split(/[\n,;]+/).forEach(function (x) { var n = x.trim().replace(/\s+/g, " ").slice(0, 24); if (!n) return; var b = n, c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); }); return out; }
@@ -95,7 +95,7 @@ HOME = r'''
   function hmStep2() {
     var T = hmTop(), h = "", notes = "";
     HM.split.forEach(function (t, i) {
-      h += '<div class="hteam"><h3><input class="htn" data-h="tn" data-i="' + i + '" value="' + esc(hmTN(i)) + '" placeholder="Type your team name" maxlength="20" autocomplete="off" aria-label="Team ' + (i + 1) + ' name"><span>' + t.length + '</span></h3>' + t.map(function (nm, j) { return '<button class="hnm' + (HM.sel && HM.sel[0] === i && HM.sel[1] === j ? " sel" : "") + '" data-h="nm" data-i="' + i + '" data-j="' + j + '" type="button">' + esc(nm) + "</button>"; }).join("") + "</div>";
+      h += '<div class="hteam"><div class="htl">Team ' + (i + 1) + '</div><h3><input class="htn" data-h="tn" data-i="' + i + '" value="' + esc(hmTN(i)) + '" placeholder="Type your team name" maxlength="20" autocomplete="off" aria-label="Team ' + (i + 1) + ' name"><span>' + t.length + '</span></h3>' + t.map(function (nm, j) { return '<button class="hnm' + (HM.sel && HM.sel[0] === i && HM.sel[1] === j ? " sel" : "") + '" data-h="nm" data-i="' + i + '" data-j="' + j + '" type="button">' + esc(nm) + "</button>"; }).join("") + "</div>";
       if (t.length < T) notes += "<p class=\"hnote\">" + esc(hmLbl(i)) + " has " + t.length + " player" + (t.length > 1 ? "s" : "") + ", so " + esc(t[0]) + " goes twice. Every team gets " + T + " turns.</p>";
     });
     return '<h2>Your teams</h2><p>Give your team a name: type it in the box. Tap one player, then another, to swap them.</p>' + h + notes + '<button class="hb ghost" data-h="shuffle" type="button">Shuffle again</button><button class="hb" data-h="to5" type="button">Next</button><button class="hb ghost" data-h="to1" type="button">Back</button>';
@@ -124,11 +124,11 @@ HOME = r'''
       '<button class="hb ghost" data-h="to4" type="button">Scoreboard</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep4() {
-    var b = hmBoard().r.slice().sort(function (x, y) { return x.ms - y.ms; }), h = "";
+    var b = hmBoard().r.filter(function (r) { return !HM.gid || r.g === HM.gid; }).sort(function (x, y) { return x.ms - y.ms; }), h = "";
     b.forEach(function (r, i) { h += '<div class="hres' + (i === 0 ? " win" : "") + '"><span>' + (i + 1) + ". " + esc(r.t) + '</span><span>' + fmt(r.ms) + '</span></div>'; });
     return '<h2>Scoreboard</h2>' + (b.length ? '<p>Fastest finish wins.' + (b.length > 1 ? "" : " Waiting for the other teams.") + '</p>' + h : '<p>No results yet. When a team finishes, it sends you its result link. Open it, or paste it below.</p>') +
       '<textarea id="hpaste" rows="3" placeholder="Paste result links here"></textarea><button class="hb" data-h="addpaste" type="button">Add pasted results</button>' +
-      (b.length ? '<button class="hb ghost" data-h="shareboard" type="button">Share the scoreboard</button><button class="hb ghost" data-h="clearboard" type="button">Clear the scoreboard</button>' : '') + '<button class="hb ghost" data-h="to3" type="button">Back</button>';
+      (b.length ? '<button class="hb" data-h="again" type="button">Play again, same teams</button><button class="hb" data-h="reshuf" type="button">Shuffle teams and rename them</button><button class="hb ghost" data-h="shareboard" type="button">Share the scoreboard</button><button class="hb ghost" data-h="clearboard" type="button">Clear the scoreboard</button>' : '') + '<button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
   function hmView() {
     var inner = HM.step === 5 ? hmStep5() : HM.step === 6 ? hmStep6() : HM.step === 1 ? hmStep1() : HM.step === 2 ? hmStep2() : HM.step === 3 ? hmStep3() : HM.step === 4 ? hmStep4() : hmStep0();
@@ -153,13 +153,15 @@ HOME = r'''
     else if (a === "split" || a === "shuffle") { hmSplit(); HM.step = 2; hmSave(); render(); }
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
     else if (a === "to2") { HM.step = 2; hmSave(); render(); }
-    else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
+    else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); if (HM.round) { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); return; } var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
     else if (a === "pro") { HM.pi = 0; HM.step = 6; hmSave(); render(); }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
     else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; } hmSave(); render(); }
     else if (a === "pback") { if (HM.pi > 0) { HM.pi--; HM.step = 6; } else HM.step = 5; hmSave(); render(); }
     else if (a === "to3") { hmFixNames(); if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
+    else if (a === "again") { HM.round++; HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
+    else if (a === "reshuf") { HM.round++; HM.gid = ""; hmSplit(); HM.step = 2; hmSave(); render(); }
     else if (a === "to4") { HM.step = 4; hmSave(); render(); }
     else if (a === "lc") { var L = [30, 45, 60, 0]; HM.l = L[(L.indexOf(HM.l) + 1) % L.length]; hmSave(); render(); }
     else if (a === "kc") { HM.k = (HM.k + 1) % 4; hmSave(); render(); }
@@ -168,7 +170,7 @@ HOME = r'''
     else if (a === "copy") { hmCopy(hmLink(i), hmTN(i) + " link copied."); }
     else if (a === "addpaste") { var n = hmParse(($("hpaste") || {}).value); if (n) { toast(n + " result" + (n > 1 ? "s" : "") + " added."); render(); } else toast("I could not find a result in that. Paste the link the team sent."); }
     else if (a === "clearboard") { if (window.confirm("Clear the scoreboard?")) { hmSet(HMB, { r: [] }); render(); } }
-    else if (a === "shareboard") { var b = hmBoard().r.slice().sort(function (p, q) { return p.ms - q.ms; }); hmShare("Agoo! scoreboard: " + b.map(function (r, q) { return (q + 1) + ". " + r.t + " " + fmt(r.ms); }).join(", "), location.origin + location.pathname); }
+    else if (a === "shareboard") { var b = hmBoard().r.filter(function (r) { return !HM.gid || r.g === HM.gid; }).sort(function (p, q) { return p.ms - q.ms; }); hmShare("Agoo! scoreboard: " + b.map(function (r, q) { return (q + 1) + ". " + r.t + " " + fmt(r.ms); }).join(", "), location.origin + location.pathname); }
   });
 '''
 anchor = '  if (/[?&]test\\b/.test(location.search)) window.__pass = {'
@@ -181,7 +183,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  '.hb{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:15px 16px;margin:10px 0 0;font:800 17px/1.1 var(--sans,system-ui);background:#E34F38;color:#fff;cursor:pointer;text-align:center}'
  '.hb.ghost{background:transparent;color:#45265E;border:2px solid #45265E}.hb[disabled]{opacity:.35}.hb.hbig{font-size:34px;padding:18px 0;background:#fff;color:#45265E;border:2px solid #B9A8D3}.hb.hbig.on{background:#45265E;color:#fff;border-color:#45265E}'
  '.hrow{display:flex;gap:10px}.hrow .hb{margin-top:10px}.hcount{font:700 14px var(--sans,system-ui);color:#554A9B;margin:8px 2px 0}'
- '.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
+ '.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
  '.hnm{display:inline-block;border:2px solid #B9A8D3;background:#FFF8EC;color:#45265E;border-radius:999px;padding:9px 14px;margin:3px 4px 3px 0;font:700 15px var(--sans,system-ui);cursor:pointer}.hnm.sel{background:#45265E;color:#fff;border-color:#45265E}'
  '.hnote{font-size:14px;line-height:1.4;color:#554A9B;margin:8px 0}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')

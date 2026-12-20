@@ -33,6 +33,7 @@ rep('<i>&#9654;</i> Start the game</button>', '<i>&#9654;</i> We are ready. Star
 rep('(S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? ""', '(S.phase === "setup" || S.phase === "join" || S.phase === "practice" || S.phase === "rules") ? ""')
 rep('if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--;', 'if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.t0 -= 5000;')
 rep("Agoo! (' + S.skipLeft + ')</button>", "Agoo! +5s</button>")
+rep('<script src="assets/pop-order.js"></script>', '<script src="assets/pop-order.js"></script><script src="assets/wa-deck.js"></script>')
 rep('pill.textContent = t;', 'pill.style.display = (S.phase === "word" || S.phase === "practice") ? "block" : "none"; pill.textContent = t;')
 # the finished screen: no host QR. Send the result to whoever keeps score, or add it to the scoreboard on this phone.
 OLD_RC = '</div><div class="rc"><div class="qrcard"><canvas id="qrc" width="10" height="10"></canvas></div><div class="note">Host: scan to log this result</div><div class="row"><button class="btn ghost" id="again">Play again</button><button class="btn ghost plain" id="newteam">New team</button></div></div></div>'
@@ -44,7 +45,7 @@ HOME = r'''
   // One person types the names and picks the number of teams. The game splits them. Each team plays on its own phone from a link
   // (or the teams take the same phone in turn). Every team gets the same turns: if a team is a player short, one of its players goes twice.
   var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup";
-  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "" };
+  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "", cats: [], country: "" };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
   function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
@@ -53,7 +54,7 @@ HOME = r'''
   function hmSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function hmSave() { try { sessionStorage.setItem(HMS, JSON.stringify(HM)); } catch (e) {} }
   try { var hmR = JSON.parse(sessionStorage.getItem(HMS) || "null"); if (hmR && hmR.step != null) HM = hmR; } catch (e) {}
-  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.round = HM.round || 0; HM.used = HM.used || []; HM.tn = HM.tn || [];
+  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.round = HM.round || 0; HM.used = HM.used || []; HM.cats = HM.cats || []; HM.country = HM.country || ""; HM.tn = HM.tn || [];
   function hmB64(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function hmUn(s) { try { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
   function hmNames(t) { var seen = {}, out = []; String(t || "").split(/[\n,;]+/).forEach(function (x) { var n = x.trim().replace(/\s+/g, " ").slice(0, 24); if (!n) return; var b = n, c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); }); return out; }
@@ -61,12 +62,12 @@ HOME = r'''
   function hmSplit() { HM.order = null; var p = hmShuffle(HM.names), n = HM.teams, base = Math.floor(p.length / n), rem = p.length % n, out = [], i, at = 0, sz; for (i = 0; i < n; i++) { sz = base + (i < rem ? 1 : 0); out.push(p.slice(at, at + sz)); at += sz; } HM.split = out; HM.sel = null; }
   function hmTop() { var T = 0; HM.split.forEach(function (t) { T = Math.max(T, t.length); }); return T; }
   function hmPlayers(i) { var T = hmTop(), t = HM.split[i].slice(), k = 0; while (t.length < T && HM.split[i].length) { t.push(HM.split[i][k % HM.split[i].length] + " (again)"); k++; } return t; }
-  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
+  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: HM.cats.slice(), co: HM.country, ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
     resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
     S.ev = { id: "home", t: (c.all || []).length || 2, s: c.p.length, n: S.turnsEach, l: c.l, k: c.k, tl: 1, vo: 0, df: 0 }; S.gid = c.g; S.tno = c.i || 1;
-    S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
+    S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
   }
   function hmBoot() {
     var q = location.search, m, c, r;
@@ -111,6 +112,45 @@ HOME = r'''
     if (HM.at >= HM.order.length) return '<div class="note" style="margin-bottom:.6em;font-size:clamp(14px,3.4vw,22px);font-weight:800;color:#45265E;text-shadow:none">That is every team. Time to see who won.</div><div class="row"><button class="btn" data-h="toboard">See the scoreboard</button></div>';
     return '<div class="note" style="margin-bottom:.6em;font-size:clamp(14px,3.4vw,22px);font-weight:800;color:#45265E;text-shadow:none">Pass the phone to the next team.</div><div class="row"><button class="btn" data-h="nextteam">' + esc(hmLbl(HM.order[HM.at])) + ' are up</button></div>';
   }
+  // ---------- card packs: the West Africa deck, filtered to the themes the group picked ----------
+  var HMD0 = null;
+  var HMW = [["Everyday", "Everyday life", ["local"], 1], ["Food & Drink", "Food and drink", ["food"], 0], ["Music & Film", "Music and film", ["music", "screen"], 0], ["Internet", "Internet and social media", ["tech"], 0], ["Culture", "Culture and identity", ["local"], 0], ["Social", "Parties and friends", ["play"], 1], ["Sports & Play", "Sports and games", ["sport", "play"], 0], ["Places", "Places and landmarks", ["travel"], 0], ["Lifestyle", "Lifestyle", ["local"], 1]];
+  var HMC = ["Ghana", "Nigeria", "C\u00f4te d\u2019Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania"];
+  function hmDeck(cats) {
+    if (!HMD0) HMD0 = { o: window.PASS_ORDER, t: window.PASS_TIER, r: window.PASS_ROLES };
+    if (!window.WA_ORDER || !cats || !cats.length) { window.PASS_ORDER = HMD0.o; window.PASS_TIER = HMD0.t; window.PASS_ROLES = HMD0.r; return; }
+    var ok = {}, keep = {}, o, r = {};
+    cats.forEach(function (c) { ok[c] = 1; });
+    o = window.WA_ORDER.filter(function (x) { return ok[x[1]]; }); o.forEach(function (x) { keep[x[0]] = 1; });
+    Object.keys(window.WA_ROLES).forEach(function (k) { r[k] = window.WA_ROLES[k].filter(function (w) { return keep[w]; }); });
+    window.PASS_ORDER = o; window.PASS_TIER = window.WA_TIER; window.PASS_ROLES = r;
+  }
+  // how well a theme fits the people in the room: a theme fits someone who picked a matching interest. Everyday life and parties fit everybody.
+  function hmFit(w) {
+    var asked = 0, hit = 0;
+    HM.names.forEach(function (n) { var p = HM.prof[n]; if (p && p.r && p.r.length) { asked++; if (w[3] || p.r.some(function (k) { return w[2].indexOf(k) > -1; })) hit++; } });
+    return { asked: asked, hit: hit };
+  }
+  function hmRecommend() {
+    var sc = HMW.map(function (w) { var f = hmFit(w); return { k: w[0], s: f.asked ? f.hit / f.asked : 1 }; });
+    if (!sc.some(function (x) { return x.s < 1; })) return HMW.map(function (w) { return w[0]; });
+    sc.sort(function (a, b) { return b.s - a.s; });
+    var top = sc.filter(function (x) { return x.s >= 0.66; }).map(function (x) { return x.k; });
+    return top.length >= 3 ? top : sc.slice(0, 3).map(function (x) { return x.k; });
+  }
+  function hmStep8() {
+    if (!HM.cats.length) HM.cats = hmRecommend();
+    var any = HM.names.some(function (n) { var p = HM.prof[n]; return p && p.r && p.r.length; });
+    var h = '<h2>What do you want to play?</h2><p>' + (any ? "Pick one or more. We looked at what everyone likes and picked the themes that fit your room. Change them if you want." : "Pick one or more themes. You can mix them.") + '</p><div class="hcats">' +
+      HMW.map(function (w) {
+        var f = hmFit(w), on = HM.cats.indexOf(w[0]) > -1, note = !any ? "" : (f.asked && f.hit < f.asked ? "Fits " + f.hit + " of " + f.asked : "Fits everyone");
+        return '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc(w[0]) + '" type="button"><b>' + w[1] + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
+      }).join("") + '</div>' +
+      '<div class="hrow"><button class="hb ghost" data-h="catall" type="button">All themes</button><button class="hb ghost" data-h="catfit" type="button">Best for this room</button></div>' +
+      '<p class="hnote">More packs are on the way: ' + (HM.country ? esc(HM.country) + ", " : "") + 'your country, Ghana music, 2026 recap and 2026 around the world.</p>' +
+      '<button class="hb" data-h="catgo" type="button">Next</button><button class="hb ghost" data-h="catback" type="button">Back</button>';
+    return h;
+  }
   var HMA = [["k1", "4 to 7"], ["k2", "8 to 12"], ["t", "13 to 17"], ["a", "18 to 59"], ["e", "60 and over"]];
   function hmRulesView() {
     view.innerHTML = '<div class="hm"><div class="hmc"><h2>How to play</h2><ol class="hrules">' +
@@ -124,7 +164,7 @@ HOME = r'''
   }
   function hmStep5() {
     return '<h2>Make it yours?</h2><p>Tell us how old everyone is and what they like. The cards that come up fit whoever is holding the phone, from the youngest to the oldest in the room. It takes about a minute. Skip it and everyone gets general cards.</p>' +
-      '<button class="hb" data-h="pro" type="button">Make it ours</button><button class="hb ghost" data-h="to3" type="button">Skip, use general cards</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
+      '<h3 class="hq">Where are you playing from?</h3><div class="hchips">' + HMC.map(function (c) { return '<button class="hnm' + (HM.country === c ? " sel" : "") + '" data-h="ctry" data-v="' + esc(c) + '" type="button">' + esc(c) + '</button>'; }).join("") + '</div><button class="hb" data-h="pro" type="button">Make it ours</button><button class="hb ghost" data-h="to8" type="button">Skip, use general cards</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep6() {
     var N = HM.names.length, nm = HM.names[HM.pi] || "", P = HM.prof[nm] || (HM.prof[nm] = { a: "", r: [] }), last = HM.pi >= N - 1;
@@ -141,7 +181,7 @@ HOME = r'''
     return '<h2>' + esc(hmLbl(i)) + (HM.at === 0 ? " goes first" : " are up") + '</h2><p>' + (HM.at === 0 ? "We picked at random. " : "") + esc(HM.split[i].join(", ")) + '.' + (rest.length ? " Then " + esc(rest.join(", then ")) + "." : "") + ' One phone: the other teams watch.</p>' +
       '<button class="hb" data-h="startteam" type="button">Start ' + esc(hmLbl(i)) + '</button>' + (HM.at === 0 ? '<button class="hb ghost" data-h="reorder" type="button">Pick the order again</button>' : '') +
       '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
-      '<button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
+      '<div class="hnote" style="margin:0 0 6px">Cards: ' + esc(HM.cats.length === HMW.length ? "all West Africa themes" : HM.cats.join(", ")) + '</div><button class="hb ghost" data-h="to8" type="button">Change the themes</button><button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep7() {
     var h = "";
@@ -161,7 +201,7 @@ HOME = r'''
       (b.length ? '<button class="hb" data-h="again" type="button">Play again, same teams</button><button class="hb" data-h="reshuf" type="button">Shuffle teams and rename them</button><button class="hb ghost" data-h="shareboard" type="button">Share the scoreboard</button><button class="hb ghost" data-h="clearboard" type="button">Clear the scoreboard</button>' : '') + '<button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
   function hmView() {
-    var inner = HM.step === 7 ? hmStep7() : HM.step === 5 ? hmStep5() : HM.step === 6 ? hmStep6() : HM.step === 1 ? hmStep1() : HM.step === 2 ? hmStep2() : HM.step === 3 ? hmStep3() : HM.step === 4 ? hmStep4() : hmStep0();
+    var inner = HM.step === 8 ? hmStep8() : HM.step === 7 ? hmStep7() : HM.step === 5 ? hmStep5() : HM.step === 6 ? hmStep6() : HM.step === 1 ? hmStep1() : HM.step === 2 ? hmStep2() : HM.step === 3 ? hmStep3() : HM.step === 4 ? hmStep4() : hmStep0();
     view.innerHTML = '<div class="hm"><div class="hmc">' + inner + '</div></div>';
     var c = view.querySelector(".hmc"); if (c) c.scrollTop = 0;
   }
@@ -187,10 +227,17 @@ HOME = r'''
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
     else if (a === "to2") { HM.step = 2; hmSave(); render(); }
     else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); if (HM.round) { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); return; } var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
+    else if (a === "ctry") { var cv = t.getAttribute("data-v"); HM.country = HM.country === cv ? "" : cv; hmSave(); render(); }
+    else if (a === "to8") { HM.step = 8; hmSave(); render(); }
+    else if (a === "cat") { var kv = t.getAttribute("data-v"), ka = HM.cats.indexOf(kv); if (ka > -1) HM.cats.splice(ka, 1); else HM.cats.push(kv); hmSave(); render(); }
+    else if (a === "catall") { HM.cats = HMW.map(function (w) { return w[0]; }); hmSave(); render(); }
+    else if (a === "catfit") { HM.cats = hmRecommend(); hmSave(); render(); }
+    else if (a === "catback") { HM.step = 5; hmSave(); render(); }
+    else if (a === "catgo") { if (!HM.cats.length) { toast("Pick at least one theme."); return; } if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
     else if (a === "pro") { HM.pi = 0; HM.step = 6; hmSave(); render(); }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
-    else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; } hmSave(); render(); }
+    else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { HM.step = 8; } hmSave(); render(); }
     else if (a === "pback") { if (HM.pi > 0) { HM.pi--; HM.step = 6; } else HM.step = 5; hmSave(); render(); }
     else if (a === "to3") { hmFixNames(); if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
     else if (a === "startteam") { hmStartTeam(HM.order[HM.at]); }
@@ -219,7 +266,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  '.hb{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:15px 16px;margin:10px 0 0;font:800 17px/1.1 var(--sans,system-ui);background:#E34F38;color:#fff;cursor:pointer;text-align:center}'
  '.hb.ghost{background:transparent;color:#45265E;border:2px solid #45265E}.hb[disabled]{opacity:.35}.hb.hbig{font-size:34px;padding:18px 0;background:#fff;color:#45265E;border:2px solid #B9A8D3}.hb.hbig.on{background:#45265E;color:#fff;border-color:#45265E}'
  '.hrow{display:flex;gap:10px}.hrow .hb{margin-top:10px}.hcount{font:700 14px var(--sans,system-ui);color:#554A9B;margin:8px 2px 0}'
- '.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.hrules{text-align:left;margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.35}.hrules li{margin:0 0 8px}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
+ '.hcats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.hcat{border:2px solid #C9B6E4;background:#fff;color:#45265E;border-radius:14px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer}.hcat b{display:block;font-size:14px;line-height:1.15}.hcat small{display:block;margin-top:3px;font-size:11px;color:#6B4B8F}.hcat.sel{background:#45265E;border-color:#45265E;color:#FFF8EC}.hcat.sel small{color:#E9D9FF}.hq{margin:14px 0 4px;font-size:15px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.hrules{text-align:left;margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.35}.hrules li{margin:0 0 8px}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
  '.hnm{display:inline-block;border:2px solid #B9A8D3;background:#FFF8EC;color:#45265E;border-radius:999px;padding:9px 14px;margin:3px 4px 3px 0;font:700 15px var(--sans,system-ui);cursor:pointer}.hnm.sel{background:#45265E;color:#fff;border-color:#45265E}'
  '.hnote{font-size:14px;line-height:1.4;color:#554A9B;margin:8px 0}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')

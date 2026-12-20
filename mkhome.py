@@ -181,7 +181,7 @@ HOME = r'''
       '<li><b>Got it?</b> The guesser says the word. It scores and the next card comes up.</li>' +
       '<li><b>Stuck?</b> Say "Agoo" to swap the card. It adds 5 seconds to the team time, so save it for a card that is too hard. Tilt down is correct, tilt up also swaps the card, or tap the buttons.</li>' +
       '<li><b>The clock runs for the whole team.</b> Everyone on the team gets a turn. The fastest team wins.</li></ol>' +
-      '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
+      '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="teach" type="button">Teach it your Agoo</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
   }
   function hmStep5() {
     return '<h2>Make it yours?</h2><p>Tell us how old everyone is and what they like. The cards that come up fit whoever is holding the phone, from the youngest to the oldest in the room. It takes about a minute. Skip it and everyone gets general cards.</p>' +
@@ -202,7 +202,7 @@ HOME = r'''
     return '<h2>' + esc(hmLbl(i)) + (HM.at === 0 ? " goes first" : " are up") + '</h2><p>' + (HM.at === 0 ? "We picked at random. " : "") + esc(HM.split[i].join(", ")) + '.' + (rest.length ? " Then " + esc(rest.join(", then ")) + "." : "") + ' One phone: the other teams watch.</p>' +
       '<button class="hb" data-h="startteam" type="button">Start ' + esc(hmLbl(i)) + '</button>' + (HM.at === 0 ? '<button class="hb ghost" data-h="reorder" type="button">Pick the order again</button>' : '') +
       '<div class="hrow"><button class="hb ghost" data-h="lc" type="button">' + (HM.l ? HM.l + " seconds a card" : "No time limit") + '</button><button class="hb ghost" type="button" disabled style="opacity:1;cursor:default">Agoo costs 5 seconds</button></div>' +
-      '<div class="hnote" style="margin:0 0 6px">Cards: ' + esc(HM.cats.length === HMW.length ? "all West Africa themes" : HM.cats.map(function (c) { return c.replace(/^2026: /, "2026 ").replace(/^pack: /, ""); }).join(", ")) + '</div><button class="hb ghost" data-h="to8" type="button">Change the themes</button><button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
+      '<button class="hb ghost" data-h="teach" type="button">Teach it your Agoo</button><div class="hnote" style="margin:0 0 6px">Cards: ' + esc(HM.cats.length === HMW.length ? "all West Africa themes" : HM.cats.map(function (c) { return c.replace(/^2026: /, "2026 ").replace(/^pack: /, ""); }).join(", ")) + '</div><button class="hb ghost" data-h="to8" type="button">Change the themes</button><button class="hb ghost" data-h="to7" type="button">Each team on its own phone instead</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep7() {
     var h = "";
@@ -238,6 +238,7 @@ HOME = r'''
       else if (a === "addres") { hmAdd(hmResult()); HM.step = 4; hmSave(); S.phase = "setup"; render(); }
       return;
     }
+    if (a === "teach") { if (window.__voiceTeach) window.__voiceTeach(); return; }
     if (S.phase === "rules") { if (a === "trytest") { S.phase = "practice"; render(); } else if (a === "rulesgo") { hmSet(HML, 1); S.phase = "first"; render(); } return; }
     if (S.phase !== "setup" && S.phase !== "join") return;
     if (a === "usesaved") { HM.text = hmGet(HMP, []).join("\n"); hmSave(); render(); }

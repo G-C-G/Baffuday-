@@ -16,6 +16,9 @@ rep('else if (ph === "miss") c = [227, 79, 56]; else if (ph === "swap") c = [230
 rep('else c = [58, 28, 112];', 'else c = [50, 25, 79];')
 # the tilt hint chip sat on top of the Wrong button and buttons are the default here, so it goes
 rep('chip("No tilt on this phone: use the buttons", false)', 'void 0')
+# ?fresh is a true clean start: it also forgets the family's names, ages, voices, scores, saved game and the rules screen
+rep('Object.keys(localStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) localStorage.removeItem(k); });', 'Object.keys(localStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) localStorage.removeItem(k); });')
+rep('Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) sessionStorage.removeItem(k); });', 'Object.keys(sessionStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) sessionStorage.removeItem(k); });')
 # tilt is off for now: no motion permission prompt, no motion listeners, never switched on from a saved game
 rep('function ensureTilt() { if (S.tilt && !tiltAsked) { tiltAsked = true; askTilt(); } }', 'function ensureTilt() {}')
 rep('function askTilt() {', 'function askTilt() { return;')

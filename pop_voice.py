@@ -28,7 +28,7 @@ VOICE = r'''
     // "Agoo" is the only word that means move on. It must be (nearly) the whole utterance, so "a week ago" in a clue never skips a card.
     var ALI = []; try { ALI = JSON.parse(localStorage.getItem("gcg-agoo-alias") || "[]") || []; } catch (e) {}   // spellings this phone has learned for Agoo (see teach())
     function PAL() { try { return (window.__agooPA && window.__agooPA()) || []; } catch (e) { return []; } }   // spellings saved for whoever is guessing now (set by the home app)
-    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(alts[k]).split(" ").filter(Boolean); if (!t.length || t.length > 2) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || PAL().indexOf(sq) > -1 || /^h?(a|ah|ar|ay|ai|eh|e|i|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
+    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(String(alts[k]).replace(/[\u2019']/g, "")).split(" ").filter(Boolean); if (!t.length || t.length > 3) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || PAL().indexOf(sq) > -1 || (t.length <= 2 && /^[a-z]{1,5}ago$/.test(sq)) || /^h?(a|ah|ar|ay|ai|eh|e|i|il|ill|iwill|ell|al|all|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
     function answerNow() { return S.phase === "practice" ? "Donkey Kong" : S.phase === "word" ? S.word : ""; }
     function wanted() { return on && !S.pausedAt && (S.phase === "word" || S.phase === "practice"); }
     function voiceDo(kind) {
@@ -105,7 +105,7 @@ VOICE = r'''
       }
       function listen() {
         try { tr = new SR(); tr.continuous = true; tr.interimResults = false; tr.maxAlternatives = 3; tr.lang = lang;
-          tr.onresult = function (e) { var r = e.results[e.results.length - 1], t, w; if (!r || done) return; t = r[0].transcript || ""; w = norm(t).split(" ").filter(Boolean); got.push({ t: t.trim(), sq: w.length && w.length <= 2 ? w.join("") : "" }); if (got.length >= N) { done = true; try { tr.abort(); } catch (x) {} } draw(); };
+          tr.onresult = function (e) { var r = e.results[e.results.length - 1], t, w; if (!r || done) return; t = r[0].transcript || ""; w = norm(String(t).replace(/[\u2019']/g, "")).split(" ").filter(Boolean); got.push({ t: t.trim(), sq: w.length && w.length <= 3 ? w.join("") : "" }); if (got.length >= N) { done = true; try { tr.abort(); } catch (x) {} } draw(); };
           tr.onerror = function (ev) { var c = ev && ev.error; if (c === "not-allowed" || c === "service-not-allowed") msg = "Microphone is blocked. Allow it in the browser settings."; else if (c === "network") msg = "Voice needs a signal."; else if (c === "audio-capture") msg = "No microphone found."; if (msg) draw(); };
           tr.onend = function () { if (!done) setTimeout(function () { if (!done) listen(); }, 250); };
           tr.start(); } catch (e) { msg = "Voice error: " + String(e && (e.message || e.name)).slice(0, 50); draw(); }

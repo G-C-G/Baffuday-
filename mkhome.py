@@ -339,6 +339,7 @@ HOME = r'''
   view.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-h]") : null; if (!t) return;
     var a = t.getAttribute("data-h"), i = +t.getAttribute("data-i"), j = +t.getAttribute("data-j"), x;
+    if ((a === "startteam" || a === "again" || a === "rulesgo") && window.__voiceAsk) window.__voiceAsk();   // the microphone prompt, from a tap, every time a game starts
     if (S.phase === "done") {
       if (a === "sendres") { hmShare("Agoo! " + S.team + " finished in " + fmt(S.tEnd - S.t0) + ".", hmResLink()); }
       else if (a === "copyres") { hmCopy(hmResLink(), "Result link copied. Send it to whoever keeps score."); }

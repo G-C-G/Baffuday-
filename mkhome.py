@@ -79,6 +79,7 @@ HOME = r'''
     var an = el.classList.contains("htn") ? el.parentNode : el; an.parentNode.insertBefore(m, an.nextSibling);
     try { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
   }
+  var HMVS = /[?&]voicesetup\b/.test(location.search);   // the per-person Say Agoo step is off for now; add ?voicesetup to the address to bring it back
   function hmVoice(n) { var m = hmGet(HMV, {}); return m[String(n || "").toLowerCase()] || []; }
   window.__agooPA = function () { return hmVoice(S.current); };
   function hmGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -257,7 +258,7 @@ HOME = r'''
       '<li><b>Stuck?</b> Say "Agoo" to swap the card. It costs 5 seconds.</li>' +
       '<li><b>The clock runs for the whole team.</b> Fastest team wins.</li></ol>' +
       '<p class="hnote">No voice? Tap Correct or Agoo.</p>' +
-      '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="teach" type="button">Teach it your Agoo</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
+      '<button class="hb" data-h="rulesgo" type="button">Start</button><button class="hb ghost" data-h="trytest" type="button">Try a practice card first</button></div></div>';
   }
   function hmStep5() {
     return '<h2>Make the cards yours</h2><p>One minute. Then every card suits whoever holds the phone, from the youngest to the eldest. The fairest way to play.</p>' +
@@ -269,7 +270,7 @@ HOME = r'''
       HMA.map(function (a) { return '<button class="hnm' + (P.a === a[0] ? " sel" : "") + '" data-h="age" data-v="' + a[0] + '" type="button">' + a[1] + '</button>'; }).join("") + '</div>' +
       '<p>What do you like? Pick any.</p><div class="hchips">' +
       ROLEL.map(function (r) { return '<button class="hnm' + (P.r.indexOf(r[0]) > -1 ? " sel" : "") + '" data-h="int" data-v="' + r[0] + '" type="button">' + r[1] + '</button>'; }).join("") + '</div>' +
-      '<p>' + (hmVoice(nm).length ? 'Your Agoo is saved.' : 'Say Agoo once so the phone knows your voice.') + '</p><button class="hb ghost" data-h="vsay" data-v="' + esc(nm) + '" type="button">' + (hmVoice(nm).length ? "Say it again" : "Say Agoo") + '</button>' +
+      (HMVS ? '<p>' + (hmVoice(nm).length ? 'Your Agoo is saved.' : 'Say Agoo once so the phone knows your voice.') + '</p><button class="hb ghost" data-h="vsay" data-v="' + esc(nm) + '" type="button">' + (hmVoice(nm).length ? "Say it again" : "Say Agoo") + '</button>' : "") +
       '<button class="hb" data-h="pnext" type="button">' + (last ? "Done" : "Next") + '</button><button class="hb ghost" data-h="pback" type="button">Back</button>';
   }
   function hmStep3() {

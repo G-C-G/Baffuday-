@@ -9,6 +9,9 @@ def rep(o, n, cnt=1):
 
 # ---- identity and storage: its own saved game, its own manifest, its own home link
 rep('<title>Agoo! voice test</title>', '<title>Agoo! at home</title>')
+# checkerboard: a tonal checker that swaps in on every other card, and a black and white finish-line strip on the setup and result screens
+rep('<div id="glow"></div><canvas id="morph"></canvas>', '<div id="glow"></div><canvas id="morph"></canvas><div id="chk"></div>')
+rep('syncShape(); syncPause(); }', 'syncShape(); syncPause(); chkSync(); }')
 # Gold Coast Games shows only in the opening splash, never again after it
 rep('<img class="gds" src="assets/pop-logo.png" alt="Gold Coast Games">', '')
 rep('view.innerHTML = \'<img class="logo rl" src="assets/pop-logo.png" alt="Gold Coast Games"><div class="rv">', 'view.innerHTML = \'<div class="rv">')
@@ -274,6 +277,13 @@ HOME = r'''
       '<textarea id="hpaste" rows="3" placeholder="Paste result links here"></textarea><button class="hb" data-h="addpaste" type="button">Add pasted results</button>' +
       (b.length && !HM.names.some(function (n) { return hmHas(n); }) ? '<p class="hnote hgen">Next round, make the cards fit your family.</p><button class="hb" data-h="retune" type="button">Make it ours</button>' : '') + (b.length || bad.length ? '<button class="hb" data-h="again" type="button">Play again, same teams</button><button class="hb" data-h="reshuf" type="button">Shuffle teams and rename them</button><button class="hb ghost" data-h="shareboard" type="button">Share the scoreboard</button><button class="hb ghost" data-h="clearboard" type="button">Clear the scoreboard</button>' : '') + '<button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
+  var chkN = 0, chkW = "";
+  function chkSync() {
+    var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "";
+    if (ph === "word" || ph === "practice" || ph === "accept" || ph === "first") { if (ph === "word" || ph === "practice") { if (S.word !== chkW) { chkW = S.word; chkN++; } } cls = chkN % 2 ? "on" + (chkN % 4 === 3 ? " b" : "") : ""; }
+    else if (ph === "setup" || ph === "join" || ph === "rules" || ph === "done") cls = "band";
+    if (e.className !== cls) e.className = cls;
+  }
   function hmView() {
     var inner = HM.step === 8 ? hmStep8() : HM.step === 7 ? hmStep7() : HM.step === 5 ? hmStep5() : HM.step === 6 ? hmStep6() : HM.step === 1 ? hmStep1() : HM.step === 2 ? hmStep2() : HM.step === 3 ? hmStep3() : HM.step === 4 ? hmStep4() : hmStep0();
     view.innerHTML = '<div class="hm"><div class="hmc">' + inner + '</div></div>';
@@ -358,6 +368,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  '.hcats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.hcat{border:2px solid #C9B6E4;background:#fff;color:#45265E;border-radius:14px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer}.hcat b{display:block;font-size:14px;line-height:1.15}.hcat small{display:block;margin-top:3px;font-size:11px;color:#6B4B8F}.hcat.soon{opacity:.55;border-style:dashed;cursor:default}.hcat.sel{background:#45265E;border-color:#45265E;color:#FFF8EC}.hcat.sel small{color:#E9D9FF}.hq{margin:14px 0 4px;font-size:15px}.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.hchips .hnm{margin:0}.hrules{text-align:left;margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.35}.hrules li{margin:0 0 8px}.htl{font:800 11px/1 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8B6FB0;margin:0 0 6px}.htn{flex:1;min-width:0;margin-right:10px;font:inherit;font-weight:800;color:#45265E;background:#FFF8EC;border:2px dashed #C9B6E4;border-radius:10px;padding:4px 8px}.htn:focus{outline:none;border:2px solid #45265E;background:#fff}.hteam{border:2px solid #D9CCEA;border-radius:16px;padding:10px 12px;margin:10px 0;background:#fff}.hteam h3{margin:0 0 8px;font:800 18px/1.1 var(--head,var(--sans,system-ui));display:flex;justify-content:space-between;color:#45265E}'
  '.hnm{display:inline-block;border:2px solid #B9A8D3;background:#FFF8EC;color:#45265E;border-radius:999px;padding:9px 14px;margin:3px 4px 3px 0;font:700 15px var(--sans,system-ui);cursor:pointer}.hnm.sel{background:#45265E;color:#fff;border-color:#45265E}'
  '#hpeople::placeholder,#hfam::placeholder{color:#B9AAD8;font-weight:400;font-style:italic;opacity:1}.hgen{text-align:center;margin:10px 0}.hres.bad{opacity:.55;background:#EFE9F6;border-color:#CDBFE4}.hres small{font-size:.75em;opacity:.65;font-weight:500;margin-left:4px}.hnote{font-size:14px;line-height:1.4;color:#554A9B;margin:8px 0}.hl{background:none;border:0;padding:0;color:#E4503A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}'
+ '#chk{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s ease}#chk.on{opacity:1;background:conic-gradient(rgba(69,38,94,.10) 25%,transparent 0 50%,rgba(69,38,94,.10) 0 75%,transparent 0) 0 0/17vmin 17vmin;animation:chkmove 18s linear infinite}#chk.on.b{background:conic-gradient(rgba(255,255,255,.22) 25%,transparent 0 50%,rgba(255,255,255,.22) 0 75%,transparent 0) 0 0/17vmin 17vmin}@keyframes chkmove{to{background-position:17vmin 17vmin}}#chk.band{opacity:1}#chk.band::before,#chk.band::after{content:"";position:absolute;left:0;right:0;height:3.6vmin;background:conic-gradient(#14101C 25%,#fff 0 50%,#14101C 0 75%,#fff 0) 0 0/3.6vmin 3.6vmin}#chk.band::before{top:0}#chk.band::after{bottom:0}@media (prefers-reduced-motion:reduce){#chk.on{animation:none}}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')
 rep('</style>', CSS + '</style>')
 assert 'function hmView' in a and 'hmBoot(); render();' in a

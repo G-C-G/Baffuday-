@@ -9,6 +9,11 @@ def rep(o, n, cnt=1):
 
 # ---- identity and storage: its own saved game, its own manifest, its own home link
 rep('<title>Agoo! voice test</title>', '<title>Agoo! at home</title>')
+# field colours: only the palette. word cards use the pairing colour, the other screens use yellow, pink and ivory so the plum text stays readable
+rep('BOLD = [[215, 226, 162], [244, 181, 198], [175, 200, 237], [230, 201, 79], [231, 168, 208], [231, 160, 75]]', 'BOLD = [[242, 183, 53], [237, 79, 131], [247, 240, 223], [247, 240, 223], [242, 183, 53], [237, 79, 131]]')
+rep('if (ph === "word") c = BOLD[i % 6];', 'if ((ph === "word" || ph === "practice") && window.__pb) c = window.__pb; else if (ph === "word") c = BOLD[i % 6];')
+rep('else if (ph === "miss") c = [227, 79, 56]; else if (ph === "swap") c = [230, 201, 79];', 'else if (ph === "miss") c = [237, 79, 131]; else if (ph === "swap") c = [242, 183, 53];')
+rep('else c = [58, 28, 112];', 'else c = [50, 25, 79];')
 # the tilt hint chip sat on top of the Wrong button and buttons are the default here, so it goes
 rep('chip("No tilt on this phone: use the buttons", false)', 'void 0')
 # checkerboard: a tonal checker that swaps in on every other card, and a black and white finish-line strip on the setup and result screens
@@ -279,13 +284,25 @@ HOME = r'''
       '<textarea id="hpaste" rows="3" placeholder="Paste result links here"></textarea><button class="hb" data-h="addpaste" type="button">Add pasted results</button>' +
       (b.length && !HM.names.some(function (n) { return hmHas(n); }) ? '<p class="hnote hgen">Next round, make the cards fit your family.</p><button class="hb" data-h="retune" type="button">Make it ours</button>' : '') + (b.length || bad.length ? '<button class="hb" data-h="again" type="button">Play again, same teams</button><button class="hb" data-h="reshuf" type="button">Shuffle teams and rename them</button><button class="hb ghost" data-h="shareboard" type="button">Share the scoreboard</button><button class="hb ghost" data-h="clearboard" type="button">Clear the scoreboard</button>' : '') + '<button class="hb ghost" data-h="to3" type="button">Back</button>';
   }
-  var chkN = 0, chkW = "", CHKC = ["#FF5C93", "#FFC83D", "#38D9A0", "#B79CFF", "#FF7A59"];
+  var chkN = 0, chkW = "";
+  // bold pairings for the play cards: a background, a word colour and an outline. Contrast first: blue with yellow, pink with cream and black, the checker with a colour.
+  var PAIRS = [
+    { bg: "#3155D9", rgb: [49, 85, 217], fg: "#F2B735", ol: "#14101C" }, { c: 1, fg: "#ED4F83", ol: "#14101C" }, { bg: "#ED4F83", rgb: [237, 79, 131], fg: "#F7F0DF", ol: "#14101C" },
+    { bg: "#F2B735", rgb: [242, 183, 53], fg: "#3155D9", ol: "#32194F" }, { c: 1, fg: "#F2B735", ol: "#14101C" }, { bg: "#32194F", rgb: [50, 25, 79], fg: "#F2B735", ol: "#14101C" },
+    { bg: "#176B5B", rgb: [23, 107, 91], fg: "#F7F0DF", ol: "#14101C" }, { c: 1, fg: "#3155D9", ol: "#FFFFFF" }, { bg: "#F7F0DF", rgb: [247, 240, 223], fg: "#ED4F83", ol: "#32194F" },
+    { bg: "#3155D9", rgb: [49, 85, 217], fg: "#F7F0DF", ol: "#14101C" }, { bg: "#ED4F83", rgb: [237, 79, 131], fg: "#14101C", ol: "#F7F0DF" }, { c: 1, fg: "#176B5B", ol: "#FFFFFF" },
+    { bg: "#F2B735", rgb: [242, 183, 53], fg: "#32194F", ol: "#F7F0DF" }, { bg: "#32194F", rgb: [50, 25, 79], fg: "#ED4F83", ol: "#14101C" }
+  ];
   function chkSync() {
-    var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false;
-    if (ph === "word" || ph === "practice") { if (S.word !== chkW) { chkW = S.word; chkN++; } if (chkN % 2) { cls = "on"; bw = true; } }
-    else if (ph === "setup" || ph === "join" || ph === "rules" || ph === "done") cls = "band";
+    var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
+    window.__pb = null;
+    if (ph === "word" || ph === "practice") {
+      if (S.word !== chkW) { chkW = S.word; chkN++; }
+      p = PAIRS[(chkN - 1 + PAIRS.length) % PAIRS.length]; bw = true; document.body.style.setProperty("--wc", p.fg); document.body.style.setProperty("--wo", p.ol);
+      if (p.c) { cls = "on"; pc = true; } else window.__pb = p.rgb;
+    } else if (ph === "setup" || ph === "join" || ph === "rules" || ph === "done") cls = "band";
     if (e.className !== cls) e.className = cls;
-    document.body.classList.toggle("bw", bw); if (bw) document.body.style.setProperty("--wc", CHKC[Math.floor(chkN / 2) % CHKC.length]);
+    document.body.classList.toggle("bw", bw); document.body.classList.toggle("pairc", pc);
   }
   function hmView() {
     var inner = HM.step === 8 ? hmStep8() : HM.step === 7 ? hmStep7() : HM.step === 5 ? hmStep5() : HM.step === 6 ? hmStep6() : HM.step === 1 ? hmStep1() : HM.step === 2 ? hmStep2() : HM.step === 3 ? hmStep3() : HM.step === 4 ? hmStep4() : hmStep0();
@@ -372,10 +389,36 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  '.hnm{display:inline-block;border:2px solid #B9A8D3;background:#FFF8EC;color:#45265E;border-radius:999px;padding:9px 14px;margin:3px 4px 3px 0;font:700 15px var(--sans,system-ui);cursor:pointer}.hnm.sel{background:#45265E;color:#fff;border-color:#45265E}'
  '#hpeople::placeholder,#hfam::placeholder{color:#B9AAD8;font-weight:400;font-style:italic;opacity:1}.hgen{text-align:center;margin:10px 0}.hres.bad{opacity:.55;background:#EFE9F6;border-color:#CDBFE4}.hres small{font-size:.75em;opacity:.65;font-weight:500;margin-left:4px}.hnote{font-size:14px;line-height:1.4;color:#554A9B;margin:8px 0}.hl{background:none;border:0;padding:0;color:#E4503A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}'
  '#chk{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .35s ease}#chk.on{opacity:1;background:conic-gradient(#14101C 25%,#fff 0 50%,#14101C 0 75%,#fff 0) 0 0/26vmin 26vmin;animation:chkmove 22s linear infinite}@keyframes chkmove{to{background-position:26vmin 26vmin}}#chk.band{opacity:1}#chk.band::before,#chk.band::after{content:"";position:absolute;left:0;right:0;height:3.6vmin;background:conic-gradient(#14101C 25%,#fff 0 50%,#14101C 0 75%,#fff 0) 0 0/3.6vmin 3.6vmin}#chk.band::before{top:0}#chk.band::after{bottom:0}@media (prefers-reduced-motion:reduce){#chk.on{animation:none}}'
- 'body.bw .ph-word .word{background:none!important;color:var(--wc,#FF5C93);text-shadow:-.045em -.045em 0 #14101C,.045em -.045em 0 #14101C,-.045em .045em 0 #14101C,.045em .045em 0 #14101C,0 -.06em 0 #14101C,0 .06em 0 #14101C,-.06em 0 0 #14101C,.06em 0 0 #14101C,.09em .09em 0 #14101C;font-weight:900}body.bw .ph-word .who{background:#FFF8EC;color:#33205A;opacity:1;padding:.3em 1em;border-radius:999px;align-self:center;border:2px solid #14101C}body.bw .ph-word .act{background:#FFF8EC;color:#33205A;border:2px solid #14101C;opacity:1}body.bw .ph-word .act[disabled]{opacity:.55}body.bw .ph-word .progress{background:#FFF8EC;height:7px;border-radius:5px;opacity:1;border:2px solid #14101C}'
+ 'body.bw #glow{display:none}body.pairc #morph{display:none}'
+ 'body.bw .ph-word .word{background:none!important;color:var(--wc,#FF5C93);text-shadow:-.045em -.045em 0 var(--wo,#14101C),.045em -.045em 0 var(--wo,#14101C),-.045em .045em 0 var(--wo,#14101C),.045em .045em 0 var(--wo,#14101C),0 -.06em 0 var(--wo,#14101C),0 .06em 0 var(--wo,#14101C),-.06em 0 0 var(--wo,#14101C),.06em 0 0 var(--wo,#14101C),.09em .09em 0 var(--wo,#14101C);font-weight:900}body.bw .ph-word .who{background:#FFF8EC;color:#33205A;opacity:1;padding:.3em 1em;border-radius:999px;align-self:center;border:2px solid #14101C}body.bw .ph-word .act{background:#FFF8EC;color:#33205A;border:2px solid #14101C;opacity:1}body.bw .ph-word .act[disabled]{opacity:.55}body.bw .ph-word .progress{background:#FFF8EC;height:7px;border-radius:5px;opacity:1;border:2px solid #14101C}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')
+CSS += 'body .act,body .act.wrong,body .act.ok{background:#F7F0DF!important;border:2px solid #14101C!important;color:#32194F!important}body .act.wrong i{color:#ED4F83}body .act.ok i{color:#176B5B}body .act.wrong:active,body .act.ok:active,body .act:active{background:#F2B735!important}'
 rep('</style>', CSS + '</style>')
+import re as _re
+def recolor(h):
+    HX = {'#45265E': '#32194F', '#33205A': '#32194F', '#3A1C70': '#32194F', '#E34F38': '#ED4F83', '#E4503A': '#ED4F83', '#B6402C': '#32194F', '#554A9B': 'rgba(50,25,79,.72)',
+          '#F5EDDF': '#F7F0DF', '#FBEFD9': '#F7F0DF', '#FFF3E0': '#F7F0DF', '#FFF8EC': '#F7F0DF', '#FFFDF8': '#F7F0DF', '#FFF1EC': '#F7F0DF',
+          '#B9A8D3': 'rgba(50,25,79,.3)', '#C9B6E4': 'rgba(50,25,79,.28)', '#D9CCEA': 'rgba(50,25,79,.18)', '#CDBFE4': 'rgba(50,25,79,.25)', '#EFE9F6': 'rgba(50,25,79,.07)', '#E9D9FF': 'rgba(50,25,79,.08)', '#B9AAD8': 'rgba(50,25,79,.35)',
+          '#6B4B8F': 'rgba(50,25,79,.8)', '#8B6FB0': 'rgba(50,25,79,.6)', '#8A7FA8': 'rgba(50,25,79,.55)', '#BFF5D3': '#F7F0DF', '#CFE3D6': '#F7F0DF', '#CFE7D6': '#F7F0DF',
+          '#FFC83D': '#F2B735', '#E7A04B': '#F2B735', '#1A1200': '#32194F', '#FFB8AA': '#ED4F83', '#FF8A6A': '#ED4F83', '#FF6A5A': '#ED4F83', '#F4B5C6': '#ED4F83', '#E7A8BA': '#ED4F83',
+          '#D7E2A2': '#176B5B', '#C2D184': '#176B5B', '#FF5C93': '#ED4F83', '#38D9A0': '#176B5B', '#B79CFF': '#3155D9', '#0B2E27': '#14101C'}
+    RG = [((227, 79, 56), (237, 79, 131)), ((69, 38, 94), (50, 25, 79)), ((255, 248, 236), (247, 240, 223)), ((85, 74, 155), (50, 25, 79)), ((215, 226, 162), (23, 107, 91)), ((255, 122, 100), (237, 79, 131)),
+          ((244, 181, 198), (237, 79, 131)), ((245, 237, 223), (247, 240, 223)), ((255, 244, 214), (247, 240, 223)), ((255, 244, 228), (247, 240, 223)), ((231, 168, 208), (237, 79, 131)), ((175, 200, 237), (49, 85, 217)),
+          ((40, 20, 70), (50, 25, 79)), ((1, 2, 1), (20, 16, 28)), ((2, 6, 3), (20, 16, 28))]
+    TR = {'[69, 38, 94]': '[50, 25, 79]', '[230, 201, 79]': '[242, 183, 53]', '[150, 120, 205]': '[49, 85, 217]', '[247, 240, 228]': '[247, 240, 223]', '[250, 228, 214]': '[247, 240, 223]', '[247, 208, 208]': '[237, 79, 131]',
+          '[240, 190, 214]': '[237, 79, 131]', '[214, 190, 232]': '[49, 85, 217]', '[182, 200, 240]': '[49, 85, 217]', '[231, 200, 79]': '[242, 183, 53]', '[76, 44, 104]': '[58, 31, 92]', '[86, 54, 118]': '[68, 40, 108]',
+          '[58, 29, 110]': '[50, 25, 79]', '[227, 79, 56]': '[237, 79, 131]', '[58, 28, 112]': '[50, 25, 79]', '[226, 210, 246]': '[247, 240, 223]', '[30, 40, 30]': '[20, 16, 28]'}
+    parts = _re.split(r'(data:[a-z/+]+;base64,[A-Za-z0-9+/=]+)', h)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        t = _re.sub(r'#[0-9A-Fa-f]{6}\b', lambda m: HX.get(m.group(0).upper(), m.group(0)), t)
+        for (r0, g0, b0), (r1, g1, b1) in RG:
+            t = _re.sub(r'rgba\(\s*%d\s*,\s*%d\s*,\s*%d\b' % (r0, g0, b0), 'rgba(%d,%d,%d' % (r1, g1, b1), t)
+        for k, v in TR.items(): t = t.replace(k, v)
+        parts[i] = t
+    return ''.join(parts)
 assert 'function hmView' in a and 'hmBoot(); render();' in a
+a = recolor(a)
 open('home.html', 'w').write(a)
 m = open('pop.webmanifest').read().replace('pop.html?app', 'home.html?app').replace('"Agoo!"', '"Agoo! at home"').replace('"orientation":"landscape"', '"orientation":"any"')
 open('home.webmanifest', 'w').write(m)

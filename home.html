@@ -671,15 +671,15 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // Setup has Tilt: Off / On / Flip. Flip reverses up and down if a phone reports them the other way round.
   var IOSD = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), tiltOn = false, tiltArmed = false, tiltLast = 0, tiltBase = null, tiltSum = 0, tiltN = 0, tiltT0 = 0, tiltSeen = 0, tiltChipT = 0, tchip = null, lastPh2 = "", lastWord2 = "";
   var tiltAsked = false;
-  function ensureTilt() { if (S.tilt && !tiltAsked) { tiltAsked = true; askTilt(); } }
-  function askTilt() {
+  function ensureTilt() {}
+  function askTilt() { return;
     var rq = [window.DeviceOrientationEvent, window.DeviceMotionEvent].filter(function (E) { return E && typeof E.requestPermission === "function"; });
     if (!rq.length) { listenTilt(); return; }
     Promise.all(rq.map(function (E) { return E.requestPermission(); })).then(function (r) { if (r.indexOf("granted") < 0 && IOSD) { S.tilt = 0; render(); toast("Tilt needs motion access. In Settings > Safari turn on Motion & Orientation Access, then try again."); } else listenTilt(); })
       .catch(function () { if (IOSD) { S.tilt = 0; render(); toast("This phone would not allow tilt. Use the Correct button."); } });
   }
   var tiltOriSeen = 0;
-  function listenTilt() { if (tiltOn) return; tiltOn = true; window.addEventListener("deviceorientation", onOrient); window.addEventListener("devicemotion", onMotion); }
+  function listenTilt() { return; if (tiltOn) return; tiltOn = true; window.addEventListener("deviceorientation", onOrient); window.addEventListener("devicemotion", onMotion); }
   function onOrient(e) { if (e.beta == null || e.gamma == null) return; var up = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180); tiltSeen = tiltOriSeen = Date.now(); feed(-9.8 * up, "orient"); }   // + = screen facing the floor
   function onMotion(e) { if (Date.now() - tiltOriSeen < 1500) return; var g = e.accelerationIncludingGravity; if (!g || g.z == null) return; tiltSeen = Date.now(); feed((IOSD ? 1 : -1) * g.z, "motion"); }
   function chip(txt, ok) {
@@ -851,7 +851,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     if (t && !need) ensureTilt();
     function tk(v, s) { return '<span class="pk' + (v ? " on" : "") + '">' + (v ? "&#10003; " : "") + s + "</span>"; }
     view.innerHTML = '<div class="tbanner"><b>Test round</b><span>The game has not started yet. Nothing counts.</span></div><div class="word pop" id="wd">Donkey Kong</div>' +
-      '<div class="pchk">' + (t ? tk(p.f, "Tilt DOWN = Correct") + tk(p.b, "Tilt UP = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Tilt down for Correct, up to move on. Or say the word. Or say Agoo. Or tap a button." : "Tap a button.")) + '</div>' +
+      '<div class="pchk">' + (t ? tk(p.f, "Tilt DOWN = Correct") + tk(p.b, "Tilt UP = Wrong") : "") + tk(p.u, "Buttons") + '</div><div class="pmsg">' + (p.msg || (t ? "Say the word. Say Agoo to move on. Or tap a button." : "Tap a button.")) + '</div>' +
       (need ? '<button class="btn" id="ptilt" type="button">Allow tilt</button>' : "") +
       '<div class="acts"><button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button><button class="act ok" id="ok" type="button"><i>&#10003;</i> Correct</button></div>' +
       (t && !need ? '<button class="pflip" id="pflip" type="button">Up and down feel backwards? Tap to flip</button>' : "") + '<div class="prow"><button class="btn ghost plain" id="pskip" type="button">Skip test</button><button class="btn pplay" id="pgo" type="button"' + (any ? "" : " disabled") + '><i>&#9654;</i> We are ready. Start for real</button></div>' + (any ? "" : '<div class="phint">Try a tilt or a button first, then start.</div>');
@@ -1220,7 +1220,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: hmEff(), co: HM.countries.slice(), ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
-    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
+    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 0; S.voice = false; S.df = 0;
     S.ev = { id: "home", t: (c.all || []).length || 2, s: c.p.length, n: S.turnsEach, l: c.l, k: c.k, tl: 1, vo: 0, df: 0 }; S.gid = c.g; S.tno = c.i || 1;
     S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
   }
@@ -1380,7 +1380,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       '<li><b>Got it?</b> Say the word. Next card.</li>' +
       '<li><b>Stuck?</b> Say "Agoo" to swap the card. It costs 5 seconds.</li>' +
       '<li><b>The clock runs for the whole team.</b> Fastest team wins.</li></ol>' +
-      '<p class="hnote">No voice? Tap Correct or Agoo, or tilt the phone.</p>' +
+      '<p class="hnote">No voice? Tap Correct or Agoo.</p>' +
       '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="teach" type="button">Teach it your Agoo</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
   }
   function hmStep5() {
@@ -1435,7 +1435,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     { bg: "#F2B735", rgb: [242, 183, 53], fg: "#32194F", ol: "#F7F0DF" }, { bg: "#32194F", rgb: [50, 25, 79], fg: "#ED4F83", ol: "#14101C" }
   ];
   function chkSync() {
-    var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
+    S.tilt = 0; var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
     window.__pb = null;
     if (ph === "word" || ph === "practice") {
       if (S.word !== chkW) { chkW = S.word; chkN++; }

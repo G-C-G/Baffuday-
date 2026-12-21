@@ -16,6 +16,10 @@ rep('else if (ph === "miss") c = [227, 79, 56]; else if (ph === "swap") c = [230
 rep('else c = [58, 28, 112];', 'else c = [50, 25, 79];')
 # the tilt hint chip sat on top of the Wrong button and buttons are the default here, so it goes
 rep('chip("No tilt on this phone: use the buttons", false)', 'void 0')
+# tilt is off for now: no motion permission prompt, no motion listeners, never switched on from a saved game
+rep('function ensureTilt() { if (S.tilt && !tiltAsked) { tiltAsked = true; askTilt(); } }', 'function ensureTilt() {}')
+rep('function askTilt() {', 'function askTilt() { return;')
+rep('function listenTilt() { if (tiltOn) return;', 'function listenTilt() { return; if (tiltOn) return;')
 # checkerboard: a tonal checker that swaps in on every other card, and a black and white finish-line strip on the setup and result screens
 rep('<div id="glow"></div><canvas id="morph"></canvas>', '<div id="glow"></div><canvas id="morph"></canvas><div id="chk"></div>')
 rep('syncShape(); syncPause(); }', 'syncShape(); syncPause(); chkSync(); }')
@@ -32,7 +36,7 @@ rep('({ setup: setupView, join: joinView,', '({ setup: hmView, join: hmView, rul
 rep('applyEvent(); render();\n})();', 'hmBoot(); render();\n})();')
 # the word screen says Agoo, like the voice rule
 rep('<i>&#8631;</i> Pass (', '<i>&#8631;</i> Agoo! (')
-rep('Tilt the screen down for Correct, up for Wrong. Or tap a button.', 'Tilt down for Correct, up to move on. Or say the word. Or say Agoo. Or tap a button.')
+rep('Tilt the screen down for Correct, up for Wrong. Or tap a button.', 'Say the word. Say Agoo to move on. Or tap a button.')
 # voice is on by default here; its pill only shows on the practice and word screens
 rep('rec = null, on = false, running = false,', 'rec = null, on = true, running = false,')
 rep("if (Date.now() < noteT + 50) paint(); else if (noteT) { noteT = 0; paint(); } }, 300);", "if (noteT && Date.now() >= noteT) noteT = 0; paint(); }, 300);")
@@ -89,7 +93,7 @@ HOME = r'''
   function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: hmEff(), co: HM.countries.slice(), ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
-    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
+    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 0; S.voice = false; S.df = 0;
     S.ev = { id: "home", t: (c.all || []).length || 2, s: c.p.length, n: S.turnsEach, l: c.l, k: c.k, tl: 1, vo: 0, df: 0 }; S.gid = c.g; S.tno = c.i || 1;
     S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
   }
@@ -249,7 +253,7 @@ HOME = r'''
       '<li><b>Got it?</b> Say the word. Next card.</li>' +
       '<li><b>Stuck?</b> Say "Agoo" to swap the card. It costs 5 seconds.</li>' +
       '<li><b>The clock runs for the whole team.</b> Fastest team wins.</li></ol>' +
-      '<p class="hnote">No voice? Tap Correct or Agoo, or tilt the phone.</p>' +
+      '<p class="hnote">No voice? Tap Correct or Agoo.</p>' +
       '<p>Try one practice card first. It does not count.</p><button class="hb" data-h="trytest" type="button">Try a practice round</button><button class="hb ghost" data-h="teach" type="button">Teach it your Agoo</button><button class="hb ghost" data-h="rulesgo" type="button">I know how to play. Start for real</button></div></div>';
   }
   function hmStep5() {
@@ -304,7 +308,7 @@ HOME = r'''
     { bg: "#F2B735", rgb: [242, 183, 53], fg: "#32194F", ol: "#F7F0DF" }, { bg: "#32194F", rgb: [50, 25, 79], fg: "#ED4F83", ol: "#14101C" }
   ];
   function chkSync() {
-    var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
+    S.tilt = 0; var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
     window.__pb = null;
     if (ph === "word" || ph === "practice") {
       if (S.word !== chkW) { chkW = S.word; chkN++; }

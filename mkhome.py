@@ -65,6 +65,13 @@ HOME = r'''
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
   function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
   function hmFixNames() { var seen = {}, out = [], i, n, b, c; for (i = 0; i < HM.split.length; i++) { n = b = hmLbl(i); c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); } HM.tn = out; }
+  function hmNeed(el, msg) {   // a field they skipped: pink outline, a "!" and one plain line, gone as soon as they type
+    if (!el) return; var old = view.querySelector(".hneed"); if (old) old.remove();
+    [].forEach.call(view.querySelectorAll(".need"), function (e) { e.classList.remove("need"); });
+    void el.offsetWidth; el.classList.add("need"); var m = document.createElement("div"); m.className = "hneed"; m.setAttribute("role", "alert"); m.innerHTML = "<b>!</b><span>" + esc(msg) + "</span>";
+    var an = el.classList.contains("htn") ? el.parentNode : el; an.parentNode.insertBefore(m, an.nextSibling);
+    try { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+  }
   function hmVoice(n) { var m = hmGet(HMV, {}); return m[String(n || "").toLowerCase()] || []; }
   window.__agooPA = function () { return hmVoice(S.current); };
   function hmGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -312,7 +319,7 @@ HOME = r'''
     view.innerHTML = '<div class="hm"><div class="hmc">' + inner + '</div></div>';
     var c = view.querySelector(".hmc"); if (c) c.scrollTop = 0;
   }
-  view.addEventListener("input", function (e) { if (e.target && e.target.className === "htn") { HM.tn = HM.tn || []; HM.tn[+e.target.getAttribute("data-i")] = e.target.value; hmSave(); return; } if (e.target && e.target.id === "hpeople") { HM.text = e.target.value; hmSave(); var n = hmNames(HM.text).length, c = $("hcount"); if (c) c.textContent = n + (n === 1 ? " person" : " people"); } });
+  view.addEventListener("input", function (e) { if (e.target && e.target.classList && e.target.classList.contains("need")) { e.target.classList.remove("need"); var hn_ = view.querySelector(".hneed"); if (hn_) hn_.remove(); } if (e.target && e.target.className === "htn") { HM.tn = HM.tn || []; HM.tn[+e.target.getAttribute("data-i")] = e.target.value; hmSave(); return; } if (e.target && e.target.id === "hpeople") { HM.text = e.target.value; hmSave(); var n = hmNames(HM.text).length, c = $("hcount"); if (c) c.textContent = n + (n === 1 ? " person" : " people"); } });
   view.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-h]") : null; if (!t) return;
     var a = t.getAttribute("data-h"), i = +t.getAttribute("data-i"), j = +t.getAttribute("data-j"), x;
@@ -333,12 +340,12 @@ HOME = r'''
     else if (a === "rmsaved") { var rv = t.getAttribute("data-v"), lw = rv.toLowerCase(); hmSet(HMRO, hmRoster().filter(function (x) { return x.toLowerCase() !== lw; })); hmSet(HMP, hmGet(HMP, []).filter(function (x) { return x.toLowerCase() !== lw; })); var q9 = hmGet(HMQ, {}); Object.keys(q9).forEach(function (k) { if (k.toLowerCase() === lw) delete q9[k]; }); hmSet(HMQ, q9); var f9 = hmGet(HMF, {}); Object.keys(f9).forEach(function (k) { if (k.toLowerCase() === lw) delete f9[k]; }); hmSet(HMF, f9); hmSave(); render(); }
     else if (a === "usesaved") { HM.text = hmGet(HMP, []).join("\n"); hmSave(); render(); }
     else if (a === "to0") { HM.step = 0; hmSave(); render(); }
-    else if (a === "to1") { x = hmNames(HM.text); if (x.length < 2) { toast("Add at least 2 people."); return; } HM.names = x; hmSet(HMP, x); hmRosterAdd(x); if (HM.teams > Math.floor(x.length / 2)) HM.teams = Math.max(2, Math.floor(x.length / 2)); if (x.length < 4) HM.teams = 2; HM.step = 1; hmSave(); render(); }
+    else if (a === "to1") { x = hmNames(HM.text); if (x.length < 2) { hmNeed(document.getElementById("hpeople"), HM.text.trim() ? "Add at least 2 names, one per line." : "Type your names first, one per line."); return; } HM.names = x; hmSet(HMP, x); hmRosterAdd(x); if (HM.teams > Math.floor(x.length / 2)) HM.teams = Math.max(2, Math.floor(x.length / 2)); if (x.length < 4) HM.teams = 2; HM.step = 1; hmSave(); render(); }
     else if (a === "tm") { HM.teams = +t.getAttribute("data-n"); hmSave(); render(); }
     else if (a === "split" || a === "shuffle") { hmSplit(); HM.step = 2; hmSave(); render(); }
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
     else if (a === "to2") { HM.step = 2; hmSave(); render(); }
-    else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); if (HM.round) { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); return; } var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
+    else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { hmNeed(view.querySelectorAll(".htn")[x], "Name this team to carry on."); return; } } hmFixNames(); if (HM.round) { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); return; } var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
     else if (a === "ctry") { var cv = t.getAttribute("data-v"); var ci = HM.countries.indexOf(cv); if (ci > -1) HM.countries.splice(ci, 1); else HM.countries.push(cv); HM.country = HM.countries[0] || ""; hmSet(HMCO, HM.countries); hmSave(); render(); }
     else if (a === "to8") { HM.step = 8; hmSave(); render(); }
     else if (a === "cat") { var kv = t.getAttribute("data-v"), ka = HM.cats.indexOf(kv); if (ka > -1) HM.cats.splice(ka, 1); else HM.cats.push(kv); hmSave(); render(); }
@@ -396,6 +403,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  'body.bw #glow{display:none}body.pairc #morph{display:none}'
  'body.bw .ph-word .word{background:none!important;color:var(--wc,#FF5C93);text-shadow:-.045em -.045em 0 var(--wo,#14101C),.045em -.045em 0 var(--wo,#14101C),-.045em .045em 0 var(--wo,#14101C),.045em .045em 0 var(--wo,#14101C),0 -.06em 0 var(--wo,#14101C),0 .06em 0 var(--wo,#14101C),-.06em 0 0 var(--wo,#14101C),.06em 0 0 var(--wo,#14101C),.09em .09em 0 var(--wo,#14101C);font-weight:900}body.bw .ph-word .who{background:#FFF8EC;color:#33205A;opacity:1;padding:.3em 1em;border-radius:999px;align-self:center;border:2px solid #14101C}body.bw .ph-word .act{background:#FFF8EC;color:#33205A;border:2px solid #14101C;opacity:1}body.bw .ph-word .act[disabled]{opacity:.55}body.bw .ph-word .progress{background:#FFF8EC;height:7px;border-radius:5px;opacity:1;border:2px solid #14101C}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')
+CSS += '#hpeople::placeholder,#hfam::placeholder,.htn::placeholder{color:rgba(50,25,79,.32)!important;font:italic 400 .8em var(--sans,system-ui)!important;opacity:1}.need{border-color:#ED4F83!important;background:rgba(237,79,131,.1)!important;box-shadow:0 0 0 3px rgba(237,79,131,.28)}.hneed{display:flex;align-items:center;gap:8px;margin:6px 2px 8px;color:#32194F;font:700 14px/1.25 var(--sans,system-ui);text-align:left}.hneed b{flex:none;width:22px;height:22px;border-radius:50%;background:#ED4F83;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 var(--sans,system-ui)}@media(prefers-reduced-motion:no-preference){.need{animation:hshk .35s}@keyframes hshk{0%,100%{transform:none}25%{transform:translateX(-6px)}60%{transform:translateX(6px)}}}'
 CSS += 'body .act,body .act.wrong,body .act.ok{background:#F7F0DF!important;border:2px solid #14101C!important;color:#32194F!important}body .act.wrong i{color:#ED4F83}body .act.ok i{color:#176B5B}body .act.wrong:active,body .act.ok:active,body .act:active{background:#F2B735!important}'
 rep('</style>', CSS + '</style>')
 import re as _re

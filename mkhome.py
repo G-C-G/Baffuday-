@@ -49,7 +49,7 @@ HOME = r'''
   // ---------- HOME: Agoo! for a family or a group of friends ----------
   // One person types the names and picks the number of teams. The game splits them. Each team plays on its own phone from a link
   // (or the teams take the same phone in turn). Every team gets the same turns: if a team is a player short, one of its players goes twice.
-  var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup", HMCO = "gcg-home-co";
+  var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup", HMCO = "gcg-home-co", HMRO = "gcg-home-roster";
   var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "", cats: [], country: "", countries: [] };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
@@ -91,8 +91,8 @@ HOME = r'''
   function hmCopyOld(txt) { var t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t); }
   function hmStep0() {
     var saved = hmGet(HMP, []), n = hmNames(HM.text).length;
-    return '<img class="hlogo" src="assets/agoo-logo.png" alt="Agoo!"><h2>Who is playing?</h2><p>One name per line.</p>' +
-      '<textarea id="hpeople" rows="6" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Ama&#10;Kofi&#10;Esi&#10;Yaw">' + esc(HM.text) + '</textarea><div class="hcount" id="hcount">' + n + (n === 1 ? " person" : " people") + '</div>' +
+    return '<img class="hlogo" src="assets/agoo-logo.png" alt="Agoo!"><h2>Who is playing?</h2><p>' + (hmRoster().length ? "Tap your saved players, or type new names." : "One name per line.") + '</p>' + (function () { var ro = hmRoster(), cur = hmNames(HM.text).map(function (x) { return x.toLowerCase(); }); if (!ro.length) return ""; return '<div class="hchips">' + ro.map(function (n) { var on = cur.indexOf(n.toLowerCase()) > -1; return HM.manage ? '<button class="hnm" data-h="rmsaved" data-v="' + esc(n) + '" type="button">' + esc(n) + ' &times;</button>' : '<button class="hnm' + (on ? " sel" : "") + '" data-h="pick" data-v="' + esc(n) + '" type="button">' + esc(n) + '</button>'; }).join("") + '</div><p class="hnote hgen"><button class="hl" data-h="manage" type="button">' + (HM.manage ? "Done" : "Remove someone from saved") + '</button></p>'; })() +
+      '<textarea id="hpeople" rows="6" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + (hmRoster().length ? "New names, one per line" : "Ama&#10;Kofi&#10;Esi&#10;Yaw") + '">' + esc(HM.text) + '</textarea><div class="hcount" id="hcount">' + n + (n === 1 ? " person" : " people") + '</div>' +
       (saved.length ? '<button class="hb ghost" data-h="usesaved" type="button">Same group as last time (' + saved.length + ')</button>' : '') + '<button class="hb" data-h="to1" type="button">Next</button>' +
       '<h3 class="hq">Joining another family?</h3><p class="hnote">Send your group to their phone. They open the link and you are all in.</p>' +
       '<button class="hb ghost" data-h="famshare" type="button">Send my group</button><button class="hb ghost" data-h="famload" type="button">' + (HM.famOpen ? "Close" : "I have a group link") + '</button>' +
@@ -100,6 +100,8 @@ HOME = r'''
       (saved.length ? '<p class="hnote">Saved on this phone only. <button class="hl" data-h="forget" type="button">Forget them</button></p>' : '');
   }
   function hmEff() { return HM.cats.length ? HM.cats.slice() : HMW.map(function (w) { return w[0]; }).concat(hmPkCountry()); }
+  function hmRoster() { var r = hmGet(HMRO, null); if (!r) { r = []; var seen = {}; hmGet(HMP, []).concat(Object.keys(hmGet(HMQ, {}))).forEach(function (n) { var k = String(n).toLowerCase(); if (n && !seen[k]) { seen[k] = 1; r.push(n); } }); hmSet(HMRO, r); } return r; }
+  function hmRosterAdd(list) { var r = hmRoster(), seen = {}; r.forEach(function (n) { seen[n.toLowerCase()] = 1; }); list.forEach(function (n) { if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; r.push(n); } }); hmSet(HMRO, r); }
   function hmHas(n) { var q = HM.prof[n]; return !!(q && (q.a || (q.r && q.r.length))); }
   function hmSv(n) { var q = hmGet(HMQ, {})[n]; return !!(q && (q.a || (q.r && q.r.length))); }
   function hmFamObj() { var nm = hmNames(HM.text); if (!nm.length) nm = hmGet(HMP, []); var sv = hmGet(HMQ, {}), p = {}; nm.forEach(function (n) { var q = HM.prof[n] && hmHas(n) ? HM.prof[n] : sv[n]; if (q) p[n] = { a: q.a || "", r: (q.r || []).slice() }; }); return { v: 1, n: nm.slice(0, 30), p: p, c: HM.countries.slice() }; }
@@ -108,7 +110,7 @@ HOME = r'''
     cur.forEach(function (n) { seen[n.toLowerCase()] = 1; }); have.forEach(function (n) { seen[n.toLowerCase()] = seen[n.toLowerCase()] || 0; });
     var inText = {}; have.forEach(function (n) { inText[n.toLowerCase()] = 1; });
     o.n.slice(0, 30).forEach(function (n) { n = String(n).trim().replace(/\s+/g, " ").slice(0, 24); if (!n) return; var k = n.toLowerCase(), q = o.p && o.p[n]; if (!seen[k]) { seen[k] = 1; out.push(n); } if (!inText[k]) { inText[k] = 1; have.push(n); added.push(n); } if (q) { var pr = { a: ages.indexOf(q.a) > -1 ? q.a : "", r: (Array.isArray(q.r) ? q.r : []).filter(function (x) { return roles.indexOf(x) > -1; }).slice(0, 12) }; sv[n] = pr; if (HM.step < 8) HM.prof[n] = pr; } });
-    hmSet(HMP, out); hmSet(HMQ, sv); HM.text = have.join("\n"); var co = hmGet(HMCO, []); (Array.isArray(o.c) ? o.c : []).forEach(function (c) { if (HMC.indexOf(c) > -1) { if (co.indexOf(c) < 0) co.push(c); if (HM.countries.indexOf(c) < 0) HM.countries.push(c); } }); hmSet(HMCO, co); hmSave(); return added;
+    hmSet(HMP, out); hmRosterAdd(out); hmSet(HMQ, sv); HM.text = have.join("\n"); var co = hmGet(HMCO, []); (Array.isArray(o.c) ? o.c : []).forEach(function (c) { if (HMC.indexOf(c) > -1) { if (co.indexOf(c) < 0) co.push(c); if (HM.countries.indexOf(c) < 0) HM.countries.push(c); } }); hmSet(HMCO, co); hmSave(); return added;
   }
   function hmStep1() {
     var N = HM.names.length, opts = "", n, sz;
@@ -263,9 +265,12 @@ HOME = r'''
     if (a === "teach") { if (window.__voiceTeach) window.__voiceTeach(); return; }
     if (S.phase === "rules") { if (a === "trytest") { S.phase = "practice"; render(); } else if (a === "rulesgo") { hmSet(HML, 1); S.phase = "first"; render(); } return; }
     if (S.phase !== "setup" && S.phase !== "join") return;
-    if (a === "usesaved") { HM.text = hmGet(HMP, []).join("\n"); hmSave(); render(); }
+    if (a === "pick") { var pv = t.getAttribute("data-v"), cl = hmNames(HM.text), pi2 = -1; cl.forEach(function (x, i) { if (x.toLowerCase() === pv.toLowerCase()) pi2 = i; }); if (pi2 > -1) cl.splice(pi2, 1); else cl.push(pv); HM.text = cl.join("\n"); hmSave(); render(); }
+    else if (a === "manage") { HM.manage = !HM.manage; hmSave(); render(); }
+    else if (a === "rmsaved") { var rv = t.getAttribute("data-v"), lw = rv.toLowerCase(); hmSet(HMRO, hmRoster().filter(function (x) { return x.toLowerCase() !== lw; })); hmSet(HMP, hmGet(HMP, []).filter(function (x) { return x.toLowerCase() !== lw; })); var q9 = hmGet(HMQ, {}); Object.keys(q9).forEach(function (k) { if (k.toLowerCase() === lw) delete q9[k]; }); hmSet(HMQ, q9); hmSave(); render(); }
+    else if (a === "usesaved") { HM.text = hmGet(HMP, []).join("\n"); hmSave(); render(); }
     else if (a === "to0") { HM.step = 0; hmSave(); render(); }
-    else if (a === "to1") { x = hmNames(HM.text); if (x.length < 2) { toast("Add at least 2 people."); return; } HM.names = x; hmSet(HMP, x); if (HM.teams > Math.floor(x.length / 2)) HM.teams = Math.max(2, Math.floor(x.length / 2)); if (x.length < 4) HM.teams = 2; HM.step = 1; hmSave(); render(); }
+    else if (a === "to1") { x = hmNames(HM.text); if (x.length < 2) { toast("Add at least 2 people."); return; } HM.names = x; hmSet(HMP, x); hmRosterAdd(x); if (HM.teams > Math.floor(x.length / 2)) HM.teams = Math.max(2, Math.floor(x.length / 2)); if (x.length < 4) HM.teams = 2; HM.step = 1; hmSave(); render(); }
     else if (a === "tm") { HM.teams = +t.getAttribute("data-n"); hmSave(); render(); }
     else if (a === "split" || a === "shuffle") { hmSplit(); HM.step = 2; hmSave(); render(); }
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
@@ -285,7 +290,7 @@ HOME = r'''
     else if (a === "famshare") { var fo = hmFamObj(); if (!fo.n.length) { toast("Type the names first."); return; } var fl = location.origin + location.pathname + "?f=" + hmB64(fo); if (navigator.share) navigator.share({ title: "Our Agoo! group", text: "Open this on the phone that is hosting. It adds our group to Agoo!", url: fl }).catch(function () {}); else { try { navigator.clipboard.writeText(fl).then(function () { toast("Link copied. Paste it into a message."); }, function () { window.prompt("Copy this link", fl); }); } catch (e1) { window.prompt("Copy this link", fl); } } }
     else if (a === "famload") { HM.famOpen = !HM.famOpen; hmSave(); render(); }
     else if (a === "famgo") { var fe2 = document.getElementById("hfam"), fv = fe2 ? fe2.value.trim() : "", fm = fv.match(/[?&]f=([^&\s]+)/), fob = hmUn(fm ? fm[1] : fv), ad = hmFamImport(fob); if (!fob || !Array.isArray(fob.n) || !fob.n.length) { toast("That does not look like a group link."); return; } HM.famOpen = false; hmSave(); render(); toast(ad.length ? "Added " + ad.length + (ad.length === 1 ? " person." : " people.") : "They are already in the list."); }
-    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMQ, {}); hmSet(HMCO, []); HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
+    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
     else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { HM.step = 8; } hmSave(); render(); }

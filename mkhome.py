@@ -16,6 +16,14 @@ rep('else if (ph === "miss") c = [227, 79, 56]; else if (ph === "swap") c = [230
 rep('else c = [58, 28, 112];', 'else c = [50, 25, 79];')
 # the tilt hint chip sat on top of the Wrong button and buttons are the default here, so it goes
 rep('chip("No tilt on this phone: use the buttons", false)', 'void 0')
+# only two outcomes: Correct, or Agoo (+5 seconds). No Wrong button.
+_lb = '(S.missWhy === "time" ? "Time&rsquo;s up" : "Wrong")'
+assert a.count(_lb) == 1, a.count(_lb)
+a = a.replace(_lb, '"Time&rsquo;s up"')
+_wb = '<button class="act wrong" id="wrong" type="button"><i>&#10007;</i> Wrong</button>'
+assert a.count(_wb) == 2, a.count(_wb)
+a = a.replace(_wb, '')
+
 # ?fresh is a true clean start: it also forgets the family's names, ages, voices, scores, saved game and the rules screen
 rep('Object.keys(localStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) localStorage.removeItem(k); });', 'Object.keys(localStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) localStorage.removeItem(k); });')
 rep('Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) sessionStorage.removeItem(k); });', 'Object.keys(sessionStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) sessionStorage.removeItem(k); });')
@@ -412,6 +420,7 @@ CSS = ('.hm{position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto;-web
  'body.bw .ph-word .word{background:none!important;color:var(--wc,#FF5C93);text-shadow:-.045em -.045em 0 var(--wo,#14101C),.045em -.045em 0 var(--wo,#14101C),-.045em .045em 0 var(--wo,#14101C),.045em .045em 0 var(--wo,#14101C),0 -.06em 0 var(--wo,#14101C),0 .06em 0 var(--wo,#14101C),-.06em 0 0 var(--wo,#14101C),.06em 0 0 var(--wo,#14101C),.09em .09em 0 var(--wo,#14101C);font-weight:900}body.bw .ph-word .who{background:#FFF8EC;color:#33205A;opacity:1;padding:.3em 1em;border-radius:999px;align-self:center;border:2px solid #14101C}body.bw .ph-word .act{background:#FFF8EC;color:#33205A;border:2px solid #14101C;opacity:1}body.bw .ph-word .act[disabled]{opacity:.55}body.bw .ph-word .progress{background:#FFF8EC;height:7px;border-radius:5px;opacity:1;border:2px solid #14101C}'
  '.hres{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #D9CCEA;margin:8px 0;font:700 17px var(--sans,system-ui);color:#45265E}.hres.win{border-color:#E34F38;background:#FFF1EC}')
 CSS += '#hpeople::placeholder,#hfam::placeholder,.htn::placeholder{color:rgba(50,25,79,.32)!important;font:italic 400 .8em var(--sans,system-ui)!important;opacity:1}.need{border-color:#ED4F83!important;background:rgba(237,79,131,.1)!important;box-shadow:0 0 0 3px rgba(237,79,131,.28)}.hneed{display:flex;align-items:center;gap:8px;margin:6px 2px 8px;color:#32194F;font:700 14px/1.25 var(--sans,system-ui);text-align:left}.hneed b{flex:none;width:22px;height:22px;border-radius:50%;background:#ED4F83;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px/1 var(--sans,system-ui)}@media(prefers-reduced-motion:no-preference){.need{animation:hshk .35s}@keyframes hshk{0%,100%{transform:none}25%{transform:translateX(-6px)}60%{transform:translateX(6px)}}}'
+CSS += 'body .act.back{flex:.55}.fixl{display:block;margin:calc(1*var(--u)) auto calc(.6*var(--u));background:#F7F0DF;border:2px solid #14101C;border-radius:999px;color:#32194F;font:800 clamp(11px,calc(2.1*var(--u)),15px) var(--sans);cursor:pointer;padding:.5em 1.2em;text-transform:none;letter-spacing:0;box-shadow:none;text-decoration:none;opacity:1;min-height:0}.undo.fixl{border:2px solid #14101C}'
 CSS += 'body .act,body .act.wrong,body .act.ok{background:#F7F0DF!important;border:2px solid #14101C!important;color:#32194F!important}body .act.wrong i{color:#ED4F83}body .act.ok i{color:#176B5B}body .act.wrong:active,body .act.ok:active,body .act:active{background:#F2B735!important}'
 rep('</style>', CSS + '</style>')
 import re as _re
@@ -438,6 +447,22 @@ def recolor(h):
         parts[i] = t
     return ''.join(parts)
 assert 'function hmView' in a and 'hmBoot(); render();' in a
+# fix the last result: "actually I got it right" after an Agoo or a time's up, and "actually I got it wrong" after a Correct
+rep('hmReveal(S.word); S.skipLeft--;', 'hmReveal(S.word); S.fixW = { kind: "skip", word: S.word, cat: S.cat, st: S.startedAt }; S.skipLeft--;')
+rep('S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word;', 'S.fixW = { kind: "miss", word: S.word, cat: S.cat, st: S.startedAt }; S.turnMiss = (S.turnMiss || 0) + 1; S.missWord = S.word;')
+rep('S.current = S.next; S.turnMiss = 0;', 'S.current = S.next; S.turnMiss = 0; S.fixW = null;')
+rep('clearInterval(limitId); S.lastLost = false;', 'clearInterval(limitId); S.lastLost = false; S.fixW = null;')
+rep("'<div class=\"acts\">' + (S.skipsPer ? '<button class=\"act\" id=\"skip\"", "'<div class=\"acts\">' + (S.fixW ? '<button class=\"act back\" id=\"fixr\" type=\"button\"><i>&#8592;</i> Go back</button>' : \"\") + (S.skipsPer ? '<button class=\"act\" id=\"skip\"")
+rep("<div class=\"mp\"><i id=\"mb\"></i></div>';", "<div class=\"mp\"><i id=\"mb\"></i></div><button class=\"fixl\" id=\"fixr\" type=\"button\">Actually, I got it right</button>';")
+rep("'<button class=\"undo\" id=\"undo\">Undo</button>'", "'<button class=\"undo fixl\" id=\"undo\">Actually, I got it wrong</button>'")
+rep('  function undo() {', '''  function fixRight() {   // the phone missed it: put the last Agoo or time's up back as a correct answer, and take the 5 seconds off
+    var f = S.fixW; if (!f || S.pausedAt || (S.phase !== "word" && S.phase !== "miss")) return;
+    clearInterval(missId); clearInterval(limitId);
+    if (f.kind === "skip") { S.t0 += 5000; S.skipLeft++; S.skips[S.current] = Math.max(0, (S.skips[S.current] || 1) - 1); } else { S.lost = Math.max(0, (S.lost || 1) - 1); S.turnMiss = Math.max(0, (S.turnMiss || 1) - 1); }
+    S.word = f.word; S.cat = f.cat; S.startedAt = f.st; S.fixW = null; S.phase = "word"; correct();
+  }
+  function undo() {''')
+rep('else if (id === "skip") skipCard();', 'else if (id === "skip") skipCard(); else if (id === "fixr") fixRight();')
 a = recolor(a)
 open('home.html', 'w').write(a)
 m = open('pop.webmanifest').read().replace('pop.html?app', 'home.html?app').replace('"Agoo!"', '"Agoo! at home"').replace('"orientation":"landscape"', '"orientation":"any"')

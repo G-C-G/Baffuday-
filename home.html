@@ -1188,7 +1188,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // One person types the names and picks the number of teams. The game splits them. Each team plays on its own phone from a link
   // (or the teams take the same phone in turn). Every team gets the same turns: if a team is a player short, one of its players goes twice.
   var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup";
-  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "", cats: [], country: "" };
+  var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "", cats: [], country: "", countries: [] };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
   function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
@@ -1197,7 +1197,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function hmSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function hmSave() { try { sessionStorage.setItem(HMS, JSON.stringify(HM)); } catch (e) {} }
   try { var hmR = JSON.parse(sessionStorage.getItem(HMS) || "null"); if (hmR && hmR.step != null) HM = hmR; } catch (e) {}
-  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.round = HM.round || 0; HM.used = HM.used || []; HM.cats = HM.cats || []; HM.country = HM.country || ""; HM.tn = HM.tn || [];
+  HM.prof = HM.prof || {}; HM.pi = HM.pi || 0; HM.round = HM.round || 0; HM.used = HM.used || []; HM.cats = HM.cats || []; HM.country = HM.country || ""; HM.countries = HM.countries || []; if (HM.country && !HM.countries.length) HM.countries = [HM.country]; HM.tn = HM.tn || [];
   function hmB64(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function hmUn(s) { try { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
   function hmNames(t) { var seen = {}, out = []; String(t || "").split(/[\n,;]+/).forEach(function (x) { var n = x.trim().replace(/\s+/g, " ").slice(0, 24); if (!n) return; var b = n, c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); }); return out; }
@@ -1205,7 +1205,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function hmSplit() { HM.order = null; var p = hmShuffle(HM.names), n = HM.teams, base = Math.floor(p.length / n), rem = p.length % n, out = [], i, at = 0, sz; for (i = 0; i < n; i++) { sz = base + (i < rem ? 1 : 0); out.push(p.slice(at, at + sz)); at += sz; } HM.split = out; HM.sel = null; }
   function hmTop() { var T = 0; HM.split.forEach(function (t) { T = Math.max(T, t.length); }); return T; }
   function hmPlayers(i) { var T = hmTop(), t = HM.split[i].slice(), k = 0; while (t.length < T && HM.split[i].length) { t.push(HM.split[i][k % HM.split[i].length] + " (again)"); k++; } return t; }
-  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: HM.cats.slice(), co: HM.country, ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
+  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: HM.cats.slice(), co: HM.countries.slice(), ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
     resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 1; S.voice = false; S.df = 0;
@@ -1292,7 +1292,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     HM.names.forEach(function (n) { var p = HM.prof[n]; if (p && p.r && p.r.length) { asked++; if (w[3] || p.r.some(function (k) { return w[2].indexOf(k) > -1; })) hit++; } });
     return { asked: asked, hit: hit };
   }
-  function hmRecommend() {
+  function hmPkCountry() { return HM.countries.filter(function (c) { return window.PACKS && window.PACKS[c]; }).map(function (c) { return "pack: " + c; }); }
+  function hmRecommend() { return hmRec0().concat(hmPkCountry()); }
+  function hmRec0() {
     var sc = HMW.map(function (w) { var f = hmFit(w); return { k: w[0], s: f.asked ? f.hit / f.asked : 1 }; });
     if (!sc.some(function (x) { return x.s < 1; })) return HMW.map(function (w) { return w[0]; });
     sc.sort(function (a, b) { return b.s - a.s; });
@@ -1307,9 +1309,9 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         var f = hmFit(w), on = HM.cats.indexOf(w[0]) > -1, note = !any ? "" : (f.asked && f.hit < f.asked ? "Fits " + f.hit + " of " + f.asked : "Fits everyone");
         return '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc(w[0]) + '" type="button"><b>' + w[1] + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
       }).join("") + '</div>' +
-      (function () { var ks = HMC.filter(function (c) { return window.PACKS && window.PACKS[c]; }); if (!ks.length && !(window.PACKS && window.PACKS["The Gambia"])) return ""; ks = Object.keys(window.PACKS || {}); return '<h3 class="hq">Country packs</h3><div class="hcats">' + ks.map(function (n) { var on = HM.cats.indexOf("pack: " + n) > -1; return '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc("pack: " + n) + '" type="button"><b>' + esc(n) + '</b><small>' + window.PACKS[n].cards.length + ' cards, draft</small></button>'; }).join("") + '</div>'; })() + '<h3 class="hq">2026 recap</h3><div class="hcats">' + HMR.map(function (m) { var n = hmRc(m[0]).length, on = HM.cats.indexOf("2026: " + m[0]) > -1; return n ? '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc("2026: " + m[0]) + '" type="button"><b>' + esc(m[0]) + '</b><small>' + n + ' cards</small></button>' : '<div class="hcat soon"><b>' + esc(m[0]) + '</b><small>Soon</small></div>'; }).join("") + '</div>' +
+      (function () { var ks = HMC.filter(function (c) { return window.PACKS && window.PACKS[c]; }); if (!ks.length && !(window.PACKS && window.PACKS["The Gambia"])) return ""; ks = Object.keys(window.PACKS || {}).sort(function (a, b) { return (HM.countries.indexOf(b) > -1) - (HM.countries.indexOf(a) > -1); }); return '<h3 class="hq">Country packs</h3><div class="hcats">' + ks.map(function (n) { var on = HM.cats.indexOf("pack: " + n) > -1; return '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc("pack: " + n) + '" type="button"><b>' + esc(n) + '</b><small>' + window.PACKS[n].cards.length + ' cards, draft</small></button>'; }).join("") + '</div>'; })() + '<h3 class="hq">2026 recap</h3><div class="hcats">' + HMR.map(function (m) { var n = hmRc(m[0]).length, on = HM.cats.indexOf("2026: " + m[0]) > -1; return n ? '<button class="hcat' + (on ? " sel" : "") + '" data-h="cat" data-v="' + esc("2026: " + m[0]) + '" type="button"><b>' + esc(m[0]) + '</b><small>' + n + ' cards</small></button>' : '<div class="hcat soon"><b>' + esc(m[0]) + '</b><small>Soon</small></div>'; }).join("") + '</div>' +
       '<div class="hrow"><button class="hb ghost" data-h="catall" type="button">All West Africa</button><button class="hb ghost" data-h="catfit" type="button">Best for this room</button></div>' +
-      '<p class="hnote">More packs are on the way: ' + (HM.country ? esc(HM.country) + ", " : "") + 'your country, Ghana music and 2026 around the world.</p>' +
+      (function () { var no = HM.countries.filter(function (c) { return !(window.PACKS && window.PACKS[c]); }); return '<p class="hnote">' + (no.length ? 'No card pack yet for ' + esc(no.join(", ")) + '. Those countries still get the West Africa themes. ' : '') + 'More packs are on the way, plus Ghana music and 2026 around the world.</p>'; })() +
       '<button class="hb" data-h="catgo" type="button">Next</button><button class="hb ghost" data-h="catback" type="button">Back</button>';
     return h;
   }
@@ -1326,7 +1328,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   }
   function hmStep5() {
     return '<h2>Make it yours?</h2><p>Tell us how old everyone is and what they like. The cards that come up fit whoever is holding the phone, from the youngest to the oldest in the room. It takes about a minute. Skip it and everyone gets general cards.</p>' +
-      '<h3 class="hq">Where are you playing from?</h3><div class="hchips">' + HMC.map(function (c) { return '<button class="hnm' + (HM.country === c ? " sel" : "") + '" data-h="ctry" data-v="' + esc(c) + '" type="button">' + esc(c) + '</button>'; }).join("") + '</div><button class="hb" data-h="pro" type="button">Make it ours</button><button class="hb ghost" data-h="to8" type="button">Skip, use general cards</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
+      '<h3 class="hq">Where is everyone from?</h3><p class="hnote">Pick every country in the room. Mix as many as you like.</p><div class="hchips">' + HMC.map(function (c) { return '<button class="hnm' + (HM.countries.indexOf(c) > -1 ? " sel" : "") + '" data-h="ctry" data-v="' + esc(c) + '" type="button">' + esc(c) + '</button>'; }).join("") + '</div><button class="hb" data-h="pro" type="button">Make it ours</button><button class="hb ghost" data-h="to8" type="button">Skip, use general cards</button><button class="hb ghost" data-h="to2" type="button">Back</button>';
   }
   function hmStep6() {
     var N = HM.names.length, nm = HM.names[HM.pi] || "", P = HM.prof[nm] || (HM.prof[nm] = { a: "", r: [] }), last = HM.pi >= N - 1;
@@ -1390,7 +1392,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (a === "nm") { if (!HM.sel) HM.sel = [i, j]; else { x = HM.split[HM.sel[0]][HM.sel[1]]; HM.split[HM.sel[0]][HM.sel[1]] = HM.split[i][j]; HM.split[i][j] = x; HM.sel = null; } hmSave(); render(); }
     else if (a === "to2") { HM.step = 2; hmSave(); render(); }
     else if (a === "to5") { for (x = 0; x < HM.split.length; x++) { if (!hmTN(x)) { toast("Every team needs a name. Type yours."); var fe = view.querySelectorAll(".htn")[x]; if (fe) fe.focus(); return; } } hmFixNames(); if (HM.round) { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); return; } var sv = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!HM.prof[n] && sv[n]) HM.prof[n] = sv[n]; }); HM.step = 5; hmSave(); render(); }
-    else if (a === "ctry") { var cv = t.getAttribute("data-v"); HM.country = HM.country === cv ? "" : cv; hmSave(); render(); }
+    else if (a === "ctry") { var cv = t.getAttribute("data-v"); var ci = HM.countries.indexOf(cv); if (ci > -1) HM.countries.splice(ci, 1); else HM.countries.push(cv); HM.country = HM.countries[0] || ""; hmSave(); render(); }
     else if (a === "to8") { HM.step = 8; hmSave(); render(); }
     else if (a === "cat") { var kv = t.getAttribute("data-v"), ka = HM.cats.indexOf(kv); if (ka > -1) HM.cats.splice(ka, 1); else HM.cats.push(kv); hmSave(); render(); }
     else if (a === "catall") { HM.cats = HMW.map(function (w) { return w[0]; }); hmSave(); render(); }

@@ -59,12 +59,14 @@ HOME = r'''
   // ---------- HOME: Agoo! for a family or a group of friends ----------
   // One person types the names and picks the number of teams. The game splits them. Each team plays on its own phone from a link
   // (or the teams take the same phone in turn). Every team gets the same turns: if a team is a player short, one of its players goes twice.
-  var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup", HMCO = "gcg-home-co", HMRO = "gcg-home-roster", HMF = "gcg-home-fast", HMSALT = "agoo.2026.lb", HMMIN = 450, HMGAMES = 5;
+  var HML = "gcg-home-learned", HMQ = "gcg-home-prof", HMP = "gcg-home-people", HMB = "gcg-home-board", HMS = "gcg-home-setup", HMCO = "gcg-home-co", HMRO = "gcg-home-roster", HMF = "gcg-home-fast", HMV = "gcg-home-voice", HMSALT = "agoo.2026.lb", HMMIN = 450, HMGAMES = 5;
   var HM = { step: 0, text: "", names: [], teams: 2, split: [], sel: null, l: 45, k: 2, gid: "", tn: [], prof: {}, pi: 0, round: 0, order: null, at: 0, used: [], shared: false, recKey: "", cats: [], country: "", countries: [] };
   var HMT = ["Team Gold", "Team Green", "Team Red", "Team Star"];
   function hmTN(i) { var v = HM.tn && HM.tn[i]; v = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 20); return v; }
   function hmLbl(i) { return hmTN(i) || ("Team " + (i + 1)); }
   function hmFixNames() { var seen = {}, out = [], i, n, b, c; for (i = 0; i < HM.split.length; i++) { n = b = hmLbl(i); c = 2; while (seen[n.toLowerCase()]) { n = b + " " + c; c++; } seen[n.toLowerCase()] = 1; out.push(n); } HM.tn = out; }
+  function hmVoice(n) { var m = hmGet(HMV, {}); return m[String(n || "").toLowerCase()] || []; }
+  window.__agooPA = function () { return hmVoice(S.current); };
   function hmGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function hmSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function hmSave() { try { sessionStorage.setItem(HMS, JSON.stringify(HM)); } catch (e) {} }
@@ -253,6 +255,7 @@ HOME = r'''
       HMA.map(function (a) { return '<button class="hnm' + (P.a === a[0] ? " sel" : "") + '" data-h="age" data-v="' + a[0] + '" type="button">' + a[1] + '</button>'; }).join("") + '</div>' +
       '<p>What do you like? Pick any.</p><div class="hchips">' +
       ROLEL.map(function (r) { return '<button class="hnm' + (P.r.indexOf(r[0]) > -1 ? " sel" : "") + '" data-h="int" data-v="' + r[0] + '" type="button">' + r[1] + '</button>'; }).join("") + '</div>' +
+      '<p>' + (hmVoice(nm).length ? 'Your Agoo is saved.' : 'Say Agoo once so the phone knows your voice.') + '</p><button class="hb ghost" data-h="vsay" data-v="' + esc(nm) + '" type="button">' + (hmVoice(nm).length ? "Say it again" : "Say Agoo") + '</button>' +
       '<button class="hb" data-h="pnext" type="button">' + (last ? "Done" : "Next") + '</button><button class="hb ghost" data-h="pback" type="button">Back</button>';
   }
   function hmStep3() {
@@ -321,6 +324,7 @@ HOME = r'''
       else if (a === "addres") { hmAdd(hmResult()); HM.step = 4; hmSave(); S.phase = "setup"; render(); }
       return;
     }
+    if (a === "vsay") { var vn = t.getAttribute("data-v"); if (!window.__voiceTeach) return; window.__voiceTeach({ name: vn, n: 3, onSave: function (list) { var m = hmGet(HMV, {}); m[vn.toLowerCase()] = list; hmSet(HMV, m); render(); } }); return; }
     if (a === "teach") { if (window.__voiceTeach) window.__voiceTeach(); return; }
     if (S.phase === "rules") { if (a === "trytest") { S.phase = "practice"; render(); } else if (a === "rulesgo") { hmSet(HML, 1); S.phase = "first"; render(); } return; }
     if (S.phase !== "setup" && S.phase !== "join") return;
@@ -353,7 +357,7 @@ HOME = r'''
     else if (a === "shsend") { var fo = hmFamObj((HM.shSel || []).slice()); if (!fo.n.length) { toast("Pick who to send."); return; } var fl = location.origin + location.pathname + "?f=" + hmB64(fo); HM.sharing = false; hmSave(); render(); if (navigator.share) navigator.share({ title: "Agoo! players", text: "Open this on the phone that is hosting. It adds us to Agoo!", url: fl }).catch(function () {}); else { try { navigator.clipboard.writeText(fl).then(function () { toast("Link copied. Paste it into a message."); }, function () { window.prompt("Copy this link", fl); }); } catch (e1) { window.prompt("Copy this link", fl); } } }
     else if (a === "famload") { HM.famOpen = !HM.famOpen; hmSave(); render(); }
     else if (a === "famgo") { var fe2 = document.getElementById("hfam"), fv = fe2 ? fe2.value.trim() : "", fm = fv.match(/[?&]f=([^&\s]+)/), fob = hmUn(fm ? fm[1] : fv), ad = hmFamImport(fob); if (!fob || !Array.isArray(fob.n) || !fob.n.length) { toast("That does not look like a group link."); return; } HM.famOpen = false; hmSave(); render(); toast(ad.length ? "Added " + ad.length + (ad.length === 1 ? " person." : " people.") : "They are already in the list."); }
-    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); hmSet(HMF, {}); HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
+    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); hmSet(HMF, {}); hmSet(HMV, {}); HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
     else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { HM.step = 8; } hmSave(); render(); }

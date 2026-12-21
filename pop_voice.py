@@ -27,7 +27,8 @@ VOICE = r'''
     }
     // "Agoo" is the only word that means move on. It must be (nearly) the whole utterance, so "a week ago" in a clue never skips a card.
     var ALI = []; try { ALI = JSON.parse(localStorage.getItem("gcg-agoo-alias") || "[]") || []; } catch (e) {}   // spellings this phone has learned for Agoo (see teach())
-    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(alts[k]).split(" ").filter(Boolean); if (!t.length || t.length > 2) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || /^h?(a|ah|ar|ay|ai|eh|e|i|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
+    function PAL() { try { return (window.__agooPA && window.__agooPA()) || []; } catch (e) { return []; } }   // spellings saved for whoever is guessing now (set by the home app)
+    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(alts[k]).split(" ").filter(Boolean); if (!t.length || t.length > 2) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || PAL().indexOf(sq) > -1 || /^h?(a|ah|ar|ay|ai|eh|e|i|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
     function answerNow() { return S.phase === "practice" ? "Donkey Kong" : S.phase === "word" ? S.word : ""; }
     function wanted() { return on && !S.pausedAt && (S.phase === "word" || S.phase === "practice"); }
     function voiceDo(kind) {
@@ -83,21 +84,22 @@ VOICE = r'''
     setInterval(function () { if (!SR) return; if (wanted() && !running) start(); else if (!wanted() && running) stop(); if (Date.now() < noteT + 50) paint(); else if (noteT) { noteT = 0; paint(); } }, 300);
     // Teach Agoo your voice: the phone writes down whatever it hears when you say Agoo (often something else). The player says Agoo five times and
     // the spellings it produced are saved on this phone, as the ones to treat as Agoo.
-    function teach() {
+    function teach(opt) {
+      if (!opt || !opt.onSave) opt = null;   // opt = {name, n, onSave(list)}: set up one person's Agoo instead of this phone's
       if (!SR) { toast("Voice is not supported in this browser."); return; }
       var old = document.getElementById("vteach"); if (old) old.remove();
       var ov = document.createElement("div"); ov.id = "vteach"; ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:90;background:rgba(40,20,70,.94);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,sans-serif";
       document.body.appendChild(ov);
-      var N = 5, got = [], tr = null, done = false, msg = "", pick = {};
+      var N = (opt && opt.n) || 5, got = [], tr = null, done = false, msg = "", pick = {};
       function card(h) { ov.innerHTML = '<div style="background:#FFF8EC;color:#45265E;border-radius:20px;padding:18px 16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-sizing:border-box">' + h + '</div>'; }
       function btn(id, label, ghost) { return '<button id="' + id + '" type="button" style="display:block;width:100%;margin:8px 0 0;padding:12px;border-radius:14px;font:800 16px system-ui,sans-serif;cursor:pointer;border:2px solid #45265E;' + (ghost ? "background:#FFF8EC;color:#45265E" : "background:#E34F38;color:#fff;border-color:#E34F38") + '">' + label + "</button>"; }
       function close() { done = true; try { tr && tr.abort(); } catch (e) {} ov.remove(); }
       function draw() {
         if (!done) {
-          card('<h2 style="margin:0 0 6px;font:800 24px system-ui">Teach it your Agoo</h2><p style="margin:0 0 10px">Say <b>Agoo</b> out loud, ' + N + ' times, with a short pause each time.</p><div style="font:800 40px system-ui;margin:6px 0">' + got.length + ' / ' + N + '</div><div style="min-height:2.6em;font-size:15px">' + (got.length ? "Heard: <b>" + esc(got[got.length - 1].t) + "</b>" : (msg || "Listening...")) + "</div>" + btn("vt-x", "Cancel", true));
+          card('<h2 style="margin:0 0 6px;font:800 24px system-ui">' + (opt ? esc(opt.name) + ', say Agoo' : 'Teach it your Agoo') + '</h2><p style="margin:0 0 10px">Say <b>Agoo</b> out loud, ' + N + ' times, with a short pause each time.' + (opt ? ' Start normal, then louder, then shout it.' : '') + '</p><div style="font:800 40px system-ui;margin:6px 0">' + got.length + ' / ' + N + '</div><div style="min-height:2.6em;font-size:15px">' + (got.length ? "Heard: <b>" + esc(got[got.length - 1].t) + "</b>" : (msg || "Listening...")) + "</div>" + btn("vt-x", "Cancel", true));
         } else {
           var seen = {}, list = []; got.forEach(function (g) { if (g.sq && !seen[g.sq]) { seen[g.sq] = 1; list.push(g); if (pick[g.sq] == null) pick[g.sq] = true; } });
-          card('<h2 style="margin:0 0 6px;font:800 24px system-ui">This is what it heard</h2><p style="margin:0 0 8px">Tap to keep or drop each one. Kept spellings will count as Agoo on this phone.</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0">' +
+          card('<h2 style="margin:0 0 6px;font:800 24px system-ui">This is what it heard</h2><p style="margin:0 0 8px">Tap to keep or drop each one. Kept spellings will count as Agoo' + (opt ? ' for ' + esc(opt.name) : ' on this phone') + '.</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0">' +
             list.map(function (g) { return '<button type="button" data-sq="' + esc(g.sq) + '" style="padding:8px 12px;border-radius:999px;font:800 15px system-ui;cursor:pointer;border:2px solid #45265E;' + (pick[g.sq] ? "background:#45265E;color:#FFF8EC" : "background:#fff;color:#45265E") + '">' + esc(g.t) + "</button>"; }).join("") + '</div>' + (list.length ? btn("vt-s", "Save", false) : "<p>It heard nothing it could use. Try again, closer to the phone.</p>") + btn("vt-r", "Try again", true) + btn("vt-x", "Close", true));
         }
       }
@@ -113,6 +115,7 @@ VOICE = r'''
         if (sq) { pick[sq] = !pick[sq]; draw(); return; }
         if (id === "vt-x") close();
         else if (id === "vt-r") { got = []; done = false; msg = ""; pick = {}; draw(); listen(); }
+        else if (id === "vt-s" && opt) { var kept = Object.keys(pick).filter(function (k) { return pick[k]; }); try { opt.onSave(kept); } catch (x) {} close(); toast("Saved for " + opt.name + "."); }
         else if (id === "vt-s") { Object.keys(pick).forEach(function (k) { if (pick[k] && ALI.indexOf(k) < 0) ALI.push(k); }); try { localStorage.setItem("gcg-agoo-alias", JSON.stringify(ALI)); } catch (x) {} close(); toast("Saved. This phone now understands your Agoo."); }
       });
       draw(); listen();

@@ -67,7 +67,7 @@ function left(){return S.paused?S.left:Math.max(0,S.endsAt-Date.now())}
 function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 /* ---- stage (what the room sees) ---- */
 function R(){return S.rounds>0?S.rounds:Math.max.apply(null,S.teams.map(function(t){return Math.max(1,(t.m||[]).length)}))}
-function sched(T,ri){return T.m&&T.m.length?T.m[ri%T.m.length]:null}
+function sched(T,ri){var m=T.m||[];if(!m.length)return null;var b=m[0],bp=b.pl||0;m.forEach(function(x){if((x.pl||0)<bp){b=x;bp=x.pl||0}});return b}   // whoever on the team has had the fewest turns goes next, so everyone plays and a late arrival goes first
 function dn(x){return x?(x.k?x.n+' \u201c'+x.k+'\u201d':x.n):''}
 function who(T){var g=S.gs||dn(sched(T,S.ri))||'';return g}
 function fire(){return'<canvas class=fire id=fireC width=1400 height=130></canvas>'}
@@ -119,7 +119,7 @@ function note(t){var m=document.getElementById('msg');if(m)m.textContent=t}
 function hostUI(){
   var a=document.getElementById('app');
   a.innerHTML='<div class=host><div class=hb><img class=k src="'+KINT+'" alt="kin social"><b>Friendsmas Pregame Community Mixer<br><small style="font-weight:400;color:#ccc">Host screen</small></b><img class=g src="'+GCG+'" alt="Gold Coast Games"></div><p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, P = pause, N = next.</p>'
-  +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="S=fresh();push();hostUI()">Reset</button></div>'
+  +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="if(confirm(\'Wipe everyone and the whole game and start over?\')){S=fresh();push();hostUI()}">Reset</button></div>'
   +'<video id=vid playsinline muted style="display:none;width:min(100%,360px);border:3px solid #000"></video><div id=msg class=hint style="font-weight:700"></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button></div><div id=ctl></div></div>';
   paint();
 }
@@ -145,10 +145,10 @@ function ctl(){
 var stream=null,raf=0;
 function roomCounts(list){var c={US:0,UK:0,CA:0,DE:0,CH:0},tot=0,by={};(list||S.draft).forEach(function(t){(t.m||[]).forEach(function(x){tot++;var l=loc(x),k=CKEY[l]||(l=='UK'?'UK':l=='USA'?'US':'');if(k)c[k]++;by[l]=(by[l]||0)+1})});var arr=Object.keys(by).sort(function(a,b){return by[b]-by[a]});return{c:c,by:by,txt:tot?(tot+' people. '+arr.map(function(k){return(k||'Unknown')+' '+by[k]}).join(', ')+'.'):'no one yet.'}}
 var PBOPEN=false;
-function pasteBlock(){return'<div class=row><button class=p data-a=scan>'+(stream?'Stop scanning':'Scan QR codes')+'</button><button data-a=pastebox>Paste a code</button><label class=abtn for=kfile style="cursor:pointer;border:2px solid #000;padding:10px 16px">Load a file</label><input type=file id=kfile accept=".json,.txt,text/plain" style="display:none"></div><div id=pb style="display:'+(PBOPEN?'block':'none')+'"><textarea id=pst rows=3 placeholder="Paste a code that starts with KP1:"></textarea><div class=row><button data-a=addpaste>Add</button></div></div>'}
+function pasteBlock(){return'<div class=row><button class=p data-a=scan>'+(stream?'Stop scanning':'Scan QR codes')+'</button><button data-a=pastebox>Paste a code</button><button data-a=backup>Save backup file</button><label class=abtn for=kfile style="cursor:pointer;border:2px solid #000;padding:10px 16px">Load a file</label><input type=file id=kfile accept=".json,.txt,text/plain" style="display:none"></div><div id=pb style="display:'+(PBOPEN?'block':'none')+'"><textarea id=pst rows=3 placeholder="Paste a code that starts with KP1:"></textarea><div class=row><button data-a=addpaste>Add</button></div></div>'}
 function smallest(list){var k=0;list.forEach(function(t,i){if((t.m||[]).length<(list[k].m||[]).length)k=i});return k}
 function addPeople(arr){var have={};S.pool.forEach(function(x){have[x.id]=1});var added=[];arr.forEach(function(x){if(x&&x.id&&!have[x.id]&&String(x.n||'').trim()){have[x.id]=1;var p={id:x.id,n:String(x.n).slice(0,24),k:String(x.k||'').slice(0,24),b:x.b,t:x.t,w:x.w,h:String(x.h||'').slice(0,160)};S.pool.push(p);added.push(p)}});
-  var tl=S.screen!='setup'?S.teams:S.draft;if(tl.length)added.forEach(function(p){var mn=Math.min.apply(null,tl.map(function(t){return t.m.length})),bi=-1,bs=-1;tl.forEach(function(t,i){if(t.m.length>mn)return;var sm=0;t.m.forEach(function(m){sm+=sim(p,m)});sm=sm/(t.m.length||1)+Math.random()*.01;if(sm>bs){bs=sm;bi=i}});tl[bi].m.push(p)});
+  var tl=S.screen!='setup'?S.teams:S.draft;if(tl.length)added.forEach(function(p){var mn=Math.min.apply(null,tl.map(function(t){return t.m.length})),bi=-1,bs=-1;tl.forEach(function(t,i){if(t.m.length>mn)return;var sm=0;t.m.forEach(function(m){sm+=sim(p,m)});sm=sm/(t.m.length||1)+Math.random()*.01;if(sm>bs){bs=sm;bi=i}});if(S.screen!='setup'&&tl[bi].m.length){p.pl=Math.min.apply(null,tl[bi].m.map(function(x){return x.pl||0}))-1}tl[bi].m.push(p)});
   if(S.screen!='setup'){S.counts=roomCounts(S.teams).c}
   return added.length}
 function sizesOf(N,n){var b=Math.floor(N/n),e=N%n,r=[];for(var i=0;i<n;i++)r.push(b+(i<e?1:0));return r}
@@ -187,6 +187,7 @@ function teamList(){if(!S.draft.length)return'<p class=hint>Not split yet.</p>';
 function b64(x){return btoa(unescape(encodeURIComponent(x)))}function unb64(x){return decodeURIComponent(escape(atob(x)))}
 function norm(t){return{name:String(t.n||t.name||'').trim().slice(0,40),m:(t.m||[]).map(function(x){return Array.isArray(x)?{n:String(x[0]||'').slice(0,24),b:x[1],t:x[2],w:x[3]}:x}).filter(function(x){return x.n})}}
 function putTeam(t){t=norm(t);if(!t.name)return false;var i=S.draft.findIndex(function(d){return d.name.toLowerCase()==t.name.toLowerCase()});if(i>=0)S.draft[i]=t;else S.draft.push(t);return true}
+function backup(){if(!S.pool.length){note('Nobody to save yet.');return}var code='KP1:'+b64(JSON.stringify(S.pool.map(function(x){return[x.id,x.n,x.b,x.t,x.w,x.h||'',x.k||'']})));var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='kin-social-people-'+S.pool.length+'.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);note(S.pool.length+' people saved to a file. "Load a file" brings them back.')}
 function addCode(txt){var s2=String(txt||'').trim(),n=0;try{if(s2.indexOf('KP1:')==0){var pa=JSON.parse(unb64(s2.slice(4).replace(/\s+/g,'')));n=addPeople(pa.map(function(x){return{id:x[0],n:x[1],b:x[2],t:x[3],w:x[4],h:x[5],k:x[6]}}));if(!n){note('Already had everyone in that code.');return true}push();note(n+' '+(n==1?'person':'people')+' added. '+S.pool.length+' in total.'+(S.screen!='setup'?' Added to the smallest teams.':''));return true}else if(s2.indexOf('KINALL1:')==0){JSON.parse(unb64(s2.slice(8).replace(/\s+/g,''))).forEach(function(t){if(putTeam(t))n++})}else if(s2.indexOf('KIN1:')==0){if(putTeam(JSON.parse(unb64(s2.slice(5).replace(/\s+/g,'')))))n++}else if(s2.charAt(0)=='['||s2.charAt(0)=='{'){var j=JSON.parse(s2);(Array.isArray(j)?j:[j]).forEach(function(t){if(putTeam(t))n++})}}catch(e){}
   if(n){S.draft.forEach(function(t){});push();note(n+(n==1?' team':' teams')+' added. '+S.draft.length+' in total.');return true}return false}
 function stopScan(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}cancelAnimationFrame(raf);var v=document.getElementById('vid');if(v)v.style.display='none';ctl()}
@@ -204,7 +205,7 @@ function start(){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
   if(b.dataset.rm!=null){S.draft.splice(+b.dataset.rm,1);push();return}
   var a=b.dataset.a;if(!a)return;
-  if(a=='split')split('sim');else if(a=='shuffle')split('rand');else if(a=='pick'){var pn=+e.target.closest('[data-n]').dataset.n;var ntb=document.getElementById('nt');if(ntb)ntb.value=pn;S.nteams=pn;split('sim')}else if(a=='scan')scan();else if(a=='startshow')start();else if(a=='setg'){var gx=document.getElementById('gx').value.trim(),gs=document.getElementById('gsel');S.gs=gx||(gs&&gs.value)||'';push()}
+  if(a=='split')split('sim');else if(a=='shuffle')split('rand');else if(a=='pick'){var pn=+e.target.closest('[data-n]').dataset.n;var ntb=document.getElementById('nt');if(ntb)ntb.value=pn;S.nteams=pn;split('sim')}else if(a=='scan')scan();else if(a=='backup')backup();else if(a=='startshow')start();else if(a=='setg'){var gx=document.getElementById('gx').value.trim(),gs=document.getElementById('gsel');S.gs=gx||(gs&&gs.value)||'';push()}
   else if(a=='pastebox'){var x=document.getElementById('pb');PBOPEN=x.style.display=='none';x.style.display=PBOPEN?'block':'none'}
   else if(a=='addpaste'){var t=document.getElementById('pst').value.split(/\n+/).filter(Boolean),ok=0;t.forEach(function(z){if(addCode(z))ok++});if(!ok)note('That is not a Kin Social code.')}
   else if(a=='addname'){var m=document.getElementById('mn');if(m.value.trim()&&putTeam({n:m.value})){m.value='';push()}}
@@ -216,7 +217,7 @@ document.addEventListener('change',function(e){if(e.target.id=='nh'){S.nohot=e.t
 function go(s){S.screen=s;push()}
 function beginSession(){S.dk=S.teams.map(function(){return pool(S.si)});S.ti=0;S.ri=0;S.gs='';go('ready')}
 function draw(){S.dk=S.dk||[];var P=S.dk[S.ti];if(!P)P=S.dk[S.ti]=pool(S.si);if(!P.length){var pv=S.cur;P=S.dk[S.ti]=pool(S.si).filter(function(n){return n!=pv})}S.cur=P.shift()||S.cur}
-function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];S.rev=null;draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
+function startTurn(){var T0=S.teams[S.ti],g0=who(T0),mm=(T0.m||[]).filter(function(x){return dn(x)==g0})[0];if(mm)mm.pl=(mm.pl||0)+1;S.turnC=0;S.turnS=0;S.hist=[];S.rev=null;draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
 var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},100)}
 function right(){if(S.screen!='turn'||S.paused||revOn())return;S.turnC++;S.teams[S.ti].sc[S.si]++;S.hist.push('r');draw();push()}
 function agoo(){if(S.screen!='turn'||S.paused||revOn())return;S.turnS++;S.hist.push({t:'s',c:S.cur});S.rev=S.cur;S.revUntil=Date.now()+5000;draw();push()}

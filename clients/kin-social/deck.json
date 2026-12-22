@@ -7,7 +7,8 @@
   "fr": "Célèbre bienvenue ghanéenne entendue partout, à la maison et en rue.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -17,7 +18,8 @@
   "fr": "Débat sans fin affirmant que le jollof fumé ghanéen est le meilleur.",
   "src": "library + pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -27,7 +29,8 @@
   "fr": "Concerts, fêtes de plage et retrouvailles de la diaspora en décembre.",
   "src": "library + pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -37,7 +40,8 @@
   "fr": "Campagne de retour de 2019 invitant la diaspora au Ghana.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -47,7 +51,8 @@
   "fr": "Retour de l’étranger pour retrouver famille, cuisine et racines.",
   "src": "pack:The Gambia + pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -57,7 +62,8 @@
   "fr": "Aéroport d’Accra, lieu des retrouvailles, larmes et embouteillages.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -67,7 +73,8 @@
   "fr": "Minibus à bande jaune où l’apprenti crie les trajets et tarifs.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -77,7 +84,8 @@
   "fr": "Embouteillages d’Accra où vendeurs proposent éventails, chips et chargeurs.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -87,7 +95,8 @@
   "fr": "Mot courant entre amis au Ghana, l’équivalent de « pote ».",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -97,7 +106,8 @@
   "fr": "Titre respectueux donné aux femmes aînées, vendeuses et amies.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -107,7 +117,8 @@
   "fr": "Ghanéen vivant à l’étranger, rentrant au pays avec cadeaux et récits.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -117,7 +128,8 @@
   "fr": "Terme désignant les coupures de courant, source de blagues et chants.",
   "src": "base + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -127,7 +139,8 @@
   "fr": "Groupe de discussion plein de blagues sur la famille et de messages transférés.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -137,7 +150,8 @@
   "fr": "Longs messages vocaux WhatsApp remplaçant les textos courts.",
   "src": "pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -147,7 +161,8 @@
   "fr": "Garder une batterie externe chargée partout, au cas où.",
   "src": "pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -157,7 +172,8 @@
   "fr": "Équipe masculine de football du Ghana, quadruple championne d’Afrique.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -167,7 +183,8 @@
   "fr": "Danse et son d’Accra mimant des gestes du quotidien.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -177,7 +194,8 @@
   "fr": "Rappeur ghanéen au débit rapide, figure majeure du hiplife.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -187,7 +205,8 @@
   "fr": "Chanteur ghanéen mêlant drill, highlife et récits de rue.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -197,7 +216,8 @@
   "fr": "Star ghanéenne du dancehall à l’énergie scénique explosive.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -207,7 +227,8 @@
   "fr": "Chanteur ghanéen majeur d’afro-dancehall et de reggae.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -217,7 +238,8 @@
   "fr": "Auteur-compositeur d’afrobeats et de highlife très accrocheurs.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -227,7 +249,8 @@
   "fr": "Chanteur connu pour son afrobeats doux et ses tubes romantiques.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -237,7 +260,8 @@
   "fr": "Artère animée d’Accra : boutiques, restos, enseignes et soirées.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -247,7 +271,8 @@
   "fr": "Plage animée d’Accra : chevaux, joggeurs, musique et foule.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -257,7 +282,8 @@
   "fr": "Marché animé du centre d’Accra : tissus, épices et brouhaha.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -267,7 +293,8 @@
   "fr": "",
   "src": "base",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -277,7 +304,8 @@
   "fr": "",
   "src": "base",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -287,7 +315,8 @@
   "fr": "",
   "src": "base",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "1 Welcome home",
@@ -297,7 +326,8 @@
   "fr": "",
   "src": "base",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "2 Teach me",
@@ -307,7 +337,8 @@
   "fr": "Riz et haricots cuits aux feuilles de sorgho, servis avec du shito.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -317,7 +348,8 @@
   "fr": "Pâte pilée de manioc et plantain servie avec une soupe chaude.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -327,7 +359,8 @@
   "fr": "Cubes de plantain frits épicés au gingembre, piment et anis.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -337,7 +370,8 @@
   "fr": "Sauce pimentée noire à l’huile, gingembre et poisson séché.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -347,7 +381,8 @@
   "fr": "Pâte de maïs fermentée cuite à la vapeur dans des feuilles.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -357,7 +392,8 @@
   "fr": "Pâte acidulée de maïs et manioc mangée avec du tilapia grillé.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -367,7 +403,8 @@
   "fr": "Ragoût de haricots à l’huile de palme servi avec du plantain frit.",
   "src": "base + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -377,7 +414,8 @@
   "fr": "Beignets ronds, moelleux et sucrés, très prisés le matin.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -387,7 +425,8 @@
   "fr": "Beignets croustillants de haricots, parfaits pour le petit déjeuner.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -397,7 +436,8 @@
   "fr": "Bouillie de mil épicée servie chaude avec des beignets koose.",
   "src": "base + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -407,7 +447,8 @@
   "fr": "Boisson fraîche d’hibiscus parfumée au gingembre, clou et ananas.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -417,7 +458,8 @@
   "fr": "",
   "src": "base",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -427,7 +469,8 @@
   "fr": "Cantine de rue servant plats locaux, soupes et sauces généreuses.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -437,7 +480,8 @@
   "fr": "Eau potable fraîche vendue partout en petit sachet plastique.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -447,7 +491,8 @@
   "fr": "Fabricant des glaces Fan Ice et du Fan Yogo vendus dans la rue.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -457,7 +502,8 @@
   "fr": "Tricycle-taxi à trois roues, très courant dans les villes.",
   "src": "base + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -467,7 +513,8 @@
   "fr": "Paiements mobiles utilisés pour billets, trajets et marchés.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -477,7 +524,8 @@
   "fr": "",
   "src": "base + library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -487,7 +535,8 @@
   "fr": "Tunique tissée du Nord portée aux fêtes et lors du Fugu Day.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -497,7 +546,8 @@
   "fr": "Symbole et idée de revenir aux racines pour avancer.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -507,7 +557,8 @@
   "fr": "Rencontre panafricaine unissant diaspora et Ghana autour du patrimoine.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -517,7 +568,8 @@
   "fr": "Carnaval d’art urbain à Accra : fresques, parades et costumes.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -527,7 +579,8 @@
   "fr": "Jeu rapide de sauts et frappes de mains dans les cours d’école.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -537,7 +590,8 @@
   "fr": "Jeu de plateau mancala où l’on capture les graines adverses.",
   "src": "library + pack:The Gambia + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -547,7 +601,8 @@
   "fr": "Jeu de société à dés très disputé en famille et au quartier.",
   "src": "library + pack:The Gambia + pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -557,7 +612,8 @@
   "fr": "Ponts suspendus au-dessus de la forêt tropicale au Ghana central.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -567,7 +623,8 @@
   "fr": "Jardins frais sur les hauteurs d’Accra, bordés de palmiers.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -577,7 +634,8 @@
   "fr": "Plus haute cascade d’Afrique de l’Ouest, dans la Volta.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -587,7 +645,8 @@
   "fr": "Plus grand parc animalier du Ghana, célèbre pour ses éléphants.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -597,7 +656,8 @@
   "fr": "Grande place d’Accra avec l’arche de l’indépendance et l’étoile.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -607,7 +667,8 @@
   "fr": "Genre ghanéen classique mêlant guitare, cuivres et rythmes locaux.",
   "src": "base + library + pack:Ghana + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -617,7 +678,8 @@
   "fr": "Rap et hip-hop en twi, ga ou pidgin sur des rythmes highlife.",
   "src": "base + library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -627,7 +689,8 @@
   "fr": "Icône du highlife aux classiques intemporels très populaires.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -637,7 +700,8 @@
   "fr": "Chanteur de highlife et d’afrobeats aux refrains mélodiques.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -647,7 +711,8 @@
   "fr": "Chanteuse alté ghanéo-américaine à la pop audacieuse.",
   "src": "library + pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -657,7 +722,8 @@
   "fr": "Expression familière signifiant « je te jure » ou « sérieux ».",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -667,7 +733,8 @@
   "fr": "« S’il te plaît » courant, utilisé pour demander ou plaisanter.",
   "src": "base + library + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -677,7 +744,8 @@
   "fr": "Tracas, souci ou drame ; « no wahala » veut dire tout va bien.",
   "src": "base + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -687,7 +755,8 @@
   "fr": "Expression pidgin : il se passe plein de choses.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -697,7 +766,8 @@
   "fr": "Exclamation ghanéenne de surprise, de choc ou d’insistance.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -707,7 +777,8 @@
   "fr": "Formule ghanéenne pour supplier ou adoucir une demande.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -717,7 +788,8 @@
   "fr": "Embrouille, problème ou situation délicate dont tout le monde parle.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -727,7 +799,8 @@
   "fr": "Démarche rapide ou coup de main réglé en un seul passage.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -737,7 +810,8 @@
   "fr": "Expression twi qui veut dire que c’est bon ou agréable.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -747,7 +821,8 @@
   "fr": "Merci courant en twi, utilisé au marché, en taxi et en famille.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -757,7 +832,8 @@
   "fr": "Salutation matinale en twi, contraction de mema wo akye.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -767,7 +843,8 @@
   "fr": "Phrase twi pour demander comment va quelqu’un.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -777,7 +854,8 @@
   "fr": "Créole urbain mêlant anglais, twi, ga et haoussa au quotidien.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -787,7 +865,8 @@
   "fr": "Petit mot pour chercher l’accord, comme « n’est-ce pas ? ».",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -797,7 +876,8 @@
   "fr": "Expression célèbre dite juste au moment de partir quelque part.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -807,7 +887,8 @@
   "fr": "Tenue ghanéenne populaire : haut ajusté et jupe assortie.",
   "src": "pack:Ghana",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -817,7 +898,8 @@
   "fr": "Prénom akan selon le jour de naissance.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -827,7 +909,8 @@
   "fr": "Ça commence quand les gens arrivent.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -837,7 +920,8 @@
   "fr": "Se laver avec un seau et une tasse.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -847,7 +931,8 @@
   "fr": "Marchandage amical au marché.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -857,7 +942,8 @@
   "fr": "« Doux », disaient-ils. Votre bouche proteste.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "2 Teach me",
@@ -867,7 +953,8 @@
   "fr": "Banane à cuire, frite en dodo ou grillée sur la braise.",
   "src": "base + pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "3 Both worlds",
@@ -877,7 +964,8 @@
   "fr": "Barbecue au jardin avec de la musique.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -887,7 +975,8 @@
   "fr": "Jeu de cartes en équipe, très bruyant.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -897,7 +986,8 @@
   "fr": "Week-end étudiant : fanfares et retrouvailles.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -907,7 +997,8 @@
   "fr": "Numéros d’équipe de pas et de claquements.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -917,7 +1008,8 @@
   "fr": "La danse en ligne que tout le monde connaît.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -927,7 +1019,8 @@
   "fr": "Danse en ligne : droite, gauche, coup de pied.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -937,7 +1030,8 @@
   "fr": "Cuisine réconfort : légumes, pain de maïs.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -947,7 +1041,8 @@
   "fr": "Pâtes gratinées au fromage pour les fêtes.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -957,7 +1052,8 @@
   "fr": "Tarte épicée à la patate douce servie aux repas de fête.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -967,7 +1063,8 @@
   "fr": "Émission de danse culte.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -977,7 +1074,8 @@
   "fr": "Coupes fraîches, blagues et grands avis.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -987,7 +1085,8 @@
   "fr": "",
   "src": "library + pack:The Gambia",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -997,7 +1096,8 @@
   "fr": "Des heures sur la chaise pour des tresses.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -1007,7 +1107,8 @@
   "fr": "Festin de dinde de fin novembre.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -1017,7 +1118,8 @@
   "fr": "Câlins et trop de questions à l’arrivée.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -1027,7 +1129,8 @@
   "fr": "Le kit « d’où viennent mes ancêtres ? ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "3 Both worlds",
@@ -1037,7 +1140,8 @@
   "fr": "Éveillé à 3 h, somnolent à midi.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1047,7 +1151,8 @@
   "fr": "Sûr que l’improbable va arriver.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1057,7 +1162,8 @@
   "fr": "Argot pour « je ne mens pas ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1067,7 +1173,8 @@
   "fr": "Si bon qu’on ne sait pas l’expliquer.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1077,7 +1184,8 @@
   "fr": "Le faire si bien que tout le monde le voit.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1087,7 +1195,8 @@
   "fr": "Un petit détail qui refroidit.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1097,7 +1206,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1107,7 +1217,8 @@
   "fr": "Conseil amical : déconnectez-vous et allez dehors.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1117,7 +1228,8 @@
   "fr": "Argot pour « ça donne l’ambiance de ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1127,7 +1239,8 @@
   "fr": "Qui force pour être choisi.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1137,7 +1250,8 @@
   "fr": "En fait trop pour son crush.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1147,7 +1261,8 @@
   "fr": "Argot pour « un peu » ou « en secret ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1157,7 +1272,8 @@
   "fr": "Un bon signe chez quelqu’un qui met à l’aise.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1167,7 +1283,8 @@
   "fr": "Une manie bizarre, ni bonne ni mauvaise.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1177,7 +1294,8 @@
   "fr": "Un changement visible et très positif.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1187,7 +1305,8 @@
   "fr": "La gêne par procuration.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1197,7 +1316,8 @@
   "fr": "Peur de rater la fête.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1207,7 +1327,8 @@
   "fr": "Payer les factures en faisant semblant.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1217,7 +1338,8 @@
   "fr": "Tellement affamé qu’on devient désagréable.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1227,7 +1349,8 @@
   "fr": "Demande de raconter tout de suite les potins.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1237,7 +1360,8 @@
   "fr": "Des preuves, souvent des captures.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1247,7 +1371,8 @@
   "fr": "Une réponse vive et spirituelle à une pique.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1257,7 +1382,8 @@
   "fr": "Bonnes histoires, nouvelles ou confidences entre amis.",
   "src": "pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1267,7 +1393,8 @@
   "fr": "Partir vivre à l’étranger pour étudier ou travailler.",
   "src": "pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1277,7 +1404,8 @@
   "fr": "Argot amusant pour être à sec après de grosses dépenses.",
   "src": "pack:Nigeria",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1287,7 +1415,8 @@
   "fr": "« Mon ère ___ » : votre phase actuelle.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1297,7 +1426,8 @@
   "fr": "Sûr de soi, stylé, et le sait.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1307,7 +1437,8 @@
   "fr": "Argot britannique pour très beau ou très belle.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1317,7 +1448,8 @@
   "fr": "Argot britannique : beau ou excellent.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1327,7 +1459,8 @@
   "fr": "Salut britannique : « quoi de neuf ? ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1337,7 +1470,8 @@
   "fr": "Argot britannique pour la bande de potes avec qui on traîne.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1347,7 +1481,8 @@
   "fr": "Terme britannique pour « n’est-ce pas ? ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1357,7 +1492,8 @@
   "fr": "Argot britannique pour être très excité ou survolté.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1367,7 +1503,8 @@
   "fr": "Argot britannique : malchance, agaçant.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1377,7 +1514,8 @@
   "fr": "Un poulet entre amis, version britannique.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "UK"
+  "for": "UK",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1387,7 +1525,8 @@
   "fr": "Argot américain : « d’accord, ça marche ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1397,7 +1536,8 @@
   "fr": "Argot américain : « sur le point de ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1407,7 +1547,8 @@
   "fr": "Argot américain pour un style cool.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1417,7 +1558,8 @@
   "fr": "Montrer sa tenue avant de sortir.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1427,7 +1569,8 @@
   "fr": "Fait un effet à part.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1437,7 +1580,8 @@
   "fr": "Argot américain : « compris ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1447,7 +1591,8 @@
   "fr": "Terme affectueux pour sa personne.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1457,7 +1602,8 @@
   "fr": "Votre bande d’amis proches.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1467,7 +1613,8 @@
   "fr": "Mot du sud des États-Unis pour « vous tous ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "US"
+  "for": "US",
+  "session": "2 Culture shock"
  },
  {
   "round": "5 Slang",
@@ -1477,7 +1624,8 @@
   "fr": "Ghanéen pour « petit à petit ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1487,7 +1635,8 @@
   "fr": "Cri ghanéen de surprise ou de joie.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1497,7 +1646,8 @@
   "fr": "Ghanéen pour une jolie fille.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "5 Slang",
@@ -1507,7 +1657,8 @@
   "fr": "Ghanéen pour un beau garçon.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "3 Living modern Africa"
  },
  {
   "round": "6 Me too",
@@ -1517,7 +1668,8 @@
   "fr": "Une boîte qui ne contient jamais ce qu’annonce l’étiquette.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1527,7 +1679,8 @@
   "fr": "Une valise pleine de nouilles et de snacks.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1537,7 +1690,8 @@
   "fr": "On comprend tout, mais on ne sait pas répondre.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1547,7 +1701,8 @@
   "fr": "Le changement de langue quand vous avez des ennuis.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1557,7 +1712,8 @@
   "fr": "Le prof se trompe encore une fois sur votre nom.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1567,7 +1723,8 @@
   "fr": "Un tout petit rayon au supermarché.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1577,7 +1734,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1587,7 +1745,8 @@
   "fr": "Un parent que vous rencontrez pour la première fois.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1597,7 +1756,8 @@
   "fr": "Celle que toutes les tantes posent.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1607,7 +1767,8 @@
   "fr": "Appeler la maison à la pire heure.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1617,7 +1778,8 @@
   "fr": "Maman fait coucou au plafond.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1627,7 +1789,8 @@
   "fr": "Vous parlez autrement avec la famille.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "6 Me too",
@@ -1637,7 +1800,8 @@
   "fr": "Le mur de chaleur qui vous frappe à l’arrivée.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1647,7 +1811,8 @@
   "fr": "Le gros manteau porté pendant des mois.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1657,7 +1822,8 @@
   "fr": "Tout le monde s’arrête pour la filmer.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1667,7 +1833,8 @@
   "fr": "Bus et trains au lieu des trotros.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1677,7 +1844,8 @@
   "fr": "Payer en plus, sans que personne explique combien.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1687,7 +1855,8 @@
   "fr": "Des pièces chaudes quand il gèle dehors.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1697,7 +1866,8 @@
   "fr": "La discussion polie sur la pluie.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1707,7 +1877,8 @@
   "fr": "Scanner soi-même ses courses.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1717,7 +1888,8 @@
   "fr": "Faire la queue poliment et en silence.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1727,7 +1899,8 @@
   "fr": "L’arrêt café préféré des Canadiens.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CA"
+  "for": "CA",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1737,7 +1910,8 @@
   "fr": "Frites, sauce brune et fromage en grains.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CA"
+  "for": "CA",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1747,7 +1921,8 @@
   "fr": "Le sport préféré du Canada, joué sur glace.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CA"
+  "for": "CA",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1757,7 +1932,8 @@
   "fr": "Les magasins ferment et les rues se taisent.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "DE"
+  "for": "DE",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1767,7 +1943,8 @@
   "fr": "Le train annonce cinq minutes, puis vingt.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "DE"
+  "for": "DE",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1777,7 +1954,8 @@
   "fr": "La friandise célèbre des Alpes.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CH"
+  "for": "CH",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1787,7 +1965,8 @@
   "fr": "Un pot de fromage fondu à partager.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CH"
+  "for": "CH",
+  "session": "2 Culture shock"
  },
  {
   "round": "7 Life abroad",
@@ -1797,7 +1976,8 @@
   "fr": "Des trains vraiment à l’heure.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "CH"
+  "for": "CH",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1807,7 +1987,8 @@
   "fr": "Pour manger, saluer et donner.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1817,7 +1998,8 @@
   "fr": "Saluer tout le monde d’abord.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1827,7 +2009,8 @@
   "fr": "Les saluer et les servir en premier.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1837,7 +2020,8 @@
   "fr": "Une poignée de main qui finit par un claquement de doigts.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1847,7 +2031,8 @@
   "fr": "Convenir du prix avant la course.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1857,7 +2042,8 @@
   "fr": "Ne jamais arriver les mains vides.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1867,7 +2053,8 @@
   "fr": "Cinq minutes ou une heure, qui sait.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1877,7 +2064,8 @@
   "fr": "Toujours à la maison, chaussures pas mises.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "8 How to not mess up",
@@ -1887,7 +2075,8 @@
   "fr": "La raison d’un retard de deux heures.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "2 Culture shock"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1897,7 +2086,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1907,7 +2097,8 @@
   "fr": "Un signal d’alerte chez un rendez-vous.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1917,7 +2108,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1927,7 +2119,8 @@
   "fr": "Un message décontracté, plein d’espoir.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1937,7 +2130,8 @@
   "fr": "Disparaître sans un mot.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1947,7 +2141,8 @@
   "fr": "Le charme naturel face à quelqu’un.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1957,7 +2152,8 @@
   "fr": "Votre façon de donner et recevoir.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1967,7 +2163,8 @@
   "fr": "Un second message avant la réponse.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1977,7 +2174,8 @@
   "fr": "Bonne conduite et assiette pleine.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1987,7 +2185,8 @@
   "fr": "Habillés pareil pour une fête ou photo.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1997,7 +2196,8 @@
   "fr": "Des cadeaux pour un nom tiré au sort.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2007,7 +2207,8 @@
   "fr": "",
   "src": "pack:The Gambia",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2017,7 +2218,8 @@
   "fr": "Deux personnes se balançant sur une vieille chanson d’amour.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2027,7 +2229,8 @@
   "fr": "L’ami qui vous encourage bruyamment.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2037,7 +2240,8 @@
   "fr": "L’invité qu’on amène.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2047,7 +2251,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2057,7 +2262,8 @@
   "fr": "L’ami qui vous met en valeur.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2067,7 +2273,8 @@
   "fr": "Une phrase d’accroche ringarde dont on jure qu’elle marche.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2077,7 +2284,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2087,7 +2295,8 @@
   "fr": "Quelqu’un qui vous plaît et que vous faites semblant d’ignorer.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2097,7 +2306,8 @@
   "fr": "Le léger devient sérieux.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2107,7 +2317,8 @@
   "fr": "Laisser deviner un nouvel amour en ligne.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2117,7 +2328,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2127,7 +2339,8 @@
   "fr": "Swipe, match, attente de réponse.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2137,7 +2350,8 @@
   "fr": "Le message « tu dors ? ».",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2147,7 +2361,8 @@
   "fr": "Lu, jamais répondu.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2157,7 +2372,8 @@
   "fr": "",
   "src": "library",
   "new": false,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -2167,6 +2383,7 @@
   "fr": "Un duo que tout le monde capture.",
   "src": "new for Kin Social",
   "new": true,
-  "for": "all"
+  "for": "all",
+  "session": "1 Ice-breakers"
  }
 ]

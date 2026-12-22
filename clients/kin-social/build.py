@@ -250,13 +250,22 @@ for rnd, items in NEW.items():
 for d in deck:
     if d['new'] and d['card'] in TRIM: d['en'], d['fr'] = TRIM[d['card']]
 for d in deck: d['for']=aud(d['card'])
+
+GH_SLANG = {"Small small","Ei!","Fine girl","Fine boy","Gist","Japa","Sapa"}
+def session(d):
+    r = d['round']
+    if r.startswith(('1 ','4 ')): return '1 Ice-breakers'
+    if r.startswith('2 '): return '3 Living modern Africa'
+    if r.startswith('5 '): return '3 Living modern Africa' if d['card'] in GH_SLANG else '2 Culture shock'
+    return '2 Culture shock'
+for d in deck: d['session']=session(d)
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
-rounds = sorted({d['round'] for d in deck})
-note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
+rounds = sorted({d['session'] for d in deck})
+note = {"1 Ice-breakers":"Easy and funny. Strangers warm up.","2 Culture shock":"Life abroad, both worlds, US and UK slang, how not to mess up.","3 Living modern Africa":"Food, music, Ghana and Naija slang, everyday life.","1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
 h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#F2C75C;color:#14101C;font:15px/1.4 system-ui,sans-serif;padding:18px 16px 40px}h1{font-size:24px;margin:0 0 4px}h2{margin:26px 0 2px;font-size:19px}p.s{margin:0 0 10px;color:#3a3220}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1px solid rgba(20,16,28,.35);border-radius:12px;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#444}.n{float:right;background:#14101C;color:#F2C75C;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#888;font-size:11px}</style><h1>Kin Social: Friendsmas Pregame Mixer</h1><p class=s>%d cards, %d new. Draft for review.</p>' % (len(deck), sum(d['new'] for d in deck))]
 for r in rounds:
-    cs = [d for d in deck if d['round'] == r]
+    cs = [d for d in deck if d['session'] == r]
     h.append('<h2>%s &middot; %d</h2><p class=s>%s</p><div class=g>' % (html.escape(r), len(cs), note[r]))
     for d in cs:
         h.append('<div class=c>%s<b>%s</b><small>%s</small><div class=t>tier %d &middot; %s</div></div>' % (('<span class=n>NEW</span>' if d['new'] else '')+('<span class=n style="background:#a3200f;color:#fff">%s only</span>' % d['for'] if d['for']!='all' else ''), html.escape(d['card']), html.escape(d['en']), d['tier'], html.escape(d['src'])))

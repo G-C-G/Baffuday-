@@ -936,6 +936,231 @@
   "new": true
  },
  {
+  "round": "5 Slang",
+  "card": "Delulu",
+  "tier": 1,
+  "en": "Happily convinced something unlikely is definitely going to happen.",
+  "fr": "Convaincu et ravi qu’une chose improbable va sûrement arriver.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "No cap",
+  "tier": 1,
+  "en": "Slang for ‘I am not lying’.",
+  "fr": "Argot pour « je ne mens pas ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Bussin",
+  "tier": 1,
+  "en": "Slang for something so tasty it is hard to describe.",
+  "fr": "Argot pour un plat si bon qu’on ne sait plus quoi dire.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Slay",
+  "tier": 1,
+  "en": "Doing something so well that everyone has to notice.",
+  "fr": "Réussir si bien que tout le monde doit le remarquer.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "The ick",
+  "tier": 1,
+  "en": "A tiny thing that suddenly turns you off someone.",
+  "fr": "Un petit détail qui vous fait soudain changer d’avis sur quelqu’un.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Main Character",
+  "tier": 2,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "5 Slang",
+  "card": "Touch grass",
+  "tier": 1,
+  "en": "Friendly advice to log off and go outside.",
+  "fr": "Conseil amical : déconnectez-vous et allez dehors.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "It’s giving",
+  "tier": 2,
+  "en": "Slang for ‘it gives off the vibe of’.",
+  "fr": "Argot pour « ça donne l’ambiance de ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Pick me",
+  "tier": 2,
+  "en": "Someone trying too hard to be chosen over everyone else.",
+  "fr": "Quelqu’un qui force pour être choisi plus que les autres.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Simp",
+  "tier": 2,
+  "en": "Someone who does way too much for a person they like.",
+  "fr": "Quelqu’un qui en fait beaucoup trop pour la personne qui lui plaît.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Lowkey",
+  "tier": 1,
+  "en": "Slang for ‘a little’ or ‘secretly’.",
+  "fr": "Argot pour « un peu » ou « en secret ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Green flag",
+  "tier": 1,
+  "en": "A good sign in a person that makes you relax.",
+  "fr": "Un bon signe chez quelqu’un qui met à l’aise.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Beige flag",
+  "tier": 2,
+  "en": "A harmless but weird habit that is neither good nor bad.",
+  "fr": "Une manie bizarre mais inoffensive, ni bonne ni mauvaise.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Glow up",
+  "tier": 1,
+  "en": "A big and visible change for the better.",
+  "fr": "Un changement visible et très positif.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Cringe",
+  "tier": 1,
+  "en": "That secondhand embarrassment that makes you wince.",
+  "fr": "Cette gêne par procuration qui fait grimacer.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "FOMO",
+  "tier": 1,
+  "en": "Fear of missing out on the party everyone is posting.",
+  "fr": "Peur de rater la fête dont tout le monde parle.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Adulting",
+  "tier": 1,
+  "en": "Paying bills and doing chores while pretending to be calm.",
+  "fr": "Payer les factures et faire les corvées en faisant semblant d’être serein.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Hangry",
+  "tier": 1,
+  "en": "So hungry that you are rude to everyone.",
+  "fr": "Tellement affamé qu’on devient désagréable.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Spill the tea",
+  "tier": 1,
+  "en": "A request to share the gossip right now.",
+  "fr": "Demande de raconter tout de suite les potins.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Receipts",
+  "tier": 2,
+  "en": "Proof, usually screenshots, that you are telling the truth.",
+  "fr": "Des preuves, souvent des captures d’écran.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Clapback",
+  "tier": 2,
+  "en": "A quick, witty reply to someone’s jab.",
+  "fr": "Une réponse vive et spirituelle à une pique.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Gist",
+  "tier": 1,
+  "en": "Juicy news, stories, or friendly catch-up chatter.",
+  "fr": "Bonnes histoires, nouvelles ou confidences entre amis.",
+  "src": "pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "5 Slang",
+  "card": "Japa",
+  "tier": 1,
+  "en": "Relocating abroad quickly in search of study or work.",
+  "fr": "Partir vivre à l’étranger pour étudier ou travailler.",
+  "src": "pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "5 Slang",
+  "card": "Sapa",
+  "tier": 2,
+  "en": "Playful slang for feeling broke after big spending.",
+  "fr": "Argot amusant pour être à sec après de grosses dépenses.",
+  "src": "pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "5 Slang",
+  "card": "Era",
+  "tier": 2,
+  "en": "‘My ___ era’: the phase of life you are fully in.",
+  "fr": "« Mon ère ___ » : la phase que vous vivez à fond.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
   "round": "4 Cheeky (clean)",
   "card": "Situationship",
   "tier": 2,

@@ -37,6 +37,32 @@ NEW = {
   ("Airport pick-up","Relatives at arrivals with hugs and far too many questions.","Des proches à l’arrivée, avec des câlins et trop de questions.",1),
   ("DNA test","Mail-in kit that starts the ‘where are my people from?’ story.","Kit postal qui lance l’histoire « d’où viennent mes ancêtres ? ».",1),
   ("Jet lag","Wide awake at 3 a.m. and sleepy at lunch after a long flight.","Bien éveillé à 3 h du matin, somnolent à midi après un long vol.",1)],
+ "5 Slang": [
+  ("Delulu","Happily convinced something unlikely is definitely going to happen.","Convaincu et ravi qu’une chose improbable va sûrement arriver.",1),
+  ("No cap","Slang for ‘I am not lying’.","Argot pour « je ne mens pas ».",1),
+  ("Bussin","Slang for something so tasty it is hard to describe.","Argot pour un plat si bon qu’on ne sait plus quoi dire.",1),
+  ("Slay","Doing something so well that everyone has to notice.","Réussir si bien que tout le monde doit le remarquer.",1),
+  ("The ick","A tiny thing that suddenly turns you off someone.","Un petit détail qui vous fait soudain changer d’avis sur quelqu’un.",1),
+  ("Main character","Living like the star of your own film.","Vivre comme la vedette de son propre film.",1),
+  ("Touch grass","Friendly advice to log off and go outside.","Conseil amical : déconnectez-vous et allez dehors.",1),
+  ("It’s giving","Slang for ‘it gives off the vibe of’.","Argot pour « ça donne l’ambiance de ».",2),
+  ("Pick me","Someone trying too hard to be chosen over everyone else.","Quelqu’un qui force pour être choisi plus que les autres.",2),
+  ("Simp","Someone who does way too much for a person they like.","Quelqu’un qui en fait beaucoup trop pour la personne qui lui plaît.",2),
+  ("Lowkey","Slang for ‘a little’ or ‘secretly’.","Argot pour « un peu » ou « en secret ».",1),
+  ("Green flag","A good sign in a person that makes you relax.","Un bon signe chez quelqu’un qui met à l’aise.",1),
+  ("Beige flag","A harmless but weird habit that is neither good nor bad.","Une manie bizarre mais inoffensive, ni bonne ni mauvaise.",2),
+  ("Glow up","A big and visible change for the better.","Un changement visible et très positif.",1),
+  ("Cringe","That secondhand embarrassment that makes you wince.","Cette gêne par procuration qui fait grimacer.",1),
+  ("FOMO","Fear of missing out on the party everyone is posting.","Peur de rater la fête dont tout le monde parle.",1),
+  ("Adulting","Paying bills and doing chores while pretending to be calm.","Payer les factures et faire les corvées en faisant semblant d’être serein.",1),
+  ("Hangry","So hungry that you are rude to everyone.","Tellement affamé qu’on devient désagréable.",1),
+  ("Spill the tea","A request to share the gossip right now.","Demande de raconter tout de suite les potins.",1),
+  ("Receipts","Proof, usually screenshots, that you are telling the truth.","Des preuves, souvent des captures d’écran.",2),
+  ("Clapback","A quick, witty reply to someone’s jab.","Une réponse vive et spirituelle à une pique.",2),
+  ("Gist","Pidgin for chatting or gossip; ‘come and gist’.","Pidgin pour discuter ou papoter ; « viens et gist ».",1),
+  ("Japa","Nigerian slang for packing up and moving abroad.","Argot nigérian pour partir vivre à l’étranger.",2),
+  ("Sapa","Slang for being completely broke.","Argot pour être complètement fauché.",2),
+  ("Era","‘My ___ era’: the phase of life you are fully in.","« Mon ère ___ » : la phase que vous vivez à fond.",2)],
  "4 Cheeky (clean)": [
   ("Situationship","Not quite dating, not quite single, definitely confusing.","Ni en couple ni célibataire, et clairement confus.",1),
   ("Red flag","A warning sign someone points out loudly about a date.","Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",1),
@@ -84,7 +110,7 @@ for rnd, items in NEW.items():
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
 rounds = sorted({d['round'] for d in deck})
-note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit."}
+note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
 h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#F2C75C;color:#14101C;font:15px/1.4 system-ui,sans-serif;padding:18px 16px 40px}h1{font-size:24px;margin:0 0 4px}h2{margin:26px 0 2px;font-size:19px}p.s{margin:0 0 10px;color:#3a3220}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1px solid rgba(20,16,28,.35);border-radius:12px;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#444}.n{float:right;background:#14101C;color:#F2C75C;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#888;font-size:11px}</style><h1>Kin Social: Friendsmas Pregame Mixer</h1><p class=s>%d cards, %d new. Draft for review.</p>' % (len(deck), sum(d['new'] for d in deck))]
 for r in rounds:
     cs = [d for d in deck if d['round'] == r]

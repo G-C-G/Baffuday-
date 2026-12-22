@@ -1161,6 +1161,204 @@
   "new": true
  },
  {
+  "round": "5 Slang",
+  "card": "Baddie",
+  "tier": 1,
+  "en": "Confident, stylish person who knows exactly how good they look.",
+  "fr": "Personne sûre d’elle et stylée, consciente de son allure.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Leng",
+  "tier": 2,
+  "en": "UK slang for very good-looking.",
+  "fr": "Argot britannique pour très beau ou très belle.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Peng",
+  "tier": 2,
+  "en": "UK slang for attractive, or just really excellent.",
+  "fr": "Argot britannique pour séduisant, ou tout simplement excellent.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Wagwan",
+  "tier": 1,
+  "en": "UK and Jamaican greeting meaning ‘what is going on?’.",
+  "fr": "Salut britannique et jamaïcain signifiant « quoi de neuf ? ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Mandem",
+  "tier": 2,
+  "en": "UK slang for the group of guys you roll with.",
+  "fr": "Argot britannique pour la bande de potes avec qui on traîne.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Innit",
+  "tier": 1,
+  "en": "UK tag meaning ‘isn’t it?’ added to the end of a sentence.",
+  "fr": "Terme britannique pour « n’est-ce pas ? » en fin de phrase.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Gassed",
+  "tier": 2,
+  "en": "UK slang for being really excited or hyped.",
+  "fr": "Argot britannique pour être très excité ou survolté.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Peak",
+  "tier": 2,
+  "en": "UK slang for something that is just bad luck or annoying.",
+  "fr": "Argot britannique pour une situation agaçante ou de la malchance.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Cheeky Nando’s",
+  "tier": 2,
+  "en": "UK ritual of grabbing peri-peri chicken with friends.",
+  "fr": "Rituel britannique : un poulet peri-peri entre amis.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Bet",
+  "tier": 1,
+  "en": "American slang for ‘okay, deal’ or ‘for sure’.",
+  "fr": "Argot américain pour « d’accord, ça marche » ou « sûr ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Finna",
+  "tier": 2,
+  "en": "American slang for ‘about to’, like ‘I’m finna go’.",
+  "fr": "Argot américain pour « sur le point de », comme « I’m finna go ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Drip",
+  "tier": 1,
+  "en": "American slang for effortlessly cool style and outfits.",
+  "fr": "Argot américain pour un style et des tenues très cool.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Fit check",
+  "tier": 1,
+  "en": "Showing off your outfit before you head out.",
+  "fr": "Montrer sa tenue avant de sortir.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Hits different",
+  "tier": 2,
+  "en": "Something feels special in a way nothing else does.",
+  "fr": "Quelque chose qui fait un effet unique, différent du reste.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Say less",
+  "tier": 2,
+  "en": "American slang for ‘I get it, no need to explain’.",
+  "fr": "Argot américain pour « j’ai compris, pas besoin d’expliquer ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Bae",
+  "tier": 1,
+  "en": "A term of affection for your person or best friend.",
+  "fr": "Terme affectueux pour sa personne préférée ou son meilleur ami.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Squad",
+  "tier": 1,
+  "en": "Your closest group of friends, always in the group photo.",
+  "fr": "Votre bande d’amis les plus proches, toujours sur la photo.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Y’all",
+  "tier": 1,
+  "en": "Southern American word for ‘all of you’.",
+  "fr": "Mot du sud des États-Unis pour « vous tous ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Small small",
+  "tier": 1,
+  "en": "Ghanaian way of saying ‘little by little’ or ‘take it easy’.",
+  "fr": "Façon ghanéenne de dire « petit à petit » ou « doucement ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Ei!",
+  "tier": 1,
+  "en": "Ghanaian exclamation of surprise, shock or delight.",
+  "fr": "Exclamation ghanéenne de surprise, de choc ou de joie.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Fine girl",
+  "tier": 2,
+  "en": "Ghanaian way of calling a girl or woman pretty.",
+  "fr": "Façon ghanéenne de dire qu’une fille ou une femme est jolie.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "5 Slang",
+  "card": "Fine boy",
+  "tier": 2,
+  "en": "Ghanaian way of calling a guy handsome and well put together.",
+  "fr": "Façon ghanéenne de dire qu’un homme est beau et soigné.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
   "round": "4 Cheeky (clean)",
   "card": "Situationship",
   "tier": 2,

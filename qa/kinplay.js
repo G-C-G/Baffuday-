@@ -26,10 +26,13 @@ const before=await P.evaluate(()=>({scr:S.screen,ti:S.ti,n:S.teams.map(t=>t.m.le
 await P.evaluate((c)=>addCode(c),enc([mk('lateX','Late Person','Ghana',1,1)]));
 const where=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='lateX')));
 T('late arrival went to the smallest team',where>=0,JSON.stringify(before)+' -> team '+where);
-// advance until it is that team's turn on the ready screen
-let seen=null,guard=0;while(guard++<60){const s=await P.evaluate(()=>({scr:S.screen,ti:S.ti,g:S.screen==='ready'?who(S.teams[S.ti]):''}));
- if(s.scr==='ready'&&s.ti===where){seen=s.g;break}await playTurnFull();}
-T('and is the next one up for that team',/Late Person/.test(seen||''),seen);
+// the late arrival waits for the next round, then is the first one up on that team
+const riAdd=await P.evaluate(()=>S.ri);let early=null,seen=null,guard=0;
+while(guard++<80){const s=await P.evaluate(()=>({scr:S.screen,ti:S.ti,ri:S.ri,g:S.screen==='ready'?who(S.teams[S.ti]):''}));
+ if(s.scr==='ready'&&s.ti===where){if(s.ri===riAdd&&/Late Person/.test(s.g))early=s.g;if(s.ri>riAdd){seen=s.g;break}}
+ await playTurnFull();}
+T('a late arrival does not jump into the round already running',early===null,early);
+T('and is first up for their team from the next round',/Late Person/.test(seen||''),seen);
 // 4) reload keeps everything
 const snap=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.stringify(S.teams.map(t=>t.sc)),pl:JSON.stringify(S.teams.map(t=>t.m.map(x=>x.pl||0)))}));
 await P.reload();await sleep(400);const aft=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.stringify(S.teams.map(t=>t.sc)),pl:JSON.stringify(S.teams.map(t=>t.m.map(x=>x.pl||0)))}));

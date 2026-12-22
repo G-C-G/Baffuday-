@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true,acceptDownloads:true});const P=await c.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.setDefaultTimeout(3000);
+fs.mkdirSync('hm',{recursive:true});
+await P.goto('http://localhost:8124/game-brief.html?for=Kinch%20Social&x='+Date.now());await sleep(500);
+T('intro names the client',/Kinch Social/.test(await P.innerText('body')));
+await P.screenshot({path:'hm/br0.png'});
+await P.fill('#nm','Ama');await P.click('.btn');
+const tap=async t=>{await P.locator('.opt',{hasText:t}).first().click()};
+await tap('21 to 50');await sleep(350);                           // single choice moves on by itself
+T('single choice moves on by itself',/Who will be in the room/.test(await P.innerText('body')));
+await tap('18 to 24');await tap('25 to 34');await P.screenshot({path:'hm/br2.png'});await P.click('.btn');
+await tap('Total strangers');await sleep(350);
+for(const t of ['Laughing','Connected','Welcome','Brave'])await tap(t);   // a 4th pick replaces the 1st (max 3)
+T('feel is capped at 3',await P.evaluate(()=>window.__brief.A().feel.length)===3,await P.evaluate(()=>window.__brief.A().feel.join()));
+await P.click('.btn');await tap('Break the ice');await tap('Get strangers talking');await P.click('.btn');
+await tap('Food');await tap('Music');await tap('Music');await tap('Politics');await tap('Politics');await tap('Faith');await tap('Faith');await tap('Faith'); // Music love->avoid, Politics love->avoid, Faith cycles back to clear
+await P.screenshot({path:'hm/br5.png'});
+const t=await P.evaluate(()=>window.__brief.A().topics);T('topics: tap once love, twice avoid, three clears',t.Food==='love'&&t.Music==='avoid'&&t.Politics==='avoid'&&!t.Faith,JSON.stringify(t));
+await P.click('.btn');await tap('A little cheeky');await sleep(350);
+await tap('On phones');await tap('With a host');await P.click('.btn');
+await tap('This month');await sleep(350);
+await P.fill('textarea','No jokes about tribes please. Loud music is fine.');await P.screenshot({path:'hm/br9.png'});await P.click('.btn');
+T('reaches the finish screen',/Download the PDF/.test(await P.innerText('body')));
+await P.screenshot({path:'hm/br10.png',fullPage:true});
+const [d]=await Promise.all([P.waitForEvent('download'),P.locator('.btn',{hasText:'Download PDF'}).click()]);
+const f='hm/brief.pdf';await d.saveAs(f);T('a PDF downloads with a sensible name',/^Game-brief-Kinch-Social\.pdf$/.test(d.suggestedFilename()),d.suggestedFilename());
+T('it is a real PDF',fs.readFileSync(f).slice(0,4).toString()==='%PDF',fs.statSync(f).size+' bytes');
+// remembers answers after a reload
+await P.reload();await sleep(400);T('answers survive a reload',/Download the PDF/.test(await P.innerText('body')));
+console.log('errs',er);await b.close();console.log('pass',ok,'fail',bad)})()

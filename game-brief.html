@@ -133,7 +133,8 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
       var lg = el("img", "logo"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; h.appendChild(lg);
       h.appendChild(el("span", "pill", "Quick brief"));
       h.appendChild(el("h1", "", "Let\u2019s build your game"));
-      h.appendChild(el("p", "sub", N + " quick taps. About 3 minutes. At the end you get a PDF to send back to us. Nothing is stored anywhere but on your phone."));
+      ["Just " + N + " quick taps.", "About 3 minutes.", "At the end, download a PDF and send it back to us.", "Nothing is stored anywhere but on your phone."].forEach(function (t) { var p = el("p", "sub", t); p.style.margin = "0 0 6px"; h.appendChild(p); });
+      h.lastChild.style.marginBottom = "18px";
       var l = el("label", "", "Name of the event"); l.setAttribute("for", "ev"); h.appendChild(l);
       var ib = el("input"); ib.type = "text"; ib.id = "ev"; ib.autocomplete = "off"; ib.placeholder = "e.g. Friday Mixer"; ib.value = A.event; ib.oninput = function () { A.event = ib.value.slice(0, 80); save(); }; h.appendChild(ib);
       root.appendChild(h); var c = nextBtn(root, "Start"); c.firstChild.onclick = function () { A.event = ib.value.slice(0, 80); go(1); };

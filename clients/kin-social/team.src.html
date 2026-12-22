@@ -1,0 +1,67 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kin Social team sign-in</title>
+<meta property="og:title" content="Kin Social team sign-in"><meta property="og:description" content="Captains: add your team and get your QR code. About 2 minutes."><meta name=robots content="noindex">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff;color:#000;font-family:Helvetica,Arial,sans-serif}
+body{padding:14px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));max-width:560px;margin:0 auto;touch-action:manipulation}
+.top{display:flex;align-items:center;gap:10px;border-bottom:3px solid #000;padding-bottom:10px;margin-bottom:12px}.top img{width:46px;height:46px}.top b{font-size:15px;line-height:1.15}.top small{display:block;font-weight:400;color:#444}
+h1{font-size:24px;margin:6px 0 4px;letter-spacing:-.01em}h2{font-size:14px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.08em}p{margin:4px 0 10px;color:#333;line-height:1.35}
+input[type=text]{font:inherit;width:100%;border:2px solid #000;padding:12px;border-radius:0;font-size:18px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pills button{font:inherit;font-size:14px;border:2px solid #000;background:#fff;color:#000;padding:8px 11px;border-radius:0;cursor:pointer}
+.pills button.on{background:#000;color:#fff}
+.go{font:inherit;font-size:17px;font-weight:700;width:100%;margin-top:14px;padding:14px;border:2px solid #000;background:#000;color:#fff;border-radius:0;cursor:pointer}.go:disabled{opacity:.3}
+.ghost{font:inherit;font-size:15px;border:2px solid #000;background:#fff;color:#000;padding:10px 14px;border-radius:0;cursor:pointer;margin:6px 6px 0 0}
+.step{font-size:13px;color:#444;margin:0}.bar{height:5px;background:#ddd;margin:6px 0 10px}.bar i{display:block;height:100%;background:#000}
+.qr{display:block;margin:10px auto;width:min(86vw,360px);height:auto;border:3px solid #000}
+.n{display:flex;align-items:center;gap:14px;margin:10px 0}.n button{font:inherit;font-size:24px;width:48px;height:48px;border:2px solid #000;background:#fff;border-radius:0}.n b{font-size:30px;min-width:44px;text-align:center}
+.ok{background:#000;color:#fff;padding:2px 8px;font-size:13px}
+</style></head><body>
+<div class=top><img src="__KIN__" alt="kin social"><b>Friendsmas Pregame Community Mixer<small>Team sign-in for captains</small></b></div>
+<div id=app></div>
+<script src="assets/qrgen.js"></script>
+<script>
+var BASED=['Ghana','UK','USA','Canada','Germany','Switzerland','Elsewhere in Africa','Somewhere else'],
+THING=['Going out and exploring','Staying in with a movie','Game nights','Beach days','A long table of good food','Dancing','Road trips and day trips','Late-night deep conversations','Live music and concerts'],
+WHO=['The bridge','The hot-take person','The hype person','The planner','The funny one','The storyteller','The listener','The photographer','The food finder'];
+var Q=[['Where are you based?',BASED,'b'],['When you hang out with people, what is your thing?',THING,'t'],['In a group, who are you?',WHO,'w']];
+var D=load()||{step:0,name:'',count:6,m:[]};
+function load(){try{return JSON.parse(localStorage.getItem('kinTeam'))}catch(e){return null}}
+function save(){try{localStorage.setItem('kinTeam',JSON.stringify(D))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function code(){return'KIN1:'+b64(JSON.stringify({n:D.name,m:D.m.map(function(x){return[x.n,x.b,x.t,x.w]})}))}
+function render(){
+  var a=document.getElementById('app'),h='',i=D.step-1,tot=D.count;
+  if(D.step==0){
+    h='<h1>Set up your team</h1><p>Takes about 2 minutes. The host scans your code to load your team into the game.</p>'
+     +'<h2>Team name</h2><input type=text id=tn maxlength=30 autocomplete=off placeholder="Your team name" value="'+esc(D.name)+'">'
+     +'<h2>How many people are in your team?</h2><div class=n><button data-a=dec>&minus;</button><b id=cn>'+D.count+'</b><button data-a=inc>+</button></div>'
+     +'<button class=go data-a=begin>Next: add your team</button>';
+  }else if(D.step<=tot){
+    var m=D.m[i]||(D.m[i]={n:'',b:null,t:null,w:null}),done=m.n.trim()&&m.b!=null&&m.t!=null&&m.w!=null;
+    h='<p class=step>Person '+D.step+' of '+tot+'</p><div class=bar><i style="width:'+Math.round(D.step/tot*100)+'%"></i></div>'
+     +'<h2>First name</h2><input type=text id=pn maxlength=20 autocomplete=off placeholder="First name" value="'+esc(m.n)+'">';
+    Q.forEach(function(q){h+='<h2>'+q[0]+'</h2><div class=pills>'+q[1].map(function(o,k){return'<button data-q='+q[2]+' data-v='+k+(m[q[2]]===k?' class=on':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'});
+    h+='<button class=go id=nx data-a=next'+(done?'':' disabled')+'>'+(D.step<tot?'Next person':'Finish and get my code')+'</button>'+(D.step>1?'<button class=ghost data-a=back>Back</button>':'<button class=ghost data-a=back0>Back</button>');
+  }else{
+    h='<h1>'+esc(D.name)+'</h1><p><span class=ok>Ready</span> '+D.m.length+' people. Hold your phone up so the host can scan this.</p><canvas class=qr id=qr></canvas>'
+     +'<p>If the scan fails, copy your code and send it to the host.</p><button class=ghost data-a=copy>Copy my code</button><button class=ghost data-a=edit>Change something</button><p id=msg style="font-weight:700"></p>';
+  }
+  a.innerHTML=h;
+  if(D.step>tot)draw();
+}
+function draw(){try{var q=qrcode(0,'L');q.addData(code(),'Byte');q.make();var n=q.getModuleCount(),px=8,mg=3,W=(n+mg*2)*px,c=document.getElementById('qr');c.width=c.height=W;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+mg)*px,(r+mg)*px,px,px)}catch(e){document.getElementById('msg').textContent='Your team is too big for one code. Use 10 people or fewer.'}}
+document.addEventListener('input',function(e){if(e.target.id=='tn'){D.name=e.target.value;save()}else if(e.target.id=='pn'){D.m[D.step-1].n=e.target.value;save();var m=D.m[D.step-1],nx=document.getElementById('nx');if(nx)nx.disabled=!(m.n.trim()&&m.b!=null&&m.t!=null&&m.w!=null)}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q){var m=D.m[D.step-1];m[b.dataset.q]=+b.dataset.v;save();var f=b.parentNode.querySelectorAll('button');for(var k=0;k<f.length;k++)f[k].className='';b.className='on';var nx=document.getElementById('nx');if(nx)nx.disabled=!(m.n.trim()&&m.b!=null&&m.t!=null&&m.w!=null);return}
+  var a=b.dataset.a;if(!a)return;
+  if(a=='inc'){D.count=Math.min(10,D.count+1);document.getElementById('cn').textContent=D.count}
+  else if(a=='dec'){D.count=Math.max(2,D.count-1);document.getElementById('cn').textContent=D.count}
+  else if(a=='begin'){if(!D.name.trim()){document.getElementById('tn').focus();return}D.m.length=D.count;for(var i=0;i<D.count;i++)D.m[i]=D.m[i]||{n:'',b:null,t:null,w:null};D.step=1;save();render();window.scrollTo(0,0)}
+  else if(a=='next'){D.step++;save();render();window.scrollTo(0,0)}
+  else if(a=='back'){D.step--;save();render();window.scrollTo(0,0)}
+  else if(a=='back0'){D.step=0;save();render()}
+  else if(a=='edit'){D.step=D.count;save();render()}
+  else if(a=='copy'){var c=code(),mm=document.getElementById('msg');(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){mm.textContent='Copied.'},function(){mm.textContent='Could not copy. Screenshot this page instead.'})}
+});
+render();
+</script></body></html>

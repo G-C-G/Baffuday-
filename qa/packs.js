@@ -7,11 +7,11 @@ await A.fill('#hpeople','Ama\nKofi');await A.click('[data-h=to1]');await A.click
 await A.locator('.htn').nth(0).fill('Lions');await A.locator('.htn').nth(1).fill('Tigers');await A.click('[data-h=to5]');await sleep(150);
 T('South Africa is in the country list',/South Africa/.test(await txt(A)));
 T('packs loaded: Ghana, Gambia, Nigeria; no alcohol cards',await A.evaluate(()=>{const g=window.PACKS["Ghana"],m=window.PACKS["The Gambia"],n=window.PACKS["Nigeria"];return g&&g.cards.length>=240&&m&&m.cards.length===199&&n&&n.cards.length>=50&&!m.cards.some(x=>x[0]==="Palm Wine")&&!window.WA_ORDER.some(x=>x[0]==="Pito"||x[0]==="Palm Wine")}));
-await A.click('[data-h=ctry][data-v=Ghana]');await A.click('[data-h=ctry][data-v="South Africa"]');await A.click('[data-h=pro]');
+await A.click('[data-h=ctry][data-v=Ghana]');await A.click('[data-h=ctry][data-v="Senegal"]');await A.click('[data-h=pro]');
 for(let i=0;i<2;i++){await A.click('[data-h=age][data-v=a]');await A.click('[data-h=int][data-v=food]');await A.click('[data-h=pnext]');await sleep(100)}
 const t=await txt(A);T('theme screen reached',/What do you want to play/.test(t));
 T('Ghana pack offered',/Ghana/.test(t)&&/Country packs/.test(t));
-T('South Africa has no pack yet and the screen says so',/No pack yet for South Africa/.test(t),(t.match(/No pack yet[^.]*\./)||[''])[0]);
+T('Senegal has no pack yet and the screen says so',/No pack yet for Senegal/.test(t),(t.match(/No pack yet[^.]*\./)||[''])[0]);
 T('Ghana pack is already ticked for a Ghana room',await A.evaluate(()=>!!document.querySelector('.hcat.sel[data-v="pack: Ghana"]')));
 await A.click('[data-h=catgo]');await sleep(250);await A.click('[data-h=startteam]');await sleep(600);
 const d=await A.evaluate(()=>{const f=x=>String(x).toLowerCase().replace(/\(.*?\)/g,"").replace(/[\u2019']/g,"").replace(/[^a-z0-9\u025b\u0254]/g,"").replace(/\u025b/g,"e").replace(/\u0254/g,"o");const have={},cnt={};window.PASS_ORDER.forEach(x=>{have[f(x[0])]=1;cnt[f(x[0])]=(cnt[f(x[0])]||0)+1});const P=window.PACKS["Ghana"].cards;return{n:P.length,present:P.filter(c=>have[f(c[0])]).length,doubles:Object.keys(cnt).filter(k=>cnt[k]>1).length,deck:window.PASS_ORDER.length,rev:window.PASS_REV&&window.PASS_REV["Waakye"]}});

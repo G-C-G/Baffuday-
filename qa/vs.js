@@ -18,7 +18,7 @@ for(let i=0;i<4;i++){await A.click('[data-h=age]').catch(()=>{});await A.click('
 await A.click('[data-h=catgo]').catch(()=>{});await sleep(250);
 await A.click('[data-h=startteam]');await sleep(600);
 const ph=()=>A.evaluate(()=>window.__pass.S().phase);
-for(let g=0;g<40;g++){const p=await ph();if(p==='first')await A.evaluate(()=>{[...document.querySelectorAll('[data-first]')].find(e=>/Ama/.test(e.textContent))?.click()||document.querySelector('[data-first]').click()});else if(p==='accept'){await sleep(400);await A.click('#accept').catch(()=>{})}else if(p==='word')break;else await sleep(200);}
+for(let g=0;g<40;g++){const p=await ph();if(p==='first')await A.evaluate(()=>{[...document.querySelectorAll('[data-first]')].find(e=>/Ama/.test(e.textContent))?.click()||document.querySelector('[data-first]')?.click()});else if(p==='accept'){await sleep(400);await A.click('#accept').catch(()=>{})}else if(p==='word')break;else await sleep(200);}
 await sleep(500);
 
 await A.evaluate(()=>{window.__pass.S().current='Ama'});console.log('voice before',JSON.stringify(await A.evaluate(()=>window.__voice.state())));if(!(await A.evaluate(()=>window.__voice.state().on)))await A.evaluate(()=>{var p=document.getElementById('vpill');p&&p.click()});await sleep(500);

@@ -20,7 +20,7 @@ input.n{width:70px}
 .tag{position:absolute;top:2cqw;left:3cqw;font-size:2cqw;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .logo{width:26cqw;height:26cqw;object-fit:contain}
 .logo.g{filter:none}
-.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.lev{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;text-align:left}.lev p{margin:0 0 1cqw;font-size:2cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lev i{display:block;height:1.4cqw;background:rgba(255,255,255,.3)}.lev i b{display:block;height:100%;background:#fff}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
 .seq .a{animation:a 4.2s both}.seq .b{animation:b 4.2s both}
 @keyframes a{0%{opacity:0}15%,45%{opacity:1}60%,100%{opacity:0}}
 @keyframes b{0%,50%{opacity:0}70%,100%{opacity:1}}
@@ -59,7 +59,7 @@ function stage(){
   case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
   case 'sessionintro':h='<div class=tag>Theme '+(S.si+1)+' of 3</div><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and funny. Strangers warm up.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. 90 seconds each. Guesser, back to the screen.</p>';break;
   case 'ready':h='<div class=tag>'+esc(SNAME[S.si])+'</div><p class=sm>Up next</p><p class=big style="font-size:9cqw">'+esc(T.name)+'</p><p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>';break;
-  case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class=clock>'+fmt(l)+'</div><p class=rv>Agoo. This was</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><p class=sm>Next card coming up...</p>';break}h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
+  case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class=clock>'+fmt(l)+'</div><p class=rv>Agoo. This was</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><div class=lev><p>Next card</p><i><b style="width:'+Math.max(0,Math.min(100,(S.revUntil-Date.now())/50))+'%"></b></i></div>';break}h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
   case 'turnend':h='<div class=tag>'+esc(T.name)+'</div><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
   case 'sessionend':var r=ranked(S.si);h='<div class=tag>'+esc(SNAME[S.si])+' result</div><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
   case 'final':var f=ranked(2,true);h='<div class=tag>Overall</div><p class=sm>Today\u2019s winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(f[0].n)+'</span></p><table class=s>'+f.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
@@ -113,7 +113,7 @@ function go(s){S.screen=s;push()}
 function beginSession(){S.pool=pool(S.si);S.ti=0;go('ready')}
 function draw(){S.cur=S.pool.shift()||S.cur}
 function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];S.rev=null;draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
-var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},250)}
+var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},100)}
 function right(){if(S.screen!='turn'||S.paused||revOn())return;S.turnC++;S.teams[S.ti].sc[S.si]++;S.hist.push('r');draw();push()}
 function agoo(){if(S.screen!='turn'||S.paused||revOn())return;S.turnS++;S.hist.push({t:'s',c:S.cur});S.rev=S.cur;S.revUntil=Date.now()+5000;draw();push()}
 function undo(){if(S.screen!='turn'||S.paused)return;var h=S.hist.pop();if(!h)return;if(h=='r'){S.turnC--;S.teams[S.ti].sc[S.si]--}else{S.turnS--;S.pool.unshift(S.cur);S.cur=h.c;S.rev=null}push()}
@@ -125,6 +125,6 @@ function late(){var n=document.getElementById('ln').value.trim();if(!n)return;al
 document.addEventListener('keydown',function(e){if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code=='Space'){e.preventDefault();right()}else if(e.key=='a'||e.key=='A')agoo();else if(e.key=='u'||e.key=='U')undo();else if(e.key=='p'||e.key=='P')pause();else if(e.key=='n'||e.key=='N'){if(S.screen=='turnend')nextTeam()}});
 if(S.screen=='turn'){if(!S.paused){S.left=0}}
-if(TV){document.body.style.containerType='inline-size';setInterval(function(){if(S.screen=='turn'&&!S.paused)paint()},200)}
+if(TV){document.body.style.containerType='inline-size';setInterval(function(){if(S.screen=='turn'&&!S.paused)paint()},60)}
 paint();if(!TV&&S.screen=='turn')tick();
 </script></body></html>

@@ -44,23 +44,25 @@ function render(){
     h+='<button class=go id=nx data-a=next'+(done?'':' disabled')+'>'+(D.step<tot?'Next person':'Finish and get my code')+'</button>'+(D.step>1?'<button class=ghost data-a=back>Back</button>':'<button class=ghost data-a=back0>Back</button>');
   }else{
     h='<h1>'+esc(D.name)+'</h1><p><span class=ok>Ready</span> '+D.m.length+' people. Hold your phone up so the host can scan this.</p><canvas class=qr id=qr></canvas>'
-     +'<p>If the scan fails, copy your code and send it to the host.</p><button class=ghost data-a=copy>Copy my code</button><button class=ghost data-a=edit>Change something</button><p id=msg style="font-weight:700"></p>';
+     +'<p>If the scan fails, copy your code and send it to the host.</p><button class=ghost data-a=copy>Copy my code</button><button class=ghost data-a=edit>Change something</button><button class=ghost data-a=addp>Add a person</button><button class=ghost data-a=rmp>Remove last person</button><p id=msg style="font-weight:700"></p>';
   }
   a.innerHTML=h;
   if(D.step>tot)draw();
 }
-function draw(){try{var q=qrcode(0,'L');q.addData(code(),'Byte');q.make();var n=q.getModuleCount(),px=8,mg=3,W=(n+mg*2)*px,c=document.getElementById('qr');c.width=c.height=W;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+mg)*px,(r+mg)*px,px,px)}catch(e){document.getElementById('msg').textContent='Your team is too big for one code. Use 10 people or fewer.'}}
+function draw(){try{var q=qrcode(0,'L');q.addData(code(),'Byte');q.make();var n=q.getModuleCount(),px=8,mg=3,W=(n+mg*2)*px,c=document.getElementById('qr');c.width=c.height=W;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+mg)*px,(r+mg)*px,px,px)}catch(e){document.getElementById('msg').textContent='Your team is too big for one code. Use 16 people or fewer.'}}
 document.addEventListener('input',function(e){if(e.target.id=='tn'){D.name=e.target.value;save()}else if(e.target.id=='pn'){D.m[D.step-1].n=e.target.value;save();var m=D.m[D.step-1],nx=document.getElementById('nx');if(nx)nx.disabled=!(m.n.trim()&&m.b!=null&&m.t!=null&&m.w!=null)}});
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.q){var m=D.m[D.step-1];m[b.dataset.q]=+b.dataset.v;save();var f=b.parentNode.querySelectorAll('button');for(var k=0;k<f.length;k++)f[k].className='';b.className='on';var nx=document.getElementById('nx');if(nx)nx.disabled=!(m.n.trim()&&m.b!=null&&m.t!=null&&m.w!=null);return}
   var a=b.dataset.a;if(!a)return;
-  if(a=='inc'){D.count=Math.min(10,D.count+1);document.getElementById('cn').textContent=D.count}
-  else if(a=='dec'){D.count=Math.max(2,D.count-1);document.getElementById('cn').textContent=D.count}
+  if(a=='inc'){D.count=Math.min(16,D.count+1);document.getElementById('cn').textContent=D.count}
+  else if(a=='dec'){D.count=Math.max(1,D.count-1);document.getElementById('cn').textContent=D.count}
   else if(a=='begin'){if(!D.name.trim()){document.getElementById('tn').focus();return}D.m.length=D.count;for(var i=0;i<D.count;i++)D.m[i]=D.m[i]||{n:'',b:null,t:null,w:null};D.step=1;save();render();window.scrollTo(0,0)}
   else if(a=='next'){D.step++;save();render();window.scrollTo(0,0)}
   else if(a=='back'){D.step--;save();render();window.scrollTo(0,0)}
   else if(a=='back0'){D.step=0;save();render()}
   else if(a=='edit'){D.step=D.count;save();render()}
+  else if(a=='addp'){if(D.count<16){D.count++;D.m.push({n:'',b:null,t:null,w:null});D.step=D.count;save();render();window.scrollTo(0,0)}}
+  else if(a=='rmp'){if(D.count>1){D.count--;D.m.length=D.count;save();render()}}
   else if(a=='copy'){var c=code(),mm=document.getElementById('msg');(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){mm.textContent='Copied.'},function(){mm.textContent='Could not copy. Screenshot this page instead.'})}
 });
 render();

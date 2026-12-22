@@ -32,7 +32,7 @@ table.s{border-collapse:collapse;font-size:3cqw;margin-top:2cqw}table.s td{paddi
 .cbar button{font-size:18px;padding:14px 22px}
 </style></head><body>
 <div id=app></div>
-<script src="assets/jsqr.js"></script>
+<script src="assets/jsqr.js"></script><script src="assets/qrgen.js"></script>
 <script>
 var DECK=__DECK__, GCG="__GCG__", KIN="__KIN__";
 var KINT="__KINT__";
@@ -41,7 +41,7 @@ var CKEY={1:'UK',2:'US',3:'CA',4:'DE',5:'CH'};
 var SESS=['1 Ice-breakers','2 Culture shock','3 Living modern Africa'], SNAME=['Ice-breakers','Culture shock','Living modern Africa'];
 var TV=/[?&]tv\b/.test(location.search)||location.hash=='#tv', ch=new BroadcastChannel('kinsocial');
 var S=load()||fresh();
-function fresh(){return{screen:'setup',draft:[],teams:[],counts:{US:0,UK:0,CA:0,DE:0,CH:0},sec:90,si:0,ti:0,pool:[],cur:null,endsAt:0,left:0,paused:false,turnC:0,turnS:0,hist:[],log:[]}}
+function fresh(){return{screen:'setup',draft:[],teams:[],counts:{US:0,UK:0,CA:0,DE:0,CH:0},sec:60,rounds:0,ri:0,gs:'',si:0,ti:0,pool:[],cur:null,endsAt:0,left:0,paused:false,turnC:0,turnS:0,hist:[],log:[]}}
 function load(){try{var v=JSON.parse(localStorage.getItem('kinTV'));return v&&v.screen?v:null}catch(e){return null}}
 function save(){try{localStorage.setItem('kinTV',JSON.stringify(S))}catch(e){}}
 function push(){save();ch.postMessage(S);paint()}
@@ -56,14 +56,17 @@ function revOn(){return S.screen=='turn'&&S.rev&&Date.now()<S.revUntil}
 function left(){return S.paused?S.left:Math.max(0,S.endsAt-Date.now())}
 function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 /* ---- stage (what the room sees) ---- */
+function R(){return S.rounds>0?S.rounds:Math.max.apply(null,S.teams.map(function(t){return Math.max(1,(t.m||[]).length)}))}
+function sched(T,ri){return T.m&&T.m.length?T.m[ri%T.m.length]:null}
+function who(T){var g=S.gs||(sched(T,S.ri)||{}).n||'';return g}
 function mem(T){if(!T.m||!T.m.length)return'';return'<div class=mem>'+T.m.map(function(x){return'<span><b>'+esc(x.n)+'</b> '+[BASED[x.b],THING[x.t],WHO[x.w]].filter(Boolean).map(esc).join(' &middot; ')+'</span>'}).join('')+'</div>'}
 function stage(){
   var h='',T=S.teams[S.ti];
   switch(S.screen){
   case 'setup':h='<img class=logo src="'+KIN+'"><p class=mid>Friendsmas Pregame Community Mixer</p>';break;
   case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
-  case 'sessionintro':h='<p class=sm>Theme '+(S.si+1)+' of 3</p><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and fun.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. 90 seconds each. Guesser, back to the screen.</p>';break;
-  case 'ready':h='<p class=sm>'+esc(SNAME[S.si])+'</p><p class=sm>Up next</p><p class=big style="font-size:9cqw">'+esc(T.name)+'</p><p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>'+mem(T);break;
+  case 'sessionintro':h='<p class=sm>Theme '+(S.si+1)+' of 3</p><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and fun.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. '+R()+' rounds. '+S.sec+' seconds a turn.</p>';break;
+  case 'ready':var sg=sched(T,S.ri),gn=who(T),gm=(sg&&gn==sg.n)?[BASED[sg.b],THING[sg.t],WHO[sg.w]].filter(Boolean).map(esc).join(' &middot; '):'';h='<p class=sm>'+esc(SNAME[S.si])+' &middot; Round '+(S.ri+1)+' of '+R()+'</p><p class=sm>Up next</p><p class=big style="font-size:8cqw">'+esc(T.name)+'</p>'+(gn?'<p class=mid style="font-size:5cqw;font-weight:800;margin-top:3cqw">'+esc(gn)+', you are guessing</p>'+(gm?'<p class=sm>'+gm+'</p>':'')+'<p class=mid>Turn your back to the screen. Team, get ready to explain.</p>':'<p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>');break;
   case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=clock>'+fmt(l)+'</div><p class=rv>Agoo!</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><div class=lev><p>Next card</p><i><b style="width:'+Math.max(0,Math.min(100,(S.revUntil-Date.now())/50))+'%"></b></i></div>';break}h='<div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
   case 'turnend':h='<p class=sm>'+esc(T.name)+'</p><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
   case 'sessionend':var r=ranked(S.si);h='<p class=sm>'+esc(SNAME[S.si])+' result</p><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
@@ -99,26 +102,32 @@ function ctl(){
   var c=document.getElementById('ctl');if(!c)return;var h='',T=S.teams[S.ti];
   if(S.screen=='setup'){
     var cnt=roomCounts();
-    h='<h2>1. Teams</h2><p class=hint>Each captain shows a QR code on their phone. Scan it here, or paste the code they send you.</p><div id=tl>'+teamList()+'</div>'
+    h='<h2>Your team sign-in code</h2><p class=hint>Show or print this. Every team scans it, enters its name and its people, and gets its own code back.</p><canvas id=tq style="width:200px;height:200px;border:3px solid #000"></canvas><p class=hint id=tu></p>'
+     +'<h2>1. Teams</h2><p class=hint>Each captain shows a QR code on their phone. Scan it here, or paste the code they send you.</p><div id=tl>'+teamList()+'</div>'
      +'<div class=row><button class=p data-a=scan>'+(stream?'Stop scanning':'Scan team QR codes')+'</button><button data-a=pastebox>Paste codes</button><label class=abtn for=kfile style="cursor:pointer;border:2px solid #000;padding:10px 16px">Load a file</label><input type=file id=kfile accept=".json,.txt,text/plain" style="display:none"></div>'
      +'<div id=pb style="display:none"><textarea id=pst rows=3 placeholder="Paste a code that starts with KIN1: or KINALL1:"></textarea><div class=row><button data-a=addpaste>Add</button></div></div>'
      +'<div class=row><input id=mn placeholder="Or add a team by name" style="max-width:300px"><button data-a=addname>Add team</button></div>'
      +'<div class=row><button data-a=copyall>Copy all teams as one code</button><button data-a=shareall>Send all from this phone</button></div>'
      +'<h2>2. The room</h2><p class=hint>From what the captains entered. A country\u2019s cards only appear if at least 3 people are based there. Now: '+cnt.txt+'</p>'
-     +'<h2>3. Turn length</h2><div class=row><input class=n type=number id=sc value="'+S.sec+'"> seconds</div>'
+     +'<h2>3. Turns and rounds</h2><div class=row><input class=n type=number id=sc value="'+S.sec+'"> seconds a turn &nbsp; <input class=n type=number min=0 id=rc value="'+(S.rounds||0)+'"> rounds (0 = automatic)</div><div id=bal class=hint>'+balance()+'</div>'
      +'<div class=cbar><button class=p data-a=startshow>Start the show</button></div>';
   }else if(S.screen=='opening'){h='<div class=cbar><p class=hint>Opening plays for about 4 seconds.</p><button class=p onclick="go(\'sessionintro\')">Skip to theme 1</button></div>';}
   else if(S.screen=='sessionintro'){h='<div class=cbar><button class=p onclick="beginSession()">Start theme '+(S.si+1)+'</button></div>';}
-  else if(S.screen=='ready'){h='<div class=cbar><p>'+esc(T.name)+': guesser faces away from the TV.</p><button class=p onclick="startTurn()">Start the clock</button></div>';}
+  else if(S.screen=='ready'){var sg2=sched(T,S.ri),opts=(T.m||[]).map(function(x){return'<option'+(who(T)==x.n?' selected':'')+'>'+esc(x.n)+'</option>'}).join('');h='<div class=cbar><p>'+esc(T.name)+', round '+(S.ri+1)+' of '+R()+'. '+(sg2?'Scheduled: <b>'+esc(sg2.n)+'</b>.':'')+' Not here? Pick someone else:</p><div class=row><select id=gsel style="font:inherit;border:2px solid #000;padding:10px">'+opts+'</select><input id=gx placeholder="or type a name" style="max-width:220px"><button data-a=setg>Use this person</button></div><button class=p onclick="startTurn()">Start the clock</button></div>';}
   else if(S.screen=='turn'){var c2=card(S.cur);h='<div class=cbar><div class=row><button class=p onclick="right()">Correct (Space)</button><button onclick="agoo()">Agoo: red for 5 sec (A)</button><button onclick="undo()">Undo (U)</button><button onclick="pause()">'+(S.paused?'Resume':'Pause')+' (P)</button><button onclick="endTurn()">End turn</button></div><p class=hint>Now showing: '+esc(c2.card)+' &middot; '+esc(T.name)+' has '+S.turnC+' right</p></div>';}
   else if(S.screen=='turnend'){h='<div class=cbar><button class=p onclick="nextTeam()">Next (N)</button></div>';}
   else if(S.screen=='sessionend'){h='<div class=cbar><button class=p onclick="nextSession()">'+(S.si<2?'Break, then theme '+(S.si+2):'Show overall winner')+'</button></div><div class=row><input id=ln placeholder="Late joiner name"><button onclick="late()">Add late joiner to smallest team</button></div>';}
   else if(S.screen=='final'){h='<div class=cbar><button class=p onclick="go(\'end\')">Closing screen</button></div>';}
   else{h='<div class=cbar><p class=hint>That is the end.</p></div>';}
-  c.innerHTML=h;
+  c.innerHTML=h;if(S.screen=='setup')drawTQ();
 }
 var stream=null,raf=0;
 function roomCounts(){var c={US:0,UK:0,CA:0,DE:0,CH:0},tot=0,parts=[];S.draft.forEach(function(t){(t.m||[]).forEach(function(x){tot++;var k=CKEY[x.b];if(k)c[k]++})});for(var k in c)if(c[k])parts.push(k+' '+c[k]);return{c:c,txt:tot?(tot+' people. '+(parts.join(', ')||'no one from those countries')+'.'):'no members entered yet.'}}
+function sizeOf(t){return Math.max(1,(t.m||[]).length)}
+function balance(){if(S.draft.length<2)return'';var mx=Math.max.apply(null,S.draft.map(sizeOf)),rc=(document.getElementById('rc')||{}).value,r=+rc>0?+rc:(S.rounds>0?S.rounds:mx),sec=+(document.getElementById('sc')||{}).value||S.sec,mins=Math.round(S.draft.length*r*(sec+40)/60),out=[];
+  S.draft.forEach(function(t){var n=sizeOf(t);if(n<r&&t.m&&t.m.length)out.push(t.name+' has '+n+': '+(r-n)+' '+((r-n)==1?'person plays':'people play')+' twice')});
+  return r+' rounds, so every person on the biggest team (' + mx + ') guesses once. '+(out.length?out.join('. ')+'. ':'')+'About '+mins+' minutes per theme, three themes.'}
+function drawTQ(){var c=document.getElementById('tq');if(!c||!window.qrcode)return;var u=location.href.replace(/[^\/]*([?#].*)?$/,'')+'kin-team.html';var tu=document.getElementById('tu');if(tu)tu.textContent=u;try{var q=qrcode(0,'L');q.addData(u,'Byte');q.make();var n=q.getModuleCount(),px=6,m=3,W=(n+m*2)*px;c.width=c.height=W;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px)}catch(e){}}
 function teamList(){if(!S.draft.length)return'<p class=hint>No teams yet.</p>';return S.draft.map(function(t,i){return'<div class=row style="border-bottom:1px solid #000;padding:6px 0;margin:0"><b style="flex:1">'+esc(t.name)+'</b><span class=hint style="margin:0">'+(t.m&&t.m.length?t.m.length+' people':'name only')+'</span><button data-rm='+i+'>Remove</button></div>'}).join('')+'<p class=hint>'+S.draft.length+' teams</p>'}
 function b64(x){return btoa(unescape(encodeURIComponent(x)))}function unb64(x){return decodeURIComponent(escape(atob(x)))}
 function norm(t){return{name:String(t.n||t.name||'').trim().slice(0,40),m:(t.m||[]).map(function(x){return Array.isArray(x)?{n:String(x[0]||'').slice(0,24),b:x[1],t:x[2],w:x[3]}:x}).filter(function(x){return x.n})}}
@@ -132,7 +141,7 @@ function scan(){if(stream){stopScan();return}
     (function tick(){if(!stream)return;if(v.readyState===4){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var im=cx.getImageData(0,0,cv.width,cv.height),q=window.jsQR&&jsQR(im.data,im.width,im.height);if(q&&q.data&&q.data!=last){last=q.data;if(!addCode(q.data))note('That QR code is not a Kin Social team code.')}}raf=requestAnimationFrame(tick)})()},function(){note('Camera blocked. Allow it in the browser, or use Paste codes.')})}
 function allCode(){return'KINALL1:'+b64(JSON.stringify(S.draft.map(function(t){return{n:t.name,m:(t.m||[]).map(function(x){return[x.n,x.b,x.t,x.w]})}})))}
 function start(){
-  var el=document.getElementById('sc');S.sec=Math.max(20,+(el&&el.value)||S.sec||90);
+  var el=document.getElementById('sc');S.sec=Math.max(20,+(el&&el.value)||S.sec||60);var rc=document.getElementById('rc');S.rounds=Math.max(0,+(rc&&rc.value)||0);
   if(S.draft.length<2){note('Add at least 2 teams.');return}
   stopScan();S.teams=S.draft.map(function(t){return{name:t.name,m:t.m||[],sc:[0,0,0]}});S.counts=roomCounts().c;S.si=0;S.ti=0;
   S.screen='opening';push();setTimeout(function(){if(S.screen=='opening'){go('sessionintro')}},4300);
@@ -140,16 +149,17 @@ function start(){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;
   if(b.dataset.rm!=null){S.draft.splice(+b.dataset.rm,1);push();return}
   var a=b.dataset.a;if(!a)return;
-  if(a=='scan')scan();else if(a=='startshow')start();
+  if(a=='scan')scan();else if(a=='startshow')start();else if(a=='setg'){var gx=document.getElementById('gx').value.trim(),gs=document.getElementById('gsel');S.gs=gx||(gs&&gs.value)||'';push()}
   else if(a=='pastebox'){var x=document.getElementById('pb');x.style.display=x.style.display=='none'?'':'none'}
   else if(a=='addpaste'){var t=document.getElementById('pst').value.split(/\n+/).filter(Boolean),ok=0;t.forEach(function(z){if(addCode(z))ok++});if(!ok)note('That is not a Kin Social code.')}
   else if(a=='addname'){var m=document.getElementById('mn');if(m.value.trim()&&putTeam({n:m.value})){m.value='';push()}}
   else if(a=='copyall'){if(!S.draft.length){note('No teams yet.');return}(navigator.clipboard?navigator.clipboard.writeText(allCode()):Promise.reject()).then(function(){note('Copied. Paste it into the host page on the laptop.')},function(){note('Could not copy. Use Send all from this phone.')})}
   else if(a=='shareall'){if(!S.draft.length){note('No teams yet.');return}if(navigator.share)navigator.share({title:'Kin Social teams',text:allCode()}).catch(function(){});else note('Sharing is not available here. Use Copy all teams.')}
 });
+document.addEventListener('input',function(e){if(e.target.id=='sc'||e.target.id=='rc'){var b=document.getElementById('bal');if(b)b.textContent=balance()}});
 document.addEventListener('change',function(e){if(e.target.id=='kfile'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){if(!addCode(r.result))note('That file is not a Kin Social team file.')};r.readAsText(f)}});
 function go(s){S.screen=s;push()}
-function beginSession(){S.pool=pool(S.si);S.ti=0;go('ready')}
+function beginSession(){S.pool=pool(S.si);S.ti=0;S.ri=0;S.gs='';go('ready')}
 function draw(){S.cur=S.pool.shift()||S.cur}
 function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];S.rev=null;draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
 var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},100)}
@@ -158,7 +168,7 @@ function agoo(){if(S.screen!='turn'||S.paused||revOn())return;S.turnS++;S.hist.p
 function undo(){if(S.screen!='turn'||S.paused)return;var h=S.hist.pop();if(!h)return;if(h=='r'){S.turnC--;S.teams[S.ti].sc[S.si]--}else{S.turnS--;S.pool.unshift(S.cur);S.cur=h.c;S.rev=null}push()}
 function pause(){if(S.screen!='turn')return;if(S.paused){S.endsAt=Date.now()+S.left;if(S.revLeft>0){S.revUntil=Date.now()+S.revLeft}S.revLeft=0;S.paused=false}else{S.left=left();S.revLeft=revOn()?S.revUntil-Date.now():0;S.paused=true}push()}
 function endTurn(){clearInterval(tm);S.screen='turnend';push()}
-function nextTeam(){if(S.ti<S.teams.length-1){S.ti++;go('ready')}else go('sessionend')}
+function nextTeam(){S.gs='';if(S.ti<S.teams.length-1){S.ti++;go('ready')}else if(S.ri<R()-1){S.ri++;S.ti=0;go('ready')}else go('sessionend')}
 function nextSession(){if(S.si<2){S.si++;go('sessionintro')}else go('final')}
 function late(){var n=document.getElementById('ln').value.trim();if(!n)return;note(n+' joins '+S.teams[0].name+' (smallest team) for the next theme.');document.getElementById('ln').value=''}
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&PRES){if(document.fullscreenElement)document.exitFullscreen();else unpresent();return}if(e.key=='Enter'&&(PRES||!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))&&S.screen!='setup'){e.preventDefault();adv();return}if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;

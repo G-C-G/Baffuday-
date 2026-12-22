@@ -1109,6 +1109,30 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
         localStorage.setItem("gcg-home-heard", JSON.stringify(H));
       } catch (e) {}
     }
+    // Auto-learn, per phone. When someone taps Correct by hand right after the phone heard something that did not match the card, that spelling is
+    // remembered for that card. It only starts to count once it has been seen twice, so teammates' chatter does not stick.
+    var RECENT = [];
+    function learnAll() { try { return JSON.parse(localStorage.getItem("gcg-home-learnsp") || "{}") || {}; } catch (e) { return {}; } }
+    function noteHeard(ans, alts, fin) {
+      if (!ans || fin === false || S.phase !== "word") return; var k, w, now = Date.now();
+      for (k = 0; k < alts.length && k < 3; k++) { w = norm(String(alts[k]).replace(/[\u2019']/g, "")).split(" ").filter(Boolean); if (w.length && w.length <= 3) RECENT.push({ w: ans, s: w.join(""), at: now }); }
+      if (RECENT.length > 24) RECENT.splice(0, RECENT.length - 24);
+    }
+    function learnNow() {
+      var ans = S.word; if (!ans || S.phase !== "word") return; var now = Date.now(), tal = {}, k, r, L = learnAll(), W = L[ans] || (L[ans] = {}), ks;
+      for (k = 0; k < RECENT.length; k++) { r = RECENT[k]; if (r.w !== ans || now - r.at > 9000 || r.s.length < 3 || r.s.length > 24 || isAgoo([r.s])) continue; tal[r.s] = (tal[r.s] || 0) + 1; }
+      Object.keys(tal).forEach(function (s) { W[s] = Math.min(9, (W[s] || 0) + Math.min(tal[s], 2)); });
+      ks = Object.keys(W).sort(function (a, b) { return W[b] - W[a]; }); while (ks.length > 6) delete W[ks.pop()];
+      var wk = Object.keys(L); if (wk.length > 300) delete L[wk[0]];
+      try { localStorage.setItem("gcg-home-learnsp", JSON.stringify(L)); } catch (e) {}
+      RECENT = RECENT.filter(function (x) { return x.w !== ans; });
+    }
+    function learnedHit(ans, alts) {
+      var W = learnAll()[ans], k, s; if (!W) return false;
+      for (k = 0; k < alts.length; k++) { s = norm(String(alts[k]).replace(/[\u2019']/g, "")).split(" ").filter(Boolean).join(""); if (s && W[s] >= 2) return true; }
+      return false;
+    }
+    window.__voiceLearn = learnNow;
     function answerNow() { return S.phase === "practice" ? "Donkey Kong" : S.phase === "word" ? S.word : ""; }
     function wanted() { return on && !S.pausedAt && (S.phase === "word" || S.phase === "practice"); }
     function voiceDo(kind) {
@@ -1126,8 +1150,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
       var r = e.results[e.results.length - 1], alts = [], i; if (!r) return;
       for (i = 0; i < r.length; i++) alts.push(r[i].transcript); lastText = alts[0] || ""; heard = lastText; paint();
       if (Date.now() - lastAct < 1000 || !wanted()) return;
-      var ans = answerNow(); heardLog(ans, alts);
-      if (ans && matchAns(alts, ans)) { act("ok"); return; }
+      var ans = answerNow(); heardLog(ans, alts); noteHeard(ans, alts, r.isFinal);
+      if (ans && (matchAns(alts, ans) || learnedHit(ans, alts))) { act("ok"); return; }
       if (isAgoo(alts)) { var snap = lastText; setTimeout(function () { if (lastText === snap) act("skip"); }, 380); }   // wait a beat: "a go" might be the start of "a good player"
     }
     function build() {
@@ -1212,7 +1236,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     window.__voiceAsk = ask;
     function showHeard() {
       var old = document.getElementById("vheard"); if (old) old.remove(); var txt = "";
-      try { var H = JSON.parse(localStorage.getItem("gcg-home-heard") || "{}"); txt = Object.keys(H).map(function (w) { return w + ": " + H[w].join(" | "); }).join("\n"); } catch (e) {}
+      try { var H = JSON.parse(localStorage.getItem("gcg-home-heard") || "{}"); txt = Object.keys(H).map(function (w) { return w + ": " + H[w].join(" | "); }).join("\n"); var Ln = learnAll(), lk = Object.keys(Ln); if (lk.length) txt += "\n\nLearned on this phone (count 2 or more is active):\n" + lk.map(function (w) { return w + ": " + Object.keys(Ln[w]).map(function (s) { return s + " x" + Ln[w][s]; }).join(" | "); }).join("\n"); } catch (e) {}
       var ov = document.createElement("div"); ov.id = "vheard"; ov.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:95;background:rgba(50,25,79,.96);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,sans-serif";
       ov.innerHTML = '<div style="background:#F7F0DF;color:#32194F;border-radius:20px;padding:16px;max-width:560px;width:100%;box-sizing:border-box"><h2 style="margin:0 0 6px;font:800 22px system-ui">What the phone heard</h2><p style="margin:0 0 8px;font-size:14px">Each card word, then the spellings the phone wrote for it. Copy this and send it over.</p><textarea readonly style="width:100%;height:46vh;box-sizing:border-box;font:13px/1.4 ui-monospace,monospace;border:2px solid #32194F;border-radius:12px;padding:8px;background:#fff;color:#32194F">' + String(txt || "Nothing yet. Play a few cards with voice on.").replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</textarea><button id="vh-c" type="button" style="display:block;width:100%;margin-top:8px;padding:12px;border-radius:14px;border:2px solid #14101C;background:#ED4F83;color:#fff;font:800 16px system-ui;cursor:pointer">Copy</button><button id="vh-x" type="button" style="display:block;width:100%;margin-top:8px;padding:12px;border-radius:14px;border:2px solid #14101C;background:#F7F0DF;color:#32194F;font:800 16px system-ui;cursor:pointer">Close</button></div>';
       document.body.appendChild(ov);

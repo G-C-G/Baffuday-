@@ -16,6 +16,8 @@ rep('else if (ph === "miss") c = [227, 79, 56]; else if (ph === "swap") c = [230
 rep('else c = [58, 28, 112];', 'else c = [50, 25, 79];')
 # the tilt hint chip sat on top of the Wrong button and buttons are the default here, so it goes
 rep('chip("No tilt on this phone: use the buttons", false)', 'void 0')
+# a manual Correct is a lesson for the voice: remember what the phone heard just before it
+rep('practiceHit("ok", "btn"); else correct(); }', 'practiceHit("ok", "btn"); else { if (window.__voiceLearn) window.__voiceLearn(); correct(); } }')
 # only two outcomes: Correct, or Agoo (+5 seconds). No Wrong button.
 _lb = '(S.missWhy === "time" ? "Time&rsquo;s up" : "Wrong")'
 assert a.count(_lb) == 1, a.count(_lb)
@@ -381,7 +383,7 @@ HOME = r'''
     else if (a === "shsend") { var fo = hmFamObj((HM.shSel || []).slice()); if (!fo.n.length) { toast("Pick who to send."); return; } var fl = location.origin + location.pathname + "?f=" + hmB64(fo); HM.sharing = false; hmSave(); render(); if (navigator.share) navigator.share({ title: "Agoo! players", text: "Open this on the phone that is hosting. It adds us to Agoo!", url: fl }).catch(function () {}); else { try { navigator.clipboard.writeText(fl).then(function () { toast("Link copied. Paste it into a message."); }, function () { window.prompt("Copy this link", fl); }); } catch (e1) { window.prompt("Copy this link", fl); } } }
     else if (a === "famload") { HM.famOpen = !HM.famOpen; hmSave(); render(); }
     else if (a === "famgo") { var fe2 = document.getElementById("hfam"), fv = fe2 ? fe2.value.trim() : "", fm = fv.match(/[?&]f=([^&\s]+)/), fob = hmUn(fm ? fm[1] : fv), ad = hmFamImport(fob); if (!fob || !Array.isArray(fob.n) || !fob.n.length) { toast("That does not look like a group link."); return; } HM.famOpen = false; hmSave(); render(); toast(ad.length ? "Added " + ad.length + (ad.length === 1 ? " person." : " people.") : "They are already in the list."); }
-    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); hmSet(HMF, {}); hmSet(HMV, {}); HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
+    else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); hmSet(HMF, {}); hmSet(HMV, {}); try { localStorage.removeItem("gcg-home-learnsp"); localStorage.removeItem("gcg-home-heard"); } catch (e) {} HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
     else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { HM.step = 8; } hmSave(); render(); }

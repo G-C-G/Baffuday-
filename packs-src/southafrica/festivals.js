@@ -4,7 +4,6 @@ window.PACKS["South Africa"]={"status": "draft", "cards": [
 ["National Braai Day", "Heritage Day cookout ritual uniting families around open flames.", 1, "local", "Festivals and traditions", "Barbecue du Jour du patrimoine réunissant familles autour du feu."],
 ["Kaapse Klopse", "Cape Town New Year street parade of troupes, brass bands, and drums.", 2, "local", "Festivals and traditions", "Défilé du Nouvel An au Cap : troupes, cuivres et tambours ghoema."],
 ["Reed Dance", "Annual Zulu ceremony where maidens bring reeds with song and dance.", 2, "local", "Festivals and traditions", "Cérémonie annuelle zouloue où jeunes filles apportent roseaux et chants."],
-["Mapungubwe Festival", "Limpopo cultural gathering honouring ancient southern African heritage.", 3, "local", "Festivals and traditions", "Rassemblement culturel du Limpopo célébrant l’histoire ancienne."],
 ["Macufe", "Bloemfontein arts and culture festival with music, comedy, and theatre.", 2, "local", "Festivals and traditions", "Festival culturel de Bloemfontein : musique, humour et théâtre."],
 ["KKNK", "Oudtshoorn arts festival with street theatre, music, and crafts.", 2, "local", "Festivals and traditions", "Festival des arts d’Oudtshoorn : théâtre de rue, musique et crafts."],
 ["Freedom Day", "27 April public holiday marking democracy and shared citizenship.", 1, "local", "Festivals and traditions", "Jour férié du 27 avril marquant la démocratie et la citoyenneté."],

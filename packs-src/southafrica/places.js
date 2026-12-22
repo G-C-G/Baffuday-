@@ -13,7 +13,6 @@ window.PACKS["South Africa"]={"status": "draft", "cards": [
 ["Ndebele painted houses", "Bold geometric murals decorating homestead walls in Mpumalanga.", 2, "travel", "Places and geography", "Maisons aux fresques géométriques éclatantes dans le Mpumalanga."],
 ["Augrabies Falls", "Mighty Orange River gorge waterfall in the Northern Cape desert.", 2, "travel", "Places and geography", "Grande cascade du fleuve Orange dans les gorges du Cap-Nord."],
 ["Golden Gate Highlands", "Sandstone cliffs glowing gold at sunset in the Free State hills.", 2, "travel", "Places and geography", "Falaises de grès dorées au couchant dans les collines de l’État libre."],
-["Mapungubwe Hill", "Limpopo sandstone hill where an ancient southern kingdom flourished.", 3, "travel", "Places and geography", "Colline du Limpopo, berceau d’un ancien royaume d’Afrique australe."],
 ["Wild Coast", "Rugged Eastern Cape cliffs, green hills, and quiet surf beaches.", 2, "travel", "Places and geography", "Côte sauvage du Cap-Oriental : falaises, collines et plages calmes."],
 ["Big Hole", "Huge historic diamond excavation pit in Kimberley, Northern Cape.", 2, "travel", "Places and geography", "Immense mine à ciel ouvert historique à Kimberley, dans le Cap-Nord."],
 ["Cradle of Humankind", "Fossil-rich limestone caves northwest of Johannesburg in Gauteng.", 2, "travel", "Places and geography", "Grottes calcaires riches en fossiles au nord-ouest de Johannesburg."],

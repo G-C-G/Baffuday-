@@ -64,7 +64,7 @@ rep('<i>&#9654;</i> Start the game</button>', '<i>&#9654;</i> We are ready. Star
 rep('(S.phase === "setup" || S.phase === "join" || S.phase === "practice") ? ""', '(S.phase === "setup" || S.phase === "join" || S.phase === "practice" || S.phase === "rules") ? ""')
 rep('if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--;', 'if (S.phase !== "word" || !S.skipLeft) return; S.skipLeft--; S.t0 -= 5000;')
 rep("Agoo! (' + S.skipLeft + ')</button>", "Agoo! +5s</button>")
-rep('<script src="assets/pop-order.js"></script>', '<script src="assets/pop-order.js"></script><script src="assets/wa-deck.js"></script><script src="assets/recap-2026.js"></script><script src="assets/pack-gambia.js"></script>')
+rep('<script src="assets/pop-order.js"></script>', '<script src="assets/pop-order.js"></script><script src="assets/wa-deck.js"></script><script src="assets/recap-2026.js"></script>'+"".join('<script src="assets/%s"></script>' % f for f in sorted(__import__("os").listdir("assets")) if f.startswith("pack-") and f.endswith(".js")))
 rep('var fact = factFor(S.missWord);', 'var fact = (window.PASS_REV && window.PASS_REV[S.missWord]) || factFor(S.missWord);')
 rep('S.skipLeft--; S.t0 -= 5000;', 'hmReveal(S.word); S.skipLeft--; S.t0 -= 5000;')
 rep('pill.textContent = t;', 'pill.style.display = (S.phase === "word" || S.phase === "practice") ? "block" : "none"; pill.textContent = t;')
@@ -202,7 +202,7 @@ HOME = r'''
   // ---------- card packs: the West Africa deck, filtered to the themes the group picked ----------
   var HMD0 = null;
   var HMW = [["Everyday", "Everyday life", ["local"], 1], ["Food & Drink", "Food and drink", ["food"], 0], ["Music & Film", "Music and film", ["music", "screen"], 0], ["Internet", "Internet and social media", ["tech"], 0], ["Culture", "Culture and identity", ["local"], 0], ["Social", "Parties and friends", ["play"], 1], ["Sports & Play", "Sports and games", ["sport", "play"], 0], ["Places", "Places and landmarks", ["travel"], 0], ["Lifestyle", "Lifestyle", ["local"], 1]];
-  var HMC = ["Ghana", "Nigeria", "C\u00f4te d\u2019Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania"];
+  var HMC = ["Ghana", "Nigeria", "C\u00f4te d\u2019Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania", "South Africa"];
   var HMR = [["Music", "music"], ["Film & TV", "screen"], ["Sports", "sport"], ["Internet & Viral", "tech"], ["Fashion & Style", "local"], ["News & Events", "local"], ["Tech & Business", "tech"]];
   function hmRc(k) { var R = window.RC_2026 || {}; return (R[k] || []).map(function (c) { return typeof c === "string" ? [c, 2] : [c[0], c[1] || 2]; }); }
   var hmRevT = 0;

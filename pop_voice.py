@@ -20,7 +20,7 @@ VOICE = r'''
     // doubled letters fold ("aa" = "a"), c/k/q are one sound, and a final e/y/ie/ey is one sound.
     var FOLDS = { "gh": "g", "wh": "w", "kn": "n", "ph": "f" };
     function fold(s) {
-      s = String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+      s = String(s || "").toLowerCase().replace(/\u025b/g, "e").replace(/\u0254/g, "o").replace(/\u014b/g, "ng").replace(/\u0256/g, "d").replace(/\u0192/g, "f").replace(/\u0263/g, "g").replace(/\u028b/g, "v"); try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} s = s.replace(/[^a-z]/g, "");
       s = s.replace(/tch|ky|ch/g, "#").replace(/gy/g, "j").replace(/hy/g, "sh").replace(/ck/g, "k").replace(/[cq]/g, "k").replace(/x/g, "ks");   // # is the "ch" sound
       s = s.replace(/oo/g, "u").replace(/^(kn|wh)/, function (m) { return FOLDS[m]; }).replace(/ph/g, "f").replace(/(.)\1+/g, "$1").replace(/(ey|ie|ee|e|y)$/, "i");
       return s;
@@ -182,7 +182,7 @@ VOICE = r'''
     }
     if (/[?&]heard\b/.test(location.search)) setTimeout(showHeard, 900);
     window.__voiceTeach = teach;
-    window.__voice = { onResult: onResult, state: function () { return { on: on, running: running, lang: lang }; } };
+    window.__voice = { fold: fold, onResult: onResult, state: function () { return { on: on, running: running, lang: lang }; } };
     paint();
   })();
 '''

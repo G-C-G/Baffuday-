@@ -1082,7 +1082,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     // doubled letters fold ("aa" = "a"), c/k/q are one sound, and a final e/y/ie/ey is one sound.
     var FOLDS = { "gh": "g", "wh": "w", "kn": "n", "ph": "f" };
     function fold(s) {
-      s = String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+      s = String(s || "").toLowerCase().replace(/\u025b/g, "e").replace(/\u0254/g, "o").replace(/\u014b/g, "ng").replace(/\u0256/g, "d").replace(/\u0192/g, "f").replace(/\u0263/g, "g").replace(/\u028b/g, "v"); try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} s = s.replace(/[^a-z]/g, "");
       s = s.replace(/tch|ky|ch/g, "#").replace(/gy/g, "j").replace(/hy/g, "sh").replace(/ck/g, "k").replace(/[cq]/g, "k").replace(/x/g, "ks");   // # is the "ch" sound
       s = s.replace(/oo/g, "u").replace(/^(kn|wh)/, function (m) { return FOLDS[m]; }).replace(/ph/g, "f").replace(/(.)\1+/g, "$1").replace(/(ey|ie|ee|e|y)$/, "i");
       return s;
@@ -1244,7 +1244,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     }
     if (/[?&]heard\b/.test(location.search)) setTimeout(showHeard, 900);
     window.__voiceTeach = teach;
-    window.__voice = { onResult: onResult, state: function () { return { on: on, running: running, lang: lang }; } };
+    window.__voice = { fold: fold, onResult: onResult, state: function () { return { on: on, running: running, lang: lang }; } };
     paint();
   })();
   if (/[?&]test\b/.test(location.search)) window.__pass = { setDf: function (d) { S.df = d; }, draw: function (team, who, roles, n) { var o = [], i; S.team = team; S.seed = hashStr(team.trim().toLowerCase()); S.roles = roles; S.current = who; S.seen = []; S.mn = {}; S.idx = 0; S.sidx = 0; S.sp = {}; for (i = 0; i < n; i++) { nextCard(); o.push([S.word, tierOf(S.word)]); } return o; }, cards: function (n) { var o = [], i; for (i = 0; i < n; i++) o.push(cardAt(i)[0]); return o; }, S: function () { return S; }, setLimit: function (n) { S.limit = n; }, COMM: COMM, speedCat: speedCat, setShape: setShape, render: render };

@@ -7,7 +7,7 @@ T('intro names the client',/Kinch Social/.test(await P.innerText('body')));
 await P.screenshot({path:'hm/br0.png'});
 await P.fill('#nm','Ama');await P.click('.btn');
 const tap=async t=>{await P.locator('.opt',{hasText:t}).first().click()};
-await tap('21 to 50');await sleep(350);                           // single choice moves on by itself
+await tap('50 to 100');await sleep(350);await tap('9 to 20');await sleep(350);   // single choice moves on by itself
 T('single choice moves on by itself',/Who will be in the room/.test(await P.innerText('body')));
 await tap('18 to 24');await tap('25 to 34');await P.screenshot({path:'hm/br2.png'});await P.click('.btn');
 await tap('Total strangers');await sleep(350);
@@ -19,12 +19,13 @@ await P.screenshot({path:'hm/br5.png'});
 const t=await P.evaluate(()=>window.__brief.A().topics);T('topics: tap once love, twice avoid, three clears',t.Food==='love'&&t.Music==='avoid'&&t.Politics==='avoid'&&!t.Faith,JSON.stringify(t));
 await P.click('.btn');await tap('A little cheeky');await sleep(350);
 await tap('On phones');await tap('With a host');await P.click('.btn');
-await tap('This month');await sleep(350);
+await tap('15 to 30');await sleep(350);await tap('A few events');await sleep(350);await tap('This month');await sleep(350);
 await P.fill('textarea','No jokes about tribes please. Loud music is fine.');await P.screenshot({path:'hm/br9.png'});await P.click('.btn');
 T('reaches the finish screen',/Download the PDF/.test(await P.innerText('body')));
 await P.screenshot({path:'hm/br10.png',fullPage:true});
 const [d]=await Promise.all([P.waitForEvent('download'),P.locator('.btn',{hasText:'Download PDF'}).click()]);
-const f='hm/brief.pdf';await d.saveAs(f);T('a PDF downloads with a sensible name',/^Game-brief-Kinch-Social\.pdf$/.test(d.suggestedFilename()),d.suggestedFilename());
+const f='hm/brief.pdf';await d.saveAs(f);T('the PDF has the room size',(await P.evaluate(()=>window.__brief.A())).room==='50 to 100');
+T('a PDF downloads with a sensible name',/^Game-brief-Kinch-Social\.pdf$/.test(d.suggestedFilename()),d.suggestedFilename());
 T('it is a real PDF',fs.readFileSync(f).slice(0,4).toString()==='%PDF',fs.statSync(f).size+' bytes');
 // remembers answers after a reload
 await P.reload();await sleep(400);T('answers survive a reload',/Download the PDF/.test(await P.innerText('body')));

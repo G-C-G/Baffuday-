@@ -1,0 +1,129 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social: Friendsmas Pregame Community Mixer</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#fff;color:#000;font-family:Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:2px solid #000;background:#fff;color:#000;padding:10px 16px;border-radius:0}
+button.p{background:#000;color:#fff}button:disabled{opacity:.35}
+.host{padding:16px;max-width:980px;margin:0 auto}
+.host h1{font-size:20px;margin:0 0 4px}.host h2{font-size:15px;margin:18px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+textarea,input{font:inherit;border:2px solid #000;padding:8px;border-radius:0;width:100%}
+input.n{width:70px}
+.prev{width:100%;aspect-ratio:16/9;border:3px solid #000;position:relative;overflow:hidden;container-type:inline-size}
+.stage{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqw}
+.stage.tv{position:fixed;inset:0}
+/* units: cqw works inside .prev; on the TV page body is the container */
+.big{font-size:12cqw;font-weight:800;line-height:1;letter-spacing:-.02em;margin:0}
+.mid{font-size:3.4cqw;margin:2cqw 0 0;max-width:80cqw;line-height:1.25}
+.sm{font-size:2cqw;color:#444;margin:1.5cqw 0 0}
+.clock{position:absolute;top:2cqw;right:3cqw;font-size:5cqw;font-weight:800}
+.clock.low{background:#000;color:#fff;padding:0 1.4cqw}
+.tag{position:absolute;top:2cqw;left:3cqw;font-size:2cqw;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.logo{width:26cqw;height:26cqw;object-fit:contain}
+.logo.g{filter:none}
+.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.seq .a{animation:a 4.2s both}.seq .b{animation:b 4.2s both}
+@keyframes a{0%{opacity:0}15%,45%{opacity:1}60%,100%{opacity:0}}
+@keyframes b{0%,50%{opacity:0}70%,100%{opacity:1}}
+.seq{position:relative;width:100%;height:100%}.seq>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+table.s{border-collapse:collapse;font-size:3cqw;margin-top:2cqw}table.s td{padding:.5cqw 2.4cqw;border-bottom:2px solid #000;text-align:left}table.s td:last-child{text-align:right;font-weight:800}
+.win{display:inline-block;background:#000;color:#fff;padding:1cqw 3cqw;margin-top:1.5cqw}
+.hint{color:#555;font-size:13px;margin:4px 0}
+.cbar{position:sticky;bottom:0;background:#fff;border-top:3px solid #000;padding:10px 0;margin-top:14px}
+.cbar button{font-size:18px;padding:14px 22px}
+</style></head><body>
+<div id=app></div>
+<script>
+var DECK=__DECK__, GCG="__GCG__", KIN="__KIN__";
+var SESS=['1 Ice-breakers','2 Culture shock','3 Living modern Africa'], SNAME=['Ice-breakers','Culture shock','Living modern Africa'];
+var TV=/[?&]tv\b/.test(location.search), ch=new BroadcastChannel('kinsocial');
+var S=load()||fresh();
+function fresh(){return{screen:'setup',teams:[],counts:{US:0,UK:0,CA:0,DE:0,CH:0},sec:90,si:0,ti:0,pool:[],cur:null,endsAt:0,left:0,paused:false,turnC:0,turnS:0,hist:[],log:[]}}
+function load(){try{var v=JSON.parse(localStorage.getItem('kinTV'));return v&&v.screen?v:null}catch(e){return null}}
+function save(){try{localStorage.setItem('kinTV',JSON.stringify(S))}catch(e){}}
+function push(){save();ch.postMessage(S);paint()}
+ch.onmessage=function(e){if(TV){S=e.data;paint()}};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(si){var c=S.counts;return shuffle(DECK.filter(function(d){return d.session==SESS[si]&&(d['for']=='all'||(c[d['for']]||0)>=3)})).map(function(d){return d.card})}
+function card(n){for(var i=0;i<DECK.length;i++)if(DECK[i].card==n)return DECK[i]}
+function tot(t,si){var s=0;for(var i=0;i<=si;i++)s+=t.sc[i]||0;return s}
+function ranked(si,all){return S.teams.map(function(t,i){return{n:t.name,p:all?tot(t,2):(t.sc[si]||0)}}).sort(function(a,b){return b.p-a.p})}
+function left(){return S.paused?S.left:Math.max(0,S.endsAt-Date.now())}
+function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+/* ---- stage (what the room sees) ---- */
+function stage(){
+  var h='',T=S.teams[S.ti];
+  switch(S.screen){
+  case 'setup':h='<img class=logo src="'+KIN+'"><p class=mid>Friendsmas Pregame Community Mixer</p>';break;
+  case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
+  case 'sessionintro':h='<div class=tag>Theme '+(S.si+1)+' of 3</div><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and funny. Strangers warm up.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. 90 seconds each. Guesser, back to the screen.</p>';break;
+  case 'ready':h='<div class=tag>'+esc(SNAME[S.si])+'</div><p class=sm>Up next</p><p class=big style="font-size:9cqw">'+esc(T.name)+'</p><p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>';break;
+  case 'turn':var c=card(S.cur),l=left();h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
+  case 'turnend':h='<div class=tag>'+esc(T.name)+'</div><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
+  case 'sessionend':var r=ranked(S.si);h='<div class=tag>'+esc(SNAME[S.si])+' result</div><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
+  case 'final':var f=ranked(2,true);h='<div class=tag>Overall</div><p class=sm>Today\u2019s winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(f[0].n)+'</span></p><table class=s>'+f.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
+  case 'end':h='<img class=logo style="width:16cqw;height:16cqw" src="'+GCG+'"><p class=mid style="font-weight:800">That was a Gold Coast Games night.</p><p class=mid>We host silly, custom game nights for communities. Follow us for the next one.</p><p class=mid>Agoo! the game is coming this December. Scan to keep up.</p><p class=sm>[handle and QR go here]</p>';break;
+  }
+  return h;
+}
+function paint(){
+  var a=document.getElementById('app');
+  if(TV){a.innerHTML='<div class="stage tv" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';return}
+  var p=document.getElementById('pv');
+  if(p){p.innerHTML='<div class=stage>'+stage()+'</div>';ctl();return}
+  hostUI();
+}
+/* ---- host ---- */
+function hostUI(){
+  var a=document.getElementById('app');
+  a.innerHTML='<div class=host><h1>Kin Social. Friendsmas Pregame Community Mixer</h1><p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, P = pause, N = next.</p>'
+  +'<div class=row><button onclick="window.open(location.pathname+\'?tv\',\'kintv\',\'width=1280,height=720\')">Open TV screen</button><button onclick="if(confirm(\'Reset everything?\')){S=fresh();push();hostUI()}">Reset</button></div>'
+  +'<div class=prev id=pv></div><div id=ctl></div></div>';
+  paint();
+}
+function ctl(){
+  var c=document.getElementById('ctl');if(!c)return;var h='',T=S.teams[S.ti];
+  if(S.screen=='setup'){
+    h='<h2>1. Teams</h2><p class=hint>One team name per line. (Later this fills from the captains\u2019 QR codes.)</p><textarea id=tn rows=7>'+esc(S.teams.map(function(t){return t.name}).join('\n'))+'</textarea>'
+     +'<div class=row><button onclick="demo()">Fill 6 demo teams</button></div>'
+     +'<h2>2. Who is in the room?</h2><p class=hint>A country\u2019s cards only appear if at least 3 people are based there.</p><div class=row>'+['US','UK','CA','DE','CH'].map(function(k){return k+' <input class=n type=number min=0 id=c'+k+' value="'+(S.counts[k]||0)+'">'}).join(' ')+'</div>'
+     +'<h2>3. Turn length</h2><div class=row><input class=n type=number id=sc value="'+S.sec+'"> seconds</div>'
+     +'<div class=cbar><button class=p onclick="start()">Start the show</button></div>';
+  }else if(S.screen=='opening'){h='<div class=cbar><p class=hint>Opening plays for about 4 seconds.</p><button class=p onclick="go(\'sessionintro\')">Skip to theme 1</button></div>';}
+  else if(S.screen=='sessionintro'){h='<div class=cbar><button class=p onclick="beginSession()">Start theme '+(S.si+1)+'</button></div>';}
+  else if(S.screen=='ready'){h='<div class=cbar><p>'+esc(T.name)+': guesser faces away from the TV.</p><button class=p onclick="startTurn()">Start the clock</button></div>';}
+  else if(S.screen=='turn'){var c2=card(S.cur);h='<div class=cbar><div class=row><button class=p onclick="right()">Correct (Space)</button><button onclick="agoo()">Agoo, skip (A)</button><button onclick="undo()">Undo (U)</button><button onclick="pause()">'+(S.paused?'Resume':'Pause')+' (P)</button><button onclick="endTurn()">End turn</button></div><p class=hint>Now showing: '+esc(c2.card)+' &middot; '+esc(T.name)+' has '+S.turnC+' right</p></div>';}
+  else if(S.screen=='turnend'){h='<div class=cbar><button class=p onclick="nextTeam()">Next (N)</button></div>';}
+  else if(S.screen=='sessionend'){h='<div class=cbar><button class=p onclick="nextSession()">'+(S.si<2?'Break, then theme '+(S.si+2):'Show overall winner')+'</button></div><div class=row><input id=ln placeholder="Late joiner name"><button onclick="late()">Add late joiner to smallest team</button></div>';}
+  else if(S.screen=='final'){h='<div class=cbar><button class=p onclick="go(\'end\')">Closing screen</button></div>';}
+  else{h='<div class=cbar><p class=hint>That is the end.</p></div>';}
+  c.innerHTML=h;
+}
+function demo(){document.getElementById('tn').value=['Jollof Jammers','Kenkey Kings','Trotro Troop','Akwaaba Crew','Detty Dozen','Borga Boys'].join('\n')}
+function start(){
+  var names=document.getElementById('tn').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  if(names.length<2){alert('Add at least 2 teams');return}
+  S.teams=names.map(function(n){return{name:n,sc:[0,0,0]}});
+  ['US','UK','CA','DE','CH'].forEach(function(k){S.counts[k]=+document.getElementById('c'+k).value||0});
+  S.sec=Math.max(20,+document.getElementById('sc').value||90);S.si=0;S.ti=0;
+  S.screen='opening';push();setTimeout(function(){if(S.screen=='opening'){go('sessionintro')}},4300);
+}
+function go(s){S.screen=s;push()}
+function beginSession(){S.pool=pool(S.si);S.ti=0;go('ready')}
+function draw(){S.cur=S.pool.shift()||S.cur}
+function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
+var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},250)}
+function right(){if(S.screen!='turn'||S.paused)return;S.turnC++;S.teams[S.ti].sc[S.si]++;S.hist.push('r');draw();push()}
+function agoo(){if(S.screen!='turn'||S.paused)return;S.turnS++;S.endsAt-=5000;S.hist.push('s');draw();push()}
+function undo(){if(S.screen!='turn')return;var h=S.hist.pop();if(h=='r'){S.turnC--;S.teams[S.ti].sc[S.si]--}else if(h=='s'){S.turnS--;S.endsAt+=5000}push()}
+function pause(){if(S.screen!='turn')return;if(S.paused){S.endsAt=Date.now()+S.left;S.paused=false}else{S.left=left();S.paused=true}push()}
+function endTurn(){clearInterval(tm);S.screen='turnend';push()}
+function nextTeam(){if(S.ti<S.teams.length-1){S.ti++;go('ready')}else go('sessionend')}
+function nextSession(){if(S.si<2){S.si++;go('sessionintro')}else go('final')}
+function late(){var n=document.getElementById('ln').value.trim();if(!n)return;alert(n+' joins '+S.teams[0].name+' (smallest team) for the next theme.');document.getElementById('ln').value=''}
+document.addEventListener('keydown',function(e){if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.code=='Space'){e.preventDefault();right()}else if(e.key=='a'||e.key=='A')agoo();else if(e.key=='u'||e.key=='U')undo();else if(e.key=='p'||e.key=='P')pause();else if(e.key=='n'||e.key=='N'){if(S.screen=='turnend')nextTeam()}});
+if(S.screen=='turn'){if(!S.paused){S.left=0}}
+if(TV){document.body.style.containerType='inline-size'}
+paint();if(!TV&&S.screen=='turn')tick();
+</script></body></html>

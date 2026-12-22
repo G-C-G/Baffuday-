@@ -4,7 +4,7 @@
 button{font:inherit;cursor:pointer;border:2px solid #000;background:#fff;color:#000;padding:10px 16px;border-radius:0}
 button.p{background:#000;color:#fff}button:disabled{opacity:.35}
 .host{padding:16px;max-width:980px;margin:0 auto}
-.host h1{font-size:20px;margin:0 0 4px}.host h2{font-size:15px;margin:18px 0 6px}
+.host h1{font-size:20px;margin:0 0 4px}.host h2{font-size:13px;margin:18px 0 8px;background:#000;color:#fff;padding:7px 10px;text-transform:uppercase;letter-spacing:.08em}.hb{display:flex;align-items:center;gap:12px;background:#000;color:#fff;padding:10px 14px;margin:-16px -16px 14px}.hb img{height:44px;width:44px;object-fit:contain}.hb img.k{filter:invert(1)}.hb b{flex:1;font-size:16px}.hb .g{background:#fff;border-radius:50%;padding:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 textarea,input{font:inherit;border:2px solid #000;padding:8px;border-radius:0;width:100%}
 input.n{width:70px}
@@ -20,7 +20,11 @@ input.n{width:70px}
 .tag{position:absolute;top:2cqw;left:3cqw;font-size:2cqw;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .logo{width:26cqw;height:26cqw;object-fit:contain}
 .logo.g{filter:none}
-.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.lev{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;text-align:left}.lev p{margin:0 0 1cqw;font-size:2cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lev i{display:block;height:1.4cqw;background:rgba(255,255,255,.3)}.lev i b{display:block;height:100%;background:#fff}.intro{margin-top:2cqw}.intro p{margin:.7cqw 0;font-size:3cqw}.intro b{font-weight:800}.mem{display:flex;flex-wrap:wrap;gap:.8cqw 2cqw;justify-content:center;max-width:90cqw;margin-top:2cqw;font-size:1.7cqw;color:#333}.mem b{color:#000}.lg{position:absolute;top:2.2cqw;height:7cqw;width:7cqw;object-fit:contain}.stage.red .lg:first-child{filter:invert(1)}.stage.red .lg+.lg{background:#fff;padding:.5cqw;border-radius:50%}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.lev{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;text-align:left}.lev p{margin:0 0 1cqw;font-size:2cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lev i{display:block;height:1.4cqw;background:rgba(255,255,255,.3)}.lev i b{display:block;height:100%;background:#fff}.stage.split{padding:0;justify-content:flex-start}.bt{width:100%;flex:0 0 50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9cqw 4cqw 2cqw}.stage.dtop .bt{background:#000;color:#fff}.stage.dtop .bt .sm{color:#ddd}.bb{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2cqw 4cqw}
+.bt2{width:100%;flex:1;display:flex;align-items:center;justify-content:center;padding:9cqw 4cqw 2cqw}.band{position:relative;width:100%;flex:0 0 34%;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2cqw 6cqw 6cqw;gap:.8cqw}.band .mid{margin:0;font-size:3.8cqw;color:#fff}.band .sm{color:#ccc;margin:0}
+.stage.dark{background:#000;color:#fff}.stage.dark .sm{color:#ccc}.pill{display:inline-block;background:#fff;color:#000;padding:.8cqw 2.4cqw;font-weight:800;font-size:2.4cqw;margin:2cqw 0 0;text-transform:uppercase;letter-spacing:.06em}.pill[k]{background:#000;color:#fff}
+.stage.dark .lg:first-child,.stage.dtop .lg:first-child{filter:invert(1)}.stage.dark .lg+.lg,.stage.dtop .lg+.lg{background:#fff;padding:.5cqw;border-radius:50%}.stage.red .band .lev{left:6cqw;right:6cqw;bottom:2.4cqw}.stage.red .band{padding-bottom:7cqw}
+.intro{margin-top:2cqw}.intro p{margin:.7cqw 0;font-size:3cqw}.intro b{font-weight:800}.mem{display:flex;flex-wrap:wrap;gap:.8cqw 2cqw;justify-content:center;max-width:90cqw;margin-top:2cqw;font-size:1.7cqw;color:#333}.mem b{color:#000}.lg{position:absolute;top:2.2cqw;height:7cqw;width:7cqw;object-fit:contain}.stage.red .lg:first-child{filter:invert(1)}.stage.red .lg+.lg{background:#fff;padding:.5cqw;border-radius:50%}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
 .seq .a{animation:a 4.2s both}.seq .b{animation:b 4.2s both}
 @keyframes a{0%{opacity:0}15%,45%{opacity:1}60%,100%{opacity:0}}
 @keyframes b{0%,50%{opacity:0}70%,100%{opacity:1}}
@@ -62,17 +66,18 @@ function R(){return S.rounds>0?S.rounds:Math.max.apply(null,S.teams.map(function
 function sched(T,ri){return T.m&&T.m.length?T.m[ri%T.m.length]:null}
 function who(T){var g=S.gs||(sched(T,S.ri)||{}).n||'';return g}
 function mem(T){if(!T.m||!T.m.length)return'';return'<div class=mem>'+T.m.map(function(x){return'<span><b>'+esc(x.n)+'</b> '+[loc(x),th(x),wh(x)].filter(Boolean).map(esc).join(' &middot; ')+'</span>'}).join('')+'</div>'}
+var SK='';
 function stage(){
-  var h='',T=S.teams[S.ti];
+  SK='';var h='',T=S.teams[S.ti];
   switch(S.screen){
   case 'setup':h='<img class=logo src="'+KIN+'"><p class=mid>Friendsmas Pregame Community Mixer</p>';break;
   case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
-  case 'sessionintro':h='<p class=sm>Theme '+(S.si+1)+' of 3</p><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and fun.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. '+R()+' rounds. '+S.sec+' seconds a turn.</p>';break;
-  case 'ready':var sg=sched(T,S.ri),gn=who(T),gm=(sg&&gn==sg.n)?'<div class=intro><p>Lives in <b>'+esc(loc(sg))+'</b></p><p>Out with people: <b>'+esc(th(sg))+'</b></p><p>In a group: <b>'+esc(wh(sg))+'</b></p></div>':'';h='<p class=sm>'+esc(SNAME[S.si])+' &middot; Round '+(S.ri+1)+' of '+R()+'</p><p class=sm>Up next</p><p class=big style="font-size:8cqw">'+esc(T.name)+'</p>'+(gn?'<p class=mid style="font-size:5cqw;font-weight:800;margin-top:3cqw">'+esc(gn)+', you are guessing</p>'+(gm||'')+'<p class=mid>Turn your back to the screen. Team, get ready to explain.</p>':'<p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>');break;
-  case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=clock>'+fmt(l)+'</div><p class=rv>Agoo!</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><div class=lev><p>Next card</p><i><b style="width:'+Math.max(0,Math.min(100,(S.revUntil-Date.now())/50))+'%"></b></i></div>';break}h='<div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
-  case 'turnend':h='<p class=sm>'+esc(T.name)+'</p><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
-  case 'sessionend':var r=ranked(S.si);h='<p class=sm>'+esc(SNAME[S.si])+' result</p><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
-  case 'final':var f=ranked(2,true);h='<p class=sm>Overall</p><p class=sm>Today\u2019s winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(f[0].n)+'</span></p><table class=s>'+f.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
+  case 'sessionintro':SK='dark';h='<p class=sm>Theme '+(S.si+1)+' of 3</p><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and fun.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=pill>'+S.teams.length+' teams &middot; '+R()+' rounds &middot; '+S.sec+' seconds a turn</p>';break;
+  case 'ready':SK='split dtop';var sg=sched(T,S.ri),gn=who(T),gm=(sg&&gn==sg.n)?'<div class=intro><p>Lives in <b>'+esc(loc(sg))+'</b></p><p>Out with people: <b>'+esc(th(sg))+'</b></p><p>In a group: <b>'+esc(wh(sg))+'</b></p></div>':'';h='<div class=bt><p class=sm>'+esc(SNAME[S.si])+' &middot; Round '+(S.ri+1)+' of '+R()+'</p><p class=sm>Up next</p><p class=big style="font-size:8cqw">'+esc(T.name)+'</p></div><div class=bb>'+(gn?'<p class=mid style="font-size:5cqw;font-weight:800;margin:0">'+esc(gn)+', you are guessing</p>'+(gm||'')+'<p class=sm style="margin-top:1.5cqw">Turn your back to the screen. Team, get ready to explain.</p>':'<p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>')+'</div>';break;
+  case 'turn':SK='split';var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=clock>'+fmt(l)+'</div><div class=bt2><div style="text-align:center"><p class=rv>Agoo!</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p></div></div><div class=band><p class=mid>'+esc(rc.en)+'</p><div class=lev><p>Next card</p><i><b style="width:'+Math.max(0,Math.min(100,(S.revUntil-Date.now())/50))+'%"></b></i></div></div>';break}h='<div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><div class=bt2><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p></div><div class=band><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p></div>';break;
+  case 'turnend':SK='dark';h='<p class=pill>'+esc(T.name)+'</p><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
+  case 'sessionend':var r=ranked(S.si);h='<p class=pill k>'+esc(SNAME[S.si])+' result</p><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
+  case 'final':var f=ranked(2,true);h='<p class=pill k>Overall</p><p class=sm>Today\u2019s winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(f[0].n)+'</span></p><table class=s>'+f.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
   case 'end':h='<img class=logo style="width:16cqw;height:16cqw" src="'+GCG+'"><p class=mid style="font-weight:800">That was a Gold Coast Games night.</p><p class=mid>We host silly, custom game nights for communities. Follow us for the next one.</p><p class=mid>Agoo! the game is coming this December. Scan to keep up.</p><p class=sm>[handle and QR go here]</p>';break;
   }
   var chrome=/^(sessionintro|ready|turn|turnend|sessionend|final)$/.test(S.screen)?'<img class=lg style="left:3cqw" src="'+KINT+'"><img class=lg style="right:3cqw" src="'+GCG+'">':'';
@@ -80,9 +85,9 @@ function stage(){
 }
 function paint(){
   var a=document.getElementById('app');
-  if(TV||PRES){a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+'" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';if(PRES&&S.screen=='turn')tick();return}
+  if(TV||PRES){var inn=stage();a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+(SK?' '+SK:'')+'" id=st>'+inn+'</div>';document.body.style.containerType='inline-size';if(PRES&&S.screen=='turn')tick();return}
   var p=document.getElementById('pv');
-  if(p){p.innerHTML='<div class="stage'+(revOn()?' red':'')+'">'+stage()+'</div>';ctl();return}
+  if(p){var inn2=stage();p.innerHTML='<div class="stage'+(revOn()?' red':'')+(SK?' '+SK:'')+'">'+inn2+'</div>';ctl();return}
   hostUI();
 }
 /* ---- host ---- */
@@ -95,7 +100,7 @@ function adv(){var f={opening:function(){go('sessionintro')},sessionintro:beginS
 function note(t){var m=document.getElementById('msg');if(m)m.textContent=t}
 function hostUI(){
   var a=document.getElementById('app');
-  a.innerHTML='<div class=host><h1>Kin Social. Friendsmas Pregame Community Mixer</h1><p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, P = pause, N = next.</p>'
+  a.innerHTML='<div class=host><div class=hb><img class=k src="'+KINT+'" alt="kin social"><b>Friendsmas Pregame Community Mixer<br><small style="font-weight:400;color:#ccc">Host screen</small></b><img class=g src="'+GCG+'" alt="Gold Coast Games"></div><p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, P = pause, N = next.</p>'
   +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="S=fresh();push();hostUI()">Reset</button></div>'
   +'<video id=vid playsinline muted style="display:none;width:min(100%,360px);border:3px solid #000"></video><div id=msg class=hint style="font-weight:700"></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button></div><div id=ctl></div></div>';
   paint();

@@ -585,7 +585,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function popRamp(c) { function m(q, t) { return [c[0] + (q[0] - c[0]) * t, c[1] + (q[1] - c[1]) * t, c[2] + (q[2] - c[2]) * t]; } var W = [255, 255, 255], D = [50, 25, 79]; return [c, m(W, .1), m(D, .07), m(W, .2), m(D, .12), m(W, .32), m(W, .55)]; }
   function popField() {
     var ph = S.phase, i = S.idx | 0, c, key;
-    if ((ph === "word" || ph === "practice") && window.__pb) c = window.__pb; else if (ph === "word") c = BOLD[i % 6]; else if (ph === "pick") c = BOLD[(i + 3) % 6]; else if (ph === "miss") c = [237, 79, 131]; else if (ph === "swap") c = [242, 183, 53];
+    if ((ph === "word" || ph === "practice") && window.__pb) c = window.__pb; else if (ph === "word") c = BOLD[i % 6]; else if (ph === "pick") c = BOLD[(i + 3) % 6]; else if (ph === "miss" || ph === "agoo") c = [237, 79, 131]; else if (ph === "swap") c = [242, 183, 53];
     else if (ph === "accept") c = BOLD[0]; else if (ph === "first") c = BOLD[3]; else if (ph === "practice") c = BOLD[2]; else if (ph === "done") c = BOLD[1]; else c = [50, 25, 79];
     key = c.join(); if (key !== popKey) { popKey = key; PAL = popRamp(c); }
   }
@@ -664,7 +664,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // ---------- screens ----------
   function head() { meta.innerHTML = (S.phase === "setup" || S.phase === "join" || S.phase === "practice" || S.phase === "rules") ? "" : '<span>' + esc(S.team || "Team") + '</span><span class="pill">' + S.played.length + " / " + totalTurns() + '</span><span class="clock" id="clk">' + fmt((S.phase === "done" ? S.tEnd : (S.t0 ? (S.pausedAt || Date.now()) : 0)) - (S.t0 || 0)) + "</span>" + (S.phase === "done" ? "" : '<button class="pzb" id="pzb" type="button"><span>&#10074;&#10074;</span> Pause</button>'); }
   var lastRP = "", lastPC = 0;
-  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase + (S.phase === "practice" ? " ph-word" : ""); document.body.className = (S.phase === "word" || S.phase === "practice") ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap") ? "missing" : ""; head(); save(); ({ setup: hmView, join: hmView, rules: hmRulesView, first: firstView, accept: acceptView, word: wordView, practice: practiceView, miss: missView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); chkSync(); }
+  function render() { if (S.phase !== lastRP) { lastRP = S.phase; lastPC = Date.now(); } $("app").className = "ph-" + S.phase + (S.phase === "practice" ? " ph-word" : S.phase === "agoo" ? " ph-miss" : ""); document.body.className = (S.phase === "word" || S.phase === "practice") ? "playing" + (shapeFor() ? "" : " nopic") : (S.phase === "miss" || S.phase === "swap" || S.phase === "agoo") ? "missing" : ""; head(); save(); ({ setup: hmView, join: hmView, rules: hmRulesView, first: firstView, accept: acceptView, word: wordView, practice: practiceView, miss: missView, agoo: agooView, swap: swapView, pick: pickView, done: doneView })[S.phase](); syncShape(); syncPause(); chkSync(); }
   // ---- tilt: tilt the phone DOWN (screen toward the floor) = correct; tilt it UP (screen toward the ceiling) = wrong, like Heads Up. Mode 2 (Flip) reverses both. ----
   // The reading is "how much the screen faces the ceiling", worked out from the phone's own orientation angles, so it means the same on iPhone and
   // Android and in either landscape direction. Each card sets its own neutral position in its first half second, so how you hold the phone does not matter.
@@ -998,16 +998,27 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     S.phase = "pick"; render(); speak(S.comment);
   }
   function fixRight() {   // the phone missed it: put the last Agoo or time's up back as a correct answer, and take the 5 seconds off
-    var f = S.fixW; if (!f || S.pausedAt || (S.phase !== "word" && S.phase !== "miss")) return;
+    var f = S.fixW; if (!f || S.pausedAt || (S.phase !== "word" && S.phase !== "miss" && S.phase !== "agoo")) return;
     clearInterval(missId); clearInterval(limitId);
-    if (f.kind === "skip") { S.t0 += 5000; S.skipLeft++; S.skips[S.current] = Math.max(0, (S.skips[S.current] || 1) - 1); } else { S.lost = Math.max(0, (S.lost || 1) - 1); S.turnMiss = Math.max(0, (S.turnMiss || 1) - 1); }
+    if (f.kind === "skip") { if (S.phase === "agoo") S.t0 += Math.min(5000, Date.now() - (S.agooAt || Date.now())); S.skipLeft++; S.skips[S.current] = Math.max(0, (S.skips[S.current] || 1) - 1); } else { S.lost = Math.max(0, (S.lost || 1) - 1); S.turnMiss = Math.max(0, (S.turnMiss || 1) - 1); }
     S.word = f.word; S.cat = f.cat; S.startedAt = f.st; S.fixW = null; S.phase = "word"; correct();
   }
   function undo() {   // a teammate tapped Correct by mistake: back to the same player and the same card
     if (S.phase !== "pick" || !S.lastCorrect) return; S.played.pop(); S.log.pop(); S.phase = "word"; S.startedAt = Date.now(); render();
   }
   function skipCard() { if (S.pausedAt) return;   // a skip gives the same person a fresh card
-    if (S.phase !== "word" || !S.skipLeft) return; hmReveal(S.word); S.fixW = { kind: "skip", word: S.word, cat: S.cat, st: S.startedAt }; S.skipLeft--; S.t0 -= 5000; S.skips[S.current] = (S.skips[S.current] || 0) + 1; beep(); nextCard(); render(); }
+    if (S.phase !== "word" || !S.skipLeft) return; S.fixW = { kind: "skip", word: S.word, cat: S.cat, st: S.startedAt }; S.skipLeft--; S.skips[S.current] = (S.skips[S.current] || 0) + 1; clearInterval(limitId); S.agooWord = S.word; S.missMs = 5000; S.agooAt = Date.now(); S.phase = "agoo"; beep(); render(); }   // Agoo: the card and its meaning stay up for 5 seconds (the clock keeps running, which is the 5 second cost), then the next card
+  function agooView() {
+    var fact = (window.PASS_REV && window.PASS_REV[S.agooWord]) || factFor(S.agooWord);
+    view.innerHTML = '<div class="who"><b>' + esc(S.current) + '</b> &middot; next card coming</div><div class="miss"><div class="ml"><small>Agoo!</small><div class="mw">' + esc(S.agooWord) + '</div></div><div class="mr">' + (fact ? "<p>" + esc(fact) + "</p>" : "") + '</div></div><div class="mp"><i id="mb"></i></div><button class="fixl" id="fixr" type="button">Actually, I got it right</button>';
+    clearInterval(missId);
+    missId = setInterval(function () {
+      if (S.pausedAt || S.phase !== "agoo") return;
+      S.missMs -= 100; var b = $("mb"); if (b) b.style.width = Math.max(0, S.missMs / 50) + "%";
+      if (S.missMs <= 0) endAgoo();
+    }, 100);
+  }
+  function endAgoo() { clearInterval(missId); if (S.phase !== "agoo") return; nextCard(); S.startedAt = Date.now(); S.phase = "word"; beep(); render(); }
   // A wrong guess does not change the card: the team keeps going until it is right. It is only recorded, for the results and for the announcement.
   function wrongGuess() { if (S.pausedAt) return;
     if (S.phase !== "word") return; S.wrong = S.wrong || {}; S.wrongN = (S.wrongN || 0) + 1; S.wrong[S.current] = (S.wrong[S.current] || 0) + 1;
@@ -1106,7 +1117,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     // "Agoo" is the only word that means move on. It must be (nearly) the whole utterance, so "a week ago" in a clue never skips a card.
     var ALI = []; try { ALI = JSON.parse(localStorage.getItem("gcg-agoo-alias") || "[]") || []; } catch (e) {}   // spellings this phone has learned for Agoo (see teach())
     function PAL() { try { return (window.__agooPA && window.__agooPA()) || []; } catch (e) { return []; } }   // spellings saved for whoever is guessing now (set by the home app)
-    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(String(alts[k]).replace(/[\u2019']/g, "")).split(" ").filter(Boolean); if (!t.length || t.length > 3) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || PAL().indexOf(sq) > -1 || (t.length <= 2 && /^[a-z]{1,5}ago$/.test(sq)) || /^h?(a|ah|ar|ay|ai|eh|e|i|il|ill|iwill|ell|al|all|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
+    function isAgoo(alts) { var k, t, sq; for (k = 0; k < alts.length; k++) { t = norm(String(alts[k]).replace(/[\u2019']/g, "")).split(" ").filter(Boolean); if (!t.length || t.length > 3) continue; sq = t.join(""); if (ALI.indexOf(sq) > -1 || PAL().indexOf(sq) > -1 || (t.length <= 2 && /^[a-z]{1,5}ago$/.test(sq)) || /^(go+|gogo+)$/.test(sq) || /^h?(a|ah|arr*|ay|ai|eh|e|i|il|ill|iwill|ell|al|all|uh|oh)g+(o+|u+|oh|ow|ou)h?(go+)?$/.test(sq)) return true; } return false; }
     function heardLog(ans, alts) {   // kept on this phone only: card word -> the spellings the phone gave; open ?heard to copy it
       if (!ans) return; try {
         var H = JSON.parse(localStorage.getItem("gcg-home-heard") || "{}"), L = H[ans] || (H[ans] = []), k, t;

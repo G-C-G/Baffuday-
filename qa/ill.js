@@ -8,7 +8,7 @@ const ph=()=>A.evaluate(()=>window.__pass.S().phase);
 for(let g=0;g<30;g++){const p=await ph();if(p==='first')await A.evaluate(()=>document.querySelector('[data-first]').click());else if(p==='accept'){await sleep(400);await A.click('#accept').catch(()=>{})}else if(p==='word')break;else await sleep(200)}
 if(!(await A.evaluate(()=>window.__voice.state().on)))await A.evaluate(()=>document.getElementById('vpill').click());await sleep(400);
 const snap=()=>A.evaluate(()=>{var s=window.__pass.S();return s.word+'|'+s.skipLeft+'|'+s.phase});
-async function says(txt){const a=await snap();await A.evaluate(t=>window.__voice.onResult({results:[[{transcript:t}]]}),txt);await sleep(1800);const z=await snap();return a!==z}
+async function says(txt){const a=await snap();await A.evaluate(t=>window.__voice.onResult({results:[[{transcript:t}]]}),txt);await sleep(1800);const z=await snap();if(a!==z)await sleep(5400);return a!==z}
 for(const t of ["I'll go","I\u2019ll go","ill go","I'll go.","I will go","Agoo","Ago","a go","I go","Argo","Ahgoo","all go","days ago","dey ago"])T('skips on "'+t+'"',await says(t));
 for(const t of ["a week ago","the clue was long ago in time","I go home","good game","let's go to the market"])T('does NOT skip on "'+t+'"',!(await says(t)));
 console.log('pass',ok,'fail',bad,'errs',er);await b.close()})()

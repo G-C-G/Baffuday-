@@ -31,12 +31,12 @@ if(cur==='Ama')T('Ama saying her own spelling skips the card',after.w!==before.w
 // someone else: zorg must not count
 await A.evaluate(()=>{window.__pass.S().current='Kofi'});
 const pk=await A.evaluate(()=>window.__agooPA());T('other player has no such spelling',pk.indexOf('zorg')<0,JSON.stringify(pk));
-const b2=await A.evaluate(()=>({w:window.__pass.S().word,sk:window.__pass.S().skipLeft,ph:window.__pass.S().phase}));
-await sleep(1200);await A.evaluate(()=>window.__voice.onResult({results:[[{transcript:'zorg'}]]}));await sleep(900);
+await sleep(5600);const b2=await A.evaluate(()=>({w:window.__pass.S().word,sk:window.__pass.S().skipLeft,ph:window.__pass.S().phase}));
+await sleep(6000);await A.evaluate(()=>window.__voice.onResult({results:[[{transcript:'zorg'}]]}));await sleep(900);
 const a2=await A.evaluate(()=>({w:window.__pass.S().word,sk:window.__pass.S().skipLeft,ph:window.__pass.S().phase}));
 T('Kofi saying zorg does not skip',JSON.stringify(b2)===JSON.stringify(a2),JSON.stringify(b2)+JSON.stringify(a2));
 // normal Agoo still works for everyone
-await sleep(1200);await A.evaluate(()=>window.__voice.onResult({results:[[{transcript:'Agoo'}]]}));await sleep(900);
+await sleep(6000);await A.evaluate(()=>window.__voice.onResult({results:[[{transcript:'Agoo'}]]}));await sleep(900);
 const a3=await A.evaluate(()=>({w:window.__pass.S().word,sk:window.__pass.S().skipLeft,ph:window.__pass.S().phase}));
 T('plain Agoo still skips for anyone',JSON.stringify(a3)!==JSON.stringify(a2),JSON.stringify(a2)+JSON.stringify(a3));
 console.log('pass',ok,'fail',bad,'errs',er);await b.close()})()

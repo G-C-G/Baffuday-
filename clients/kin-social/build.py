@@ -126,6 +126,83 @@ NEW = {
   ("Wait small","Could be five minutes or an hour.","Cinq minutes ou une heure, qui sait.",1),
   ("On my way","Still at home, shoes not on.","Toujours à la maison, chaussures pas mises.",1),
   ("Traffic excuse","The reason for being two hours late.","La raison d’un retard de deux heures.",1)],
+ "10 2026 wrap-up":"What we all saw in 2026: sport, music, films, memes, AI.","9 More Ghana": [
+  ("Kokonte","Dark fufu made from dried cassava.","Fufu foncé à base de manioc séché.",2),
+  ("Gob3","Beans, gari and fried plantain.","Haricots, gari et plantain frit.",1),
+  ("Ampesi","Boiled yam or plantain with stew.","Igname ou plantain bouilli avec sauce.",1),
+  ("Tatale","Spiced plantain pancakes.","Galettes de plantain épicées.",2),
+  ("Sugar bread","Soft, sweet loaf from the bakery.","Pain moelleux et sucré de boulangerie.",1),
+  ("Light soup","Thin, spicy tomato soup with meat.","Soupe de tomate épicée et légère.",1),
+  ("Groundnut soup","Peanut soup, often with rice balls.","Soupe d’arachide, souvent avec du riz.",1),
+  ("Okro stew","Green slippery stew, great with banku.","Sauce verte glissante, parfaite avec le banku.",2),
+  ("Tom Brown","Toasted porridge many grew up on.","Bouillie grillée de notre enfance.",1),
+  ("Rice water","Thin, sweet rice porridge.","Bouillie de riz fine et sucrée.",2),
+  ("Fried yam","Golden yam chunks with pepper sauce.","Morceaux d’igname dorés, sauce pimentée.",1),
+  ("Zoomkoom","Chilled millet drink with ginger.","Boisson de mil fraîche au gingembre.",2),
+  ("Aprapransa","Palm nut soup with roasted maize meal.","Soupe de noix de palme et maïs grillé.",3),
+  ("Meat pie","Flaky pastry filled with spiced meat.","Pâte feuilletée farcie de viande épicée.",1),
+  ("Shawarma","Wrapped grilled meat, an Accra favourite.","Viande grillée en wrap, favori d’Accra.",1),
+  ("Drop","A taxi hired just for you.","Un taxi pris rien que pour vous.",1),
+  ("Bolt","Ride app popular in Accra.","Application de course populaire à Accra.",1),
+  ("Aayalolo","Accra’s bus rapid transit service.","Le bus à haut niveau de service d’Accra.",2),
+  ("Metro Mass","Government buses across Ghana.","Les bus publics du Ghana.",2),
+  ("Circle","Busy interchange in central Accra.","Grand carrefour du centre d’Accra.",1),
+  ("Pragya","Three-wheeled bike for people and cargo.","Tricycle pour personnes et marchandises.",2),
+  ("Tema Station","Huge trotro hub in central Accra.","Grande gare de trotros d’Accra.",2),
+  ("Trotro station","Where trotros wait until full.","Là où les trotros attendent d’être pleins.",1),
+  ("Waka","Pidgin for walking around.","Pidgin pour se promener.",1),
+  ("Chop","Pidgin for eat.","Pidgin pour manger.",1),
+  ("Paa","Twi for ‘very’, added for emphasis.","Twi pour « très », pour insister.",1),
+  ("Ayekoo","‘Well done’, said with warmth.","« Bravo », dit chaleureusement.",1),
+  ("Yoo","Accra for ‘okay’.","Accra pour « d’accord ».",1),
+  ("Gyakie","Singer of the hit ‘Forever’.","Chanteuse du tube « Forever ».",1),
+  ("Efya","Soulful singer from Accra.","Chanteuse soul d’Accra.",2),
+  ("Joey B","Accra rapper with a smooth flow.","Rappeur d’Accra au flow fluide.",2),
+  ("Fuse ODG","UK-born star behind ‘Antenna’.","Star née au Royaume-Uni, « Antenna ».",1),
+  ("Samini","Dancehall star known as Batman.","Star du dancehall surnommée Batman.",2),
+  ("Kojo Antwi","Highlife and soul legend.","Légende du highlife et de la soul.",2),
+  ("Kwabena Kwabena","Highlife singer with a gentle sound.","Chanteur highlife au son doux.",3),
+  ("Kwesi Arthur","Rapper behind ‘Grind Day’.","Rappeur de « Grind Day ».",2),
+  ("Ghana Music Awards","The big night for top artists.","La grande nuit des meilleurs artistes.",2),
+  ("Abedi Pele","Three-time African Footballer of the Year.","Trois fois Ballon d’or africain.",1),
+  ("Michael Essien","Midfield powerhouse who starred at Chelsea.","Milieu puissant, star de Chelsea.",1),
+  ("Asamoah Gyan","Ghana’s top scorer at World Cups.","Meilleur buteur ghanéen en Coupe du monde.",1),
+  ("Thomas Partey","Ghana’s star midfielder.","Le milieu vedette du Ghana.",1),
+  ("Mohammed Kudus","Skilful winger known for dribbling.","Ailier technique et dribbleur.",1),
+  ("Van Vicker","Ghanaian actor in Nollywood hits.","Acteur ghanéen des succès de Nollywood.",2),
+  ("Majid Michel","Leading Ghanaian film actor.","Grand acteur de cinéma ghanéen.",2),
+  ("Jackie Appiah","Ghanaian actress, a Nollywood regular.","Actrice ghanéenne régulière de Nollywood.",2),
+  ("Nadia Buari","Actress from Ghana and Nollywood.","Actrice du Ghana et de Nollywood.",2),
+  ("Lil Win","Kumawood comedian and actor.","Comédien et acteur de Kumawood.",2),
+  ("Kumawood","Kumasi’s hit-making film industry.","L’industrie du film à succès de Kumasi.",1),
+  ("Michael Blackson","Ghanaian-born US stand-up comic.","Humoriste américain né au Ghana.",1),
+  ("Idris Elba","Actor with a Ghanaian mother.","Acteur à la mère ghanéenne.",1),
+  ("Boris Kodjoe","Actor with a Ghanaian father.","Acteur au père ghanéen.",2)],
+ "10 2026 wrap-up": [
+  ("World Cup 2026","48 teams, three host countries.","48 équipes, trois pays hôtes.",1),
+  ("World Cup final","Spain beat Argentina in extra time.","L’Espagne bat l’Argentine en prolongation.",1),
+  ("Bad Bunny","Spotify’s most-streamed artist again.","L’artiste le plus écouté de Spotify, encore.",1),
+  ("Halftime show","Bad Bunny’s Super Bowl set, in Spanish.","Le show de Bad Bunny au Super Bowl, en espagnol.",1),
+  ("Spotify Wrapped","Your year in songs, posted everywhere.","Votre année en chansons, partagée partout.",1),
+  ("Djo","Joe Keery’s band had Spotify’s top song.","Le groupe de Joe Keery a le titre n°1 de Spotify.",2),
+  ("KPop Demon Hunters","Animated hit with an Oscar-winning song.","Film d’animation à la chanson oscarisée.",1),
+  ("Brand New Day","The year’s biggest movie worldwide.","Le plus gros film de l’année dans le monde.",1),
+  ("Toy Story 5","The sequel that passed a billion dollars.","La suite qui dépasse le milliard de dollars.",1),
+  ("The Odyssey","Christopher Nolan’s epic film.","Le film épique de Christopher Nolan.",2),
+  ("Minions & Monsters","The yellow crew’s new movie.","Le nouveau film des petits jaunes.",1),
+  ("Super Mario Galaxy","The plumber’s space movie sequel.","La suite spatiale du plombier au cinéma.",1),
+  ("Bieberchella","Bieber’s surprise Coachella moment.","Le moment surprise de Bieber à Coachella.",2),
+  ("Punch the Monkey","The lonely monkey everyone adopted online.","Le singe solitaire adopté par tout le web.",1),
+  ("Geeked Patrick","The SpongeBob reaction meme.","Le mème de réaction de Bob l’éponge.",2),
+  ("Crazy Squidward","Another SpongeBob reaction meme.","Un autre mème de réaction de Bob l’éponge.",2),
+  ("Ominous saxophones","Dramatic sax over any tense moment.","Du saxo dramatique sur tout moment tendu.",2),
+  ("Dr Pepper jingle","An ad song that became a meme.","Un jingle publicitaire devenu mème.",2),
+  ("AI dancing cats","Cats dancing in endless AI videos.","Des chats qui dansent dans des vidéos d’IA.",1),
+  ("Microdrama","One-minute soap operas in your feed.","Des feuilletons d’une minute dans votre fil.",2),
+  ("AI slop","Mass-made AI videos filling the feed.","Des vidéos d’IA en masse dans votre fil.",1),
+  ("Jogodo","Wizkid and Asake’s big collab.","La grosse collab de Wizkid et Asake.",1),
+  ("Asake","Nigerian star with the top streams.","Star nigériane aux meilleurs streams.",1),
+  ("Tyla","South African star topping US Afrobeats.","Star sud-africaine en tête des Afrobeats US.",2)],
  "4 Cheeky (clean)": [
   ("Situationship","Not quite dating, not quite single, definitely confusing.","Ni en couple ni célibataire, et clairement confus.",1),
   ("Red flag","A warning sign someone points out loudly about a date.","Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",1),
@@ -252,8 +329,11 @@ for d in deck:
 for d in deck: d['for']=aud(d['card'])
 
 GH_SLANG = {"Small small","Ei!","Fine girl","Fine boy","Gist","Japa","Sapa"}
+S1_GH = {"Michael Essien","Asamoah Gyan","Mohammed Kudus","Thomas Partey","Idris Elba","Boris Kodjoe","Michael Blackson","Gyakie","Fuse ODG","Efya","Abedi Pele","Shawarma","Meat pie","Sugar bread","Bolt","Circle","Kumawood","Fried yam","Tom Brown","Waka","Chop","Yoo"}
 def session(d):
     r = d['round']
+    if r.startswith('10 '): return '1 Ice-breakers'
+    if r.startswith('9 '): return '1 Ice-breakers' if d['card'] in S1_GH else '3 Living modern Africa'
     if r.startswith(('1 ','4 ')): return '1 Ice-breakers'
     if r.startswith('2 '): return '3 Living modern Africa'
     if r.startswith('5 '): return '3 Living modern Africa' if d['card'] in GH_SLANG else '2 Culture shock'
@@ -262,7 +342,7 @@ for d in deck: d['session']=session(d)
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
 rounds = sorted({d['session'] for d in deck})
-note = {"1 Ice-breakers":"Easy and funny. Strangers warm up.","2 Culture shock":"Life abroad, both worlds, US and UK slang, how not to mess up.","3 Living modern Africa":"Food, music, Ghana and Naija slang, everyday life.","1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
+note = {"1 Ice-breakers":"Easy and funny. Strangers warm up.","2 Culture shock":"Life abroad, both worlds, US and UK slang, how not to mess up.","3 Living modern Africa":"Food, music, Ghana and Naija slang, everyday life.","1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","10 2026 wrap-up":"What we all saw in 2026: sport, music, films, memes, AI.","9 More Ghana":"More Ghana food, transport, slang, music, sport and screen.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
 h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#F2C75C;color:#14101C;font:15px/1.4 system-ui,sans-serif;padding:18px 16px 40px}h1{font-size:24px;margin:0 0 4px}h2{margin:26px 0 2px;font-size:19px}p.s{margin:0 0 10px;color:#3a3220}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1px solid rgba(20,16,28,.35);border-radius:12px;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#444}.n{float:right;background:#14101C;color:#F2C75C;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#888;font-size:11px}</style><h1>Kin Social: Friendsmas Pregame Mixer</h1><p class=s>%d cards, %d new. Draft for review.</p>' % (len(deck), sum(d['new'] for d in deck))]
 for r in rounds:
     cs = [d for d in deck if d['session'] == r]

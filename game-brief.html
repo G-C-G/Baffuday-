@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#14101C">
+<meta name="theme-color" content="#F2C75C">
 <meta name="color-scheme" content="light">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Gold Coast Games | Game brief</title>
 <meta name="description" content="A quick 3-minute brief for your event game. Tap your answers, then send us the PDF.">
 <meta property="og:site_name" content="Gold Coast Games">
@@ -25,32 +25,28 @@
 <link rel="icon" type="image/png" href="assets/gcg-logo.png">
 <link rel="apple-touch-icon" href="assets/gcg-logo.png">
 <style>
-:root{--cream:#F7F0DF;--ink:#14101C;--gold:#F8B808}
+:root{--cream:#F7F0DF;--ink:#14101C;--gold:#F2C75C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
-html{background:linear-gradient(#E4120E 0 50%,#015322 50% 100%);min-height:100%}
+html{background:var(--gold);min-height:100%}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{height:100dvh;display:flex;justify-content:center;background:transparent;--r:clamp(96px,20vh,170px)}
-#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:url(assets/brief-kente.svg) calc(-1 * var(--pan,0) * 100lvh * 1.7778 * 1.5) 100%/auto 100% repeat-x,#14101C;transition:background-position .8s cubic-bezier(.45,.05,.25,1)}
-#snd{position:fixed;right:12px;bottom:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#14101C;color:#F8B808;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-#snd svg{width:22px;height:22px}
-#fx{position:absolute;inset:0;pointer-events:none}
-#fx i{position:absolute;bottom:-60px;display:block;opacity:.0;animation:rise linear infinite;will-change:transform}
-@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.55}90%{opacity:.45}100%{transform:translate3d(var(--dx,20px),-112vh,0) rotate(var(--rot,180deg));opacity:0}}
-@media (prefers-reduced-motion:reduce){#fx i{animation:none;opacity:.25}}
+body{height:100dvh;display:flex;justify-content:center;background:var(--gold)}
+#snd{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));z-index:5;width:36px;height:36px;border-radius:50%;border:0;background:#14101C;color:#F2C75C;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#snd svg{width:19px;height:19px}
+body.q #snd{right:58px;top:calc(max(12px,env(safe-area-inset-top)) + 7px);width:32px;height:32px}
+body.fin #snd{background:#14101C;color:#F7F0DF}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 #app.inR>*{animation:inR .4s ease both}#app.inL>*{animation:inL .4s ease both}
-#app{position:relative;z-index:1}
-#app{width:calc(100% - 24px);max-width:520px;height:calc(100dvh - var(--r) - 20px);margin:10px 0 calc(var(--r) + 10px);overflow:hidden;display:flex;flex-direction:column;padding:12px 14px 14px;background:rgba(247,240,223,.96);border-radius:20px;box-shadow:0 8px 30px rgba(20,16,28,.2)}
-.bar{display:flex;gap:3px;margin:0 0 4px;flex:none}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(20,16,28,.22)}.bar i.on{background:var(--ink)}
+#app{position:relative;z-index:1;width:calc(100% - 28px);max-width:520px;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
+.bar{display:flex;gap:3px;margin:0 0 4px;flex:none}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(20,16,28,.2)}.bar i.on{background:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin-bottom:2px;flex:none}
 .back{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:6px 6px;cursor:pointer;font-weight:600}
-.step{font-size:14px;font-weight:600}
+.step{display:block;width:34px;height:34px}
 h1{font-size:clamp(20px,3.5vh,25px);line-height:1.12;margin:2px 0 6px;letter-spacing:-.01em;flex:none}
 .sub{margin:0 0 10px;font-size:clamp(14px,2.1vh,16px);flex:none}
 .grid{display:grid;gap:7px;margin:0 0 8px;flex:0 1 auto;min-height:0;grid-auto-rows:minmax(36px,48px);align-content:start}.grid.two{grid-template-columns:1fr 1fr}
-.opt{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:0;height:100%;padding:6px 12px;line-height:1.15;border-radius:12px;border:1.5px solid rgba(20,16,28,.3);background:#fff;color:var(--ink);font:inherit;font-size:clamp(14px,2.1vh,16px);font-weight:500;cursor:pointer;transition:transform .08s,background .12s}
+.opt{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:0;height:100%;padding:6px 12px;line-height:1.15;border-radius:12px;border:1.5px solid rgba(20,16,28,.55);background:#fff;color:var(--ink);font:inherit;font-size:clamp(14px,2.1vh,16px);font-weight:500;cursor:pointer;transition:transform .08s,background .12s}
 .opt:active{transform:scale(.98)}
 .opt.on{background:var(--ink);border-color:var(--ink);color:var(--gold);font-weight:700}
 .opt.love{background:var(--ink);border-color:var(--ink);color:var(--gold)}
@@ -59,7 +55,7 @@ h1{font-size:clamp(20px,3.5vh,25px);line-height:1.12;margin:2px 0 6px;letter-spa
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:0 0 8px;flex:none}
 .legend b{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:700;font-size:12px}
 .legend .l{background:var(--ink);color:var(--gold)}.legend .a{border:2px dashed var(--ink);text-decoration:line-through}
-input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid rgba(20,16,28,.3);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid rgba(20,16,28,.55);border-radius:12px;padding:10px 12px;margin:0 0 8px}
 textarea{flex:1 1 0;min-height:0;resize:none;line-height:1.4}
 input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
@@ -76,15 +72,21 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 .drop{flex:1 1 0;min-height:70px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(20,16,28,.35);border-radius:14px;background:#fff;margin:0 0 8px;overflow:hidden;font-size:15px;text-align:center;padding:8px}
 .drop img{max-width:100%;max-height:100%;object-fit:contain}
 .row2{display:flex;gap:8px;flex:none;margin:0 0 6px}.row2 .btn{flex:1}
+body.fin,body.fin #app{--ink:#14101C}
+body.fin,html.fin{background:#D01018}
+body.fin #app{color:#F7F0DF}
+body.fin .pill{background:#F7F0DF;color:#D01018}
+body.fin .btn.ghost{border-color:#F7F0DF;color:#F7F0DF}
+body.fin .btn{background:#14101C;color:#F7F0DF}
+body.fin .btn.pink{background:#F7F0DF;color:#D01018}
 .hero{margin:auto 0;padding:0 0 6px}
-.logo{display:block;width:clamp(56px,10vh,88px);height:clamp(56px,10vh,88px);margin:0 0 8px}
+.logo{display:block;width:clamp(84px,15vh,128px);height:clamp(84px,15vh,128px);margin:0 0 10px}
 .pill{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="bg"><div id="fx"></div></div>
 <div id="app"></div>
 <button id="snd" type="button" aria-label="Music on" aria-pressed="true"></button>
 <script src="assets/jspdf.umd.min.js"></script>
@@ -128,7 +130,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   function chrome(root, n) {
     var bar = el("div", "bar"); for (var i = 1; i <= N; i++) { var b = el("i", i <= n ? "on" : ""); bar.appendChild(b); } root.appendChild(bar);
     var top = el("div", "top"); var bk = el("button", "back", "\u2190 Back"); bk.type = "button"; bk.onclick = function () { go(at - 1); }; top.appendChild(bk);
-    top.appendChild(el("span", "step", n + " of " + N)); root.appendChild(top);
+    var lg = el("img", "step"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; top.appendChild(lg); root.appendChild(top);
   }
   function opts(root, s) {
     var g = el("div", "grid" + (s.two ? " two" : ""));
@@ -195,13 +197,13 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   }
 
   function render() {
-    var root = $("#app"); root.textContent = ""; $("#bg").style.setProperty("--pan", (at / (N + 1)).toFixed(4)); root.className = at !== shown ? (at > shown ? "inR" : "inL") : ""; shown = at; 
+    var root = $("#app"); root.textContent = ""; var fin = at === N + 1; document.body.classList.toggle("fin", fin); document.body.classList.toggle("q", at > 0 && !fin); document.documentElement.classList.toggle("fin", fin); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", fin ? "#D01018" : "#F2C75C"); root.className = at !== shown ? (at > shown ? "inR" : "inL") : ""; shown = at; 
     if (at === 0) {
       var h = el("div", "hero");
       var lg = el("img", "logo"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; h.appendChild(lg);
       h.appendChild(el("span", "pill", "Quick brief"));
       h.appendChild(el("h1", "", "Let\u2019s build your game"));
-      ["Just " + N + " quick taps.", "About 3 minutes.", "At the end, download a PDF and send it back to us.", "Nothing is stored anywhere but on your phone."].forEach(function (t) { var p = el("p", "sub", t); p.style.margin = "0 0 6px"; h.appendChild(p); });
+      ["Just " + N + " quick taps.", "About 3 minutes.", "At the end, download a PDF and send it back to us."].forEach(function (t) { var p = el("p", "sub", t); p.style.margin = "0 0 6px"; h.appendChild(p); });
       h.lastChild.style.marginBottom = "18px";
       var l = el("label", "", "Name of the event"); l.setAttribute("for", "ev"); h.appendChild(l);
       var ib = el("input"); ib.type = "text"; ib.id = "ev"; ib.autocomplete = "off"; ib.placeholder = "e.g. Friday Mixer"; ib.value = A.event; ib.oninput = function () { A.event = ib.value.slice(0, 80); save(); }; h.appendChild(ib);
@@ -232,15 +234,15 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   }
   function done(root) {
     var hero = el("div", "hero");
-    hero.appendChild(el("span", "pill", "All done"));
-    hero.appendChild(el("h1", "", "Download the PDF and send it back"));
-    hero.appendChild(el("p", "sub", "Send it to the person who shared this link. That is all we need to start."));
+    hero.appendChild(el("span", "pill", "LAST STEP"));
+    hero.appendChild(el("h1", "", "Download the PDF, then send it to us"));
+    hero.appendChild(el("p", "sub", "Your answers are not sent until you send the PDF. Send it to the person who shared this link."));
     if (A.event) hero.appendChild(el("p", "sub", "Event: " + A.event));
     root.appendChild(hero);
     var c = el("div", "cta"); var d = el("button", "btn", "Download PDF"); d.type = "button"; d.onclick = function () { makePdf(false); }; c.appendChild(d);
     if (navigator.canShare && navigator.share) { var sh = el("button", "btn pink", "Send it from my phone"); sh.type = "button"; sh.onclick = function () { makePdf(true); }; c.appendChild(sh); }
     var ed = el("button", "btn ghost", "Change an answer"); ed.type = "button"; ed.onclick = function () { go(1); }; c.appendChild(ed);
-    c.appendChild(el("p", "note", "The PDF is made on your phone. We never see your answers until you send it.")); root.appendChild(c);
+    root.appendChild(c);
   }
 
   // ---------- the PDF ----------
@@ -275,25 +277,17 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     doc.save(fn);
   }
   window.__brief = { A: function () { return A; }, pdf: makePdf };
-  (function fx() {
-    var box = $("#fx"); if (!box) return; var C = ["#F8B808", "#D01018", "#185828", "#F7F0DF"];
-    var S = ['<svg viewBox="0 0 40 40"><polygon points="20,2 38,20 20,38 2,20" fill="#c"/></svg>', '<svg viewBox="0 0 40 40"><polygon points="20,4 37,36 3,36" fill="#c"/></svg>', '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#c" stroke-width="7"/></svg>', '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" fill="#c"/></svg>'];
-    for (var k = 0; k < 16; k++) {
-      var e = document.createElement("i"), c = C[k % 4], sz = 14 + (k * 7) % 26;
-      e.style.cssText = "left:" + ((k * 37 + 6) % 94) + "%;width:" + sz + "px;height:" + sz + "px;animation-duration:" + (22 + (k * 5) % 24) + "s;animation-delay:-" + ((k * 3.7) % 30).toFixed(1) + "s;--dx:" + (((k % 5) - 2) * 18) + "px;--rot:" + (k % 2 ? 200 : -160) + "deg";
-      e.innerHTML = S[k % 4].replace(/#c/g, c); box.appendChild(e);
-    }
-  })();
   (function music() {
     var btn = $("#snd"), song = new Audio("assets/brief-song.m4a"), muted = false, started = false, tm = null;
-    song.loop = true; song.preload = "none"; song.volume = 0;
+    song.loop = true; song.preload = "auto"; song.volume = 0;
     try { muted = localStorage.getItem("gcg-brief-mute") === "1"; } catch (e) {}
     var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
     var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
     function paint() { btn.innerHTML = muted ? OFF : ON; btn.setAttribute("aria-label", muted ? "Music off" : "Music on"); btn.setAttribute("aria-pressed", muted ? "false" : "true"); }
     function fade(to, done) { clearInterval(tm); tm = setInterval(function () { var v = song.volume, d = to - v; if (Math.abs(d) < 0.03) { song.volume = to; clearInterval(tm); if (done) done(); } else song.volume = Math.max(0, Math.min(1, v + (d > 0 ? 0.03 : -0.06))); }, 90); }
     function start() { if (muted || started) return; started = true; var pr = song.play(); if (pr && pr.then) pr.then(function () { fade(0.35); }).catch(function () { started = false; }); else fade(0.35); }
-    document.addEventListener("click", start); document.addEventListener("touchend", start);
+    ["click", "touchend", "pointerup", "keydown"].forEach(function (ev) { document.addEventListener(ev, start); });
+    start(); window.addEventListener("pageshow", start);
     btn.addEventListener("click", function (e) {
       e.stopPropagation(); muted = !muted; try { localStorage.setItem("gcg-brief-mute", muted ? "1" : "0"); } catch (x) {} paint();
       if (muted) fade(0, function () { song.pause(); started = false; }); else { started = false; start(); }

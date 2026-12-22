@@ -5,7 +5,7 @@ fs.mkdirSync('hm',{recursive:true});
 await P.goto(''+(process.env.BASE||'http://localhost:8124/')+'game-brief.html?x='+Date.now());await sleep(500);
 T('the link carries no name: they type their own',!/Kinch/.test(await P.innerText('body'))&&(await P.locator('#ev').count())===1&&(await P.locator('#nm').count())===0);
 await P.screenshot({path:'hm/br0.png'});
-await P.fill('#ev','Kinch Friday Mixer');await P.click('.btn');await sleep(900);T('the song starts on the first tap',await P.evaluate(()=>!window.__music.song.paused),await P.evaluate(()=>window.__music.song.readyState+'/'+window.__music.song.duration.toFixed?.(0)));await P.click('#snd');await sleep(700);T('mute button stops it',await P.evaluate(()=>window.__music.song.paused&&window.__music.muted()));await P.click('#snd');await sleep(700);T('and starts it again',await P.evaluate(()=>!window.__music.song.paused));
+await P.fill('#ev','Kinch Friday Mixer');await P.click('.btn');await sleep(900);T('the song plays by the first tap',await P.evaluate(()=>!window.__music.song.paused),await P.evaluate(()=>window.__music.song.readyState+'/'+window.__music.song.duration.toFixed?.(0)));await P.click('#snd');await sleep(700);T('mute button stops it',await P.evaluate(()=>window.__music.song.paused&&window.__music.muted()));await P.click('#snd');await sleep(700);T('and starts it again',await P.evaluate(()=>!window.__music.song.paused));
 const of=async(sel,txt)=>{await P.locator('[data-o="'+sel.slice(3)+'"]').click();await P.fill(sel,txt)};
 const tap=async t=>{await P.locator('.opt',{hasText:t}).first().click()};
 await tap('50 to 100');await sleep(350);   // single choice moves on by itself

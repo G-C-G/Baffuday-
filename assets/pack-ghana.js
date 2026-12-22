@@ -197,5 +197,6 @@ window.PACKS["Ghana"]={"status":"draft","cards":[
   ["Ohene Djan Stadium","Historic Accra sports stadium in Osu, also called Accra Sports.",2,"sport","Sport and games","Stade historique d’Accra à Osu, aussi appelé Accra Sports."],
   ["Ludo","Dice board game played loudly at family gatherings and corners.",1,"sport","Sport and games","Jeu de société à dés très disputé en famille et au quartier."],
   ["Abɛɛ","Traditional palm-nut or seed flicking/tossing street pastime.",2,"sport","Sport and games","Passe-temps traditionnel de rue autour des graines ou noix de palme."],
-  ["Ike Quartey","Former welterweight world champion boxer nicknamed Bazooka.",2,"sport","Sport and games","Ancien champion du monde des welters, surnommé « Bazooka »."]
+  ["Ike Quartey","Former welterweight world champion boxer nicknamed Bazooka.",2,"sport","Sport and games","Ancien champion du monde des welters, surnommé « Bazooka »."],
+  ["Galamsey","Illegal small-scale gold mining that muddies rivers and farmland.",1,"local","Modern life and diaspora","Orpaillage artisanal illégal qui trouble les rivières et les terres."]
 ]};

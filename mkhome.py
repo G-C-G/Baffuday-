@@ -200,6 +200,8 @@ HOME = r'''
     return '<div class="note" style="margin-bottom:.6em;font-size:clamp(14px,3.4vw,22px);font-weight:800;color:#45265E;text-shadow:none">Pass the phone to the next team.</div><div class="row"><button class="btn" data-h="nextteam">' + esc(hmLbl(HM.order[HM.at])) + ' are up</button></div>';
   }
   // ---------- card packs: the West Africa deck, filtered to the themes the group picked ----------
+  // one card, one spelling: "Chop Bar" and "Chop bar" are the same card, whatever the case, hyphens or punctuation
+  function hmK(s) { return String(s).toLowerCase().replace(/\(.*?\)/g, "").replace(/[\u2019']/g, "").replace(/[^a-z0-9\u025b\u0254]/g, "").replace(/\u025b/g, "e").replace(/\u0254/g, "o"); }
   var HMD0 = null;
   var HMW = [["Everyday", "Everyday life", ["local"], 1], ["Food & Drink", "Food and drink", ["food"], 0], ["Music & Film", "Music and film", ["music", "screen"], 0], ["Internet", "Internet and social media", ["tech"], 0], ["Culture", "Culture and identity", ["local"], 0], ["Social", "Parties and friends", ["play"], 1], ["Sports & Play", "Sports and games", ["sport", "play"], 0], ["Places", "Places and landmarks", ["travel"], 0], ["Lifestyle", "Lifestyle", ["local"], 1]];
   var HMC = ["Ghana", "Nigeria", "C\u00f4te d\u2019Ivoire", "Senegal", "Benin", "Togo", "The Gambia", "Sierra Leone", "Liberia", "Guinea", "Guinea-Bissau", "Mali", "Burkina Faso", "Niger", "Cabo Verde", "Mauritania", "South Africa"];
@@ -216,16 +218,16 @@ HOME = r'''
   function hmDeck(cats) {
     if (!HMD0) HMD0 = { o: window.PASS_ORDER, t: window.PASS_TIER, r: window.PASS_ROLES };
     if (!window.WA_ORDER || !cats || !cats.length) { window.PASS_ORDER = HMD0.o; window.PASS_TIER = HMD0.t; window.PASS_ROLES = HMD0.r; return; }
-    var ok = {}, keep = {}, o, r = {}, t = {}, rc = [];
+    var ok = {}, keep = {}, pr = {}, o, r = {}, t = {}, rc = [];
     var pk = []; cats.forEach(function (c) { if (c.indexOf("2026: ") === 0) rc.push(c.slice(6)); else if (c.indexOf("pack: ") === 0) pk.push(c.slice(6)); else ok[c] = 1; });
     o = window.WA_ORDER.filter(function (x) { return ok[x[1]]; });
     Object.keys(window.WA_TIER).forEach(function (w) { t[w] = window.WA_TIER[w]; });
-    o.forEach(function (x) { keep[x[0]] = 1; });
-    Object.keys(window.WA_ROLES).forEach(function (k) { r[k] = window.WA_ROLES[k].filter(function (w) { return keep[w]; }); });
+    o.forEach(function (x) { keep[hmK(x[0])] = x[0]; });
+    Object.keys(window.WA_ROLES).forEach(function (k) { r[k] = window.WA_ROLES[k].filter(function (w) { return keep[hmK(w)] === w; }); });
     window.PASS_REV = window.PASS_REV || {};
-    pk.forEach(function (n) { var P = window.PACKS && window.PACKS[n]; if (!P) return; P.cards.forEach(function (c) { window.PASS_REV[c[0]] = c[1]; if (keep[c[0]]) return; keep[c[0]] = 1; o.push([c[0], "Pack: " + n]); t[c[0]] = c[2]; (r[c[3]] = r[c[3]] || []).push(c[0]); }); });
+    pk.forEach(function (n) { var P = window.PACKS && window.PACKS[n]; if (!P) return; P.cards.forEach(function (c) { var kk = hmK(c[0]); if (!pr[kk]) { pr[kk] = 1; window.PASS_REV[keep[kk] || c[0]] = c[1]; } if (keep[kk]) return; keep[kk] = c[0]; o.push([c[0], "Pack: " + n]); t[c[0]] = c[2]; (r[c[3]] = r[c[3]] || []).push(c[0]); }); });
     if (rc.length || pk.length) {
-      HMR.forEach(function (m) { if (rc.indexOf(m[0]) < 0) return; hmRc(m[0]).forEach(function (c) { if (keep[c[0]]) return; keep[c[0]] = 1; o.push([c[0], "2026: " + m[0]]); t[c[0]] = c[1]; (r[m[1]] = r[m[1]] || []).push(c[0]); }); });
+      HMR.forEach(function (m) { if (rc.indexOf(m[0]) < 0) return; hmRc(m[0]).forEach(function (c) { var kk = hmK(c[0]); if (keep[kk]) return; keep[kk] = c[0]; o.push([c[0], "2026: " + m[0]]); t[c[0]] = c[1]; (r[m[1]] = r[m[1]] || []).push(c[0]); }); });
       o = hmShuf(o, 2026);
     }
     window.PASS_ORDER = o; window.PASS_TIER = t; window.PASS_ROLES = r;

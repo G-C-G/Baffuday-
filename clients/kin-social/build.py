@@ -436,6 +436,7 @@ for d in deck:
     k=d['card'].lower()
     if k in OVERRIDE: d['en'], d['fr'] = OVERRIDE[k]
 for d in deck: d['for']=aud(d['card'])
+for d in deck: d.pop('fr', None)  # Kin Social is English only; the French text stays in this file if ever needed
 
 GH_SLANG = {"Small small","Ei!","Fine girl","Fine boy","Gist","Japa","Sapa"}
 S1_GH = {"Michael Essien","Asamoah Gyan","Mohammed Kudus","Thomas Partey","Idris Elba","Boris Kodjoe","Michael Blackson","Gyakie","Fuse ODG","Efya","Abedi Pele","Shawarma","Meat pie","Sugar bread","Bolt","Circle","Kumawood","Fried yam","Tom Brown","Waka","Chop","Yoo"}

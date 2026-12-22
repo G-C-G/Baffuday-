@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social: Friendsmas Pregame Community Mixer</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social game night</title><meta name="claude:search" content="A black and white party game for a Kin Social community mixer. A host runs teams through timed rounds on a TV: a card shows a word and its meaning, the guesser faces away, the team explains it, and a skip turns the screen red for five seconds. Three themed sessions, scores and winners. Like charades or Heads Up, for 50 to 100 people.">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#fff;color:#000;font-family:Helvetica,Arial,sans-serif}
 button{font:inherit;cursor:pointer;border:2px solid #000;background:#fff;color:#000;padding:10px 16px;border-radius:0}
@@ -36,7 +36,7 @@ table.s{border-collapse:collapse;font-size:3cqw;margin-top:2cqw}table.s td{paddi
 var DECK=__DECK__, GCG="__GCG__", KIN="__KIN__";
 var KINT="__KINT__";
 var SESS=['1 Ice-breakers','2 Culture shock','3 Living modern Africa'], SNAME=['Ice-breakers','Culture shock','Living modern Africa'];
-var TV=/[?&]tv\b/.test(location.search), ch=new BroadcastChannel('kinsocial');
+var TV=/[?&]tv\b/.test(location.search)||location.hash=='#tv', ch=new BroadcastChannel('kinsocial');
 var S=load()||fresh();
 function fresh(){return{screen:'setup',teams:[],counts:{US:0,UK:0,CA:0,DE:0,CH:0},sec:90,si:0,ti:0,pool:[],cur:null,endsAt:0,left:0,paused:false,turnC:0,turnS:0,hist:[],log:[]}}
 function load(){try{var v=JSON.parse(localStorage.getItem('kinTV'));return v&&v.screen?v:null}catch(e){return null}}
@@ -71,17 +71,24 @@ function stage(){
 }
 function paint(){
   var a=document.getElementById('app');
-  if(TV){a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+'" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';return}
+  if(TV||PRES){a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+'" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';if(PRES&&S.screen=='turn')tick();return}
   var p=document.getElementById('pv');
   if(p){p.innerHTML='<div class="stage'+(revOn()?' red':'')+'">'+stage()+'</div>';ctl();return}
   hostUI();
 }
 /* ---- host ---- */
+var PRES=false;
+function openTV(){if(!window.open(location.pathname+'?tv','kintv','width=1280,height=720'))note('Could not open a second window. Use Present instead.')}
+function present(){if(S.screen=='setup'){note('Add your teams and press Start the show first.');return}PRES=true;document.body.style.containerType='inline-size';var e=document.documentElement;try{(e.requestFullscreen||function(){}).call(e)}catch(x){}push()}
+function unpresent(){if(!PRES)return;PRES=false;document.body.style.containerType='';hostUI()}
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)unpresent()});
+function adv(){var f={opening:function(){go('sessionintro')},sessionintro:beginSession,ready:startTurn,turnend:nextTeam,sessionend:nextSession,final:function(){go('end')}}[S.screen];if(f)f()}
+function note(t){var m=document.getElementById('msg');if(m)m.textContent=t}
 function hostUI(){
   var a=document.getElementById('app');
   a.innerHTML='<div class=host><h1>Kin Social. Friendsmas Pregame Community Mixer</h1><p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, P = pause, N = next.</p>'
-  +'<div class=row><button onclick="window.open(location.pathname+\'?tv\',\'kintv\',\'width=1280,height=720\')">Open TV screen</button><button onclick="if(confirm(\'Reset everything?\')){S=fresh();push();hostUI()}">Reset</button></div>'
-  +'<div class=prev id=pv></div><div id=ctl></div></div>';
+  +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="S=fresh();push();hostUI()">Reset</button></div>'
+  +'<div id=msg class=hint style="font-weight:700"></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button></div><div id=ctl></div></div>';
   paint();
 }
 function ctl(){
@@ -105,7 +112,7 @@ function ctl(){
 function demo(){document.getElementById('tn').value=['Jollof Jammers','Kenkey Kings','Trotro Troop','Akwaaba Crew','Detty Dozen','Borga Boys'].join('\n')}
 function start(){
   var names=document.getElementById('tn').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
-  if(names.length<2){alert('Add at least 2 teams');return}
+  if(names.length<2){note('Add at least 2 teams.');return}
   S.teams=names.map(function(n){return{name:n,sc:[0,0,0]}});
   ['US','UK','CA','DE','CH'].forEach(function(k){S.counts[k]=+document.getElementById('c'+k).value||0});
   S.sec=Math.max(20,+document.getElementById('sc').value||90);S.si=0;S.ti=0;
@@ -123,8 +130,8 @@ function pause(){if(S.screen!='turn')return;if(S.paused){S.endsAt=Date.now()+S.l
 function endTurn(){clearInterval(tm);S.screen='turnend';push()}
 function nextTeam(){if(S.ti<S.teams.length-1){S.ti++;go('ready')}else go('sessionend')}
 function nextSession(){if(S.si<2){S.si++;go('sessionintro')}else go('final')}
-function late(){var n=document.getElementById('ln').value.trim();if(!n)return;alert(n+' joins '+S.teams[0].name+' (smallest team) for the next theme.');document.getElementById('ln').value=''}
-document.addEventListener('keydown',function(e){if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+function late(){var n=document.getElementById('ln').value.trim();if(!n)return;note(n+' joins '+S.teams[0].name+' (smallest team) for the next theme.');document.getElementById('ln').value=''}
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&PRES){if(document.fullscreenElement)document.exitFullscreen();else unpresent();return}if(e.key=='Enter'&&(PRES||!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))&&S.screen!='setup'){e.preventDefault();adv();return}if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code=='Space'){e.preventDefault();right()}else if(e.key=='a'||e.key=='A')agoo();else if(e.key=='u'||e.key=='U')undo();else if(e.key=='p'||e.key=='P')pause();else if(e.key=='n'||e.key=='N'){if(S.screen=='turnend')nextTeam()}});
 if(S.screen=='turn'){if(!S.paused){S.left=0}}
 if(TV){document.body.style.containerType='inline-size';setInterval(function(){if(S.screen=='turn'&&!S.paused)paint()},60)}

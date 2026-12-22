@@ -6,20 +6,21 @@ await P.goto('http://localhost:8124/game-brief.html?x='+Date.now());await sleep(
 T('the link carries no name: they type their own',!/Kinch/.test(await P.innerText('body'))&&(await P.locator('#ev').count())===1&&(await P.locator('#nm').count())===0);
 await P.screenshot({path:'hm/br0.png'});
 await P.fill('#ev','Kinch Friday Mixer');await P.click('.btn');
+const of=async(sel,txt)=>{await P.locator('[data-o="'+sel.slice(3)+'"]').click();await P.fill(sel,txt)};
 const tap=async t=>{await P.locator('.opt',{hasText:t}).first().click()};
-await tap('50 to 100');await sleep(350);await tap('9 to 20');await sleep(350);   // single choice moves on by itself
+await tap('50 to 100');await sleep(350);   // single choice moves on by itself
 T('single choice moves on by itself',/Who will be in the room/.test(await P.innerText('body')));
 await tap('18 to 24');await tap('25 to 34');await P.screenshot({path:'hm/br2.png'});await P.click('.btn');
 await tap('Total strangers');await sleep(350);
 await tap('Meet new people');await tap('Grow the community');await P.click('.btn');
 for(const t of ['Laughing','Connected','Welcome','Brave'])await tap(t);   // a 4th pick replaces the 1st (max 3)
 T('feel is capped at 3',await P.evaluate(()=>window.__brief.A().feel.length)===3,await P.evaluate(()=>window.__brief.A().feel.join()));
-await P.fill('#o-feelOther','Like family');await P.click('.btn');await tap('About each other');await tap('Fun facts and trivia');await P.fill('#o-learnOther','Our history');await P.click('.btn');await tap('People talk to someone new');await tap('Lots of laughter');await P.click('.btn');
-await P.fill('#o-loveOther','Local slang');await P.fill('#o-avoidOther','Exes and tribes');await tap('Food');await tap('Music');await tap('Music');await tap('Politics');await tap('Politics');await tap('Faith');await tap('Faith');await tap('Faith'); // Music love->avoid, Politics love->avoid, Faith cycles back to clear
+await of('#o-feelOther','Like family');await P.click('.btn');await tap('About each other');await tap('Fun facts and trivia');await of('#o-learnOther','Our history');await P.click('.btn');await tap('People talk to someone new');await tap('Lots of laughter');await P.click('.btn');
+await of('#o-loveOther','Local slang');await of('#o-avoidOther','Exes and tribes');await tap('Food');await tap('Music');await tap('Music');await tap('Politics');await tap('Politics');await tap('Faith');await tap('Faith');await tap('Faith'); // Music love->avoid, Politics love->avoid, Faith cycles back to clear
 await P.screenshot({path:'hm/br5.png'});
 const t=await P.evaluate(()=>window.__brief.A().topics);T('topics: tap once love, twice avoid, three clears',t.Food==='love'&&t.Music==='avoid'&&t.Politics==='avoid'&&!t.Faith,JSON.stringify(t));
 await P.click('.btn');await tap('A little cheeky');await sleep(350);
-await tap('On phones');await tap('With a host');await P.click('.btn');
+await tap('Neither');await sleep(350);await tap('Wi-Fi');await tap('Power sockets');await of('#o-venueOther','Generator');await P.click('.btn');await tap('On phones');await tap('With a host');await P.click('.btn');
 await tap('15 to 30');await sleep(350);await tap('A few events');await sleep(350);await tap('This month');await sleep(350);
 await P.fill('textarea','No jokes about tribes please. Loud music is fine.');await P.screenshot({path:'hm/br9.png'});await P.click('.btn');
 T('learn is asked and capped at 2',(await P.evaluate(()=>window.__brief.A().learn.length))===2);
@@ -27,6 +28,7 @@ T('reaches the finish screen',/Download the PDF/.test(await P.innerText('body'))
 await P.screenshot({path:'hm/br10.png',fullPage:true});
 const [d]=await Promise.all([P.waitForEvent('download'),P.locator('.btn',{hasText:'Download PDF'}).click()]);
 const f='hm/brief.pdf';await d.saveAs(f);T('the PDF has the room size',(await P.evaluate(()=>window.__brief.A())).room==='50 to 100');
+T('venue and screen are recorded',(await P.evaluate(()=>window.__brief.A())).screen.startsWith('Neither')&&(await P.evaluate(()=>window.__brief.A())).venue.length===2);
 T('a PDF downloads with a sensible name',/^Game-brief-Kinch-Friday-Mixer\.pdf$/.test(d.suggestedFilename()),d.suggestedFilename());
 T('it is a real PDF',fs.readFileSync(f).slice(0,4).toString()==='%PDF',fs.statSync(f).size+' bytes');
 // remembers answers after a reload

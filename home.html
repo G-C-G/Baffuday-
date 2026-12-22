@@ -417,11 +417,21 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function tierOf(w) { var T = window.PASS_TIER; return (T && T[w]) || 2; }
   function tierFor(i) { var ag = S.ages && S.ages[S.current]; if (ag === "k1") return 1; if (ag === "k2") return i % 2 ? 2 : 1; var d = S.df | 0, s = [1, 2, 1, 2, 3, 1, 2, 1, 2, 2]; return d ? d : s[i % s.length]; }   // 0 = shuffle: 4 easy, 5 medium, 1 hard in every 10; 1/2/3 = all easy / all medium / all hard
   // Same difficulty slot for every team: card 1 is easy, card 4 is hard, and so on. Shared cards walk the master order (same cards, per-team order inside each block of 10).
+  // Country cards only come up when someone on the team, other than the guesser, can explain them. A player who did not say a country can explain anything.
+  var CMo = null, CM = {};
+  function ctryOf(w) { if (CMo !== window.PASS_ORDER) { CMo = window.PASS_ORDER; CM = {}; CMo.forEach(function (x) { CM[x[0]] = x[1]; }); } var c = CM[w] || ""; return c.indexOf("Pack: ") === 0 ? c.slice(6) : ""; }
+  function cyOn() { return !!(S.cy && Object.keys(S.cy).length); }
+  function can(w) {
+    if (!cyOn()) return true; var X = ctryOf(w); if (!X) return true;
+    var me = String(S.current || "").replace(/ \(again\)$/, ""), seen = {}, ok = false;
+    (S.roster || []).forEach(function (n) { n = String(n).replace(/ \(again\)$/, ""); if (n === me || seen[n]) return; seen[n] = 1; var c = S.cy[n]; if (!c || c === X) ok = true; });
+    return ok;
+  }
   function sharedCard(t) {
     var o = window.PASS_ORDER, n = o.length, c, j, pass;
     S.sp = S.sp || {};
     for (pass = 0; pass < 2; pass++) {
-      for (j = pass ? 0 : (S.sp[t] || 0); j < n; j++) { c = cardAt(j); if (!seenHas(c[0]) && (pass || tierOf(c[0]) === t)) { if (!pass) S.sp[t] = j + 1; return c; } }
+      for (j = pass || cyOn() ? 0 : (S.sp[t] || 0); j < n; j++) { c = cardAt(j); if (!seenHas(c[0]) && can(c[0]) && (pass || tierOf(c[0]) === t)) { if (!pass) S.sp[t] = j + 1; return c; } }
     }
     return cardAt(S.idx % n);
   }
@@ -435,7 +445,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var kind = (n % 3 === 0) ? "local" : kinds[(n - 1 - Math.floor(n / 3)) % kinds.length];
     pool = R[kind]; if (!pool || !pool.length) return null;
     start = hashStr(S.current + "|" + seedNow() + "|" + kind) % pool.length;
-    for (i = 0; i < pool.length; i++) { w = pool[(start + i) % pool.length]; if (!seenHas(w) && tierOf(w) === t) return [w, catOf(w)]; }
+    for (i = 0; i < pool.length; i++) { w = pool[(start + i) % pool.length]; if (!seenHas(w) && can(w) && tierOf(w) === t) return [w, catOf(w)]; }
     return null;
   }
   function nextCard() { var c = null, t; if (S.idx === 0) S.sp = {}; t = tierFor(S.idx); if (S.idx % 3 !== 2) c = matchedCard(t); if (!c) c = sharedCard(t); S.idx++; S.seen.push(c[0]); S.word = c[0]; S.cat = c[1]; }
@@ -907,7 +917,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   // a replacement of the same difficulty, taken from the far end of the shared order so the cards every team gets in sequence stay the same
   function replacementCard(t) {
     var o = window.PASS_ORDER, n = o.length, j, c;
-    for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0]) && tierOf(c[0]) === t) return c; }
+    for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0]) && can(c[0]) && tierOf(c[0]) === t) return c; }
+    for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0]) && can(c[0])) return c; }
     for (j = n - 1; j >= 0; j--) { c = cardAt(j); if (!seenHas(c[0])) return c; }
     return cardAt(S.idx % n);
   }
@@ -1296,12 +1307,12 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
   function hmSplit() { HM.order = null; var p = hmShuffle(HM.names), n = HM.teams, base = Math.floor(p.length / n), rem = p.length % n, out = [], i, at = 0, sz; for (i = 0; i < n; i++) { sz = base + (i < rem ? 1 : 0); out.push(p.slice(at, at + sz)); at += sz; } HM.split = out; HM.sel = null; }
   function hmTop() { var T = 0; HM.split.forEach(function (t) { T = Math.max(T, t.length); }); return T; }
   function hmPlayers(i) { var T = hmTop(), t = HM.split[i].slice(), k = 0; while (t.length < T && HM.split[i].length) { t.push(HM.split[i][k % HM.split[i].length] + " (again)"); k++; } return t; }
-  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: hmEff(), co: HM.countries.slice(), ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
+  function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}, cy = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; if (q && q.c && HM.countries.length > 1) cy[p.replace(/ \(again\)$/, "")] = q.c; }); return { cs: hmEff(), co: HM.countries.slice(), ro: ro, ag: ag, cy: cy, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
     resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = HMTILT ? 1 : 0; S.voice = false; S.df = 0;
     S.ev = { id: "home", t: (c.all || []).length || 2, s: c.p.length, n: S.turnsEach, l: c.l, k: c.k, tl: 1, vo: 0, df: 0 }; S.gid = c.g; S.tno = c.i || 1;
-    S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
+    S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.cy = c.cy || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
   }
   function hmBoot() {
     var q = location.search, m, c, r;
@@ -1472,6 +1483,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     var N = HM.names.length, nm = HM.names[HM.pi] || "", P = HM.prof[nm] || (HM.prof[nm] = { a: "", r: [] }), last = HM.pi >= N - 1;
     return '<h2>' + esc(nm) + ', your turn</h2><p>' + (HM.pi + 1) + ' of ' + N + '. Your age?</p><div class="hchips">' +
       HMA.map(function (a) { return '<button class="hnm' + (P.a === a[0] ? " sel" : "") + '" data-h="age" data-v="' + a[0] + '" type="button">' + a[1] + '</button>'; }).join("") + '</div>' +
+      (HM.countries.length > 1 ? '<p>Which country do you know best?</p><p class="hnote">It decides which cards your team can explain.</p><div class="hchips">' + HM.countries.map(function (c) { return '<button class="hnm' + (P.c === c ? " sel" : "") + '" data-h="cy" data-v="' + esc(c) + '" type="button">' + esc(c) + '</button>'; }).join("") + '<button class="hnm' + (P.c === "-" ? " sel" : "") + '" data-h="cy" data-v="-" type="button">None of these</button></div>' : "") +
       '<p>What do you like? Pick any.</p><div class="hchips">' +
       ROLEL.map(function (r) { return '<button class="hnm' + (P.r.indexOf(r[0]) > -1 ? " sel" : "") + '" data-h="int" data-v="' + r[0] + '" type="button">' + r[1] + '</button>'; }).join("") + '</div>' +
       (HMVS ? '<p>' + (hmVoice(nm).length ? 'Your Agoo is saved.' : 'Say Agoo once so the phone knows your voice.') + '</p><button class="hb ghost" data-h="vsay" data-v="' + esc(nm) + '" type="button">' + (hmVoice(nm).length ? "Say it again" : "Say Agoo") + '</button>' : "") +
@@ -1566,8 +1578,8 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (a === "catfit") { HM.cats = hmRecommend(); hmSave(); render(); }
     else if (a === "catback") { HM.step = 5; hmSave(); render(); }
     else if (a === "catgo") { if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
-    else if (a === "pro") { var sv5 = hmGet(HMQ, {}), f5 = -1; HM.names.forEach(function (n, i) { if (!hmHas(n) && hmSv(n)) HM.prof[n] = { a: sv5[n].a || "", r: (sv5[n].r || []).slice() }; if (f5 < 0 && !hmHas(n)) f5 = i; }); HM.pi = f5 < 0 ? 0 : f5; HM.step = 6; hmSave(); render(); }
-    else if (a === "usesavedinfo") { var sv6 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!hmHas(n) && hmSv(n)) HM.prof[n] = { a: sv6[n].a || "", r: (sv6[n].r || []).slice() }; }); HM.catInit = false; HM.step = 8; hmSave(); render(); }
+    else if (a === "pro") { var sv5 = hmGet(HMQ, {}), f5 = -1; HM.names.forEach(function (n, i) { if (!hmHas(n) && hmSv(n)) HM.prof[n] = { a: sv5[n].a || "", r: (sv5[n].r || []).slice(), c: sv5[n].c || "" }; if (f5 < 0 && !hmHas(n)) f5 = i; }); HM.pi = f5 < 0 ? 0 : f5; HM.step = 6; hmSave(); render(); }
+    else if (a === "usesavedinfo") { var sv6 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (!hmHas(n) && hmSv(n)) HM.prof[n] = { a: sv6[n].a || "", r: (sv6[n].r || []).slice(), c: sv6[n].c || "" }; }); HM.catInit = false; HM.step = 8; hmSave(); render(); }
     else if (a === "retune") { HM.catInit = false; HM.step = 5; hmSave(); render(); }
     else if (a === "generic") { HM.cats = HMW.map(function (w) { return w[0]; }); HM.catInit = true; if (!HM.gid) HM.gid = Math.random().toString(36).slice(2, 7); HM.step = 3; hmSave(); render(); }
     else if (a === "famshare") { var cd = hmShCand(); if (!cd.length) { toast("Add some names first."); return; } var cu = hmNames(HM.text); HM.shSel = cd.filter(function (c) { return cu.indexOf(c) > -1; }); HM.sharing = true; hmSave(); render(); }
@@ -1579,6 +1591,7 @@ label.lab{font:700 clamp(10px,calc(1.8*var(--u)),15px) var(--sans);letter-spacin
     else if (a === "famgo") { var fe2 = document.getElementById("hfam"), fv = fe2 ? fe2.value.trim() : "", fm = fv.match(/[?&]f=([^&\s]+)/), fob = hmUn(fm ? fm[1] : fv), ad = hmFamImport(fob); if (!fob || !Array.isArray(fob.n) || !fob.n.length) { toast("That does not look like a group link."); return; } HM.famOpen = false; hmSave(); render(); toast(ad.length ? "Added " + ad.length + (ad.length === 1 ? " person." : " people.") : "They are already in the list."); }
     else if (a === "forget") { if (window.confirm("Forget the saved names, ages and interests on this phone?")) { hmSet(HMP, []); hmSet(HMRO, []); hmSet(HMQ, {}); hmSet(HMCO, []); hmSet(HMF, {}); hmSet(HMV, {}); try { localStorage.removeItem("gcg-home-learnsp"); localStorage.removeItem("gcg-home-heard"); } catch (e) {} HM.text = ""; HM.prof = {}; HM.countries = []; HM.country = ""; hmSave(); render(); toast("Forgotten."); } }
     else if (a === "age") { var Pa = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v1 = t.getAttribute("data-v"); Pa.a = Pa.a === v1 ? "" : v1; hmSave(); render(); }
+    else if (a === "cy") { var Pc = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v3 = t.getAttribute("data-v"); Pc.c = Pc.c === v3 ? "" : v3; hmSave(); render(); }
     else if (a === "int") { var Pi = HM.prof[HM.names[HM.pi]] || (HM.prof[HM.names[HM.pi]] = { a: "", r: [] }), v2 = t.getAttribute("data-v"), at = Pi.r.indexOf(v2); if (at > -1) Pi.r.splice(at, 1); else Pi.r.push(v2); hmSave(); render(); }
     else if (a === "pnext") { var sv2 = hmGet(HMQ, {}); HM.names.forEach(function (n) { if (HM.prof[n]) sv2[n] = HM.prof[n]; }); hmSet(HMQ, sv2); if (HM.pi < HM.names.length - 1) { HM.pi++; HM.step = 6; } else { HM.step = 8; } hmSave(); render(); }
     else if (a === "pback") { if (HM.pi > 0) { HM.pi--; HM.step = 6; } else HM.step = 5; hmSave(); render(); }

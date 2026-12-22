@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,140)+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true});const A=await c.newPage();const er=[];A.on('pageerror',e=>er.push(e.message));
+await A.goto('http://localhost:8124/home.html?test&fresh&x='+Date.now());await sleep(1300);await A.evaluate(()=>localStorage.setItem('gcg-home-learned','1'));
+await A.fill('#hpeople','Ama\nKofi\nNgozi\nYaw');await A.click('[data-h=to1]');await A.click('[data-h=split]');await A.locator('.htn').nth(0).fill('Lions');await A.locator('.htn').nth(1).fill('Tigers');await A.click('[data-h=to5]');await sleep(200);
+await A.click('[data-h=ctry][data-v="Ghana"]').catch(()=>{});await sleep(100);
+await A.click('[data-h=pro]');await sleep(250);let tx=await A.evaluate(()=>document.body.innerText);
+T('only one country chosen: no country question',!/Which country do you know best/.test(tx),tx.slice(0,80).replace(/\n/g,' '));
+await A.goBack().catch(()=>{});
+await A.goto('http://localhost:8124/home.html?test&fresh&x='+Date.now());await sleep(1300);await A.evaluate(()=>localStorage.setItem('gcg-home-learned','1'));
+await A.fill('#hpeople','Ama\nKofi\nNgozi\nYaw');await A.click('[data-h=to1]');await A.click('[data-h=split]');await A.locator('.htn').nth(0).fill('Lions');await A.locator('.htn').nth(1).fill('Tigers');await A.click('[data-h=to5]');await sleep(200);
+const chips=await A.evaluate(()=>[...document.querySelectorAll('[data-h=ctry]')].map(e=>e.dataset.v));console.log('country chips',chips.join(','));
+await A.click('[data-h=ctry][data-v="Ghana"]');await A.click('[data-h=ctry][data-v="Nigeria"]');await sleep(100);
+await A.click('[data-h=pro]');await sleep(250);tx=await A.evaluate(()=>document.body.innerText);
+T('two countries chosen: the question appears for each player',/Which country do you know best/.test(tx)&&/None of these/.test(tx),tx.slice(0,120).replace(/\n/g,' '));
+await A.click('[data-h=cy][data-v="Ghana"]');await sleep(80);const sel=await A.evaluate(()=>[...document.querySelectorAll('[data-h=cy].sel')].map(e=>e.dataset.v).join());T('picking marks it',sel==='Ghana',sel);
+await A.click('[data-h=cy][data-v="Ghana"]');await sleep(80);const sel2=await A.evaluate(()=>[...document.querySelectorAll('[data-h=cy].sel')].length);T('tapping again clears it',sel2===0);
+await A.click('[data-h=cy][data-v="Nigeria"]');await A.click('[data-h=pnext]');await sleep(150);
+const saved=await A.evaluate(()=>JSON.parse(localStorage.getItem('gcg-home-prof')||'{}'));T('the country is saved with the player',saved.Ama&&saved.Ama.c==='Nigeria',JSON.stringify(saved));
+console.log('pass',ok,'fail',bad,'errs',er);await b.close()})()

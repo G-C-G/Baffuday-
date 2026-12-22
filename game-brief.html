@@ -96,6 +96,8 @@ body.fin .btn.pink{background:#F7F0DF;color:#D01018}
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var qs = new URLSearchParams(location.search);
   var KEY = "gcg-brief-v1";
+  var THEMES = { gold: "#F8B808", soft: "#F2C75C", cream: "#F7F0DF" }, GOLD = THEMES[qs.get("theme")] || "#F2C75C";
+  document.documentElement.style.setProperty("--gold", GOLD); (function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", GOLD); })();
   var TA = ["Food", "Music", "Movies & TV", "Sports", "Gaming", "Travel", "Fashion"], TB = ["Dating & relationships", "Faith", "Politics", "Money & jobs", "Childhood memories", "Nightlife & drinks", "Local slang & culture"];
   var TOPICS = TA.concat(TB);
 
@@ -197,7 +199,7 @@ body.fin .btn.pink{background:#F7F0DF;color:#D01018}
   }
 
   function render() {
-    var root = $("#app"); root.textContent = ""; var fin = at === N + 1; document.body.classList.toggle("fin", fin); document.body.classList.toggle("q", at > 0 && !fin); document.documentElement.classList.toggle("fin", fin); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", fin ? "#D01018" : "#F2C75C"); root.className = at !== shown ? (at > shown ? "inR" : "inL") : ""; shown = at; 
+    var root = $("#app"); root.textContent = ""; var fin = at === N + 1; document.body.classList.toggle("fin", fin); document.body.classList.toggle("q", at > 0 && !fin); document.documentElement.classList.toggle("fin", fin); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", fin ? "#D01018" : GOLD); root.className = at !== shown ? (at > shown ? "inR" : "inL") : ""; shown = at; 
     if (at === 0) {
       var h = el("div", "hero");
       var lg = el("img", "logo"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; h.appendChild(lg);

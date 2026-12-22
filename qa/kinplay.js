@@ -13,14 +13,14 @@ async function runAll(){let g=0;while(g++<3000){const st=await P.evaluate(()=>S.
 // 1) manual 3 rounds, 3 themes, teams of 9: everyone plays exactly once over the event
 await setup(18,2,3);await runAll();
 let pl=await P.evaluate(()=>S.teams.map(t=>t.m.map(x=>x.pl||0)));
-T('3 rounds x 3 themes, teams of 9: every person plays exactly once',pl.flat().every(v=>v===1)&&pl.flat().length===18,JSON.stringify(pl));
+T('3 rounds x 6 topics, teams of 9: 18 turns, so everyone plays exactly twice',pl.flat().every(v=>v===2)&&pl.flat().length===18,JSON.stringify(pl));
 // 2) automatic rounds with uneven teams: everyone plays at least once per theme
 await setup(13,2,0);await runAll();pl=await P.evaluate(()=>S.teams.map(t=>t.m.map(x=>x.pl||0)));
 T('automatic rounds, teams 7 and 6: everyone plays, nobody sits out',pl.flat().every(v=>v>=3),JSON.stringify(pl));
 // 3) a late arrival plays at their team's very next turn
 await setup(12,2,0);await P.evaluate(()=>{adv();});await sleep(100);
 for(let i=0;i<4;i++)await playTurnFull();
-async function playTurnFull(){const st0=await P.evaluate(()=>S.screen);if(st0==='sessionend'){await P.evaluate(()=>adv());return}const st=st0;if(st==='sessionintro'||st==='opening'){await P.evaluate(()=>{S.screen==='opening'?go('sessionintro'):adv()});if(st==='sessionintro')return}
+async function playTurnFull(){const st0=await P.evaluate(()=>S.screen);if(st0==='sessionend'||st0==='break'){await P.evaluate(()=>adv());return}const st=st0;if(st==='sessionintro'||st==='opening'){await P.evaluate(()=>{S.screen==='opening'?go('sessionintro'):adv()});if(st==='sessionintro')return}
 await P.evaluate(()=>{if(S.screen==='ready')adv()});await P.evaluate(()=>{if(S.screen==='turn'){right();endTurn()}});await P.evaluate(()=>{if(S.screen==='turnend')adv()})}
 const before=await P.evaluate(()=>({scr:S.screen,ti:S.ti,n:S.teams.map(t=>t.m.length)}));
 await P.evaluate((c)=>addCode(c),enc([mk('lateX','Late Person','Ghana',1,1)]));
@@ -34,7 +34,7 @@ while(guard++<200){const s=await P.evaluate(()=>({scr:S.screen,ti:S.ti,ri:S.ri,s
 T('a late arrival in theme 1 does not play for the rest of theme 1',early===null,early);
 T('and is first up for their team when theme 2 starts',/Late Person/.test(seen||''),seen);
 // arriving during the last theme: joins from the next round (no later theme to wait for)
-await setup(12,2,0);await P.evaluate(()=>{S.si=2;S.ri=1;S.screen='ready';S.ti=0;S.dk=S.teams.map(()=>[]);push()});
+await setup(12,2,0);await P.evaluate(()=>{S.si=NT-1;S.ri=1;S.screen='ready';S.ti=0;S.dk=S.teams.map(()=>[]);push()});
 await P.evaluate((c)=>addCode(c),enc([mk('lateY','Last Theme Late','Ghana',1,1)]));
 const w2=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='lateY')));
 const sameRound=await P.evaluate((w)=>{S.ri=1;return dn(sched(S.teams[w],1))},w2);const nextRound=await P.evaluate((w)=>{S.ri=2;return dn(sched(S.teams[w],2))},w2);

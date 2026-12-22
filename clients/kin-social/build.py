@@ -441,18 +441,13 @@ for d in deck: d.pop('fr', None)  # Kin Social is English only; the French text 
 GH_SLANG = {"Small small","Ei!","Fine girl","Fine boy","Gist","Japa","Sapa"}
 S1_GH = {"Michael Essien","Asamoah Gyan","Mohammed Kudus","Thomas Partey","Idris Elba","Boris Kodjoe","Michael Blackson","Gyakie","Fuse ODG","Efya","Abedi Pele","Shawarma","Meat pie","Sugar bread","Bolt","Circle","Kumawood","Fried yam","Tom Brown","Waka","Chop","Yoo"}
 def session(d):
-    r = d['round']
-    if r.startswith('10 '): return '1 Ice-breakers'
-    if r.startswith('9 '): return '1 Ice-breakers' if d['card'] in S1_GH else '3 Living modern Africa'
-    if r.startswith(('1 ','4 ')): return '1 Ice-breakers'
-    if r.startswith('2 '): return '3 Living modern Africa'
-    if r.startswith('5 '): return '3 Living modern Africa' if d['card'] in GH_SLANG else '2 Culture shock'
-    return '2 Culture shock'
+    n = int(d['round'].split()[0])
+    return {1:'1 Ice-breakers',6:'1 Ice-breakers',3:'2 Culture shock',7:'2 Culture shock',8:'2 Culture shock',2:'3 Food and taste',5:'4 Slang',4:'5 Cheeky',9:'6 Ghana right now',10:'6 Ghana right now'}[n]
 for d in deck: d['session']=session(d)
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
 rounds = sorted({d['session'] for d in deck})
-note = {"1 Ice-breakers":"Easy and fun.","2 Culture shock":"Life abroad, both worlds, US and UK slang, how not to mess up.","3 Living modern Africa":"Food, music, Ghana and Naija slang, everyday life.","1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","10 2026 wrap-up":"What we all saw in 2026: sport, music, films, memes, AI.","9 More Ghana":"More Ghana food, transport, slang, music, sport and screen.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
+note = {"1 Ice-breakers":"Easy and fun.","2 Culture shock":"Life abroad, both worlds, how not to mess up.","3 Food and taste":"Ghana food and drinks.","4 Slang":"Gen Z, millennial, UK, US and Ghana slang.","5 Cheeky":"Dating and group-chat words, kept clean.","6 Ghana right now":"What is happening in Ghana and the world now."}
 import base64
 LOGO = 'data:image/png;base64,' + base64.b64encode(open('clients/kin-social/logo.png','rb').read()).decode()
 h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#fff;color:#000;font:15px/1.4 Helvetica,Arial,sans-serif;padding:20px 16px 48px;max-width:1100px;margin:0 auto}.top{display:flex;align-items:center;gap:14px;border-bottom:3px solid #000;padding-bottom:14px}.top img{width:84px;height:84px}h1{font-size:24px;margin:0}h2{margin:28px 0 2px;font-size:19px;border-bottom:1px solid #000;padding-bottom:4px}p.s{margin:4px 0 10px;color:#444}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1.5px solid #000;border-radius:0;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#333}.n{float:right;background:#000;color:#fff;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#777;font-size:11px;margin-top:3px}</style><div class=top><img src="%s" alt="kin social"><div><h1>Friendsmas Pregame Community Mixer</h1><p class=s style="margin:2px 0 0">%d cards, %d new. Draft for review.</p></div></div>' % (LOGO, len(deck), sum(d['new'] for d in deck))]

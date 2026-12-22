@@ -101,7 +101,6 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     { id: "tone", title: "How cheeky can it be?", sub: "", type: "one", opts: ["Family-friendly", "A little cheeky", "Adults only"] },
     { id: "screen", title: "Will there be a projector or a TV?", sub: "At the venue.", type: "one", opts: ["Projector", "TV", "Both", "Neither: we bring our own", "Not sure yet"] },
     { id: "venue", title: "What else will the venue have?", sub: "Tap everything that is there.", type: "multi", opts: ["Speakers or PA", "A microphone", "Wi-Fi", "Power sockets", "Tables and chairs", "Open floor space", "A stage"], two: 1 },
-    { id: "where", title: "How will it be played?", sub: "Tap all that apply.", type: "multi", opts: ["On phones", "On a big screen", "Printed cards", "With a host", "Online", "Not sure yet"], two: 1 },
     { id: "len", title: "How long should one game last?", sub: "", type: "one", opts: ["Under 10 minutes", "15 to 30 minutes", "30 to 60 minutes", "More than an hour"] },
     { id: "often", title: "Is it one event or many?", sub: "", type: "one", opts: ["One event", "A few events", "Every week or month", "Not sure yet"] },
     { id: "when", title: "When do you need it?", sub: "", type: "one", opts: ["Within 2 weeks", "This month", "In 1 to 3 months", "No date yet"] },
@@ -109,7 +108,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     { id: "notes", title: "Anything else you want to say?", sub: "Ideas, worries, wishes. As much or as little as you like.", type: "long" }
   ];
   var N = STEPS.length;                 // question screens; screen 0 = intro, N+1 = done
-  var A = { event: "", room: "", screen: "", venue: [], venueOther: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", whereOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", where: [], when: "", notes: "", logo: "", logoW: 0, logoH: 0 };
+  var A = { event: "", room: "", screen: "", venue: [], venueOther: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", when: "", notes: "", logo: "", logoW: 0, logoH: 0 };
   var at = 0, shown = -1;
   try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.A) { A = Object.assign(A, sv.A); at = Math.min(sv.at || 0, N + 1); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ A: A, at: at })); } catch (e) {} }
@@ -217,7 +216,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
       ["Who is in the room", [["People expected in the room", A.room], ["Ages", line(A.ages)], ["How well they know each other", A.know]]],
       ["What it should do", [["The event is for", L(A.aim, A.aimOther)], ["People should feel", L(A.feel, A.feelOther)], ["People should learn", L(A.learn, A.learnOther)], ["A success looks like", L(A.win, A.winOther)]]],
       ["What to talk about", [["Love these topics", L(love, A.loveOther)], ["Avoid these topics", L(avoid, A.avoidOther)], ["How cheeky", A.tone]]],
-      ["How and when", [["Projector or TV", A.screen], ["The venue has", L(A.venue, A.venueOther)], ["Played", L(A.where, A.whereOther)], ["Length of one game", A.len], ["One event or many", A.often], ["Needed", A.when]]],
+      ["How and when", [["Projector or TV", A.screen], ["The venue has", L(A.venue, A.venueOther)], ["Length of one game", A.len], ["One event or many", A.often], ["Needed", A.when]]],
       ["In their own words", [["Anything else", A.notes]]]
     ];
   }

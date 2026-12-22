@@ -21,7 +21,7 @@ await of('#o-loveOther','Local slang');await of('#o-avoidOther','Exes and tribes
 await P.screenshot({path:'hm/br5.png'});
 const t=await P.evaluate(()=>window.__brief.A().topics);T('topics: tap once love, twice avoid, three clears',t.Food==='love'&&t.Music==='avoid'&&t.Politics==='avoid'&&!t.Faith,JSON.stringify(t));
 await P.click('.btn');await tap('A little cheeky');await sleep(350);
-await tap('Neither');await sleep(350);await tap('Wi-Fi');await tap('Power sockets');await of('#o-venueOther','Generator');await P.click('.btn');await tap('On phones');await tap('With a host');await P.click('.btn');
+await tap('Neither');await sleep(350);await tap('Wi-Fi');await tap('Power sockets');await of('#o-venueOther','Generator');await P.click('.btn');
 await tap('15 to 30');await sleep(350);await tap('A few events');await sleep(350);await tap('This month');await sleep(350);
 await P.setInputFiles('#logofile','/tmp/claude-0/s/844489681158/scratchpad/bq/testlogo.png');await sleep(700);T('logo is added and shrunk',(await P.evaluate(()=>window.__brief.A())).logo.startsWith('data:image/png')&&(await P.evaluate(()=>window.__brief.A())).logoW<=520);await P.click('button.btn:not(.ghost)');await sleep(500);
 await P.fill('textarea','No jokes about tribes please. Loud music is fine. '+'We tried icebreakers last year and nobody joined. '.repeat(20));await P.screenshot({path:'hm/br9.png'});await P.click('.btn');

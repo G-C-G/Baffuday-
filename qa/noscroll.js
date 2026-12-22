@@ -12,7 +12,7 @@ for(const [w,h] of [[390,844],[390,690],[375,667],[360,600]]){
    return {appOver:a.scrollHeight-a.clientHeight,pageOver:document.documentElement.scrollHeight-innerHeight,cut,ta:!!a.querySelector('textarea')}});
   if(r.appOver>1||r.pageOver>1||r.cut){bad++;console.log('FAIL',w+'x'+h,tag,JSON.stringify(r))}};
  await chk('intro');await P.fill('#ev','Kinch Friday Mixer Night Out');await P.click('.btn');
- for(let i=1;i<=18;i++){
+ for(let i=1;i<=17;i++){
   await sleep(450);
   // worst case: open every Other box and fill it, pick the first options up to the cap
   while(await P.locator('.more').count()){await P.locator('.more').first().click()}

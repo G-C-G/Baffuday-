@@ -20,19 +20,33 @@ T('automatic rounds, teams 7 and 6: everyone plays, nobody sits out',pl.flat().e
 // 3) a late arrival plays at their team's very next turn
 await setup(12,2,0);await P.evaluate(()=>{adv();});await sleep(100);
 for(let i=0;i<4;i++)await playTurnFull();
-async function playTurnFull(){const st=await P.evaluate(()=>S.screen);if(st==='sessionintro'||st==='opening'){await P.evaluate(()=>{S.screen==='opening'?go('sessionintro'):adv()})}
- await P.evaluate(()=>{if(S.screen==='sessionintro')adv()});await P.evaluate(()=>{if(S.screen==='ready')adv()});await P.evaluate(()=>{if(S.screen==='turn'){right();endTurn()}});await P.evaluate(()=>{if(S.screen==='turnend')adv()})}
+async function playTurnFull(){const st0=await P.evaluate(()=>S.screen);if(st0==='sessionend'){await P.evaluate(()=>adv());return}const st=st0;if(st==='sessionintro'||st==='opening'){await P.evaluate(()=>{S.screen==='opening'?go('sessionintro'):adv()});if(st==='sessionintro')return}
+await P.evaluate(()=>{if(S.screen==='ready')adv()});await P.evaluate(()=>{if(S.screen==='turn'){right();endTurn()}});await P.evaluate(()=>{if(S.screen==='turnend')adv()})}
 const before=await P.evaluate(()=>({scr:S.screen,ti:S.ti,n:S.teams.map(t=>t.m.length)}));
 await P.evaluate((c)=>addCode(c),enc([mk('lateX','Late Person','Ghana',1,1)]));
 const where=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='lateX')));
 T('late arrival went to the smallest team',where>=0,JSON.stringify(before)+' -> team '+where);
-// the late arrival waits for the next round, then is the first one up on that team
-const riAdd=await P.evaluate(()=>S.ri);let early=null,seen=null,guard=0;
-while(guard++<80){const s=await P.evaluate(()=>({scr:S.screen,ti:S.ti,ri:S.ri,g:S.screen==='ready'?who(S.teams[S.ti]):''}));
- if(s.scr==='ready'&&s.ti===where){if(s.ri===riAdd&&/Late Person/.test(s.g))early=s.g;if(s.ri>riAdd){seen=s.g;break}}
+// theme 1 latecomer waits for theme 2 and is first up there
+const siAdd=await P.evaluate(()=>S.si);let early=null,seen=null,guard=0;
+while(guard++<200){const s=await P.evaluate(()=>({scr:S.screen,ti:S.ti,ri:S.ri,si:S.si,g:S.screen==='ready'?who(S.teams[S.ti]):''}));
+ if(s.scr==='ready'&&s.ti===where){if(s.si===siAdd&&/Late Person/.test(s.g))early=s.g;if(s.si>siAdd&&s.ri===0){seen=s.g;break}}
  await playTurnFull();}
-T('a late arrival does not jump into the round already running',early===null,early);
-T('and is first up for their team from the next round',/Late Person/.test(seen||''),seen);
+T('a late arrival in theme 1 does not play for the rest of theme 1',early===null,early);
+T('and is first up for their team when theme 2 starts',/Late Person/.test(seen||''),seen);
+// arriving during the last theme: joins from the next round (no later theme to wait for)
+await setup(12,2,0);await P.evaluate(()=>{S.si=2;S.ri=1;S.screen='ready';S.ti=0;S.dk=S.teams.map(()=>[]);push()});
+await P.evaluate((c)=>addCode(c),enc([mk('lateY','Last Theme Late','Ghana',1,1)]));
+const w2=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='lateY')));
+const sameRound=await P.evaluate((w)=>{S.ri=1;return dn(sched(S.teams[w],1))},w2);const nextRound=await P.evaluate((w)=>{S.ri=2;return dn(sched(S.teams[w],2))},w2);
+T('last theme: not this round, but first up the next round',!/Last Theme Late/.test(sameRound)&&/Last Theme Late/.test(nextRound),sameRound+' | '+nextRound);
+// between sections: added players are eligible straight away and the TV intro names their team
+await setup(12,2,0);await P.evaluate(()=>{S.si=1;S.ri=0;S.screen='sessionend';push()});
+await P.evaluate((c)=>addCode(c),enc([mk('lateZ','Between Sections','Ghana',1,1)]));
+const nz=await P.evaluate(()=>({np:S.newp,fs:S.teams.flat?0:0,el:S.teams.map(t=>t.m.filter(x=>x.id==='lateZ').map(x=>({fs:x.fs,fr:x.fr})))}));
+T('added between sections: no waiting rule, and the new player is listed with a team',nz.np&&nz.np.length===1&&nz.el.flat().every(x=>x.fs==null),JSON.stringify(nz));
+await P.evaluate(()=>{S.screen='sessionintro';push()});await sleep(150);
+const tvTxt=await P.evaluate(()=>document.querySelector('.stage')?document.querySelector('.stage').innerText:'');
+T('the theme intro on the TV names the new player and their team',/New players: Between Sections \(Team/.test(tvTxt),tvTxt.replace(/\n+/g,' / ').slice(0,160));
 // 4) reload keeps everything
 const snap=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.stringify(S.teams.map(t=>t.sc)),pl:JSON.stringify(S.teams.map(t=>t.m.map(x=>x.pl||0)))}));
 await P.reload();await sleep(400);const aft=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.stringify(S.teams.map(t=>t.sc)),pl:JSON.stringify(S.teams.map(t=>t.m.map(x=>x.pl||0)))}));

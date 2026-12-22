@@ -30,8 +30,14 @@
 input,textarea{-webkit-user-select:text;user-select:text}
 html{background:linear-gradient(#E4120E 0 50%,#015322 50% 100%);min-height:100%}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{height:100dvh;display:flex;justify-content:center;background:transparent;--r:clamp(84px,18vh,160px)}
-#bg{position:fixed;left:0;right:0;top:-80px;bottom:-80px;z-index:0;background:url(assets/brief-bg-loop.jpg) calc(-1 * var(--pan,0) * max(0px, (100lvh + 160px) * 1.7768 - 100vw)) 50%/auto 100% repeat-x,linear-gradient(#E4120E 0 50%,#015322 50% 100%);transition:background-position .8s cubic-bezier(.45,.05,.25,1)}
+body{height:100dvh;display:flex;justify-content:center;background:transparent;--r:clamp(96px,20vh,170px)}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:url(assets/brief-kente.svg) calc(-1 * var(--pan,0) * 100lvh * 1.7778 * 1.5) 100%/auto 100% repeat-x,#14101C;transition:background-position .8s cubic-bezier(.45,.05,.25,1)}
+#snd{position:fixed;right:12px;bottom:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#14101C;color:#F8B808;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#snd svg{width:22px;height:22px}
+#fx{position:absolute;inset:0;pointer-events:none}
+#fx i{position:absolute;bottom:-60px;display:block;opacity:.0;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.55}90%{opacity:.45}100%{transform:translate3d(var(--dx,20px),-112vh,0) rotate(var(--rot,180deg));opacity:0}}
+@media (prefers-reduced-motion:reduce){#fx i{animation:none;opacity:.25}}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 #app.inR>*{animation:inR .4s ease both}#app.inL>*{animation:inL .4s ease both}
@@ -78,8 +84,9 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 </style>
 </head>
 <body>
-<div id="bg"></div>
+<div id="bg"><div id="fx"></div></div>
 <div id="app"></div>
+<button id="snd" type="button" aria-label="Music on" aria-pressed="true"></button>
 <script src="assets/jspdf.umd.min.js"></script>
 <script>
 (function () {
@@ -268,6 +275,33 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     doc.save(fn);
   }
   window.__brief = { A: function () { return A; }, pdf: makePdf };
+  (function fx() {
+    var box = $("#fx"); if (!box) return; var C = ["#F8B808", "#D01018", "#185828", "#F7F0DF"];
+    var S = ['<svg viewBox="0 0 40 40"><polygon points="20,2 38,20 20,38 2,20" fill="#c"/></svg>', '<svg viewBox="0 0 40 40"><polygon points="20,4 37,36 3,36" fill="#c"/></svg>', '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#c" stroke-width="7"/></svg>', '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" fill="#c"/></svg>'];
+    for (var k = 0; k < 16; k++) {
+      var e = document.createElement("i"), c = C[k % 4], sz = 14 + (k * 7) % 26;
+      e.style.cssText = "left:" + ((k * 37 + 6) % 94) + "%;width:" + sz + "px;height:" + sz + "px;animation-duration:" + (22 + (k * 5) % 24) + "s;animation-delay:-" + ((k * 3.7) % 30).toFixed(1) + "s;--dx:" + (((k % 5) - 2) * 18) + "px;--rot:" + (k % 2 ? 200 : -160) + "deg";
+      e.innerHTML = S[k % 4].replace(/#c/g, c); box.appendChild(e);
+    }
+  })();
+  (function music() {
+    var btn = $("#snd"), song = new Audio("assets/brief-song.m4a"), muted = false, started = false, tm = null;
+    song.loop = true; song.preload = "none"; song.volume = 0;
+    try { muted = localStorage.getItem("gcg-brief-mute") === "1"; } catch (e) {}
+    var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
+    var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+    function paint() { btn.innerHTML = muted ? OFF : ON; btn.setAttribute("aria-label", muted ? "Music off" : "Music on"); btn.setAttribute("aria-pressed", muted ? "false" : "true"); }
+    function fade(to, done) { clearInterval(tm); tm = setInterval(function () { var v = song.volume, d = to - v; if (Math.abs(d) < 0.03) { song.volume = to; clearInterval(tm); if (done) done(); } else song.volume = Math.max(0, Math.min(1, v + (d > 0 ? 0.03 : -0.06))); }, 90); }
+    function start() { if (muted || started) return; started = true; var pr = song.play(); if (pr && pr.then) pr.then(function () { fade(0.35); }).catch(function () { started = false; }); else fade(0.35); }
+    document.addEventListener("click", start); document.addEventListener("touchend", start);
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation(); muted = !muted; try { localStorage.setItem("gcg-brief-mute", muted ? "1" : "0"); } catch (x) {} paint();
+      if (muted) fade(0, function () { song.pause(); started = false; }); else { started = false; start(); }
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) song.pause(); else if (started && !muted) song.play().catch(function () {}); });
+    window.__music = { song: song, muted: function () { return muted; } };
+    paint();
+  })();
   render();
 })();
 </script>

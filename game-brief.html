@@ -54,8 +54,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var qs = new URLSearchParams(location.search);
-  var CLIENT = (qs.get("for") || "").replace(/[<>]/g, "").slice(0, 60);
-  var KEY = "gcg-brief-" + (CLIENT || "x").toLowerCase().replace(/[^a-z0-9]/g, "");
+  var KEY = "gcg-brief-v1";
   var TOPICS = ["Food", "Music", "Movies & TV", "Sports", "Gaming", "Travel", "Dating & relationships", "Faith", "Politics", "Money & jobs", "Childhood memories", "Nightlife & drinks", "Fashion", "Local slang & culture"];
 
   // The questions. type: one (tap one, moves on), multi (tap several, optional max), topics, text, long
@@ -75,7 +74,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
     { id: "notes", title: "Anything else we should know?", sub: "Something to include, or something to avoid. Optional.", type: "long" }
   ];
   var N = STEPS.length;                 // question screens; screen 0 = intro, N+1 = done
-  var A = { name: "", room: "", size: "", len: "", often: "", ages: [], know: "", feel: [], goal: [], topics: {}, tone: "", where: [], when: "", notes: "" };
+  var A = { brand: "", name: "", room: "", size: "", len: "", often: "", ages: [], know: "", feel: [], goal: [], topics: {}, tone: "", where: [], when: "", notes: "" };
   var at = 0;
   try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.A) { A = Object.assign(A, sv.A); at = Math.min(sv.at || 0, N + 1); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ A: A, at: at })); } catch (e) {} }
@@ -123,11 +122,11 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       var h = el("div", "hero");
       var lg = el("img", "logo"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; h.appendChild(lg);
       h.appendChild(el("span", "pill", "Quick brief"));
-      h.appendChild(el("h1", "", CLIENT ? "Let\u2019s build a game for " + CLIENT : "Let\u2019s build your game"));
+      h.appendChild(el("h1", "", "Let\u2019s build your game"));
       h.appendChild(el("p", "sub", N + " quick taps. About 3 minutes. At the end you get a PDF to send back to us. Nothing is stored anywhere but on your phone."));
-      var l = el("label", "", "Your name"); l.setAttribute("for", "nm"); h.appendChild(l);
-      var inp = el("input"); inp.type = "text"; inp.id = "nm"; inp.autocomplete = "name"; inp.placeholder = "e.g. Ama"; inp.value = A.name; inp.oninput = function () { A.name = inp.value.slice(0, 60); save(); }; h.appendChild(inp);
-      root.appendChild(h); var c = nextBtn(root, "Start"); c.firstChild.onclick = function () { A.name = inp.value.slice(0, 60); go(1); };
+      function field(id, label, ph, key, ac) { var l = el("label", "", label); l.setAttribute("for", id); h.appendChild(l); var i = el("input"); i.type = "text"; i.id = id; i.autocomplete = ac; i.placeholder = ph; i.value = A[key]; i.oninput = function () { A[key] = i.value.slice(0, 60); save(); }; h.appendChild(i); return i; }
+      var ib = field("br", "Your group or brand name", "e.g. Kinch Social", "brand", "organization"), inp = field("nm", "Your name", "e.g. Ama", "name", "name");
+      root.appendChild(h); var c = nextBtn(root, "Start"); c.firstChild.onclick = function () { A.brand = ib.value.slice(0, 60); A.name = inp.value.slice(0, 60); go(1); };
       c.appendChild(el("p", "note", "Made with Gold Coast Games")); return;
     }
     if (at === N + 1) return done(root);
@@ -173,7 +172,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
     function tc(h) { var c = rgb(h); doc.setTextColor(c[0], c[1], c[2]); }
     function need(h) { if (y + h > 790) { doc.addPage(); y = 56; } }
     var cw = W / 3, cols = ["#D01018", "#F8B808", "#185828"]; cols.forEach(function (h, i) { var c = rgb(h); doc.setFillColor(c[0], c[1], c[2]); doc.rect(i * cw, 0, cw + 1, 9, "F"); });
-    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(26); doc.text("Game brief" + (CLIENT ? ": " + clean(CLIENT) : ""), M, 62);
+    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(26); doc.text("Game brief" + (clean(A.brand) ? ": " + clean(A.brand) : ""), M, 62);
     tc("#6B6575"); doc.setFont("helvetica", "normal"); doc.setFontSize(11);
     var who = clean(A.name) ? "Filled in by " + clean(A.name) : "Filled in on a phone"; doc.text(who + "  |  " + new Date().toISOString().slice(0, 10), M, 84);
     y = 124;
@@ -188,7 +187,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       }); y += 6;
     });
     var n = doc.getNumberOfPages(); for (var p = 1; p <= n; p++) { doc.setPage(p); tc("#8A8096"); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text("Gold Coast Games  |  page " + p + " of " + n, M, 820); }
-    var fn = "Game-brief" + (CLIENT ? "-" + clean(CLIENT).replace(/[^A-Za-z0-9]+/g, "-") : "") + ".pdf";
+    var fn = "Game-brief" + (clean(A.brand) ? "-" + clean(A.brand).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") : "") + ".pdf";
     if (share) {
       try { var f = new File([doc.output("blob")], fn, { type: "application/pdf" }); if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: fn }).catch(function () {}); return; } } catch (e) {}
     }

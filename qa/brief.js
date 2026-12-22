@@ -2,10 +2,10 @@ const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>ne
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true,acceptDownloads:true});const P=await c.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.setDefaultTimeout(3000);
 fs.mkdirSync('hm',{recursive:true});
-await P.goto('http://localhost:8124/game-brief.html?for=Kinch%20Social&x='+Date.now());await sleep(500);
-T('intro names the client',/Kinch Social/.test(await P.innerText('body')));
+await P.goto('http://localhost:8124/game-brief.html?x='+Date.now());await sleep(500);
+T('the link carries no name: they type their own',!/Kinch/.test(await P.innerText('body'))&&(await P.locator('#br').count())===1);
 await P.screenshot({path:'hm/br0.png'});
-await P.fill('#nm','Ama');await P.click('.btn');
+await P.fill('#br','Kinch Social');await P.fill('#nm','Ama');await P.click('.btn');
 const tap=async t=>{await P.locator('.opt',{hasText:t}).first().click()};
 await tap('50 to 100');await sleep(350);await tap('9 to 20');await sleep(350);   // single choice moves on by itself
 T('single choice moves on by itself',/Who will be in the room/.test(await P.innerText('body')));

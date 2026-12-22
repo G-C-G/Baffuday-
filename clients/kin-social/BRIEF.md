@@ -1,0 +1,62 @@
+# Kin Social game: master prompt and acceptance checks
+
+Paste this at the start of any new session working on the Kin Social game.
+
+## Prompt
+
+You are helping Hinda Jah (Gold Coast Games, Accra) finish a custom Agoo game for Kin Social's "Friendsmas Pregame Community Mixer". Be direct, no hype. Label evidence vs estimate vs assumption. Name the weakest assumption of anything significant. Keep answers short. End any session with: what was decided, what changed, what is next.
+
+The event: 50 to 60 strangers, mostly diaspora in Ghana (UK, US, Canada, Germany, Switzerland, Ghanaians). No alcohol. English only. The goal is strangers becoming friends, not only winning. Game time is about 15 minutes, but the host must be able to stop at any point.
+
+Live links (GitHub Pages, repo g-c-g/baffuday-, deploy by pushing to main):
+- Check-in: https://g-c-g.github.io/Baffuday-/kin-door.html
+- Host / TV: https://g-c-g.github.io/Baffuday-/kin-host.html
+- Event plan: https://g-c-g.github.io/Baffuday-/kin-plan.html
+
+### Decisions already made (do not reopen without asking)
+
+Check-in (black and white, colour-blocked): name + optional nickname; where do you live (Ghana, or Other with a world list); "If we became friends, what is one thing you would want us to do together?"; "Every friend group needs someone who... I am usually the one who..." (short); optional hot take (everyone will see it, no content rules). Tablets with a handler; QR codes in chunks of 20 scanned or pasted into the host laptop.
+
+Game screens (plain cream #EEE7D7, dark green text, green and red accents, not colour-blocked): the word only, no explanation when a card first shows. If the team gets it wrong and says Agoo (or the host presses A), the screen turns red, shows the meaning for 5 seconds with a draining bar, then the next card. Correct goes straight on. No "turn your back" line.
+
+Before each turn the TV introduces the guesser: name, lives in, "If we became friends...", "Usually the one who...", hot take in red with a fire animation under it (host can hide it per turn). Guessing starts only when the host presses start.
+
+Opening: Gold Coast Games logo, then Kin Social logo, then the poster. Closing: Gold Coast Games line plus the Instagram QR (@gold_coast_games).
+
+Teams: even sizes, similar people grouped together (or shuffled). Suggested splits shown once there are enough people. Up to 3 big teams (3 of 20) or 6 teams of 10. Nobody who has guessed guesses again; if the person called up is not there, the host picks someone else. Late arrivals added during a topic play from the next topic; those added in a break or before a topic can play straight away. They are named on the TV.
+
+Topics: 6 in a fixed order (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now). A short break screen between topics shows a countdown, the next topic and the topics after it. The host can stop at any point ("Stop here and show the winners", or key F) and gets the winner after N topics, or topic champions in 6-team mode. Ties are shown as ties; no points shows "No points yet".
+
+Host keys: Enter next, Space correct, A Agoo, U undo, P pause, N next team, F finish, Esc exit.
+
+Data safety: each tablet saves locally; host state survives a reload; Reset asks first; "Save backup file" and "Load a file" restore everyone.
+
+### Not built or not tested
+- Phone mode for Kin Social (tilt and voice). Only the TV/laptop version exists.
+- Real camera QR scanning, real TV/projector readability, real venue Wi-Fi, real microphone.
+- Two guessers per turn.
+- A final between topic winners in 6-team mode.
+
+### How to build and test
+- Rebuild the Kin pages: `python3 -I clients/kin-social/make_tv.py` (host/door/team html at the repo root). Rebuild the deck: `python3 -I clients/kin-social/build.py`.
+- Serve and test: `python3 -m http.server 8124` from the repo root, then `NODE_PATH=$(npm root -g) node qa/<test>.js`.
+- Tests that must pass: kinfull, kinplay, kinsplit, kinbreak, kinstop, kindata, kindoor, kinnick, kinoth, kincb. Old kinflow and kinbal test the removed captain flow and are expected to fail.
+- Push to the dev branch and to main, then wait until the live site shows the change before reporting.
+
+## Acceptance checklist (run in the rehearsal)
+
+1. Check in 6 people on a tablet: all fields save, nickname shows as `Name "Nick"`, half-filled form cannot save.
+2. Show codes, paste/scan into the host: all 6 appear. Paste the same code twice: no duplicates.
+3. Split into 3 teams: sizes within 1; "Group similar people" puts same answers together.
+4. Set 45 s turns and 15 total minutes, press Fit: note under it shows minutes and cards.
+5. Open the TV screen on the second display: opening sequence, then topic intro.
+6. Play 3 turns: introduction first, nothing starts until start is pressed; word only; Agoo gives red meaning for 5 s then next card; correct goes straight on; undo works.
+7. Break screen: countdown and upcoming topics shown; add one late arrival, TV names them.
+8. Press F mid-topic: winner after N topics (or tie / no points yet); closing screen shows the Instagram QR and it scans.
+9. Reload the host page mid-game: people, teams, scores and turn are kept. Save and load a backup file.
+10. Time one full turn including introduction and walk-up. Compare with the plan's 85 s estimate.
+
+## Weakest assumptions
+- The 40 s handover is an estimate, never measured.
+- Venue internet is assumed.
+- Teams of 20 around one TV stay engaged and can hear.

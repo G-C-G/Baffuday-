@@ -6,7 +6,8 @@
   "en": "Famous Ghanaian welcome greeting heard at homes, gates, and events.",
   "fr": "Célèbre bienvenue ghanéenne entendue partout, à la maison et en rue.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -15,7 +16,8 @@
   "en": "Playful online debate claiming Nigerian smoky jollof tops all rivals.",
   "fr": "Débat sans fin affirmant que le jollof fumé ghanéen est le meilleur.",
   "src": "library + pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -24,7 +26,8 @@
   "en": "Nonstop December concerts, beach hangouts, and diaspora reunions.",
   "fr": "Concerts, fêtes de plage et retrouvailles de la diaspora en décembre.",
   "src": "library + pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -33,7 +36,8 @@
   "en": "2019 homecoming campaign inviting the global diaspora back to Ghana.",
   "fr": "Campagne de retour de 2019 invitant la diaspora au Ghana.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -42,7 +46,8 @@
   "en": "Returning from abroad to reconnect with family, food, and roots.",
   "fr": "Retour de l’étranger pour retrouver famille, cuisine et racines.",
   "src": "pack:The Gambia + pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -51,7 +56,8 @@
   "en": "Accra’s arrival gate where hugs, tears, and traffic jams begin.",
   "fr": "Aéroport d’Accra, lieu des retrouvailles, larmes et embouteillages.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -60,7 +66,8 @@
   "en": "Yellow-striped minibus taxi where the mate shouts routes and fares.",
   "fr": "Minibus à bande jaune où l’apprenti crie les trajets et tarifs.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -69,7 +76,8 @@
   "en": "Gridlocked avenues where hawkers sell fans, plantain chips, and chargers.",
   "fr": "Embouteillages d’Accra où vendeurs proposent éventails, chips et chargeurs.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -78,7 +86,8 @@
   "en": "Warm everyday buddy greeting used between friends across Ghana.",
   "fr": "Mot courant entre amis au Ghana, l’équivalent de « pote ».",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -87,7 +96,8 @@
   "en": "Respectful title for older women, vendors, and family friends.",
   "fr": "Titre respectueux donné aux femmes aînées, vendeuses et amies.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -96,7 +106,8 @@
   "en": "Ghanaian living abroad who returns home with gifts and big stories.",
   "fr": "Ghanéen vivant à l’étranger, rentrant au pays avec cadeaux et récits.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -105,7 +116,8 @@
   "en": "Word for recurring power cuts that sparked jokes, songs, and memes.",
   "fr": "Terme désignant les coupures de courant, source de blagues et chants.",
   "src": "base + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -114,7 +126,8 @@
   "en": "Group chat full of jokes about relatives and forwarded messages.",
   "fr": "Groupe de discussion plein de blagues sur la famille et de messages transférés.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -123,7 +136,8 @@
   "en": "Long WhatsApp audio messages replacing short texts in group chats.",
   "fr": "Longs messages vocaux WhatsApp remplaçant les textos courts.",
   "src": "pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -132,7 +146,8 @@
   "en": "Carrying a charged battery brick everywhere just in case.",
   "fr": "Garder une batterie externe chargée partout, au cas où.",
   "src": "pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -141,7 +156,8 @@
   "en": "Ghana’s men’s national football team, four-time AFCON champions.",
   "fr": "Équipe masculine de football du Ghana, quadruple championne d’Afrique.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -150,7 +166,8 @@
   "en": "Accra street dance and sound mimicking daily moves like driving.",
   "fr": "Danse et son d’Accra mimant des gestes du quotidien.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -159,7 +176,8 @@
   "en": "Rapid-fire Ghanaian rapper who helped carry hiplife worldwide.",
   "fr": "Rappeur ghanéen au débit rapide, figure majeure du hiplife.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -168,7 +186,8 @@
   "en": "Raw-voiced Ghanaian vocalist blending drill, highlife, and street tales.",
   "fr": "Chanteur ghanéen mêlant drill, highlife et récits de rue.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -177,7 +196,8 @@
   "en": "Loud, charismatic Ghanaian dancehall star with huge crowd energy.",
   "fr": "Star ghanéenne du dancehall à l’énergie scénique explosive.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -186,7 +206,8 @@
   "en": "Acclaimed Ghanaian Afro-dancehall and reggae vocalist.",
   "fr": "Chanteur ghanéen majeur d’afro-dancehall et de reggae.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -195,7 +216,8 @@
   "en": "Singer-songwriter behind catchy Afrobeats and highlife songs.",
   "fr": "Auteur-compositeur d’afrobeats et de highlife très accrocheurs.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -204,7 +226,8 @@
   "en": "Singer known for smooth Afrobeats and romantic hits.",
   "fr": "Chanteur connu pour son afrobeats doux et ses tubes romantiques.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -213,7 +236,8 @@
   "en": "Bustling Accra strip of shops, eateries, signs, and night energy.",
   "fr": "Artère animée d’Accra : boutiques, restos, enseignes et soirées.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -222,7 +246,8 @@
   "en": "Lively Accra coast with horses, joggers, music, and Sunday crowds.",
   "fr": "Plage animée d’Accra : chevaux, joggeurs, musique et foule.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -231,7 +256,8 @@
   "en": "Bustling downtown Accra market for cloth, spices, and shouting.",
   "fr": "Marché animé du centre d’Accra : tissus, épices et brouhaha.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -240,7 +266,8 @@
   "en": "The 2018 film earned over a billion dollars.",
   "fr": "",
   "src": "base",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -249,7 +276,8 @@
   "en": "Karaoke means empty orchestra in Japanese.",
   "fr": "",
   "src": "base",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -258,7 +286,8 @@
   "en": "The word party comes from the Latin for part, a group.",
   "fr": "",
   "src": "base",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "1 Welcome home",
@@ -267,7 +296,8 @@
   "en": "Selfie was Oxford's word of the year in 2013.",
   "fr": "",
   "src": "base",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -276,7 +306,8 @@
   "en": "Rice and beans cooked with sorghum leaves, eaten with shito and gari.",
   "fr": "Riz et haricots cuits aux feuilles de sorgho, servis avec du shito.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -285,7 +316,8 @@
   "en": "Pounded cassava and plantain dough swallowed with rich hot soup.",
   "fr": "Pâte pilée de manioc et plantain servie avec une soupe chaude.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -294,7 +326,8 @@
   "en": "Fried plantain cubes tossed in spicy ginger, pepper, and anise.",
   "fr": "Cubes de plantain frits épicés au gingembre, piment et anis.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -303,7 +336,8 @@
   "en": "Dark, spicy pepper sauce made with oil, ginger, and dried fish.",
   "fr": "Sauce pimentée noire à l’huile, gingembre et poisson séché.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -312,7 +346,8 @@
   "en": "Steamed fermented corn dough wrapped tightly in corn or plantain leaves.",
   "fr": "Pâte de maïs fermentée cuite à la vapeur dans des feuilles.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -321,7 +356,8 @@
   "en": "Smooth, tangy cooked corn and cassava dough eaten with grilled tilapia.",
   "fr": "Pâte acidulée de maïs et manioc mangée avec du tilapia grillé.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -330,7 +366,8 @@
   "en": "Black-eyed pea stew in orange palm oil, served with fried plantain.",
   "fr": "Ragoût de haricots à l’huile de palme servi avec du plantain frit.",
   "src": "base + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -339,7 +376,8 @@
   "en": "Soft, round, sugary deep-fried dough balls loved for breakfast.",
   "fr": "Beignets ronds, moelleux et sucrés, très prisés le matin.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -348,7 +386,8 @@
   "en": "Crispy deep-fried black-eyed pea fritters, classic breakfast snack.",
   "fr": "Beignets croustillants de haricots, parfaits pour le petit déjeuner.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -357,7 +396,8 @@
   "en": "Spiced morning millet porridge served hot with sweet koose puffs.",
   "fr": "Bouillie de mil épicée servie chaude avec des beignets koose.",
   "src": "base + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -366,7 +406,8 @@
   "en": "Chilled red hibiscus drink flavoured with ginger, cloves, and pineapple.",
   "fr": "Boisson fraîche d’hibiscus parfumée au gingembre, clou et ananas.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -375,7 +416,8 @@
   "en": "Grilled tilapia with banku is a Ghanaian classic.",
   "fr": "",
   "src": "base",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -384,7 +426,8 @@
   "en": "Roadside eatery serving hearty local bowls, soups, and stews.",
   "fr": "Cantine de rue servant plats locaux, soupes et sauces généreuses.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -393,7 +436,8 @@
   "en": "Cold drinking water sold everywhere in a small tied plastic sachet.",
   "fr": "Eau potable fraîche vendue partout en petit sachet plastique.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -402,7 +446,8 @@
   "en": "Maker of Fan Ice and Fan Yogo street treats.",
   "fr": "Fabricant des glaces Fan Ice et du Fan Yogo vendus dans la rue.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -411,7 +456,8 @@
   "en": "Three-wheeled tricycle taxi common across Nigerian cities.",
   "fr": "Tricycle-taxi à trois roues, très courant dans les villes.",
   "src": "base + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -420,7 +466,8 @@
   "en": "Mobile money transfers used for tickets, rides, and market stalls.",
   "fr": "Paiements mobiles utilisés pour billets, trajets et marchés.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -429,7 +476,8 @@
   "en": "Kente is woven in strips by the Ashanti and Ewe peoples.",
   "fr": "",
   "src": "base + library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -438,7 +486,8 @@
   "en": "Hand-woven northern smock worn at ceremonies and Fugu Day.",
   "fr": "Tunique tissée du Nord portée aux fêtes et lors du Fugu Day.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -447,7 +496,8 @@
   "en": "Symbol and idea of learning from the past to move forward.",
   "fr": "Symbole et idée de revenir aux racines pour avancer.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -456,7 +506,8 @@
   "en": "Pan-African arts gathering uniting diaspora and Ghana in heritage.",
   "fr": "Rencontre panafricaine unissant diaspora et Ghana autour du patrimoine.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -465,7 +516,8 @@
   "en": "Accra street-art carnival with murals, parades, and wild costumes.",
   "fr": "Carnaval d’art urbain à Accra : fresques, parades et costumes.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -474,7 +526,8 @@
   "en": "Fast rhythmic jumping and clapping game played on playgrounds.",
   "fr": "Jeu rapide de sauts et frappes de mains dans les cours d’école.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -483,7 +536,8 @@
   "en": "Mancala board game using seeds in carved pits to outsmart rivals.",
   "fr": "Jeu de plateau mancala où l’on capture les graines adverses.",
   "src": "library + pack:The Gambia + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -492,7 +546,8 @@
   "en": "Dice board game played loudly at family gatherings and corners.",
   "fr": "Jeu de société à dés très disputé en famille et au quartier.",
   "src": "library + pack:The Gambia + pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -501,7 +556,8 @@
   "en": "Rope bridges high above rainforest trees in Central Ghana.",
   "fr": "Ponts suspendus au-dessus de la forêt tropicale au Ghana central.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -510,7 +566,8 @@
   "en": "Cool hilltop gardens above Accra lined with tall palm avenues.",
   "fr": "Jardins frais sur les hauteurs d’Accra, bordés de palmiers.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -519,7 +576,8 @@
   "en": "Tallest waterfall in West Africa, hidden in Volta’s hills.",
   "fr": "Plus haute cascade d’Afrique de l’Ouest, dans la Volta.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -528,7 +586,8 @@
   "en": "Ghana’s biggest wildlife park, famous for elephants by the lodge.",
   "fr": "Plus grand parc animalier du Ghana, célèbre pour ses éléphants.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -537,7 +596,8 @@
   "en": "Vast Accra parade ground with the independence arch and star.",
   "fr": "Grande place d’Accra avec l’arche de l’indépendance et l’étoile.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -546,7 +606,8 @@
   "en": "Classic West African brass-and-guitar sound loved across Nigeria.",
   "fr": "Genre ghanéen classique mêlant guitare, cuivres et rythmes locaux.",
   "src": "base + library + pack:Ghana + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -555,7 +616,8 @@
   "en": "Rap and hip-hop delivered in Twi, Ga, or Pidgin over highlife beats.",
   "fr": "Rap et hip-hop en twi, ga ou pidgin sur des rythmes highlife.",
   "src": "base + library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -564,7 +626,8 @@
   "en": "Beloved highlife icon whose romance and groove classics span decades.",
   "fr": "Icône du highlife aux classiques intemporels très populaires.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -573,7 +636,8 @@
   "en": "Highlife and Afrobeats singer known for melodic hooks.",
   "fr": "Chanteur de highlife et d’afrobeats aux refrains mélodiques.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -582,7 +646,8 @@
   "en": "Genre-bending Ghanaian-American alté singer with global reach.",
   "fr": "Chanteuse alté ghanéo-américaine à la pop audacieuse.",
   "src": "library + pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -591,7 +656,8 @@
   "en": "Informal expression meaning ‘I swear’ or ‘seriously’.",
   "fr": "Expression familière signifiant « je te jure » ou « sérieux ».",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -600,7 +666,8 @@
   "en": "Everyday plea for \"please,\" used in requests and jokes.",
   "fr": "« S’il te plaît » courant, utilisé pour demander ou plaisanter.",
   "src": "base + library + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -609,7 +676,8 @@
   "en": "Trouble, stress, or drama; \"no wahala\" means all good.",
   "fr": "Tracas, souci ou drame ; « no wahala » veut dire tout va bien.",
   "src": "base + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -618,7 +686,8 @@
   "en": "Pidgin phrase meaning a lot is going on.",
   "fr": "Expression pidgin : il se passe plein de choses.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -627,7 +696,8 @@
   "en": "Ghanaian exclamation showing surprise, shock or emphasis.",
   "fr": "Exclamation ghanéenne de surprise, de choc ou d’insistance.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -636,7 +706,8 @@
   "en": "Ghanaian phrase used to plead or soften a request.",
   "fr": "Formule ghanéenne pour supplier ou adoucir une demande.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -645,7 +716,8 @@
   "en": "Trouble, drama, or a sudden awkward mess everyone talks about.",
   "fr": "Embrouille, problème ou situation délicate dont tout le monde parle.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -654,7 +726,8 @@
   "en": "Fast, no-fuss errand or street deal done in a single stop.",
   "fr": "Démarche rapide ou coup de main réglé en un seul passage.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -663,7 +736,8 @@
   "en": "Twi expression meaning it is sweet or nice.",
   "fr": "Expression twi qui veut dire que c’est bon ou agréable.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -672,7 +746,8 @@
   "en": "Everyday Twi thank-you used across markets, taxis, and families.",
   "fr": "Merci courant en twi, utilisé au marché, en taxi et en famille.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -681,7 +756,8 @@
   "en": "Warm Twi morning greeting contracted from mema wo akye.",
   "fr": "Salutation matinale en twi, contraction de mema wo akye.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -690,7 +766,8 @@
   "en": "Twi phrase asking how someone is doing.",
   "fr": "Phrase twi pour demander comment va quelqu’un.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -699,7 +776,8 @@
   "en": "Playful street creole mixing English, Twi, Ga, and Hausa rhythms.",
   "fr": "Créole urbain mêlant anglais, twi, ga et haoussa au quotidien.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -708,7 +786,8 @@
   "en": "Tag question used to seek agreement, like ‘right?’",
   "fr": "Petit mot pour chercher l’accord, comme « n’est-ce pas ? ».",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -717,7 +796,8 @@
   "en": "Classic phrase people say right as they leave to go somewhere.",
   "fr": "Expression célèbre dite juste au moment de partir quelque part.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -726,7 +806,8 @@
   "en": "Popular Ghanaian women’s outfit: a fitted top with a skirt.",
   "fr": "Tenue ghanéenne populaire : haut ajusté et jupe assortie.",
   "src": "pack:Ghana",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -735,7 +816,8 @@
   "en": "Akan name from the weekday you were born, like Kofi or Ama.",
   "fr": "Prénom akan donné selon le jour de naissance, comme Kofi ou Ama.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -744,7 +826,8 @@
   "en": "Events start whenever people arrive, not when the flyer says.",
   "fr": "Les événements commencent quand les gens arrivent, pas à l’heure affichée.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -753,7 +836,8 @@
   "en": "Washing with a bucket and a cup when the tap runs dry.",
   "fr": "Se laver avec un seau et une tasse quand le robinet est à sec.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -762,7 +846,8 @@
   "en": "Friendly price haggling at the market, starting at half.",
   "fr": "Marchandage amical au marché, en commençant par la moitié du prix.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -771,7 +856,8 @@
   "en": "Someone says it is mild and your mouth disagrees.",
   "fr": "On vous dit que c’est doux, mais votre bouche n’est pas d’accord.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "2 Teach me",
@@ -780,7 +866,8 @@
   "en": "Cooking banana fried into dodo or roasted over street coals.",
   "fr": "Banane à cuire, frite en dodo ou grillée sur la braise.",
   "src": "base + pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -789,7 +876,8 @@
   "en": "Backyard grill party with music, spades and plates for everyone.",
   "fr": "Fête au barbecue au jardin avec musique, cartes et assiettes pour tous.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -798,7 +886,8 @@
   "en": "Fast partner card game known for loud table talk.",
   "fr": "Jeu de cartes en équipe, connu pour ses taquineries à table.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -807,7 +896,8 @@
   "en": "Big college weekend of marching bands, parades and reunions.",
   "fr": "Grand week-end étudiant : fanfares, défilés et retrouvailles.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -816,7 +906,8 @@
   "en": "Team stomping and clapping routines performed in tight rhythm.",
   "fr": "Numéros d’équipe mêlant pas frappés et claquements en rythme.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -825,7 +916,8 @@
   "en": "Line dance everyone knows from weddings and cookouts.",
   "fr": "Danse en ligne que tout le monde connaît des mariages.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -834,7 +926,8 @@
   "en": "Call-out line dance: to the right, to the left, now kick.",
   "fr": "Danse en ligne guidée : à droite, à gauche, puis un coup de pied.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -843,7 +936,8 @@
   "en": "Comfort cooking like greens, cornbread and baked mac and cheese.",
   "fr": "Cuisine réconfortante : légumes verts, pain de maïs, macaronis gratinés.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -852,7 +946,8 @@
   "en": "Baked cheesy pasta, the holiday table’s most guarded dish.",
   "fr": "Pâtes gratinées au fromage, le plat le plus convoité des fêtes.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -861,7 +956,8 @@
   "en": "Spiced orange pie served at holiday dinners.",
   "fr": "Tarte épicée à la patate douce servie aux repas de fête.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -870,7 +966,8 @@
   "en": "Classic TV dance show with its famous line of dancers.",
   "fr": "Émission de danse culte avec sa célèbre haie de danseurs.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -879,7 +976,8 @@
   "en": "Neighbourhood spot for fresh cuts, jokes and big opinions.",
   "fr": "Salon de quartier pour coupes, blagues et grands débats.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -888,7 +986,8 @@
   "en": "Relatives reconnect, share food and catch up.",
   "fr": "",
   "src": "library + pack:The Gambia",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -897,7 +996,8 @@
   "en": "Hours in the chair for braids, chatting and watching films.",
   "fr": "Des heures sur la chaise pour des tresses, entre discussions et films.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -906,7 +1006,8 @@
   "en": "Late-November feast with turkey, sides and family debates.",
   "fr": "Festin de fin novembre : dinde, accompagnements et débats en famille.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "3 Both worlds",
@@ -915,7 +1016,8 @@
   "en": "Relatives at arrivals with hugs and far too many questions.",
   "fr": "Des proches à l’arrivée, avec des câlins et trop de questions.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -924,7 +1026,8 @@
   "en": "Mail-in kit that starts the ‘where are my people from?’ story.",
   "fr": "Kit postal qui lance l’histoire « d’où viennent mes ancêtres ? ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "3 Both worlds",
@@ -933,7 +1036,8 @@
   "en": "Wide awake at 3 a.m. and sleepy at lunch after a long flight.",
   "fr": "Bien éveillé à 3 h du matin, somnolent à midi après un long vol.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -942,7 +1046,8 @@
   "en": "Happily convinced something unlikely is definitely going to happen.",
   "fr": "Convaincu et ravi qu’une chose improbable va sûrement arriver.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -951,7 +1056,8 @@
   "en": "Slang for ‘I am not lying’.",
   "fr": "Argot pour « je ne mens pas ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -960,7 +1066,8 @@
   "en": "Slang for something so tasty it is hard to describe.",
   "fr": "Argot pour un plat si bon qu’on ne sait plus quoi dire.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -969,7 +1076,8 @@
   "en": "Doing something so well that everyone has to notice.",
   "fr": "Réussir si bien que tout le monde doit le remarquer.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -978,7 +1086,8 @@
   "en": "A tiny thing that suddenly turns you off someone.",
   "fr": "Un petit détail qui vous fait soudain changer d’avis sur quelqu’un.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -987,7 +1096,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -996,7 +1106,8 @@
   "en": "Friendly advice to log off and go outside.",
   "fr": "Conseil amical : déconnectez-vous et allez dehors.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1005,7 +1116,8 @@
   "en": "Slang for ‘it gives off the vibe of’.",
   "fr": "Argot pour « ça donne l’ambiance de ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1014,7 +1126,8 @@
   "en": "Someone trying too hard to be chosen over everyone else.",
   "fr": "Quelqu’un qui force pour être choisi plus que les autres.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1023,7 +1136,8 @@
   "en": "Someone who does way too much for a person they like.",
   "fr": "Quelqu’un qui en fait beaucoup trop pour la personne qui lui plaît.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1032,7 +1146,8 @@
   "en": "Slang for ‘a little’ or ‘secretly’.",
   "fr": "Argot pour « un peu » ou « en secret ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1041,7 +1156,8 @@
   "en": "A good sign in a person that makes you relax.",
   "fr": "Un bon signe chez quelqu’un qui met à l’aise.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1050,7 +1166,8 @@
   "en": "A harmless but weird habit that is neither good nor bad.",
   "fr": "Une manie bizarre mais inoffensive, ni bonne ni mauvaise.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1059,7 +1176,8 @@
   "en": "A big and visible change for the better.",
   "fr": "Un changement visible et très positif.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1068,7 +1186,8 @@
   "en": "That secondhand embarrassment that makes you wince.",
   "fr": "Cette gêne par procuration qui fait grimacer.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1077,7 +1196,8 @@
   "en": "Fear of missing out on the party everyone is posting.",
   "fr": "Peur de rater la fête dont tout le monde parle.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1086,7 +1206,8 @@
   "en": "Paying bills and doing chores while pretending to be calm.",
   "fr": "Payer les factures et faire les corvées en faisant semblant d’être serein.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1095,7 +1216,8 @@
   "en": "So hungry that you are rude to everyone.",
   "fr": "Tellement affamé qu’on devient désagréable.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1104,7 +1226,8 @@
   "en": "A request to share the gossip right now.",
   "fr": "Demande de raconter tout de suite les potins.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1113,7 +1236,8 @@
   "en": "Proof, usually screenshots, that you are telling the truth.",
   "fr": "Des preuves, souvent des captures d’écran.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1122,7 +1246,8 @@
   "en": "A quick, witty reply to someone’s jab.",
   "fr": "Une réponse vive et spirituelle à une pique.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1131,7 +1256,8 @@
   "en": "Juicy news, stories, or friendly catch-up chatter.",
   "fr": "Bonnes histoires, nouvelles ou confidences entre amis.",
   "src": "pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1140,7 +1266,8 @@
   "en": "Relocating abroad quickly in search of study or work.",
   "fr": "Partir vivre à l’étranger pour étudier ou travailler.",
   "src": "pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1149,7 +1276,8 @@
   "en": "Playful slang for feeling broke after big spending.",
   "fr": "Argot amusant pour être à sec après de grosses dépenses.",
   "src": "pack:Nigeria",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1158,7 +1286,8 @@
   "en": "‘My ___ era’: the phase of life you are fully in.",
   "fr": "« Mon ère ___ » : la phase que vous vivez à fond.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1167,7 +1296,8 @@
   "en": "Confident, stylish person who knows exactly how good they look.",
   "fr": "Personne sûre d’elle et stylée, consciente de son allure.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1176,7 +1306,8 @@
   "en": "UK slang for very good-looking.",
   "fr": "Argot britannique pour très beau ou très belle.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1185,7 +1316,8 @@
   "en": "UK slang for attractive, or just really excellent.",
   "fr": "Argot britannique pour séduisant, ou tout simplement excellent.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1194,7 +1326,8 @@
   "en": "UK and Jamaican greeting meaning ‘what is going on?’.",
   "fr": "Salut britannique et jamaïcain signifiant « quoi de neuf ? ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1203,7 +1336,8 @@
   "en": "UK slang for the group of guys you roll with.",
   "fr": "Argot britannique pour la bande de potes avec qui on traîne.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1212,7 +1346,8 @@
   "en": "UK tag meaning ‘isn’t it?’ added to the end of a sentence.",
   "fr": "Terme britannique pour « n’est-ce pas ? » en fin de phrase.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1221,7 +1356,8 @@
   "en": "UK slang for being really excited or hyped.",
   "fr": "Argot britannique pour être très excité ou survolté.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1230,7 +1366,8 @@
   "en": "UK slang for something that is just bad luck or annoying.",
   "fr": "Argot britannique pour une situation agaçante ou de la malchance.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1239,7 +1376,8 @@
   "en": "UK ritual of grabbing peri-peri chicken with friends.",
   "fr": "Rituel britannique : un poulet peri-peri entre amis.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "UK"
  },
  {
   "round": "5 Slang",
@@ -1248,7 +1386,8 @@
   "en": "American slang for ‘okay, deal’ or ‘for sure’.",
   "fr": "Argot américain pour « d’accord, ça marche » ou « sûr ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1257,7 +1396,8 @@
   "en": "American slang for ‘about to’, like ‘I’m finna go’.",
   "fr": "Argot américain pour « sur le point de », comme « I’m finna go ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1266,7 +1406,8 @@
   "en": "American slang for effortlessly cool style and outfits.",
   "fr": "Argot américain pour un style et des tenues très cool.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1275,7 +1416,8 @@
   "en": "Showing off your outfit before you head out.",
   "fr": "Montrer sa tenue avant de sortir.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1284,7 +1426,8 @@
   "en": "Something feels special in a way nothing else does.",
   "fr": "Quelque chose qui fait un effet unique, différent du reste.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1293,7 +1436,8 @@
   "en": "American slang for ‘I get it, no need to explain’.",
   "fr": "Argot américain pour « j’ai compris, pas besoin d’expliquer ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1302,7 +1446,8 @@
   "en": "A term of affection for your person or best friend.",
   "fr": "Terme affectueux pour sa personne préférée ou son meilleur ami.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1311,7 +1456,8 @@
   "en": "Your closest group of friends, always in the group photo.",
   "fr": "Votre bande d’amis les plus proches, toujours sur la photo.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1320,7 +1466,8 @@
   "en": "Southern American word for ‘all of you’.",
   "fr": "Mot du sud des États-Unis pour « vous tous ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "US"
  },
  {
   "round": "5 Slang",
@@ -1329,7 +1476,8 @@
   "en": "Ghanaian way of saying ‘little by little’ or ‘take it easy’.",
   "fr": "Façon ghanéenne de dire « petit à petit » ou « doucement ».",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1338,7 +1486,8 @@
   "en": "Ghanaian exclamation of surprise, shock or delight.",
   "fr": "Exclamation ghanéenne de surprise, de choc ou de joie.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1347,7 +1496,8 @@
   "en": "Ghanaian way of calling a girl or woman pretty.",
   "fr": "Façon ghanéenne de dire qu’une fille ou une femme est jolie.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "5 Slang",
@@ -1356,7 +1506,8 @@
   "en": "Ghanaian way of calling a guy handsome and well put together.",
   "fr": "Façon ghanéenne de dire qu’un homme est beau et soigné.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1365,7 +1516,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1374,7 +1526,8 @@
   "en": "A warning sign someone points out loudly about a date.",
   "fr": "Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1383,7 +1536,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1392,7 +1546,8 @@
   "en": "Sending a casual message to someone’s inbox with big hopes.",
   "fr": "Envoyer un message décontracté avec de grands espoirs.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1401,7 +1556,8 @@
   "en": "Disappearing from a chat without a single word.",
   "fr": "Disparaître d’une conversation sans un mot.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1410,7 +1566,8 @@
   "en": "Slang for natural charm when talking to someone you like.",
   "fr": "Argot pour le charme naturel face à quelqu’un qui nous plaît.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1419,7 +1576,8 @@
   "en": "How you prefer to give and get affection: words, gifts, time.",
   "fr": "Votre façon de donner et recevoir de l’affection : mots, cadeaux, temps.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1428,7 +1586,8 @@
   "en": "Sending a second message before the first gets a reply.",
   "fr": "Envoyer un second message avant la réponse au premier.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1437,7 +1596,8 @@
   "en": "Best behaviour, firm handshake and a plate you must finish.",
   "fr": "Bonne conduite, poignée de main ferme et assiette à finir.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1446,7 +1606,8 @@
   "en": "Friends or couples dressed alike for a party or photo.",
   "fr": "Amis ou couples habillés pareil pour une fête ou une photo.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1455,7 +1616,8 @@
   "en": "Gift exchange where you buy for one random name.",
   "fr": "Échange de cadeaux où l’on offre à un nom tiré au sort.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1464,7 +1626,8 @@
   "en": "Weddings bring families together for food, music and dancing.",
   "fr": "",
   "src": "pack:The Gambia",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1473,7 +1636,8 @@
   "en": "Two people swaying close to an old love song.",
   "fr": "Deux personnes se balançant sur une vieille chanson d’amour.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1482,7 +1646,8 @@
   "en": "The friend who loudly cheers you on in every room.",
   "fr": "L’ami qui vous encourage bruyamment partout.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1491,7 +1656,8 @@
   "en": "The guest you bring along, sometimes after much debate.",
   "fr": "L’invité qu’on amène, parfois après bien des débats.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1500,7 +1666,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1509,7 +1676,8 @@
   "en": "The friend who talks you up so you do not have to.",
   "fr": "L’ami qui vous met en valeur à votre place.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1518,7 +1686,8 @@
   "en": "A cheesy opener someone swears will work.",
   "fr": "Une phrase d’accroche ringarde dont on jure qu’elle marche.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1527,7 +1696,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1536,7 +1706,8 @@
   "en": "Someone you like and pretend you do not.",
   "fr": "Quelqu’un qui vous plaît et que vous faites semblant d’ignorer.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1545,7 +1716,8 @@
   "en": "Realising the casual thing is not casual anymore.",
   "fr": "Réaliser que ce qui semblait léger ne l’est plus.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1554,7 +1726,8 @@
   "en": "Hinting at a new relationship online without showing a face.",
   "fr": "Laisser deviner une nouvelle relation en ligne sans montrer de visage.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1563,7 +1736,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1572,7 +1746,8 @@
   "en": "Swipe, match, and a very long wait for a reply.",
   "fr": "Un swipe, un match et une très longue attente de réponse.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1581,7 +1756,8 @@
   "en": "The message that says ‘you up?’ and means a lot more.",
   "fr": "Le message « tu dors ? » qui veut dire bien plus.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1590,7 +1766,8 @@
   "en": "Seeing your message opened and never answered.",
   "fr": "Voir son message lu mais sans réponse.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1599,7 +1776,8 @@
   "en": "",
   "fr": "",
   "src": "library",
-  "new": false
+  "new": false,
+  "for": "all"
  },
  {
   "round": "4 Cheeky (clean)",
@@ -1608,6 +1786,7 @@
   "en": "A pair so in sync that everyone screenshots them.",
   "fr": "Un duo si complice que tout le monde les prend en capture.",
   "src": "new for Kin Social",
-  "new": true
+  "new": true,
+  "for": "all"
  }
 ]

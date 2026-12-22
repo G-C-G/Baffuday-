@@ -115,6 +115,10 @@ NEW = {
   ("Talking stage","Chatting and flirting before anyone says what this is.","Discuter et flirter avant que personne ne dise ce que c’est.",2),
   ("Couple goals","A pair so in sync that everyone screenshots them.","Un duo si complice que tout le monde les prend en capture.",1)],
 }
+
+US = {"Cookout","Spades","HBCU homecoming","Step show","Electric Slide","Cupid Shuffle","Soul food","Mac and cheese","Sweet potato pie","Soul Train","Thanksgiving","Bet","Finna","Drip","Fit check","Hits different","Say less","Bae","Y’all"}
+UK = {"Leng","Peng","Wagwan","Mandem","Innit","Gassed","Peak","Cheeky Nando’s"}
+def aud(n): return 'US' if n in US else 'UK' if n in UK else 'all'
 deck = []; missing = []
 for rnd, names in OLD.items():
     for n in names:
@@ -129,6 +133,7 @@ for rnd, items in NEW.items():
         if x:
             deck.append(dict(round=rnd, card=x['card'], tier=int(x['tier'] or 2), en=x['meaning'], fr=x['meaning_fr'], src=x['in'] or x['scope'], new=False)); continue
         deck.append(dict(round=rnd, card=n, tier=t, en=en, fr=fr, src='new for Kin Social', new=True))
+for d in deck: d['for']=aud(d['card'])
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
 rounds = sorted({d['round'] for d in deck})
@@ -138,6 +143,6 @@ for r in rounds:
     cs = [d for d in deck if d['round'] == r]
     h.append('<h2>%s &middot; %d</h2><p class=s>%s</p><div class=g>' % (html.escape(r), len(cs), note[r]))
     for d in cs:
-        h.append('<div class=c>%s<b>%s</b><small>%s</small><div class=t>tier %d &middot; %s</div></div>' % ('<span class=n>NEW</span>' if d['new'] else '', html.escape(d['card']), html.escape(d['en']), d['tier'], html.escape(d['src'])))
+        h.append('<div class=c>%s<b>%s</b><small>%s</small><div class=t>tier %d &middot; %s</div></div>' % (('<span class=n>NEW</span>' if d['new'] else '')+('<span class=n style="background:#a3200f;color:#fff">%s only</span>' % d['for'] if d['for']!='all' else ''), html.escape(d['card']), html.escape(d['en']), d['tier'], html.escape(d['src'])))
     h.append('</div>')
 open('clients/kin-social/preview.html', 'w', encoding='utf8').write(''.join(h))

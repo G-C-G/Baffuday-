@@ -63,8 +63,10 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
     { id: "size", title: "How many play in one game?", sub: "Together, at the same time.", type: "one", opts: ["Up to 8", "9 to 20", "21 to 50", "Everyone at once", "Not sure yet"] },
     { id: "ages", title: "Who will be in the room?", sub: "Tap every age group.", type: "multi", opts: ["Under 18", "18 to 24", "25 to 34", "35 to 44", "45 to 59", "60 and over"], two: 1 },
     { id: "know", title: "How well do they know each other?", sub: "", type: "one", opts: ["Total strangers", "Mostly strangers", "A mix", "Friends already"] },
+    { id: "aim", title: "What is the event for?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["Meet new people", "Celebrate something", "Launch or promote something", "Grow the community", "Raise money", "Just have fun"] },
     { id: "feel", title: "After the game, people should feel...", sub: "Pick up to 3.", type: "multi", max: 3, opts: ["Welcome", "Laughing", "Connected", "Curious", "Proud", "Brave", "Competitive", "Relaxed", "Surprised", "Inspired"], two: 1 },
-    { id: "goal", title: "What is the game for?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["Break the ice", "Get strangers talking", "Build a community", "Pure entertainment", "Promote something", "Get sign-ups", "Learn something"] },
+    { id: "learn", title: "What should people learn?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["About each other", "About our culture and history", "About the brand or cause", "A new skill", "About themselves", "Fun facts and trivia", "Nothing, just fun"] },
+    { id: "win", title: "What would make it a success?", sub: "Pick up to 3.", type: "multi", max: 3, opts: ["People talk to someone new", "Lots of laughter", "Everyone stays to the end", "Photos shared online", "New sign-ups or members", "People come back", "Good feedback", "Sponsor is happy"] },
     { id: "topics", title: "What should the game talk about?", sub: "", type: "topics" },
     { id: "tone", title: "How cheeky can it be?", sub: "", type: "one", opts: ["Family-friendly", "A little cheeky", "Adults only"] },
     { id: "where", title: "How will it be played?", sub: "Tap all that apply.", type: "multi", opts: ["On phones", "On a big screen", "Printed cards", "With a host", "Online", "Not sure yet"], two: 1 },
@@ -74,7 +76,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
     { id: "notes", title: "Anything else we should know?", sub: "Something to include, or something to avoid. Optional.", type: "long" }
   ];
   var N = STEPS.length;                 // question screens; screen 0 = intro, N+1 = done
-  var A = { brand: "", name: "", room: "", size: "", len: "", often: "", ages: [], know: "", feel: [], goal: [], topics: {}, tone: "", where: [], when: "", notes: "" };
+  var A = { event: "", room: "", size: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", whereOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", where: [], when: "", notes: "" };
   var at = 0;
   try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.A) { A = Object.assign(A, sv.A); at = Math.min(sv.at || 0, N + 1); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ A: A, at: at })); } catch (e) {} }
@@ -100,6 +102,11 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       g.appendChild(b);
     });
     root.appendChild(g);
+    if (s.type === "multi" && s.id !== "ages") otherBox(root, s.id + "Other", "Other (optional)", "Type your own");
+  }
+  function otherBox(root, key, label, ph) {
+    var l = el("label", "", label); l.setAttribute("for", "o-" + key); root.appendChild(l);
+    var i = el("input"); i.type = "text"; i.id = "o-" + key; i.autocomplete = "off"; i.placeholder = ph; i.value = A[key] || ""; i.oninput = function () { A[key] = i.value.slice(0, 120); save(); }; root.appendChild(i);
   }
   function topics(root) {
     var lg = el("div", "legend"); lg.innerHTML = '<span>Tap once: <b class="l">love it</b></span><span>Twice: <b class="a">avoid</b></span><span>Three times: clear</span>'; root.appendChild(lg);
@@ -111,6 +118,8 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       g.appendChild(b);
     });
     root.appendChild(g);
+    otherBox(root, "loveOther", "Other topics to talk about", "Type your own");
+    otherBox(root, "avoidOther", "Other topics to avoid", "Type your own");
   }
   function nextBtn(root, label, ghost) {
     var c = el("div", "cta"); var b = el("button", "btn" + (ghost ? " ghost" : ""), label || "Next"); b.type = "button"; b.onclick = function () { go(at + 1); }; c.appendChild(b); root.appendChild(c); return c;
@@ -124,9 +133,9 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       h.appendChild(el("span", "pill", "Quick brief"));
       h.appendChild(el("h1", "", "Let\u2019s build your game"));
       h.appendChild(el("p", "sub", N + " quick taps. About 3 minutes. At the end you get a PDF to send back to us. Nothing is stored anywhere but on your phone."));
-      function field(id, label, ph, key, ac) { var l = el("label", "", label); l.setAttribute("for", id); h.appendChild(l); var i = el("input"); i.type = "text"; i.id = id; i.autocomplete = ac; i.placeholder = ph; i.value = A[key]; i.oninput = function () { A[key] = i.value.slice(0, 60); save(); }; h.appendChild(i); return i; }
-      var ib = field("br", "Your group or brand name", "e.g. Kinch Social", "brand", "organization"), inp = field("nm", "Your name", "e.g. Ama", "name", "name");
-      root.appendChild(h); var c = nextBtn(root, "Start"); c.firstChild.onclick = function () { A.brand = ib.value.slice(0, 60); A.name = inp.value.slice(0, 60); go(1); };
+      var l = el("label", "", "Name of the event"); l.setAttribute("for", "ev"); h.appendChild(l);
+      var ib = el("input"); ib.type = "text"; ib.id = "ev"; ib.autocomplete = "off"; ib.placeholder = "e.g. Friday Mixer"; ib.value = A.event; ib.oninput = function () { A.event = ib.value.slice(0, 80); save(); }; h.appendChild(ib);
+      root.appendChild(h); var c = nextBtn(root, "Start"); c.firstChild.onclick = function () { A.event = ib.value.slice(0, 80); go(1); };
       c.appendChild(el("p", "note", "Made with Gold Coast Games")); return;
     }
     if (at === N + 1) return done(root);
@@ -140,13 +149,14 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
   }
 
   function line(a) { return a.length ? a.join(", ") : ""; }
+  function L(arr, other) { var a = arr.slice(); if (other && other.trim()) a.push(other.trim()); return a.join(", "); }
   function summary() {
     var love = [], avoid = []; TOPICS.forEach(function (t) { if (A.topics[t] === "love") love.push(t); else if (A.topics[t] === "avoid") avoid.push(t); });
     return [
       ["Who is in the room", [["People expected in the room", A.room], ["Players in one game", A.size], ["Ages", line(A.ages)], ["How well they know each other", A.know]]],
-      ["What it should do", [["People should feel", line(A.feel)], ["The game is for", line(A.goal)]]],
-      ["What to talk about", [["Love these topics", line(love)], ["Avoid these topics", line(avoid)], ["How cheeky", A.tone]]],
-      ["How and when", [["Played", line(A.where)], ["Length of one game", A.len], ["One event or many", A.often], ["Needed", A.when]]],
+      ["What it should do", [["The event is for", L(A.aim, A.aimOther)], ["People should feel", L(A.feel, A.feelOther)], ["People should learn", L(A.learn, A.learnOther)], ["A success looks like", L(A.win, A.winOther)]]],
+      ["What to talk about", [["Love these topics", L(love, A.loveOther)], ["Avoid these topics", L(avoid, A.avoidOther)], ["How cheeky", A.tone]]],
+      ["How and when", [["Played", L(A.where, A.whereOther)], ["Length of one game", A.len], ["One event or many", A.often], ["Needed", A.when]]],
       ["Anything else", [["Notes", A.notes]]]
     ];
   }
@@ -172,9 +182,9 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
     function tc(h) { var c = rgb(h); doc.setTextColor(c[0], c[1], c[2]); }
     function need(h) { if (y + h > 790) { doc.addPage(); y = 56; } }
     var cw = W / 3, cols = ["#D01018", "#F8B808", "#185828"]; cols.forEach(function (h, i) { var c = rgb(h); doc.setFillColor(c[0], c[1], c[2]); doc.rect(i * cw, 0, cw + 1, 9, "F"); });
-    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(26); doc.text("Game brief" + (clean(A.brand) ? ": " + clean(A.brand) : ""), M, 62);
+    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(26); doc.text("Game brief" + (clean(A.event) ? ": " + clean(A.event) : ""), M, 62);
     tc("#6B6575"); doc.setFont("helvetica", "normal"); doc.setFontSize(11);
-    var who = clean(A.name) ? "Filled in by " + clean(A.name) : "Filled in on a phone"; doc.text(who + "  |  " + new Date().toISOString().slice(0, 10), M, 84);
+    doc.text("Filled in " + new Date().toISOString().slice(0, 10), M, 84);
     y = 124;
     summary().forEach(function (sec) {
       var rows = sec[1].filter(function (r) { return r[1]; }); if (!rows.length) return;
@@ -187,7 +197,7 @@ label{display:block;font-size:14px;opacity:.7;margin:0 0 6px}
       }); y += 6;
     });
     var n = doc.getNumberOfPages(); for (var p = 1; p <= n; p++) { doc.setPage(p); tc("#8A8096"); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text("Gold Coast Games  |  page " + p + " of " + n, M, 820); }
-    var fn = "Game-brief" + (clean(A.brand) ? "-" + clean(A.brand).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") : "") + ".pdf";
+    var fn = "Game-brief" + (clean(A.event) ? "-" + clean(A.event).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") : "") + ".pdf";
     if (share) {
       try { var f = new File([doc.output("blob")], fn, { type: "application/pdf" }); if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: fn }).catch(function () {}); return; } } catch (e) {}
     }

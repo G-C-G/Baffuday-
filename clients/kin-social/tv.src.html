@@ -20,7 +20,7 @@ input.n{width:70px}
 .tag{position:absolute;top:2cqw;left:3cqw;font-size:2cqw;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .logo{width:26cqw;height:26cqw;object-fit:contain}
 .logo.g{filter:none}
-.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.lev{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;text-align:left}.lev p{margin:0 0 1cqw;font-size:2cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lev i{display:block;height:1.4cqw;background:rgba(255,255,255,.3)}.lev i b{display:block;height:100%;background:#fff}.mem{display:flex;flex-wrap:wrap;gap:.8cqw 2cqw;justify-content:center;max-width:90cqw;margin-top:2cqw;font-size:1.7cqw;color:#333}.mem b{color:#000}.lg{position:absolute;top:2.2cqw;height:7cqw;width:7cqw;object-fit:contain}.stage.red .lg:first-child{filter:invert(1)}.stage.red .lg+.lg{background:#fff;padding:.5cqw;border-radius:50%}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.lev{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;text-align:left}.lev p{margin:0 0 1cqw;font-size:2cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lev i{display:block;height:1.4cqw;background:rgba(255,255,255,.3)}.lev i b{display:block;height:100%;background:#fff}.intro{margin-top:2cqw}.intro p{margin:.7cqw 0;font-size:3cqw}.intro b{font-weight:800}.mem{display:flex;flex-wrap:wrap;gap:.8cqw 2cqw;justify-content:center;max-width:90cqw;margin-top:2cqw;font-size:1.7cqw;color:#333}.mem b{color:#000}.lg{position:absolute;top:2.2cqw;height:7cqw;width:7cqw;object-fit:contain}.stage.red .lg:first-child{filter:invert(1)}.stage.red .lg+.lg{background:#fff;padding:.5cqw;border-radius:50%}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
 .seq .a{animation:a 4.2s both}.seq .b{animation:b 4.2s both}
 @keyframes a{0%{opacity:0}15%,45%{opacity:1}60%,100%{opacity:0}}
 @keyframes b{0%,50%{opacity:0}70%,100%{opacity:1}}
@@ -37,7 +37,9 @@ table.s{border-collapse:collapse;font-size:3cqw;margin-top:2cqw}table.s td{paddi
 var DECK=__DECK__, GCG="__GCG__", KIN="__KIN__";
 var KINT="__KINT__";
 var BASED=['Ghana','UK','USA','Canada','Germany','Switzerland','Elsewhere in Africa','Somewhere else'],THING=['Going out and exploring','Staying in with a movie','Game nights','Beach days','A long table of good food','Dancing','Road trips and day trips','Late-night deep conversations','Live music and concerts'],WHO=['The bridge','The hot-take person','The hype person','The planner','The funny one','The storyteller','The listener','The photographer','The food finder'];
-var CKEY={1:'UK',2:'US',3:'CA',4:'DE',5:'CH'};
+var CKEY={'United Kingdom':'UK','United States':'US','Canada':'CA','Germany':'DE','Switzerland':'CH'};
+function th(x){return typeof x.t=='number'?THING[x.t]:(x.t||'')}function wh(x){return typeof x.w=='number'?WHO[x.w]:(x.w||'')}
+function loc(x){return typeof x.b=='number'?BASED[x.b]:(x.b||'')}
 var SESS=['1 Ice-breakers','2 Culture shock','3 Living modern Africa'], SNAME=['Ice-breakers','Culture shock','Living modern Africa'];
 var TV=/[?&]tv\b/.test(location.search)||location.hash=='#tv', ch=new BroadcastChannel('kinsocial');
 var S=load()||fresh();
@@ -59,14 +61,14 @@ function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60
 function R(){return S.rounds>0?S.rounds:Math.max.apply(null,S.teams.map(function(t){return Math.max(1,(t.m||[]).length)}))}
 function sched(T,ri){return T.m&&T.m.length?T.m[ri%T.m.length]:null}
 function who(T){var g=S.gs||(sched(T,S.ri)||{}).n||'';return g}
-function mem(T){if(!T.m||!T.m.length)return'';return'<div class=mem>'+T.m.map(function(x){return'<span><b>'+esc(x.n)+'</b> '+[BASED[x.b],THING[x.t],WHO[x.w]].filter(Boolean).map(esc).join(' &middot; ')+'</span>'}).join('')+'</div>'}
+function mem(T){if(!T.m||!T.m.length)return'';return'<div class=mem>'+T.m.map(function(x){return'<span><b>'+esc(x.n)+'</b> '+[loc(x),th(x),wh(x)].filter(Boolean).map(esc).join(' &middot; ')+'</span>'}).join('')+'</div>'}
 function stage(){
   var h='',T=S.teams[S.ti];
   switch(S.screen){
   case 'setup':h='<img class=logo src="'+KIN+'"><p class=mid>Friendsmas Pregame Community Mixer</p>';break;
   case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
   case 'sessionintro':h='<p class=sm>Theme '+(S.si+1)+' of 3</p><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and fun.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. '+R()+' rounds. '+S.sec+' seconds a turn.</p>';break;
-  case 'ready':var sg=sched(T,S.ri),gn=who(T),gm=(sg&&gn==sg.n)?[BASED[sg.b],THING[sg.t],WHO[sg.w]].filter(Boolean).map(esc).join(' &middot; '):'';h='<p class=sm>'+esc(SNAME[S.si])+' &middot; Round '+(S.ri+1)+' of '+R()+'</p><p class=sm>Up next</p><p class=big style="font-size:8cqw">'+esc(T.name)+'</p>'+(gn?'<p class=mid style="font-size:5cqw;font-weight:800;margin-top:3cqw">'+esc(gn)+', you are guessing</p>'+(gm?'<p class=sm>'+gm+'</p>':'')+'<p class=mid>Turn your back to the screen. Team, get ready to explain.</p>':'<p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>');break;
+  case 'ready':var sg=sched(T,S.ri),gn=who(T),gm=(sg&&gn==sg.n)?'<div class=intro><p>Lives in <b>'+esc(loc(sg))+'</b></p><p>Out with people: <b>'+esc(th(sg))+'</b></p><p>In a group: <b>'+esc(wh(sg))+'</b></p></div>':'';h='<p class=sm>'+esc(SNAME[S.si])+' &middot; Round '+(S.ri+1)+' of '+R()+'</p><p class=sm>Up next</p><p class=big style="font-size:8cqw">'+esc(T.name)+'</p>'+(gn?'<p class=mid style="font-size:5cqw;font-weight:800;margin-top:3cqw">'+esc(gn)+', you are guessing</p>'+(gm||'')+'<p class=mid>Turn your back to the screen. Team, get ready to explain.</p>':'<p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>');break;
   case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=clock>'+fmt(l)+'</div><p class=rv>Agoo!</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><div class=lev><p>Next card</p><i><b style="width:'+Math.max(0,Math.min(100,(S.revUntil-Date.now())/50))+'%"></b></i></div>';break}h='<div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
   case 'turnend':h='<p class=sm>'+esc(T.name)+'</p><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
   case 'sessionend':var r=ranked(S.si);h='<p class=sm>'+esc(SNAME[S.si])+' result</p><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
@@ -118,7 +120,7 @@ function ctl(){
   c.innerHTML=h;
 }
 var stream=null,raf=0;
-function roomCounts(list){var c={US:0,UK:0,CA:0,DE:0,CH:0},tot=0,parts=[];(list||S.draft).forEach(function(t){(t.m||[]).forEach(function(x){tot++;var k=CKEY[x.b];if(k)c[k]++})});for(var k in c)if(c[k])parts.push(k+' '+c[k]);return{c:c,txt:tot?(tot+' people. '+(parts.join(', ')||'no one from those countries')+'.'):'no members entered yet.'}}
+function roomCounts(list){var c={US:0,UK:0,CA:0,DE:0,CH:0},tot=0,by={};(list||S.draft).forEach(function(t){(t.m||[]).forEach(function(x){tot++;var l=loc(x),k=CKEY[l]||(l=='UK'?'UK':l=='USA'?'US':'');if(k)c[k]++;by[l]=(by[l]||0)+1})});var arr=Object.keys(by).sort(function(a,b){return by[b]-by[a]});return{c:c,by:by,txt:tot?(tot+' people. '+arr.map(function(k){return(k||'Unknown')+' '+by[k]}).join(', ')+'.'):'no one yet.'}}
 var PBOPEN=false;
 function pasteBlock(){return'<div class=row><button class=p data-a=scan>'+(stream?'Stop scanning':'Scan QR codes')+'</button><button data-a=pastebox>Paste a code</button><label class=abtn for=kfile style="cursor:pointer;border:2px solid #000;padding:10px 16px">Load a file</label><input type=file id=kfile accept=".json,.txt,text/plain" style="display:none"></div><div id=pb style="display:'+(PBOPEN?'block':'none')+'"><textarea id=pst rows=3 placeholder="Paste a code that starts with KP1:"></textarea><div class=row><button data-a=addpaste>Add</button></div></div>'}
 function smallest(list){var k=0;list.forEach(function(t,i){if((t.m||[]).length<(list[k].m||[]).length)k=i});return k}
@@ -127,7 +129,7 @@ function addPeople(arr){var have={};S.pool.forEach(function(x){have[x.id]=1});va
   if(S.screen!='setup'){S.counts=roomCounts(S.teams).c}
   return added.length}
 function split(){var n=Math.max(2,Math.min(10,+(document.getElementById('nt')||{}).value||S.nteams||3));S.nteams=n;if(S.pool.length<n){note('You need at least '+n+' people to make '+n+' teams.');return}
-  var old=S.draft.map(function(t){return t.name}),g={};S.pool.forEach(function(p){(g[p.b]=g[p.b]||[]).push(p)});var keys=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}),teams=[];for(var i=0;i<n;i++)teams.push({name:old[i]||('Team '+(i+1)),m:[]});
+  var old=S.draft.map(function(t){return t.name}),g={};S.pool.forEach(function(p){(g[loc(p)]=g[loc(p)]||[]).push(p)});var keys=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}),teams=[];for(var i=0;i<n;i++)teams.push({name:old[i]||('Team '+(i+1)),m:[]});
   var k=0;keys.forEach(function(key){shuffle(g[key]).forEach(function(p){teams[k%n].m.push(p);k++})});
   S.draft=teams;push()}
 function sizeOf(t){return Math.max(1,(t.m||[]).length)}

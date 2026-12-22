@@ -85,11 +85,52 @@ NEW = {
   ("Ei!","Ghanaian exclamation of surprise, shock or delight.","Exclamation ghanéenne de surprise, de choc ou de joie.",1),
   ("Fine girl","Ghanaian way of calling a girl or woman pretty.","Façon ghanéenne de dire qu’une fille ou une femme est jolie.",2),
   ("Fine boy","Ghanaian way of calling a guy handsome and well put together.","Façon ghanéenne de dire qu’un homme est beau et soigné.",2)],
+ "6 Me too": [
+  ("Mum’s Tupperware","A tub that never holds what it says.","Une boîte qui ne contient jamais ce qu’annonce l’étiquette.",1),
+  ("Indomie suitcase","A case full of noodles and snacks.","Une valise pleine de nouilles et de snacks.",1),
+  ("Twi guilt","You understand it all, but cannot reply.","On comprend tout, mais on ne sait pas répondre.",1),
+  ("Mum’s Twi voice","The language switch when you are in trouble.","Le changement de langue quand vous avez des ennuis.",1),
+  ("Name fail","The teacher gets your name wrong, again.","Le prof se trompe encore une fois sur votre nom.",1),
+  ("African aisle","One tiny shelf at the supermarket.","Un tout petit rayon au supermarché.",1),
+  ("Plantain chips","The suitcase snack that never survives.","Le snack de valise qui ne survit jamais.",1),
+  ("New cousin","A relative you meet for the first time.","Un parent que vous rencontrez pour la première fois.",1),
+  ("Marriage question","The one every auntie asks.","Celle que toutes les tantes posent.",1),
+  ("Time zone call","Calling home at the worst hour.","Appeler la maison à la pire heure.",1),
+  ("Video call mum","Mum waves at the ceiling.","Maman fait coucou au plafond.",1),
+  ("Two accents","You sound different with family.","Vous parlez autrement avec la famille.",1),
+  ("Airport heat","The warm wall that hits you on arrival.","Le mur de chaleur qui vous frappe à l’arrivée.",1)],
+ "7 Life abroad": [
+  ("Winter coat","The big jacket you wear for months.","Le gros manteau porté pendant des mois.",1),
+  ("First snow","Everyone stops to film it.","Tout le monde s’arrête pour la filmer.",1),
+  ("Public transport","Buses and trains instead of trotros.","Bus et trains au lieu des trotros.",1),
+  ("Tipping","Paying extra, and nobody explains how much.","Payer en plus, sans que personne explique combien.",1),
+  ("Central heating","Warm rooms while it freezes outside.","Des pièces chaudes quand il gèle dehors.",1),
+  ("Weather talk","Small talk about the rain.","La discussion polie sur la pluie.",1),
+  ("Self-checkout","Scanning your own groceries.","Scanner soi-même ses courses.",1),
+  ("Queueing","Waiting in line, politely, in silence.","Faire la queue poliment et en silence.",1),
+  ("Tim Hortons","Canada’s favourite coffee stop.","L’arrêt café préféré des Canadiens.",2),
+  ("Poutine","Chips, gravy and cheese curds.","Frites, sauce brune et fromage en grains.",2),
+  ("Hockey","Canada’s favourite sport, played on ice.","Le sport préféré du Canada, joué sur glace.",2),
+  ("Closed Sundays","Shops shut and the streets go quiet.","Les magasins ferment et les rues se taisent.",2),
+  ("Late trains","The train says five minutes, then twenty.","Le train annonce cinq minutes, puis vingt.",2),
+  ("Swiss chocolate","The famous treat from the Alps.","La friandise célèbre des Alpes.",2),
+  ("Fondue","A pot of melted cheese to share.","Un pot de fromage fondu à partager.",2),
+  ("Swiss trains","Trains that really do run on time.","Des trains vraiment à l’heure.",2)],
+ "8 How to not mess up": [
+  ("Right hand only","For eating, greeting and handing over.","Pour manger, saluer et donner.",1),
+  ("Greet the room","Say hello to everyone first.","Saluer tout le monde d’abord.",1),
+  ("Elders first","Greet and serve them first.","Les saluer et les servir en premier.",1),
+  ("Snap handshake","A handshake ending in a finger snap.","Une poignée de main qui finit par un claquement de doigts.",1),
+  ("Ask the fare","Agree the price before the ride.","Convenir du prix avant la course.",1),
+  ("Bring something","Never arrive empty-handed.","Ne jamais arriver les mains vides.",2),
+  ("Wait small","Could be five minutes or an hour.","Cinq minutes ou une heure, qui sait.",1),
+  ("On my way","Still at home, shoes not on.","Toujours à la maison, chaussures pas mises.",1),
+  ("Traffic excuse","The reason for being two hours late.","La raison d’un retard de deux heures.",1)],
  "4 Cheeky (clean)": [
   ("Situationship","Not quite dating, not quite single, definitely confusing.","Ni en couple ni célibataire, et clairement confus.",1),
   ("Red flag","A warning sign someone points out loudly about a date.","Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",1),
   ("First date","Nervous meal where everyone orders safe and laughs too much.","Repas timide où l’on commande prudent et rit trop.",1),
-  ("Slide into the DMs","Sending a casual message to someone’s inbox with big hopes.","Envoyer un message décontracté avec de grands espoirs.",1),
+  ("Slide in the DMs","Sending a casual message to someone’s inbox with big hopes.","Envoyer un message décontracté avec de grands espoirs.",1),
   ("Ghosting","Disappearing from a chat without a single word.","Disparaître d’une conversation sans un mot.",1),
   ("Rizz","Slang for natural charm when talking to someone you like.","Argot pour le charme naturel face à quelqu’un qui nous plaît.",1),
   ("Love language","How you prefer to give and get affection: words, gifts, time.","Votre façon de donner et recevoir de l’affection : mots, cadeaux, temps.",2),
@@ -118,7 +159,80 @@ NEW = {
 
 US = {"Cookout","Spades","HBCU homecoming","Step show","Electric Slide","Cupid Shuffle","Soul food","Mac and cheese","Sweet potato pie","Soul Train","Thanksgiving","Bet","Finna","Drip","Fit check","Hits different","Say less","Bae","Y’all"}
 UK = {"Leng","Peng","Wagwan","Mandem","Innit","Gassed","Peak","Cheeky Nando’s"}
-def aud(n): return 'US' if n in US else 'UK' if n in UK else 'all'
+CA = {"Tim Hortons","Poutine","Hockey"}
+DE = {"Closed Sundays","Late trains"}
+CH = {"Swiss chocolate","Fondue","Swiss trains"}
+def aud(n): return 'US' if n in US else 'UK' if n in UK else 'CA' if n in CA else 'DE' if n in DE else 'CH' if n in CH else 'all'
+
+TRIM = {
+ "Day name":("Akan name from your birth weekday.","Prénom akan selon le jour de naissance."),
+ "Ghana time":("Events start when people arrive.","Ça commence quand les gens arrivent."),
+ "Bucket bath":("Washing with a bucket and a cup.","Se laver avec un seau et une tasse."),
+ "Bargaining":("Friendly haggling at the market.","Marchandage amical au marché."),
+ "Too much pepper":("‘Mild,’ they said. Your mouth disagrees.","« Doux », disaient-ils. Votre bouche proteste."),
+ "Cookout":("Backyard grill party with music.","Barbecue au jardin avec de la musique."),
+ "Spades":("Partner card game with loud table talk.","Jeu de cartes en équipe, très bruyant."),
+ "HBCU homecoming":("College weekend of bands and reunions.","Week-end étudiant : fanfares et retrouvailles."),
+ "Step show":("Team stomping and clapping routines.","Numéros d’équipe de pas et de claquements."),
+ "Electric Slide":("The line dance everyone knows.","La danse en ligne que tout le monde connaît."),
+ "Cupid Shuffle":("Line dance: right, left, now kick.","Danse en ligne : droite, gauche, coup de pied."),
+ "Soul food":("Comfort cooking: greens, cornbread, mac.","Cuisine réconfort : légumes, pain de maïs."),
+ "Mac and cheese":("Baked cheesy pasta for the holidays.","Pâtes gratinées au fromage pour les fêtes."),
+ "Soul Train":("Classic TV dance show.","Émission de danse culte."),
+ "Barbershop":("Fresh cuts, jokes and big opinions.","Coupes fraîches, blagues et grands avis."),
+ "Hair braiding":("Hours in the chair for braids.","Des heures sur la chaise pour des tresses."),
+ "Thanksgiving":("Late-November turkey feast.","Festin de dinde de fin novembre."),
+ "Airport pick-up":("Hugs and too many questions at arrivals.","Câlins et trop de questions à l’arrivée."),
+ "DNA test":("The ‘where are my people from?’ kit.","Le kit « d’où viennent mes ancêtres ? »."),
+ "Jet lag":("Awake at 3 a.m., sleepy at lunch.","Éveillé à 3 h, somnolent à midi."),
+ "Delulu":("Sure the unlikely will happen.","Sûr que l’improbable va arriver."),
+ "Bussin":("So tasty you cannot explain it.","Si bon qu’on ne sait pas l’expliquer."),
+ "Slay":("Doing it so well everyone notices.","Le faire si bien que tout le monde le voit."),
+ "The ick":("A tiny thing that turns you off.","Un petit détail qui refroidit."),
+ "Pick me":("Trying too hard to be chosen.","Qui force pour être choisi."),
+ "Simp":("Does too much for their crush.","En fait trop pour son crush."),
+ "Beige flag":("A weird habit, neither good nor bad.","Une manie bizarre, ni bonne ni mauvaise."),
+ "Cringe":("Secondhand embarrassment.","La gêne par procuration."),
+ "FOMO":("Fear of missing the party.","Peur de rater la fête."),
+ "Adulting":("Paying bills while pretending to cope.","Payer les factures en faisant semblant."),
+ "Receipts":("Proof, usually screenshots.","Des preuves, souvent des captures."),
+ "Era":("‘My ___ era’: your current phase.","« Mon ère ___ » : votre phase actuelle."),
+ "Baddie":("Confident, stylish, knows it.","Sûr de soi, stylé, et le sait."),
+ "Peng":("UK slang for attractive or excellent.","Argot britannique : beau ou excellent."),
+ "Wagwan":("UK greeting: ‘what is going on?’","Salut britannique : « quoi de neuf ? »."),
+ "Innit":("UK tag meaning ‘isn’t it?’","Terme britannique pour « n’est-ce pas ? »."),
+ "Peak":("UK slang for bad luck or annoying.","Argot britannique : malchance, agaçant."),
+ "Cheeky Nando’s":("A UK chicken run with friends.","Un poulet entre amis, version britannique."),
+ "Bet":("US slang for ‘okay, deal’.","Argot américain : « d’accord, ça marche »."),
+ "Finna":("US slang for ‘about to’.","Argot américain : « sur le point de »."),
+ "Drip":("US slang for cool style.","Argot américain pour un style cool."),
+ "Hits different":("Feels special in its own way.","Fait un effet à part."),
+ "Say less":("US slang: ‘got it, no need to explain’.","Argot américain : « compris »."),
+ "Bae":("Term of affection for your person.","Terme affectueux pour sa personne."),
+ "Squad":("Your closest group of friends.","Votre bande d’amis proches."),
+ "Small small":("Ghanaian for ‘little by little’.","Ghanéen pour « petit à petit »."),
+ "Ei!":("Ghanaian cry of surprise or delight.","Cri ghanéen de surprise ou de joie."),
+ "Fine girl":("Ghanaian for a pretty girl.","Ghanéen pour une jolie fille."),
+ "Fine boy":("Ghanaian for a handsome guy.","Ghanéen pour un beau garçon."),
+ "Red flag":("A warning sign in a date.","Un signal d’alerte chez un rendez-vous."),
+ "Slide in the DMs":("A casual message with big hopes.","Un message décontracté, plein d’espoir."),
+ "Ghosting":("Vanishing without a word.","Disparaître sans un mot."),
+ "Rizz":("Natural charm with someone you like.","Le charme naturel face à quelqu’un."),
+ "Love language":("How you give and get affection.","Votre façon de donner et recevoir."),
+ "Double text":("A second message before a reply.","Un second message avant la réponse."),
+ "Meeting the parents":("Best behaviour and a full plate.","Bonne conduite et assiette pleine."),
+ "Matching outfits":("Dressed alike for a party or photo.","Habillés pareil pour une fête ou photo."),
+ "Secret Santa":("Gifts for a randomly drawn name.","Des cadeaux pour un nom tiré au sort."),
+ "Hype man":("The friend who cheers you on loudly.","L’ami qui vous encourage bruyamment."),
+ "Plus-one":("The guest you bring along.","L’invité qu’on amène."),
+ "Wingman":("The friend who talks you up.","L’ami qui vous met en valeur."),
+ "Catching feelings":("The casual thing stops being casual.","Le léger devient sérieux."),
+ "Soft launch":("Hinting at a new love online.","Laisser deviner un nouvel amour en ligne."),
+ "Dating app":("Swipe, match, wait for a reply.","Swipe, match, attente de réponse."),
+ "Late-night text":("The ‘you up?’ message.","Le message « tu dors ? »."),
+ "Left on read":("Opened, never answered.","Lu, jamais répondu."),
+ "Couple goals":("A pair everyone screenshots.","Un duo que tout le monde capture."),
+}
 deck = []; missing = []
 for rnd, names in OLD.items():
     for n in names:
@@ -133,11 +247,13 @@ for rnd, items in NEW.items():
         if x:
             deck.append(dict(round=rnd, card=x['card'], tier=int(x['tier'] or 2), en=x['meaning'], fr=x['meaning_fr'], src=x['in'] or x['scope'], new=False)); continue
         deck.append(dict(round=rnd, card=n, tier=t, en=en, fr=fr, src='new for Kin Social', new=True))
+for d in deck:
+    if d['new'] and d['card'] in TRIM: d['en'], d['fr'] = TRIM[d['card']]
 for d in deck: d['for']=aud(d['card'])
 json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
 rounds = sorted({d['round'] for d in deck})
-note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
+note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit.","6 Me too":"The small struggles every diaspora person knows.","7 Life abroad":"Things locals can ask about; abroad people can explain.","8 How to not mess up":"Ghana etiquette and time, the funny way.","5 Slang":"Gen Z and millennial slang, plus a little Naija and Ghana street talk."}
 h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#F2C75C;color:#14101C;font:15px/1.4 system-ui,sans-serif;padding:18px 16px 40px}h1{font-size:24px;margin:0 0 4px}h2{margin:26px 0 2px;font-size:19px}p.s{margin:0 0 10px;color:#3a3220}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1px solid rgba(20,16,28,.35);border-radius:12px;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#444}.n{float:right;background:#14101C;color:#F2C75C;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#888;font-size:11px}</style><h1>Kin Social: Friendsmas Pregame Mixer</h1><p class=s>%d cards, %d new. Draft for review.</p>' % (len(deck), sum(d['new'] for d in deck))]
 for r in rounds:
     cs = [d for d in deck if d['round'] == r]

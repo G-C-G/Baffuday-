@@ -34,7 +34,7 @@ h1{font-size:26px;line-height:1.12;margin:6px 0 8px;letter-spacing:-.01em}
 .legend b{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px}
 .legend .l{background:var(--ink);color:var(--gold)}.legend .a{border:2px dashed var(--ink);text-decoration:line-through}
 input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid rgba(20,16,28,.3);border-radius:12px;padding:14px;margin:0 0 14px}
-textarea{min-height:120px;resize:vertical}
+textarea{min-height:220px;resize:vertical;line-height:1.4}
 input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 .cta{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:10px}
@@ -84,7 +84,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     { id: "len", title: "How long should one game last?", sub: "", type: "one", opts: ["Under 10 minutes", "15 to 30 minutes", "30 to 60 minutes", "More than an hour"] },
     { id: "often", title: "Is it one event or many?", sub: "", type: "one", opts: ["One event", "A few events", "Every week or month", "Not sure yet"] },
     { id: "when", title: "When do you need it?", sub: "", type: "one", opts: ["Within 2 weeks", "This month", "In 1 to 3 months", "No date yet"] },
-    { id: "notes", title: "Anything else we should know?", sub: "Something to include, or something to avoid. Optional.", type: "long" }
+    { id: "notes", title: "Anything else you want to say?", sub: "Ideas, worries, wishes, past events, anything. Write as much or as little as you like.", type: "long" }
   ];
   var N = STEPS.length;                 // question screens; screen 0 = intro, N+1 = done
   var A = { event: "", room: "", screen: "", venue: [], venueOther: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", whereOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", where: [], when: "", notes: "" };
@@ -157,7 +157,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     var s = STEPS[at - 1]; chrome(root, at);
     root.appendChild(el("h1", "", s.title)); if (s.sub) root.appendChild(el("p", "sub", s.sub));
     if (s.type === "topics") topics(root); else if (s.type === "long") {
-      var ta = el("textarea"); ta.placeholder = "Type here, or leave it empty"; ta.value = A.notes; ta.oninput = function () { A.notes = ta.value.slice(0, 600); save(); }; root.appendChild(ta);
+      var ta = el("textarea"); ta.placeholder = "Type here, or leave it empty"; ta.rows = 9; ta.value = A.notes; ta.oninput = function () { A.notes = ta.value.slice(0, 2000); save(); }; root.appendChild(ta);
     } else opts(root, s);
     var last = at === N; var c = nextBtn(root, last ? "Finish" : (s.type === "one" ? "Skip" : "Next"), s.type === "one");
     if (last) c.firstChild.className = "btn pink";
@@ -172,7 +172,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
       ["What it should do", [["The event is for", L(A.aim, A.aimOther)], ["People should feel", L(A.feel, A.feelOther)], ["People should learn", L(A.learn, A.learnOther)], ["A success looks like", L(A.win, A.winOther)]]],
       ["What to talk about", [["Love these topics", L(love, A.loveOther)], ["Avoid these topics", L(avoid, A.avoidOther)], ["How cheeky", A.tone]]],
       ["How and when", [["Projector or TV", A.screen], ["The venue has", L(A.venue, A.venueOther)], ["Played", L(A.where, A.whereOther)], ["Length of one game", A.len], ["One event or many", A.often], ["Needed", A.when]]],
-      ["Anything else", [["Notes", A.notes]]]
+      ["In their own words", [["Anything else", A.notes]]]
     ];
   }
   function done(root) {

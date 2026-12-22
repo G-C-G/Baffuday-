@@ -22,8 +22,9 @@ const t=await P.evaluate(()=>window.__brief.A().topics);T('topics: tap once love
 await P.click('.btn');await tap('A little cheeky');await sleep(350);
 await tap('Neither');await sleep(350);await tap('Wi-Fi');await tap('Power sockets');await of('#o-venueOther','Generator');await P.click('.btn');await tap('On phones');await tap('With a host');await P.click('.btn');
 await tap('15 to 30');await sleep(350);await tap('A few events');await sleep(350);await tap('This month');await sleep(350);
-await P.fill('textarea','No jokes about tribes please. Loud music is fine.');await P.screenshot({path:'hm/br9.png'});await P.click('.btn');
+await P.fill('textarea','No jokes about tribes please. Loud music is fine. '+'We tried icebreakers last year and nobody joined. '.repeat(20));await P.screenshot({path:'hm/br9.png'});await P.click('.btn');
 T('learn is asked and capped at 2',(await P.evaluate(()=>window.__brief.A().learn.length))===2);
+T('long comments are kept',(await P.evaluate(()=>window.__brief.A().notes.length))>900);
 T('reaches the finish screen',/Download the PDF/.test(await P.innerText('body')));
 await P.screenshot({path:'hm/br10.png',fullPage:true});
 const [d]=await Promise.all([P.waitForEvent('download'),P.locator('.btn',{hasText:'Download PDF'}).click()]);

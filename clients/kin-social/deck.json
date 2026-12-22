@@ -1078,5 +1078,113 @@
   "fr": "",
   "src": "library",
   "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wingman",
+  "tier": 1,
+  "en": "The friend who talks you up so you do not have to.",
+  "fr": "L’ami qui vous met en valeur à votre place.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Pickup line",
+  "tier": 1,
+  "en": "A cheesy opener someone swears will work.",
+  "fr": "Une phrase d’accroche ringarde dont on jure qu’elle marche.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Friend Zone",
+  "tier": 2,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Crush",
+  "tier": 1,
+  "en": "Someone you like and pretend you do not.",
+  "fr": "Quelqu’un qui vous plaît et que vous faites semblant d’ignorer.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Catching feelings",
+  "tier": 1,
+  "en": "Realising the casual thing is not casual anymore.",
+  "fr": "Réaliser que ce qui semblait léger ne l’est plus.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Soft launch",
+  "tier": 2,
+  "en": "Hinting at a new relationship online without showing a face.",
+  "fr": "Laisser deviner une nouvelle relation en ligne sans montrer de visage.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Blind Date",
+  "tier": 1,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Dating app",
+  "tier": 1,
+  "en": "Swipe, match, and a very long wait for a reply.",
+  "fr": "Un swipe, un match et une très longue attente de réponse.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Late-night text",
+  "tier": 2,
+  "en": "The message that says ‘you up?’ and means a lot more.",
+  "fr": "Le message « tu dors ? » qui veut dire bien plus.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Left on read",
+  "tier": 1,
+  "en": "Seeing your message opened and never answered.",
+  "fr": "Voir son message lu mais sans réponse.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Talking Stage",
+  "tier": 2,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Couple goals",
+  "tier": 1,
+  "en": "A pair so in sync that everyone screenshots them.",
+  "fr": "Un duo si complice que tout le monde les prend en capture.",
+  "src": "new for Kin Social",
+  "new": true
  }
 ]

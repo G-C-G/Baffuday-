@@ -53,7 +53,19 @@ NEW = {
   ("Slow dance","Two people swaying close to an old love song.","Deux personnes se balançant sur une vieille chanson d’amour.",1),
   ("Hype man","The friend who loudly cheers you on in every room.","L’ami qui vous encourage bruyamment partout.",1),
   ("Plus-one","The guest you bring along, sometimes after much debate.","L’invité qu’on amène, parfois après bien des débats.",1),
-  ("Group chat","Where the plans, memes and gossip all live.","Là où vivent les plans, les mèmes et les potins.",1)],
+  ("Group chat","Where the plans, memes and gossip all live.","Là où vivent les plans, les mèmes et les potins.",1),
+  ("Wingman","The friend who talks you up so you do not have to.","L’ami qui vous met en valeur à votre place.",1),
+  ("Pickup line","A cheesy opener someone swears will work.","Une phrase d’accroche ringarde dont on jure qu’elle marche.",1),
+  ("Friend zone","When the person you like only sees you as a buddy.","Quand la personne qui vous plaît ne voit en vous qu’un ami.",1),
+  ("Crush","Someone you like and pretend you do not.","Quelqu’un qui vous plaît et que vous faites semblant d’ignorer.",1),
+  ("Catching feelings","Realising the casual thing is not casual anymore.","Réaliser que ce qui semblait léger ne l’est plus.",1),
+  ("Soft launch","Hinting at a new relationship online without showing a face.","Laisser deviner une nouvelle relation en ligne sans montrer de visage.",2),
+  ("Blind date","Meeting someone your friends set you up with.","Rencontrer quelqu’un choisi par vos amis.",1),
+  ("Dating app","Swipe, match, and a very long wait for a reply.","Un swipe, un match et une très longue attente de réponse.",1),
+  ("Late-night text","The message that says ‘you up?’ and means a lot more.","Le message « tu dors ? » qui veut dire bien plus.",2),
+  ("Left on read","Seeing your message opened and never answered.","Voir son message lu mais sans réponse.",1),
+  ("Talking stage","Chatting and flirting before anyone says what this is.","Discuter et flirter avant que personne ne dise ce que c’est.",2),
+  ("Couple goals","A pair so in sync that everyone screenshots them.","Un duo si complice que tout le monde les prend en capture.",1)],
 }
 deck = []; missing = []
 for rnd, names in OLD.items():

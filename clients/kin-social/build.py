@@ -1,0 +1,83 @@
+# Kin Social "Friendsmas Pregame Community Mixer" deck. Picks existing Agoo cards (cards/master.csv) and adds new ones written for this room.
+# Run from the repo root:  python3 -I clients/kin-social/build.py   -> clients/kin-social/deck.json and preview.html
+import csv, json, html, sys
+R = list(csv.DictReader(open('cards/master.csv', encoding='utf-8-sig')))
+def find(name):
+    n = name.lower(); hits = [x for x in R if x['card'].lower() == n]
+    hits.sort(key=lambda x: (0 if 'Ghana' in x['country'] else 1 if x['scope'] == 'generic' else 2))
+    return hits[0] if hits else None
+
+OLD = {  # round -> existing cards
+ "1 Welcome home": ["Akwaaba","Jollof wars","Detty December","Year of Return","Homecoming","Kotoka Airport","Trotro","Accra traffic","Chale","Aunty","Borga","Dumsor","WhatsApp family group","Voice note war","Power bank life","Black Stars","Azonto","Sarkodie","Black Sherif","Shatta Wale","Stonebwoy","KiDi","King Promise","Osu Oxford Street","Labadi Beach","Makola Market","Black Panther","Karaoke","Party","Selfie"],
+ "2 Teach me": ["Waakye","Fufu","Kelewele","Shito","Kenkey","Banku","Red-red","Bofrot","Koose","Hausa Koko","Sobolo","Tilapia","Chop bar","Pure Water","Fan Milk","Keke","MoMo","Kente","Fugu","Sankofa","Panafest","Chale Wote","Ampe","Oware","Ludo","Kakum Canopy Walk","Aburi Botanical Gardens","Wli Falls","Mole National Park","Black Star Square","Highlife","Hiplife","Daddy Lumba","Kuami Eugene","Amaarae","Aswear","Abeg","Wahala","E be things","Herh","I beg","Yawa","One-touch","Ɛyɛ dɛ","Medaase","Maakye","Wo ho te sɛn?","Ghanaian Pidgin","Abi","I am coming","Kaba and slit"],
+}
+NEW = {
+ "2 Teach me": [
+  ("Day name","Akan name from the weekday you were born, like Kofi or Ama.","Prénom akan donné selon le jour de naissance, comme Kofi ou Ama.",1),
+  ("Ghana time","Events start whenever people arrive, not when the flyer says.","Les événements commencent quand les gens arrivent, pas à l’heure affichée.",1),
+  ("Bucket bath","Washing with a bucket and a cup when the tap runs dry.","Se laver avec un seau et une tasse quand le robinet est à sec.",1),
+  ("Bargaining","Friendly price haggling at the market, starting at half.","Marchandage amical au marché, en commençant par la moitié du prix.",1),
+  ("Too much pepper","Someone says it is mild and your mouth disagrees.","On vous dit que c’est doux, mais votre bouche n’est pas d’accord.",1),
+  ("Plantain","Fried or roasted, loved on both sides of the Atlantic.","Frit ou grillé, adoré des deux côtés de l’Atlantique.",1)],
+ "3 Both worlds": [
+  ("Cookout","Backyard grill party with music, spades and plates for everyone.","Fête au barbecue au jardin avec musique, cartes et assiettes pour tous.",1),
+  ("Spades","Fast partner card game known for loud table talk.","Jeu de cartes en équipe, connu pour ses taquineries à table.",1),
+  ("HBCU homecoming","Big college weekend of marching bands, parades and reunions.","Grand week-end étudiant : fanfares, défilés et retrouvailles.",2),
+  ("Step show","Team stomping and clapping routines performed in tight rhythm.","Numéros d’équipe mêlant pas frappés et claquements en rythme.",2),
+  ("Electric Slide","Line dance everyone knows from weddings and cookouts.","Danse en ligne que tout le monde connaît des mariages.",1),
+  ("Cupid Shuffle","Call-out line dance: to the right, to the left, now kick.","Danse en ligne guidée : à droite, à gauche, puis un coup de pied.",1),
+  ("Soul food","Comfort cooking like greens, cornbread and baked mac and cheese.","Cuisine réconfortante : légumes verts, pain de maïs, macaronis gratinés.",1),
+  ("Mac and cheese","Baked cheesy pasta, the holiday table’s most guarded dish.","Pâtes gratinées au fromage, le plat le plus convoité des fêtes.",1),
+  ("Sweet potato pie","Spiced orange pie served at holiday dinners.","Tarte épicée à la patate douce servie aux repas de fête.",2),
+  ("Soul Train","Classic TV dance show with its famous line of dancers.","Émission de danse culte avec sa célèbre haie de danseurs.",2),
+  ("Barbershop","Neighbourhood spot for fresh cuts, jokes and big opinions.","Salon de quartier pour coupes, blagues et grands débats.",1),
+  ("Family reunion","Matching T-shirts, big pots of food and yearly relatives.","T-shirts assortis, grandes marmites et parents vus une fois l’an.",1),
+  ("Hair braiding","Hours in the chair for braids, chatting and watching films.","Des heures sur la chaise pour des tresses, entre discussions et films.",1),
+  ("Thanksgiving","Late-November feast with turkey, sides and family debates.","Festin de fin novembre : dinde, accompagnements et débats en famille.",1),
+  ("Airport pick-up","Relatives at arrivals with hugs and far too many questions.","Des proches à l’arrivée, avec des câlins et trop de questions.",1),
+  ("DNA test","Mail-in kit that starts the ‘where are my people from?’ story.","Kit postal qui lance l’histoire « d’où viennent mes ancêtres ? ».",1),
+  ("Jet lag","Wide awake at 3 a.m. and sleepy at lunch after a long flight.","Bien éveillé à 3 h du matin, somnolent à midi après un long vol.",1)],
+ "4 Cheeky (clean)": [
+  ("Situationship","Not quite dating, not quite single, definitely confusing.","Ni en couple ni célibataire, et clairement confus.",1),
+  ("Red flag","A warning sign someone points out loudly about a date.","Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",1),
+  ("First date","Nervous meal where everyone orders safe and laughs too much.","Repas timide où l’on commande prudent et rit trop.",1),
+  ("Slide into the DMs","Sending a casual message to someone’s inbox with big hopes.","Envoyer un message décontracté avec de grands espoirs.",1),
+  ("Ghosting","Disappearing from a chat without a single word.","Disparaître d’une conversation sans un mot.",1),
+  ("Rizz","Slang for natural charm when talking to someone you like.","Argot pour le charme naturel face à quelqu’un qui nous plaît.",1),
+  ("Love language","How you prefer to give and get affection: words, gifts, time.","Votre façon de donner et recevoir de l’affection : mots, cadeaux, temps.",2),
+  ("Double text","Sending a second message before the first gets a reply.","Envoyer un second message avant la réponse au premier.",1),
+  ("Meeting the parents","Best behaviour, firm handshake and a plate you must finish.","Bonne conduite, poignée de main ferme et assiette à finir.",1),
+  ("Matching outfits","Friends or couples dressed alike for a party or photo.","Amis ou couples habillés pareil pour une fête ou une photo.",1),
+  ("Secret Santa","Gift exchange where you buy for one random name.","Échange de cadeaux où l’on offre à un nom tiré au sort.",1),
+  ("Wedding season","Months of invitations, fabric orders and packed dance floors.","Des mois d’invitations, de commandes de tissus et de pistes pleines.",1),
+  ("Slow dance","Two people swaying close to an old love song.","Deux personnes se balançant sur une vieille chanson d’amour.",1),
+  ("Hype man","The friend who loudly cheers you on in every room.","L’ami qui vous encourage bruyamment partout.",1),
+  ("Plus-one","The guest you bring along, sometimes after much debate.","L’invité qu’on amène, parfois après bien des débats.",1),
+  ("Group chat","Where the plans, memes and gossip all live.","Là où vivent les plans, les mèmes et les potins.",1)],
+}
+deck = []; missing = []
+for rnd, names in OLD.items():
+    for n in names:
+        x = find(n)
+        if not x: missing.append(n); continue
+        deck.append(dict(round=rnd, card=x['card'], tier=int(x['tier'] or 2), en=x['meaning'], fr=x['meaning_fr'], src=x['in'] or x['scope'], new=False))
+seen = {d['card'].lower() for d in deck}
+for rnd, items in NEW.items():
+    for n, en, fr, t in items:
+        if n.lower() in seen: missing.append('(dup) ' + n); continue
+        x = find(n)
+        if x:
+            deck.append(dict(round=rnd, card=x['card'], tier=int(x['tier'] or 2), en=x['meaning'], fr=x['meaning_fr'], src=x['in'] or x['scope'], new=False)); continue
+        deck.append(dict(round=rnd, card=n, tier=t, en=en, fr=fr, src='new for Kin Social', new=True))
+json.dump(deck, open('clients/kin-social/deck.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(len(deck), 'cards;', sum(d['new'] for d in deck), 'new;', 'missing/skipped:', missing)
+rounds = sorted({d['round'] for d in deck})
+note = {"1 Welcome home":"Opening round. Almost everyone knows these. Easy laughs.","2 Teach me":"One side knows, the other asks. The explanation is the bonding.","3 Both worlds":"Black American and Ghanaian touchstones, side by side.","4 Cheeky (clean)":"Dating and party culture, no alcohol, nothing explicit."}
+h = ['<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kin Social deck</title><style>body{margin:0;background:#F2C75C;color:#14101C;font:15px/1.4 system-ui,sans-serif;padding:18px 16px 40px}h1{font-size:24px;margin:0 0 4px}h2{margin:26px 0 2px;font-size:19px}p.s{margin:0 0 10px;color:#3a3220}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}.c{background:#fff;border:1px solid rgba(20,16,28,.35);border-radius:12px;padding:10px 11px}.c b{display:block;font-size:16px}.c small{color:#444}.n{float:right;background:#14101C;color:#F2C75C;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:6px}.t{color:#888;font-size:11px}</style><h1>Kin Social: Friendsmas Pregame Mixer</h1><p class=s>%d cards, %d new. Draft for review.</p>' % (len(deck), sum(d['new'] for d in deck))]
+for r in rounds:
+    cs = [d for d in deck if d['round'] == r]
+    h.append('<h2>%s &middot; %d</h2><p class=s>%s</p><div class=g>' % (html.escape(r), len(cs), note[r]))
+    for d in cs:
+        h.append('<div class=c>%s<b>%s</b><small>%s</small><div class=t>tier %d &middot; %s</div></div>' % ('<span class=n>NEW</span>' if d['new'] else '', html.escape(d['card']), html.escape(d['en']), d['tier'], html.escape(d['src'])))
+    h.append('</div>')
+open('clients/kin-social/preview.html', 'w', encoding='utf8').write(''.join(h))

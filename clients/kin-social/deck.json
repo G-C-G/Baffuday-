@@ -1,0 +1,1082 @@
+[
+ {
+  "round": "1 Welcome home",
+  "card": "Akwaaba",
+  "tier": 1,
+  "en": "Famous Ghanaian welcome greeting heard at homes, gates, and events.",
+  "fr": "Célèbre bienvenue ghanéenne entendue partout, à la maison et en rue.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Jollof wars",
+  "tier": 1,
+  "en": "Playful online debate claiming Nigerian smoky jollof tops all rivals.",
+  "fr": "Débat sans fin affirmant que le jollof fumé ghanéen est le meilleur.",
+  "src": "library + pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Detty December",
+  "tier": 1,
+  "en": "Nonstop December concerts, beach hangouts, and diaspora reunions.",
+  "fr": "Concerts, fêtes de plage et retrouvailles de la diaspora en décembre.",
+  "src": "library + pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Year of Return",
+  "tier": 1,
+  "en": "2019 homecoming campaign inviting the global diaspora back to Ghana.",
+  "fr": "Campagne de retour de 2019 invitant la diaspora au Ghana.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Homecoming",
+  "tier": 1,
+  "en": "Returning from abroad to reconnect with family, food, and roots.",
+  "fr": "Retour de l’étranger pour retrouver famille, cuisine et racines.",
+  "src": "pack:The Gambia + pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Kotoka Airport",
+  "tier": 1,
+  "en": "Accra’s arrival gate where hugs, tears, and traffic jams begin.",
+  "fr": "Aéroport d’Accra, lieu des retrouvailles, larmes et embouteillages.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Trotro",
+  "tier": 1,
+  "en": "Yellow-striped minibus taxi where the mate shouts routes and fares.",
+  "fr": "Minibus à bande jaune où l’apprenti crie les trajets et tarifs.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Accra traffic",
+  "tier": 1,
+  "en": "Gridlocked avenues where hawkers sell fans, plantain chips, and chargers.",
+  "fr": "Embouteillages d’Accra où vendeurs proposent éventails, chips et chargeurs.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Chale",
+  "tier": 1,
+  "en": "Warm everyday buddy greeting used between friends across Ghana.",
+  "fr": "Mot courant entre amis au Ghana, l’équivalent de « pote ».",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Aunty",
+  "tier": 1,
+  "en": "Respectful title for older women, vendors, and family friends.",
+  "fr": "Titre respectueux donné aux femmes aînées, vendeuses et amies.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Borga",
+  "tier": 2,
+  "en": "Ghanaian living abroad who returns home with gifts and big stories.",
+  "fr": "Ghanéen vivant à l’étranger, rentrant au pays avec cadeaux et récits.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Dumsor",
+  "tier": 1,
+  "en": "Word for recurring power cuts that sparked jokes, songs, and memes.",
+  "fr": "Terme désignant les coupures de courant, source de blagues et chants.",
+  "src": "base + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "WhatsApp family group",
+  "tier": 2,
+  "en": "Group chat full of jokes about relatives and forwarded messages.",
+  "fr": "Groupe de discussion plein de blagues sur la famille et de messages transférés.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Voice note war",
+  "tier": 1,
+  "en": "Long WhatsApp audio messages replacing short texts in group chats.",
+  "fr": "Longs messages vocaux WhatsApp remplaçant les textos courts.",
+  "src": "pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Power bank life",
+  "tier": 1,
+  "en": "Carrying a charged battery brick everywhere just in case.",
+  "fr": "Garder une batterie externe chargée partout, au cas où.",
+  "src": "pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Black Stars",
+  "tier": 1,
+  "en": "Ghana’s men’s national football team, four-time AFCON champions.",
+  "fr": "Équipe masculine de football du Ghana, quadruple championne d’Afrique.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Azonto",
+  "tier": 1,
+  "en": "Accra street dance and sound mimicking daily moves like driving.",
+  "fr": "Danse et son d’Accra mimant des gestes du quotidien.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Sarkodie",
+  "tier": 1,
+  "en": "Rapid-fire Ghanaian rapper who helped carry hiplife worldwide.",
+  "fr": "Rappeur ghanéen au débit rapide, figure majeure du hiplife.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Black Sherif",
+  "tier": 1,
+  "en": "Raw-voiced Ghanaian vocalist blending drill, highlife, and street tales.",
+  "fr": "Chanteur ghanéen mêlant drill, highlife et récits de rue.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Shatta Wale",
+  "tier": 1,
+  "en": "Loud, charismatic Ghanaian dancehall star with huge crowd energy.",
+  "fr": "Star ghanéenne du dancehall à l’énergie scénique explosive.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Stonebwoy",
+  "tier": 1,
+  "en": "Acclaimed Ghanaian Afro-dancehall and reggae vocalist.",
+  "fr": "Chanteur ghanéen majeur d’afro-dancehall et de reggae.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "KiDi",
+  "tier": 1,
+  "en": "Singer-songwriter behind catchy Afrobeats and highlife songs.",
+  "fr": "Auteur-compositeur d’afrobeats et de highlife très accrocheurs.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "King Promise",
+  "tier": 1,
+  "en": "Singer known for smooth Afrobeats and romantic hits.",
+  "fr": "Chanteur connu pour son afrobeats doux et ses tubes romantiques.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Osu Oxford Street",
+  "tier": 1,
+  "en": "Bustling Accra strip of shops, eateries, signs, and night energy.",
+  "fr": "Artère animée d’Accra : boutiques, restos, enseignes et soirées.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Labadi Beach",
+  "tier": 1,
+  "en": "Lively Accra coast with horses, joggers, music, and Sunday crowds.",
+  "fr": "Plage animée d’Accra : chevaux, joggeurs, musique et foule.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Makola Market",
+  "tier": 1,
+  "en": "Bustling downtown Accra market for cloth, spices, and shouting.",
+  "fr": "Marché animé du centre d’Accra : tissus, épices et brouhaha.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Black Panther",
+  "tier": 1,
+  "en": "The 2018 film earned over a billion dollars.",
+  "fr": "",
+  "src": "base",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Karaoke",
+  "tier": 1,
+  "en": "Karaoke means empty orchestra in Japanese.",
+  "fr": "",
+  "src": "base",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Party",
+  "tier": 3,
+  "en": "The word party comes from the Latin for part, a group.",
+  "fr": "",
+  "src": "base",
+  "new": false
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Selfie",
+  "tier": 1,
+  "en": "Selfie was Oxford's word of the year in 2013.",
+  "fr": "",
+  "src": "base",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Waakye",
+  "tier": 1,
+  "en": "Rice and beans cooked with sorghum leaves, eaten with shito and gari.",
+  "fr": "Riz et haricots cuits aux feuilles de sorgho, servis avec du shito.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Fufu",
+  "tier": 1,
+  "en": "Pounded cassava and plantain dough swallowed with rich hot soup.",
+  "fr": "Pâte pilée de manioc et plantain servie avec une soupe chaude.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kelewele",
+  "tier": 1,
+  "en": "Fried plantain cubes tossed in spicy ginger, pepper, and anise.",
+  "fr": "Cubes de plantain frits épicés au gingembre, piment et anis.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Shito",
+  "tier": 1,
+  "en": "Dark, spicy pepper sauce made with oil, ginger, and dried fish.",
+  "fr": "Sauce pimentée noire à l’huile, gingembre et poisson séché.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kenkey",
+  "tier": 1,
+  "en": "Steamed fermented corn dough wrapped tightly in corn or plantain leaves.",
+  "fr": "Pâte de maïs fermentée cuite à la vapeur dans des feuilles.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Banku",
+  "tier": 1,
+  "en": "Smooth, tangy cooked corn and cassava dough eaten with grilled tilapia.",
+  "fr": "Pâte acidulée de maïs et manioc mangée avec du tilapia grillé.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Red-red",
+  "tier": 1,
+  "en": "Black-eyed pea stew in orange palm oil, served with fried plantain.",
+  "fr": "Ragoût de haricots à l’huile de palme servi avec du plantain frit.",
+  "src": "base + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Bofrot",
+  "tier": 1,
+  "en": "Soft, round, sugary deep-fried dough balls loved for breakfast.",
+  "fr": "Beignets ronds, moelleux et sucrés, très prisés le matin.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Koose",
+  "tier": 2,
+  "en": "Crispy deep-fried black-eyed pea fritters, classic breakfast snack.",
+  "fr": "Beignets croustillants de haricots, parfaits pour le petit déjeuner.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Hausa Koko",
+  "tier": 1,
+  "en": "Spiced morning millet porridge served hot with sweet koose puffs.",
+  "fr": "Bouillie de mil épicée servie chaude avec des beignets koose.",
+  "src": "base + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Sobolo",
+  "tier": 1,
+  "en": "Chilled red hibiscus drink flavoured with ginger, cloves, and pineapple.",
+  "fr": "Boisson fraîche d’hibiscus parfumée au gingembre, clou et ananas.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Tilapia",
+  "tier": 1,
+  "en": "Grilled tilapia with banku is a Ghanaian classic.",
+  "fr": "",
+  "src": "base",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Chop bar",
+  "tier": 1,
+  "en": "Roadside eatery serving hearty local bowls, soups, and stews.",
+  "fr": "Cantine de rue servant plats locaux, soupes et sauces généreuses.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Pure Water",
+  "tier": 1,
+  "en": "Cold drinking water sold everywhere in a small tied plastic sachet.",
+  "fr": "Eau potable fraîche vendue partout en petit sachet plastique.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Fan Milk",
+  "tier": 2,
+  "en": "Maker of Fan Ice and Fan Yogo street treats.",
+  "fr": "Fabricant des glaces Fan Ice et du Fan Yogo vendus dans la rue.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Keke",
+  "tier": 1,
+  "en": "Three-wheeled tricycle taxi common across Nigerian cities.",
+  "fr": "Tricycle-taxi à trois roues, très courant dans les villes.",
+  "src": "base + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "MoMo",
+  "tier": 1,
+  "en": "Mobile money transfers used for tickets, rides, and market stalls.",
+  "fr": "Paiements mobiles utilisés pour billets, trajets et marchés.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kente",
+  "tier": 1,
+  "en": "Kente is woven in strips by the Ashanti and Ewe peoples.",
+  "fr": "",
+  "src": "base + library",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Fugu",
+  "tier": 2,
+  "en": "Hand-woven northern smock worn at ceremonies and Fugu Day.",
+  "fr": "Tunique tissée du Nord portée aux fêtes et lors du Fugu Day.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Sankofa",
+  "tier": 1,
+  "en": "Symbol and idea of learning from the past to move forward.",
+  "fr": "Symbole et idée de revenir aux racines pour avancer.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Panafest",
+  "tier": 2,
+  "en": "Pan-African arts gathering uniting diaspora and Ghana in heritage.",
+  "fr": "Rencontre panafricaine unissant diaspora et Ghana autour du patrimoine.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Chale Wote",
+  "tier": 1,
+  "en": "Accra street-art carnival with murals, parades, and wild costumes.",
+  "fr": "Carnaval d’art urbain à Accra : fresques, parades et costumes.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ampe",
+  "tier": 1,
+  "en": "Fast rhythmic jumping and clapping game played on playgrounds.",
+  "fr": "Jeu rapide de sauts et frappes de mains dans les cours d’école.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Oware",
+  "tier": 1,
+  "en": "Mancala board game using seeds in carved pits to outsmart rivals.",
+  "fr": "Jeu de plateau mancala où l’on capture les graines adverses.",
+  "src": "library + pack:The Gambia + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ludo",
+  "tier": 1,
+  "en": "Dice board game played loudly at family gatherings and corners.",
+  "fr": "Jeu de société à dés très disputé en famille et au quartier.",
+  "src": "library + pack:The Gambia + pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kakum Canopy Walk",
+  "tier": 1,
+  "en": "Rope bridges high above rainforest trees in Central Ghana.",
+  "fr": "Ponts suspendus au-dessus de la forêt tropicale au Ghana central.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Aburi Botanical Gardens",
+  "tier": 1,
+  "en": "Cool hilltop gardens above Accra lined with tall palm avenues.",
+  "fr": "Jardins frais sur les hauteurs d’Accra, bordés de palmiers.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Wli Falls",
+  "tier": 2,
+  "en": "Tallest waterfall in West Africa, hidden in Volta’s hills.",
+  "fr": "Plus haute cascade d’Afrique de l’Ouest, dans la Volta.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Mole National Park",
+  "tier": 1,
+  "en": "Ghana’s biggest wildlife park, famous for elephants by the lodge.",
+  "fr": "Plus grand parc animalier du Ghana, célèbre pour ses éléphants.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Black Star Square",
+  "tier": 1,
+  "en": "Vast Accra parade ground with the independence arch and star.",
+  "fr": "Grande place d’Accra avec l’arche de l’indépendance et l’étoile.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Highlife",
+  "tier": 1,
+  "en": "Classic West African brass-and-guitar sound loved across Nigeria.",
+  "fr": "Genre ghanéen classique mêlant guitare, cuivres et rythmes locaux.",
+  "src": "base + library + pack:Ghana + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Hiplife",
+  "tier": 1,
+  "en": "Rap and hip-hop delivered in Twi, Ga, or Pidgin over highlife beats.",
+  "fr": "Rap et hip-hop en twi, ga ou pidgin sur des rythmes highlife.",
+  "src": "base + library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Daddy Lumba",
+  "tier": 1,
+  "en": "Beloved highlife icon whose romance and groove classics span decades.",
+  "fr": "Icône du highlife aux classiques intemporels très populaires.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kuami Eugene",
+  "tier": 1,
+  "en": "Highlife and Afrobeats singer known for melodic hooks.",
+  "fr": "Chanteur de highlife et d’afrobeats aux refrains mélodiques.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Amaarae",
+  "tier": 2,
+  "en": "Genre-bending Ghanaian-American alté singer with global reach.",
+  "fr": "Chanteuse alté ghanéo-américaine à la pop audacieuse.",
+  "src": "library + pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Aswear",
+  "tier": 1,
+  "en": "Informal expression meaning ‘I swear’ or ‘seriously’.",
+  "fr": "Expression familière signifiant « je te jure » ou « sérieux ».",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Abeg",
+  "tier": 1,
+  "en": "Everyday plea for \"please,\" used in requests and jokes.",
+  "fr": "« S’il te plaît » courant, utilisé pour demander ou plaisanter.",
+  "src": "base + library + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Wahala",
+  "tier": 1,
+  "en": "Trouble, stress, or drama; \"no wahala\" means all good.",
+  "fr": "Tracas, souci ou drame ; « no wahala » veut dire tout va bien.",
+  "src": "base + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "E be things",
+  "tier": 1,
+  "en": "Pidgin phrase meaning a lot is going on.",
+  "fr": "Expression pidgin : il se passe plein de choses.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Herh",
+  "tier": 1,
+  "en": "Ghanaian exclamation showing surprise, shock or emphasis.",
+  "fr": "Exclamation ghanéenne de surprise, de choc ou d’insistance.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "I beg",
+  "tier": 1,
+  "en": "Ghanaian phrase used to plead or soften a request.",
+  "fr": "Formule ghanéenne pour supplier ou adoucir une demande.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Yawa",
+  "tier": 1,
+  "en": "Trouble, drama, or a sudden awkward mess everyone talks about.",
+  "fr": "Embrouille, problème ou situation délicate dont tout le monde parle.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "One-touch",
+  "tier": 2,
+  "en": "Fast, no-fuss errand or street deal done in a single stop.",
+  "fr": "Démarche rapide ou coup de main réglé en un seul passage.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ɛyɛ dɛ",
+  "tier": 1,
+  "en": "Twi expression meaning it is sweet or nice.",
+  "fr": "Expression twi qui veut dire que c’est bon ou agréable.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Medaase",
+  "tier": 1,
+  "en": "Everyday Twi thank-you used across markets, taxis, and families.",
+  "fr": "Merci courant en twi, utilisé au marché, en taxi et en famille.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Maakye",
+  "tier": 1,
+  "en": "Warm Twi morning greeting contracted from mema wo akye.",
+  "fr": "Salutation matinale en twi, contraction de mema wo akye.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Wo ho te sɛn?",
+  "tier": 2,
+  "en": "Twi phrase asking how someone is doing.",
+  "fr": "Phrase twi pour demander comment va quelqu’un.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ghanaian Pidgin",
+  "tier": 1,
+  "en": "Playful street creole mixing English, Twi, Ga, and Hausa rhythms.",
+  "fr": "Créole urbain mêlant anglais, twi, ga et haoussa au quotidien.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Abi",
+  "tier": 1,
+  "en": "Tag question used to seek agreement, like ‘right?’",
+  "fr": "Petit mot pour chercher l’accord, comme « n’est-ce pas ? ».",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "I am coming",
+  "tier": 1,
+  "en": "Classic phrase people say right as they leave to go somewhere.",
+  "fr": "Expression célèbre dite juste au moment de partir quelque part.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Kaba and slit",
+  "tier": 1,
+  "en": "Popular Ghanaian women’s outfit: a fitted top with a skirt.",
+  "fr": "Tenue ghanéenne populaire : haut ajusté et jupe assortie.",
+  "src": "pack:Ghana",
+  "new": false
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Day name",
+  "tier": 1,
+  "en": "Akan name from the weekday you were born, like Kofi or Ama.",
+  "fr": "Prénom akan donné selon le jour de naissance, comme Kofi ou Ama.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ghana time",
+  "tier": 1,
+  "en": "Events start whenever people arrive, not when the flyer says.",
+  "fr": "Les événements commencent quand les gens arrivent, pas à l’heure affichée.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Bucket bath",
+  "tier": 1,
+  "en": "Washing with a bucket and a cup when the tap runs dry.",
+  "fr": "Se laver avec un seau et une tasse quand le robinet est à sec.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Bargaining",
+  "tier": 1,
+  "en": "Friendly price haggling at the market, starting at half.",
+  "fr": "Marchandage amical au marché, en commençant par la moitié du prix.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Too much pepper",
+  "tier": 1,
+  "en": "Someone says it is mild and your mouth disagrees.",
+  "fr": "On vous dit que c’est doux, mais votre bouche n’est pas d’accord.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Plantain",
+  "tier": 1,
+  "en": "Cooking banana fried into dodo or roasted over street coals.",
+  "fr": "Banane à cuire, frite en dodo ou grillée sur la braise.",
+  "src": "base + pack:Nigeria",
+  "new": false
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Cookout",
+  "tier": 1,
+  "en": "Backyard grill party with music, spades and plates for everyone.",
+  "fr": "Fête au barbecue au jardin avec musique, cartes et assiettes pour tous.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Spades",
+  "tier": 1,
+  "en": "Fast partner card game known for loud table talk.",
+  "fr": "Jeu de cartes en équipe, connu pour ses taquineries à table.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "HBCU homecoming",
+  "tier": 2,
+  "en": "Big college weekend of marching bands, parades and reunions.",
+  "fr": "Grand week-end étudiant : fanfares, défilés et retrouvailles.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Step show",
+  "tier": 2,
+  "en": "Team stomping and clapping routines performed in tight rhythm.",
+  "fr": "Numéros d’équipe mêlant pas frappés et claquements en rythme.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Electric Slide",
+  "tier": 1,
+  "en": "Line dance everyone knows from weddings and cookouts.",
+  "fr": "Danse en ligne que tout le monde connaît des mariages.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Cupid Shuffle",
+  "tier": 1,
+  "en": "Call-out line dance: to the right, to the left, now kick.",
+  "fr": "Danse en ligne guidée : à droite, à gauche, puis un coup de pied.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Soul food",
+  "tier": 1,
+  "en": "Comfort cooking like greens, cornbread and baked mac and cheese.",
+  "fr": "Cuisine réconfortante : légumes verts, pain de maïs, macaronis gratinés.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Mac and cheese",
+  "tier": 1,
+  "en": "Baked cheesy pasta, the holiday table’s most guarded dish.",
+  "fr": "Pâtes gratinées au fromage, le plat le plus convoité des fêtes.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Sweet potato pie",
+  "tier": 2,
+  "en": "Spiced orange pie served at holiday dinners.",
+  "fr": "Tarte épicée à la patate douce servie aux repas de fête.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Soul Train",
+  "tier": 2,
+  "en": "Classic TV dance show with its famous line of dancers.",
+  "fr": "Émission de danse culte avec sa célèbre haie de danseurs.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Barbershop",
+  "tier": 1,
+  "en": "Neighbourhood spot for fresh cuts, jokes and big opinions.",
+  "fr": "Salon de quartier pour coupes, blagues et grands débats.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Family Reunion",
+  "tier": 1,
+  "en": "Relatives reconnect, share food and catch up.",
+  "fr": "",
+  "src": "library + pack:The Gambia",
+  "new": false
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Hair braiding",
+  "tier": 1,
+  "en": "Hours in the chair for braids, chatting and watching films.",
+  "fr": "Des heures sur la chaise pour des tresses, entre discussions et films.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Thanksgiving",
+  "tier": 1,
+  "en": "Late-November feast with turkey, sides and family debates.",
+  "fr": "Festin de fin novembre : dinde, accompagnements et débats en famille.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Airport pick-up",
+  "tier": 1,
+  "en": "Relatives at arrivals with hugs and far too many questions.",
+  "fr": "Des proches à l’arrivée, avec des câlins et trop de questions.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "DNA test",
+  "tier": 1,
+  "en": "Mail-in kit that starts the ‘where are my people from?’ story.",
+  "fr": "Kit postal qui lance l’histoire « d’où viennent mes ancêtres ? ».",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Jet lag",
+  "tier": 1,
+  "en": "Wide awake at 3 a.m. and sleepy at lunch after a long flight.",
+  "fr": "Bien éveillé à 3 h du matin, somnolent à midi après un long vol.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Situationship",
+  "tier": 2,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Red flag",
+  "tier": 1,
+  "en": "A warning sign someone points out loudly about a date.",
+  "fr": "Signal d’alerte que quelqu’un pointe à voix haute à propos d’un rendez-vous.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "First Date",
+  "tier": 1,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Slide into the DMs",
+  "tier": 1,
+  "en": "Sending a casual message to someone’s inbox with big hopes.",
+  "fr": "Envoyer un message décontracté avec de grands espoirs.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Ghosting",
+  "tier": 1,
+  "en": "Disappearing from a chat without a single word.",
+  "fr": "Disparaître d’une conversation sans un mot.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Rizz",
+  "tier": 1,
+  "en": "Slang for natural charm when talking to someone you like.",
+  "fr": "Argot pour le charme naturel face à quelqu’un qui nous plaît.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love language",
+  "tier": 2,
+  "en": "How you prefer to give and get affection: words, gifts, time.",
+  "fr": "Votre façon de donner et recevoir de l’affection : mots, cadeaux, temps.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Double text",
+  "tier": 1,
+  "en": "Sending a second message before the first gets a reply.",
+  "fr": "Envoyer un second message avant la réponse au premier.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Meeting the parents",
+  "tier": 1,
+  "en": "Best behaviour, firm handshake and a plate you must finish.",
+  "fr": "Bonne conduite, poignée de main ferme et assiette à finir.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Matching outfits",
+  "tier": 1,
+  "en": "Friends or couples dressed alike for a party or photo.",
+  "fr": "Amis ou couples habillés pareil pour une fête ou une photo.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Secret Santa",
+  "tier": 1,
+  "en": "Gift exchange where you buy for one random name.",
+  "fr": "Échange de cadeaux où l’on offre à un nom tiré au sort.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding Season",
+  "tier": 1,
+  "en": "Weddings bring families together for food, music and dancing.",
+  "fr": "",
+  "src": "pack:The Gambia",
+  "new": false
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Slow dance",
+  "tier": 1,
+  "en": "Two people swaying close to an old love song.",
+  "fr": "Deux personnes se balançant sur une vieille chanson d’amour.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Hype man",
+  "tier": 1,
+  "en": "The friend who loudly cheers you on in every room.",
+  "fr": "L’ami qui vous encourage bruyamment partout.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Plus-one",
+  "tier": 1,
+  "en": "The guest you bring along, sometimes after much debate.",
+  "fr": "L’invité qu’on amène, parfois après bien des débats.",
+  "src": "new for Kin Social",
+  "new": true
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Group Chat",
+  "tier": 1,
+  "en": "",
+  "fr": "",
+  "src": "library",
+  "new": false
+ }
+]

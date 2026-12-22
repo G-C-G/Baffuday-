@@ -10,7 +10,7 @@
 :root{--cream:#F7F0DF;--ink:#14101C;--gold:#F8B808}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--gold);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100dvh;display:flex;justify-content:center}
+body{min-height:100dvh;display:flex;justify-content:center;background:var(--gold) url(assets/brief-bg.jpg) 78% 100%/cover no-repeat fixed}
 #app{width:100%;max-width:520px;min-height:100dvh;display:flex;flex-direction:column;padding:14px 16px max(18px,env(safe-area-inset-bottom))}
 .bar{display:flex;gap:4px;margin:2px 0 10px}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(20,16,28,.22)}.bar i.on{background:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:4px}
@@ -39,6 +39,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
 .note{font-size:14px;text-align:center;margin:2px 0 0}
 .card{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;margin:0 0 8px}
 .card b{display:block;font-size:13px;opacity:.65;font-weight:600;margin-bottom:2px}
+#app.intro{padding-bottom:max(22vh,150px)}
 .hero{margin-top:auto;margin-bottom:auto;padding:6px 0 18px}
 .logo{display:block;width:96px;height:96px;margin:0 0 14px}
 .pill{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px;margin-bottom:10px}
@@ -126,7 +127,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   }
 
   function render() {
-    var root = $("#app"); root.textContent = "";
+    var root = $("#app"); root.textContent = ""; root.className = at === 0 ? "intro" : "";
     if (at === 0) {
       var h = el("div", "hero");
       var lg = el("img", "logo"); lg.src = "assets/gcg-logo.png"; lg.alt = "Gold Coast Games"; h.appendChild(lg);

@@ -26,25 +26,25 @@ var Q=[['When you hang out with people, what is your thing?',THING,'t'],['In a g
 var CH=20,other=false,oth={t:false,w:false},MAXW=5;
 function th(x){return typeof x.t=='number'?THING[x.t]:x.t}function wh(x){return typeof x.w=='number'?WHO[x.w]:x.w}
 function clip(v){var w=v.replace(/\s+/g,' ').replace(/^\s/,'').split(' ');return w.slice(0,MAXW).join(' ').slice(0,40)}
-var D=load()||{dev:Math.random().toString(36).slice(2,8),n:0,p:[]},cur={n:'',b:null,t:null,w:null,h:''},view='form',qi=0,msg='';
+var D=load()||{dev:Math.random().toString(36).slice(2,8),n:0,p:[]},cur={n:'',k:'',b:null,t:null,w:null,h:''},view='form',qi=0,msg='';
 function load(){try{return JSON.parse(localStorage.getItem('kinDoor'))}catch(e){return null}}
 function save(){try{localStorage.setItem('kinDoor',JSON.stringify(D))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
 function chunks(){var o=[];for(var i=0;i<D.p.length;i+=CH)o.push(D.p.slice(i,i+CH));return o}
-function code(c){return'KP1:'+b64(JSON.stringify(c.map(function(x){return[x.id,x.n,x.b,x.t,x.w,x.h||'']})))}
+function code(c){return'KP1:'+b64(JSON.stringify(c.map(function(x){return[x.id,x.n,x.b,x.t,x.w,x.h||'',x.k||'']})))}
 function allCode(){return code(D.p)}
 function ready(){return cur.n.trim()&&cur.b&&cur.t!=null&&cur.t!==''&&cur.w!=null&&cur.w!==''}
 function render(){
   document.getElementById('cnt').textContent=D.p.length;var a=document.getElementById('app'),h='';
   if(view=='form'){
-    h=(msg?'<div class=toast>'+esc(msg)+'</div>':'')+'<h2>First name</h2><input type=text id=pn maxlength=20 autocomplete=off placeholder="First name" value="'+esc(cur.n)+'">';
+    h=(msg?'<div class=toast>'+esc(msg)+'</div>':'')+'<h2>Name and nickname</h2><p style="margin:0 0 6px">This is what we call out on your turn. Any name works, even a made-up one.</p><div style="display:flex;gap:8px"><input type=text id=pn maxlength=20 autocomplete=off placeholder="Name" value="'+esc(cur.n)+'"><input type=text id=pk maxlength=20 autocomplete=off placeholder="Nickname (optional)" value="'+esc(cur.k||'')+'"></div>';
     h+='<h2>Where do you live?</h2><div class=pills><button data-loc=Ghana'+(cur.b==='Ghana'?' class=on':'')+'>Ghana</button><button data-loc=other'+(other?' class=on':'')+'>Other</button></div>';if(other)h+='<select id=cs style="font:inherit;font-size:19px;width:100%;border:2px solid #000;padding:12px;margin-top:8px;border-radius:0;background:#fff"><option value="">Choose your country</option>'+COUNTRIES.map(function(c){return'<option'+(cur.b===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select>';
     Q.forEach(function(q){h+='<h2>'+q[0]+'</h2><div class=pills>'+q[1].map(function(o,k){return'<button data-q='+q[2]+' data-v='+k+(cur[q[2]]===k?' class=on':'')+'>'+esc(o)+'</button>'}).join('')+'<button data-q='+q[2]+' data-v=o'+(oth[q[2]]?' class=on':'')+'>Other</button></div>'+(oth[q[2]]?'<input type=text id=o_'+q[2]+' maxlength=40 autocomplete=off placeholder="In your own words (up to '+MAXW+' words)" value="'+esc(typeof cur[q[2]]=='string'?cur[q[2]]:'')+'" style="margin-top:8px">':'')});
     h+='<h2>Hot take (optional)</h2><p style="margin:0 0 6px">Everyone will see it on the screen when it is your turn.</p><input type=text id=ht maxlength=100 autocomplete=off placeholder="Your hot take" value="'+esc(cur.h||'')+'">';
     h+='<button class=go id=sv data-a=save'+(ready()?'':' disabled')+'>Save and welcome the next person</button><button class=ghost data-a=list>See everyone on this device ('+D.p.length+')</button><button class=ghost data-a=codes>Show QR codes for the host</button>';
   }else if(view=='list'){
-    h='<h2>On this device</h2>'+(D.p.length?D.p.map(function(x,i){return'<div class=row><b>'+esc(x.n)+'</b><span>'+esc(x.b)+' &middot; '+esc(th(x))+' &middot; '+esc(wh(x))+'</span><button class=ghost data-rm='+i+'>Remove</button></div>'}).join(''):'<p>Nobody yet.</p>')+'<button class=ghost data-a=form>Back</button>';
+    h='<h2>On this device</h2>'+(D.p.length?D.p.map(function(x,i){return'<div class=row><b>'+esc(x.n)+(x.k?' \u201c'+esc(x.k)+'\u201d':'')+'</b><span>'+esc(x.b)+' &middot; '+esc(th(x))+' &middot; '+esc(wh(x))+'</span><button class=ghost data-rm='+i+'>Remove</button></div>'}).join(''):'<p>Nobody yet.</p>')+'<button class=ghost data-a=form>Back</button>';
   }else{
     var cs=chunks();if(qi>=cs.length)qi=Math.max(0,cs.length-1);
     h='<h2>Codes for the host</h2><p>'+(cs.length?'QR '+(qi+1)+' of '+cs.length+'. The host scans each one. Scanning the same one twice is fine.':'No people saved yet.')+'</p>'+(cs.length?'<canvas class=qr id=qr></canvas><button class=ghost data-a=prev>Previous</button><button class=ghost data-a=next>Next</button>':'')
@@ -54,13 +54,13 @@ function render(){
 }
 function draw(){var cs=chunks();try{var q=qrcode(0,'L');q.addData(code(cs[qi]),'Byte');q.make();var n=q.getModuleCount(),px=8,mg=3,W=(n+mg*2)*px,c=document.getElementById('qr');c.width=c.height=W;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,W);g.fillStyle='#000';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+mg)*px,(r+mg)*px,px,px)}catch(e){document.getElementById('m2').textContent='Too many people for one code. Use Send everything.'}}
 document.addEventListener('change',function(e){if(e.target.id=='cs'){cur.b=e.target.value||null;var s=document.getElementById('sv');if(s)s.disabled=!ready()}});
-document.addEventListener('input',function(e){if(e.target.id=='ht'){cur.h=e.target.value;return}if(e.target.id=='o_t'||e.target.id=='o_w'){var qk=e.target.id.slice(2),v=clip(e.target.value);if(v!==e.target.value.replace(/^\s/,'')&&e.target.value.split(/\s+/).length>MAXW)e.target.value=v;cur[qk]=v.trim()||null;var s0=document.getElementById('sv');if(s0)s0.disabled=!ready();return}if(e.target.id=='pn'){cur.n=e.target.value;var s=document.getElementById('sv');if(s)s.disabled=!ready()}});
+document.addEventListener('input',function(e){if(e.target.id=='pk'){cur.k=e.target.value;return}if(e.target.id=='ht'){cur.h=e.target.value;return}if(e.target.id=='o_t'||e.target.id=='o_w'){var qk=e.target.id.slice(2),v=clip(e.target.value);if(v!==e.target.value.replace(/^\s/,'')&&e.target.value.split(/\s+/).length>MAXW)e.target.value=v;cur[qk]=v.trim()||null;var s0=document.getElementById('sv');if(s0)s0.disabled=!ready();return}if(e.target.id=='pn'){cur.n=e.target.value;var s=document.getElementById('sv');if(s)s.disabled=!ready()}});
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.q){var qq=b.dataset.q;if(b.dataset.v=='o'){oth[qq]=true;cur[qq]=null;render();var oi=document.getElementById('o_'+qq);if(oi)oi.focus();return}oth[qq]=false;cur[qq]=+b.dataset.v;render();return}
   if(b.dataset.loc){var f2=b.parentNode.querySelectorAll('button');if(b.dataset.loc=='Ghana'){cur.b='Ghana';other=false}else{other=true;if(cur.b==='Ghana')cur.b=null}render();return}
   if(b.dataset.rm!=null){D.p.splice(+b.dataset.rm,1);save();render();return}
   var a=b.dataset.a;if(!a)return;
-  if(a=='save'){if(!ready())return;D.n++;D.p.push({id:D.dev+'-'+D.n,n:cur.n.trim(),b:cur.b,t:cur.t,w:cur.w,h:(cur.h||'').trim().slice(0,140)});save();msg=cur.n.trim()+' saved. '+D.p.length+' on this device.';cur={n:'',b:null,t:null,w:null,h:''};other=false;oth={t:false,w:false};render();window.scrollTo(0,0)}
+  if(a=='save'){if(!ready())return;D.n++;D.p.push({id:D.dev+'-'+D.n,n:cur.n.trim(),k:(cur.k||'').trim(),b:cur.b,t:cur.t,w:cur.w,h:(cur.h||'').trim().slice(0,140)});save();msg=cur.n.trim()+' saved. '+D.p.length+' on this device.';cur={n:'',k:'',b:null,t:null,w:null,h:''};other=false;oth={t:false,w:false};render();window.scrollTo(0,0)}
   else if(a=='list'){view='list';render()}else if(a=='form'){view='form';render()}else if(a=='codes'){view='codes';qi=0;render()}
   else if(a=='next'){qi=Math.min(chunks().length-1,qi+1);render()}else if(a=='prev'){qi=Math.max(0,qi-1);render()}
   else if(a=='copy'){var m=document.getElementById('m2');(navigator.clipboard?navigator.clipboard.writeText(allCode()):Promise.reject()).then(function(){m.textContent='Copied. Paste it into the host page.'},function(){m.textContent='Could not copy. Use Send everything.'})}

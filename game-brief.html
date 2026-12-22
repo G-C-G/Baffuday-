@@ -4,53 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Game brief</title>
+<title>Gold Coast Games | Game brief</title>
+<meta name="description" content="A quick 3-minute brief for your event game. Tap your answers, then send us the PDF.">
+<meta property="og:site_name" content="Gold Coast Games">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gold Coast Games: your game brief">
+<meta property="og:description" content="A quick 3-minute brief for your event game. Tap your answers, then send us the PDF.">
+<meta property="og:url" content="https://g-c-g.github.io/Baffuday-/game-brief.html">
+<meta property="og:image" content="https://g-c-g.github.io/Baffuday-/assets/brief-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gold Coast Games logo over a golden sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gold Coast Games: your game brief">
+<meta name="twitter:description" content="A quick 3-minute brief for your event game. Tap your answers, then send us the PDF.">
+<meta name="twitter:image" content="https://g-c-g.github.io/Baffuday-/assets/brief-share.jpg">
+<link rel="icon" type="image/png" href="assets/gcg-logo.png">
+<link rel="apple-touch-icon" href="assets/gcg-logo.png">
 <style>
 :root{--cream:#F7F0DF;--ink:#14101C;--gold:#F8B808}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 html{background:linear-gradient(#E4120E 0 50%,#015322 50% 100%);min-height:100%}
-html,body{margin:0;min-height:100%;color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100dvh;display:flex;justify-content:center;background:transparent}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{height:100dvh;display:flex;justify-content:center;background:transparent;--r:clamp(84px,18vh,160px)}
 #bg{position:fixed;left:0;right:0;top:-80px;bottom:-80px;z-index:0;background:url(assets/brief-bg-loop.jpg) calc(-1 * var(--pan,0) * max(0px, (100lvh + 160px) * 1.7768 - 100vw)) 50%/auto 100% repeat-x,linear-gradient(#E4120E 0 50%,#015322 50% 100%);transition:background-position .8s cubic-bezier(.45,.05,.25,1)}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 #app.inR>*{animation:inR .4s ease both}#app.inL>*{animation:inL .4s ease both}
 #app{position:relative;z-index:1}
-#app{width:calc(100% - 24px);max-width:520px;min-height:calc(100dvh - 30vh - 20px);margin:10px 0 calc(30vh + 10px);display:flex;flex-direction:column;padding:16px 16px 18px;background:rgba(247,240,223,.96);border-radius:20px;box-shadow:0 8px 30px rgba(20,16,28,.2)}
-.bar{display:flex;gap:4px;margin:2px 0 10px}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(20,16,28,.22)}.bar i.on{background:var(--ink)}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:4px}
-.back{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:8px 6px;cursor:pointer;font-weight:600}
+#app{width:calc(100% - 24px);max-width:520px;height:calc(100dvh - var(--r) - 20px);margin:10px 0 calc(var(--r) + 10px);overflow:hidden;display:flex;flex-direction:column;padding:12px 14px 14px;background:rgba(247,240,223,.96);border-radius:20px;box-shadow:0 8px 30px rgba(20,16,28,.2)}
+.bar{display:flex;gap:3px;margin:0 0 4px;flex:none}.bar i{flex:1;height:4px;border-radius:2px;background:rgba(20,16,28,.22)}.bar i.on{background:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin-bottom:2px;flex:none}
+.back{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:6px 6px;cursor:pointer;font-weight:600}
 .step{font-size:14px;font-weight:600}
-h1{font-size:26px;line-height:1.12;margin:6px 0 8px;letter-spacing:-.01em}
-.sub{margin:0 0 16px;font-size:16px}
-.grid{display:grid;gap:8px;margin:2px 0 14px}.grid.two{grid-template-columns:1fr 1fr}
-.opt{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:54px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(20,16,28,.3);background:#fff;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;transition:transform .08s,background .12s}
+h1{font-size:clamp(20px,3.5vh,25px);line-height:1.12;margin:2px 0 6px;letter-spacing:-.01em;flex:none}
+.sub{margin:0 0 10px;font-size:clamp(14px,2.1vh,16px);flex:none}
+.grid{display:grid;gap:7px;margin:0 0 8px;flex:0 1 auto;min-height:0;grid-auto-rows:minmax(36px,48px);align-content:start}.grid.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:0;height:100%;padding:6px 12px;line-height:1.15;border-radius:12px;border:1.5px solid rgba(20,16,28,.3);background:#fff;color:var(--ink);font:inherit;font-size:clamp(14px,2.1vh,16px);font-weight:500;cursor:pointer;transition:transform .08s,background .12s}
 .opt:active{transform:scale(.98)}
 .opt.on{background:var(--ink);border-color:var(--ink);color:var(--gold);font-weight:700}
 .opt.love{background:var(--ink);border-color:var(--ink);color:var(--gold)}
 .opt.avoid{background:transparent;border:2px dashed var(--ink);color:var(--ink);text-decoration:line-through;text-decoration-thickness:2px}
 .opt .mk{font-size:15px;min-width:16px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:0 0 12px}
-.legend b{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:0 0 8px;flex:none}
+.legend b{display:inline-block;padding:1px 8px;border-radius:99px;font-weight:700;font-size:12px}
 .legend .l{background:var(--ink);color:var(--gold)}.legend .a{border:2px dashed var(--ink);text-decoration:line-through}
-input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid rgba(20,16,28,.3);border-radius:12px;padding:14px;margin:0 0 14px}
-textarea{min-height:220px;resize:vertical;line-height:1.4}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid rgba(20,16,28,.3);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+textarea{flex:1 1 0;min-height:0;resize:none;line-height:1.4}
 input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
-.cta{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:10px}
-.sticky{position:sticky;bottom:0;background:#F7F0DF;padding:10px 0 6px;margin-top:10px;box-shadow:0 -10px 12px -2px #F7F0DF}
-.btn{min-height:56px;border-radius:12px;border:0;background:var(--ink);color:var(--gold);font:inherit;font-weight:700;font-size:18px;cursor:pointer;padding:12px 16px}
+.cta{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px;flex:none}
+.btn{min-height:clamp(44px,6.4vh,52px);border-radius:12px;border:0;background:var(--ink);color:var(--gold);font:inherit;font-weight:700;font-size:17px;cursor:pointer;padding:8px 16px}
 .btn:active{transform:scale(.98)}.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink);font-weight:600}
 .btn.pink{background:var(--ink)}
 .note{font-size:14px;text-align:center;margin:2px 0 0}
 .card{padding:8px 0;margin:0;border-bottom:1px solid rgba(20,16,28,.12)}
 .card b{display:block;font-size:12px;opacity:.6;font-weight:600;margin-bottom:1px}
 .card span{font-size:16px}
-.oth{margin:0 0 6px}
-.more{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.hero{margin-top:auto;margin-bottom:auto;padding:6px 0 18px}
-.logo{display:block;width:96px;height:96px;margin:0 0 14px}
-.pill{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px;margin-bottom:10px}
+.oth{margin:0 0 4px;flex:none;display:flex;gap:14px;flex-wrap:wrap}.oth input{margin:0}
+.more{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:5px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.drop{flex:1 1 0;min-height:70px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(20,16,28,.35);border-radius:14px;background:#fff;margin:0 0 8px;overflow:hidden;font-size:15px;text-align:center;padding:8px}
+.drop img{max-width:100%;max-height:100%;object-fit:contain}
+.row2{display:flex;gap:8px;flex:none;margin:0 0 6px}.row2 .btn{flex:1}
+.hero{margin:auto 0;padding:0 0 6px}
+.logo{display:block;width:clamp(56px,10vh,88px);height:clamp(56px,10vh,88px);margin:0 0 8px}
+.pill{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
@@ -65,18 +84,20 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var qs = new URLSearchParams(location.search);
   var KEY = "gcg-brief-v1";
-  var TOPICS = ["Food", "Music", "Movies & TV", "Sports", "Gaming", "Travel", "Dating & relationships", "Faith", "Politics", "Money & jobs", "Childhood memories", "Nightlife & drinks", "Fashion", "Local slang & culture"];
+  var TA = ["Food", "Music", "Movies & TV", "Sports", "Gaming", "Travel", "Fashion"], TB = ["Dating & relationships", "Faith", "Politics", "Money & jobs", "Childhood memories", "Nightlife & drinks", "Local slang & culture"];
+  var TOPICS = TA.concat(TB);
 
   // The questions. type: one (tap one, moves on), multi (tap several, optional max), topics, text, long
   var STEPS = [
     { id: "room", title: "How many people do you expect in the room?", sub: "The whole event, if you know. A guess is fine.", type: "one", opts: ["Under 20", "20 to 50", "50 to 100", "100 to 300", "More than 300", "Not sure yet"] },
     { id: "ages", title: "Who will be in the room?", sub: "Tap every age group.", type: "multi", opts: ["Under 18", "18 to 24", "25 to 34", "35 to 44", "45 to 59", "60 and over"], two: 1 },
     { id: "know", title: "How well do they know each other?", sub: "", type: "one", opts: ["Total strangers", "Mostly strangers", "A mix", "Friends already"] },
-    { id: "aim", title: "What is the event for?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["Meet new people", "Celebrate something", "Launch or promote something", "Grow the community", "Raise money", "Just have fun"] },
+    { id: "aim", title: "What is the event for?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["Meet new people", "Celebrate something", "Launch or promote something", "Grow the community", "Raise money", "Just have fun"], two: 1  },
     { id: "feel", title: "After the game, people should feel...", sub: "Pick up to 3.", type: "multi", max: 3, opts: ["Welcome", "Laughing", "Connected", "Curious", "Proud", "Brave", "Competitive", "Relaxed", "Surprised", "Inspired"], two: 1 },
-    { id: "learn", title: "What should people learn?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["About each other", "About our culture and history", "About the brand or cause", "A new skill", "About themselves", "Fun facts and trivia", "Nothing, just fun"] },
-    { id: "win", title: "What would make it a success?", sub: "Pick up to 3.", type: "multi", max: 3, opts: ["People talk to someone new", "Lots of laughter", "Everyone stays to the end", "Photos shared online", "New sign-ups or members", "People come back", "Good feedback", "Sponsor is happy"] },
-    { id: "topics", title: "What should the game talk about?", sub: "", type: "topics" },
+    { id: "learn", title: "What should people learn?", sub: "Pick up to 2.", type: "multi", max: 2, opts: ["About each other", "About our culture and history", "About the brand or cause", "A new skill", "About themselves", "Fun facts and trivia", "Nothing, just fun"], two: 1  },
+    { id: "win", title: "What would make it a success?", sub: "Pick up to 3.", type: "multi", max: 3, opts: ["People talk to someone new", "Lots of laughter", "Everyone stays to the end", "Photos shared online", "New sign-ups or members", "People come back", "Good feedback", "Sponsor is happy"], two: 1  },
+    { id: "topicsA", title: "What should the game talk about?", sub: "1 of 2. Tap once to love, twice to avoid, three times to clear.", type: "topics", list: TA },
+    { id: "topicsB", title: "And these?", sub: "2 of 2. Tap once to love, twice to avoid, three times to clear.", type: "topics", list: TB, other: 1 },
     { id: "tone", title: "How cheeky can it be?", sub: "", type: "one", opts: ["Family-friendly", "A little cheeky", "Adults only"] },
     { id: "screen", title: "Will there be a projector or a TV?", sub: "At the venue.", type: "one", opts: ["Projector", "TV", "Both", "Neither: we bring our own", "Not sure yet"] },
     { id: "venue", title: "What else will the venue have?", sub: "Tap everything that is there.", type: "multi", opts: ["Speakers or PA", "A microphone", "Wi-Fi", "Power sockets", "Tables and chairs", "Open floor space", "A stage"], two: 1 },
@@ -84,10 +105,11 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     { id: "len", title: "How long should one game last?", sub: "", type: "one", opts: ["Under 10 minutes", "15 to 30 minutes", "30 to 60 minutes", "More than an hour"] },
     { id: "often", title: "Is it one event or many?", sub: "", type: "one", opts: ["One event", "A few events", "Every week or month", "Not sure yet"] },
     { id: "when", title: "When do you need it?", sub: "", type: "one", opts: ["Within 2 weeks", "This month", "In 1 to 3 months", "No date yet"] },
-    { id: "notes", title: "Anything else you want to say?", sub: "Ideas, worries, wishes, past events, anything. Write as much or as little as you like.", type: "long" }
+    { id: "logo", title: "Add your logo", sub: "Optional. It goes on the PDF so we can use it.", type: "logo" },
+    { id: "notes", title: "Anything else you want to say?", sub: "Ideas, worries, wishes. As much or as little as you like.", type: "long" }
   ];
   var N = STEPS.length;                 // question screens; screen 0 = intro, N+1 = done
-  var A = { event: "", room: "", screen: "", venue: [], venueOther: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", whereOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", where: [], when: "", notes: "" };
+  var A = { event: "", room: "", screen: "", venue: [], venueOther: "", len: "", often: "", ages: [], know: "", aim: [], feel: [], learn: [], win: [], aimOther: "", feelOther: "", learnOther: "", winOther: "", whereOther: "", loveOther: "", avoidOther: "", topics: {}, tone: "", where: [], when: "", notes: "", logo: "", logoW: 0, logoH: 0 };
   var at = 0, shown = -1;
   try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.A) { A = Object.assign(A, sv.A); at = Math.min(sv.at || 0, N + 1); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ A: A, at: at })); } catch (e) {} }
@@ -116,24 +138,48 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     if (s.type === "multi" && s.id !== "ages") otherBox(root, s.id + "Other", "Other", "Type your own");
   }
   function otherBox(root, key, label, ph) {
-    var wrap = el("div", "oth");
-    function open() { wrap.textContent = ""; var l = el("label", "", label); l.setAttribute("for", "o-" + key); wrap.appendChild(l); var i = el("input"); i.type = "text"; i.id = "o-" + key; i.autocomplete = "off"; i.placeholder = ph; i.value = A[key] || ""; i.oninput = function () { A[key] = i.value.slice(0, 120); save(); }; wrap.appendChild(i); i.focus(); }
+    var wrap = el("div", "");
+    function open() { wrap.textContent = ""; wrap.style.flex = "1 1 100%"; var i = el("input"); i.setAttribute("aria-label", label); i.type = "text"; i.id = "o-" + key; i.autocomplete = "off"; i.placeholder = ph; i.value = A[key] || ""; i.oninput = function () { A[key] = i.value.slice(0, 120); save(); }; wrap.appendChild(i); i.focus(); }
     if (A[key]) { open(); wrap.querySelector("input").blur(); }
     else { var b = el("button", "more", "+ " + label.replace(" (optional)", "")); b.type = "button"; b.setAttribute("data-o", key); b.onclick = open; wrap.appendChild(b); }
     root.appendChild(wrap);
   }
-  function topics(root) {
-    var lg = el("div", "legend"); lg.innerHTML = '<span>Tap once: <b class="l">love it</b></span><span>Twice: <b class="a">avoid</b></span><span>Three times: clear</span>'; root.appendChild(lg);
+  function topics(root, s) {
+    var lg = el("div", "legend"); lg.innerHTML = '<span><b class="l">love it</b></span><span><b class="a">avoid</b></span>'; root.appendChild(lg);
     var g = el("div", "grid two");
-    TOPICS.forEach(function (t) {
+    s.list.forEach(function (t) {
       var st = A.topics[t] || ""; var b = el("button", "opt " + st); b.type = "button";
       var mk = el("span", "mk", st === "love" ? "\u2665" : st === "avoid" ? "\u2715" : ""); b.appendChild(mk); b.appendChild(document.createTextNode(t));
       b.onclick = function () { var nx = st === "" ? "love" : st === "love" ? "avoid" : ""; if (nx) A.topics[t] = nx; else delete A.topics[t]; save(); render(); };
       g.appendChild(b);
     });
     root.appendChild(g);
-    otherBox(root, "loveOther", "Other topic to talk about", "Type your own");
-    otherBox(root, "avoidOther", "Other topic to avoid", "Type your own");
+    if (s.other) { var row = el("div", "oth"); root.appendChild(row); otherBox(row, "loveOther", "Other to talk about", "Another topic to talk about"); otherBox(row, "avoidOther", "Other to avoid", "Another topic to avoid"); }
+  }
+  function logoStep(root) {
+    var box = el("div", "drop"); if (A.logo) { var im = el("img"); im.src = A.logo; im.alt = "Your logo"; box.appendChild(im); } else box.textContent = "No logo added yet"; root.appendChild(box);
+    var row = el("div", "row2");
+    var pick = el("label", "btn ghost", A.logo ? "Choose another" : "Choose a logo"); pick.style.display = "flex"; pick.style.alignItems = "center"; pick.style.justifyContent = "center"; pick.style.margin = "0"; pick.style.cursor = "pointer";
+    var f = el("input"); f.type = "file"; f.accept = "image/*"; f.id = "logofile"; f.style.display = "none";
+    pick.setAttribute("for", "logofile");
+    f.onchange = function () {
+      var file = f.files && f.files[0]; if (!file) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var m = 520, sc = Math.min(1, m / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * sc)), h = Math.max(1, Math.round(img.height * sc));
+          var cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          A.logo = cv.toDataURL("image/png"); A.logoW = w; A.logoH = h; save(); render();
+        };
+        img.onerror = function () { alert("That file could not be read as a picture. Try a PNG or JPG."); };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    };
+    row.appendChild(pick); row.appendChild(f);
+    if (A.logo) { var rm = el("button", "btn ghost", "Remove"); rm.type = "button"; rm.style.flex = "0 0 34%"; rm.onclick = function () { A.logo = ""; A.logoW = 0; A.logoH = 0; save(); render(); }; row.appendChild(rm); }
+    root.appendChild(row);
   }
   function nextBtn(root, label, ghost) {
     var c = el("div", "cta"); var b = el("button", "btn" + (ghost ? " ghost" : ""), label || "Next"); b.type = "button"; b.onclick = function () { go(at + 1); }; c.appendChild(b); root.appendChild(c); return c;
@@ -156,10 +202,10 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     if (at === N + 1) return done(root);
     var s = STEPS[at - 1]; chrome(root, at);
     root.appendChild(el("h1", "", s.title)); if (s.sub) root.appendChild(el("p", "sub", s.sub));
-    if (s.type === "topics") topics(root); else if (s.type === "long") {
-      var ta = el("textarea"); ta.placeholder = "Type here, or leave it empty"; ta.rows = 9; ta.value = A.notes; ta.oninput = function () { A.notes = ta.value.slice(0, 2000); save(); }; root.appendChild(ta);
+    if (s.type === "topics") topics(root, s); else if (s.type === "logo") logoStep(root); else if (s.type === "long") {
+      var ta = el("textarea"); ta.placeholder = "Type here, or leave it empty"; ta.value = A.notes; ta.oninput = function () { A.notes = ta.value.slice(0, 2000); save(); }; root.appendChild(ta);
     } else opts(root, s);
-    var last = at === N; var c = nextBtn(root, last ? "Finish" : (s.type === "one" ? "Skip" : "Next"), s.type === "one");
+    var last = at === N; var skippable = s.type === "one" || (s.type === "logo" && !A.logo); var c = nextBtn(root, last ? "Finish" : (skippable ? "Skip" : "Next"), skippable);
     if (last) c.firstChild.className = "btn pink";
   }
 
@@ -176,13 +222,13 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     ];
   }
   function done(root) {
-    var hero = el("div", ""); hero.style.margin = "10px 0 14px";
+    var hero = el("div", "hero");
     hero.appendChild(el("span", "pill", "All done"));
     hero.appendChild(el("h1", "", "Download the PDF and send it back"));
     hero.appendChild(el("p", "sub", "Send it to the person who shared this link. That is all we need to start."));
+    if (A.event) hero.appendChild(el("p", "sub", "Event: " + A.event));
     root.appendChild(hero);
-    summary().forEach(function (sec) { sec[1].forEach(function (r) { if (!r[1]) return; var c = el("div", "card"); c.appendChild(el("b", "", r[0])); c.appendChild(el("span", "", r[1])); root.appendChild(c); }); });
-    var c = el("div", "cta sticky"); var d = el("button", "btn", "Download PDF"); d.type = "button"; d.onclick = function () { makePdf(false); }; c.appendChild(d);
+    var c = el("div", "cta"); var d = el("button", "btn", "Download PDF"); d.type = "button"; d.onclick = function () { makePdf(false); }; c.appendChild(d);
     if (navigator.canShare && navigator.share) { var sh = el("button", "btn pink", "Send it from my phone"); sh.type = "button"; sh.onclick = function () { makePdf(true); }; c.appendChild(sh); }
     var ed = el("button", "btn ghost", "Change an answer"); ed.type = "button"; ed.onclick = function () { go(1); }; c.appendChild(ed);
     c.appendChild(el("p", "note", "The PDF is made on your phone. We never see your answers until you send it.")); root.appendChild(c);
@@ -196,10 +242,12 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
     function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
     function tc(h) { var c = rgb(h); doc.setTextColor(c[0], c[1], c[2]); }
     function need(h) { if (y + h > 790) { doc.addPage(); y = 56; } }
-    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(26); doc.text("Game brief" + (clean(A.event) ? ": " + clean(A.event) : ""), M, 62);
+    var tw = W - 2 * M;
+    if (A.logo && A.logoW) { try { var lh = 62, lw = lh * A.logoW / A.logoH; if (lw > 150) { lw = 150; lh = lw * A.logoH / A.logoW; } doc.addImage(A.logo, "PNG", W - M - lw, 34, lw, lh); tw = W - 2 * M - lw - 16; } catch (e) {} }
+    tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(24); var ttl = doc.splitTextToSize("Game brief" + (clean(A.event) ? ": " + clean(A.event) : ""), tw); doc.text(ttl.slice(0, 2), M, 58);
     tc("#6B6575"); doc.setFont("helvetica", "normal"); doc.setFontSize(11);
-    doc.text("Filled in " + new Date().toISOString().slice(0, 10), M, 84);
-    y = 112;
+    var dy = 58 + Math.min(ttl.length, 2) * 26; doc.text("Filled in " + new Date().toISOString().slice(0, 10), M, dy);
+    y = Math.max(dy + 34, A.logo ? 118 : 0);
     summary().forEach(function (sec) {
       var rows = sec[1].filter(function (r) { return r[1]; }); if (!rows.length) return;
       need(40); tc("#14101C"); doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text(clean(sec[0]).toUpperCase(), M, y); y += 8;

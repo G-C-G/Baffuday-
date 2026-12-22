@@ -20,7 +20,7 @@ input.n{width:70px}
 .tag{position:absolute;top:2cqw;left:3cqw;font-size:2cqw;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .logo{width:26cqw;height:26cqw;object-fit:contain}
 .logo.g{filter:none}
-.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.stage.red{background:#D01018;color:#fff}.stage.red .sm,.stage.red .tag{color:#fff}.stage.red .clock{color:#fff}.rv{font-size:2.6cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2cqw}.fade{animation:fi .9s both}@keyframes fi{from{opacity:0}to{opacity:1}}
 .seq .a{animation:a 4.2s both}.seq .b{animation:b 4.2s both}
 @keyframes a{0%{opacity:0}15%,45%{opacity:1}60%,100%{opacity:0}}
 @keyframes b{0%,50%{opacity:0}70%,100%{opacity:1}}
@@ -48,6 +48,7 @@ function pool(si){var c=S.counts;return shuffle(DECK.filter(function(d){return d
 function card(n){for(var i=0;i<DECK.length;i++)if(DECK[i].card==n)return DECK[i]}
 function tot(t,si){var s=0;for(var i=0;i<=si;i++)s+=t.sc[i]||0;return s}
 function ranked(si,all){return S.teams.map(function(t,i){return{n:t.name,p:all?tot(t,2):(t.sc[si]||0)}}).sort(function(a,b){return b.p-a.p})}
+function revOn(){return S.screen=='turn'&&S.rev&&Date.now()<S.revUntil}
 function left(){return S.paused?S.left:Math.max(0,S.endsAt-Date.now())}
 function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 /* ---- stage (what the room sees) ---- */
@@ -58,7 +59,7 @@ function stage(){
   case 'opening':h='<div class=seq><div class=a><img class=logo src="'+GCG+'"><p class=sm>Gold Coast Games</p></div><div class=b><img class=logo src="'+KIN+'"><p class=sm>with Kin Social</p></div></div>';break;
   case 'sessionintro':h='<div class=tag>Theme '+(S.si+1)+' of 3</div><p class=big style="font-size:9cqw">'+esc(SNAME[S.si])+'</p><p class=mid>'+['Easy and funny. Strangers warm up.','Wait, you do that too? Compare your two worlds.','Modern Africa, as it is right now.'][S.si]+'</p><p class=sm>'+S.teams.length+' teams. 90 seconds each. Guesser, back to the screen.</p>';break;
   case 'ready':h='<div class=tag>'+esc(SNAME[S.si])+'</div><p class=sm>Up next</p><p class=big style="font-size:9cqw">'+esc(T.name)+'</p><p class=mid>Pick your guesser. Guesser: turn your back to the screen.</p>';break;
-  case 'turn':var c=card(S.cur),l=left();h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
+  case 'turn':var c=card(S.cur),l=left();if(revOn()){var rc=card(S.rev);h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class=clock>'+fmt(l)+'</div><p class=rv>Agoo. This was</p><p class=big style="font-size:'+(rc.card.length>18?'7':rc.card.length>12?'10':'13')+'cqw">'+esc(rc.card)+'</p><p class=mid>'+esc(rc.en)+'</p><p class=sm>Next card coming up...</p>';break}h='<div class=tag>'+esc(T.name)+' &middot; '+S.turnC+' right</div><div class="clock'+(l<10000?' low':'')+'">'+fmt(l)+'</div><p class=big style="font-size:'+(c.card.length>18?'7':c.card.length>12?'10':'14')+'cqw">'+esc(c.card)+'</p><p class=mid>'+esc(c.en)+'</p><p class=sm>Explain it. Don\u2019t say the word. Stuck? Shout &ldquo;Agoo!&rdquo;</p>';break;
   case 'turnend':h='<div class=tag>'+esc(T.name)+'</div><p class=sm>Time\u2019s up</p><p class=big>'+S.turnC+'</p><p class=mid>'+(S.turnC==1?'card':'cards')+' got right. '+S.turnS+' skipped.</p>';break;
   case 'sessionend':var r=ranked(S.si);h='<div class=tag>'+esc(SNAME[S.si])+' result</div><p class=sm>Theme winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(r[0].n)+'</span></p><table class=s>'+r.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
   case 'final':var f=ranked(2,true);h='<div class=tag>Overall</div><p class=sm>Today\u2019s winner</p><p class=big style="font-size:8cqw"><span class=win>'+esc(f[0].n)+'</span></p><table class=s>'+f.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.p+'</td></tr>'}).join('')+'</table>';break;
@@ -68,9 +69,9 @@ function stage(){
 }
 function paint(){
   var a=document.getElementById('app');
-  if(TV){a.innerHTML='<div class="stage tv" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';return}
+  if(TV){a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+'" id=st>'+stage()+'</div>';document.body.style.containerType='inline-size';return}
   var p=document.getElementById('pv');
-  if(p){p.innerHTML='<div class=stage>'+stage()+'</div>';ctl();return}
+  if(p){p.innerHTML='<div class="stage'+(revOn()?' red':'')+'">'+stage()+'</div>';ctl();return}
   hostUI();
 }
 /* ---- host ---- */
@@ -92,7 +93,7 @@ function ctl(){
   }else if(S.screen=='opening'){h='<div class=cbar><p class=hint>Opening plays for about 4 seconds.</p><button class=p onclick="go(\'sessionintro\')">Skip to theme 1</button></div>';}
   else if(S.screen=='sessionintro'){h='<div class=cbar><button class=p onclick="beginSession()">Start theme '+(S.si+1)+'</button></div>';}
   else if(S.screen=='ready'){h='<div class=cbar><p>'+esc(T.name)+': guesser faces away from the TV.</p><button class=p onclick="startTurn()">Start the clock</button></div>';}
-  else if(S.screen=='turn'){var c2=card(S.cur);h='<div class=cbar><div class=row><button class=p onclick="right()">Correct (Space)</button><button onclick="agoo()">Agoo, skip (A)</button><button onclick="undo()">Undo (U)</button><button onclick="pause()">'+(S.paused?'Resume':'Pause')+' (P)</button><button onclick="endTurn()">End turn</button></div><p class=hint>Now showing: '+esc(c2.card)+' &middot; '+esc(T.name)+' has '+S.turnC+' right</p></div>';}
+  else if(S.screen=='turn'){var c2=card(S.cur);h='<div class=cbar><div class=row><button class=p onclick="right()">Correct (Space)</button><button onclick="agoo()">Agoo: red for 5 sec (A)</button><button onclick="undo()">Undo (U)</button><button onclick="pause()">'+(S.paused?'Resume':'Pause')+' (P)</button><button onclick="endTurn()">End turn</button></div><p class=hint>Now showing: '+esc(c2.card)+' &middot; '+esc(T.name)+' has '+S.turnC+' right</p></div>';}
   else if(S.screen=='turnend'){h='<div class=cbar><button class=p onclick="nextTeam()">Next (N)</button></div>';}
   else if(S.screen=='sessionend'){h='<div class=cbar><button class=p onclick="nextSession()">'+(S.si<2?'Break, then theme '+(S.si+2):'Show overall winner')+'</button></div><div class=row><input id=ln placeholder="Late joiner name"><button onclick="late()">Add late joiner to smallest team</button></div>';}
   else if(S.screen=='final'){h='<div class=cbar><button class=p onclick="go(\'end\')">Closing screen</button></div>';}
@@ -111,12 +112,12 @@ function start(){
 function go(s){S.screen=s;push()}
 function beginSession(){S.pool=pool(S.si);S.ti=0;go('ready')}
 function draw(){S.cur=S.pool.shift()||S.cur}
-function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
+function startTurn(){S.turnC=0;S.turnS=0;S.hist=[];S.rev=null;draw();S.paused=false;S.endsAt=Date.now()+S.sec*1000;S.screen='turn';push();tick()}
 var tm;function tick(){clearInterval(tm);tm=setInterval(function(){if(S.screen!='turn'){clearInterval(tm);return}if(!S.paused&&left()<=0){endTurn();return}paint()},250)}
-function right(){if(S.screen!='turn'||S.paused)return;S.turnC++;S.teams[S.ti].sc[S.si]++;S.hist.push('r');draw();push()}
-function agoo(){if(S.screen!='turn'||S.paused)return;S.turnS++;S.endsAt-=5000;S.hist.push('s');draw();push()}
-function undo(){if(S.screen!='turn')return;var h=S.hist.pop();if(h=='r'){S.turnC--;S.teams[S.ti].sc[S.si]--}else if(h=='s'){S.turnS--;S.endsAt+=5000}push()}
-function pause(){if(S.screen!='turn')return;if(S.paused){S.endsAt=Date.now()+S.left;S.paused=false}else{S.left=left();S.paused=true}push()}
+function right(){if(S.screen!='turn'||S.paused||revOn())return;S.turnC++;S.teams[S.ti].sc[S.si]++;S.hist.push('r');draw();push()}
+function agoo(){if(S.screen!='turn'||S.paused||revOn())return;S.turnS++;S.hist.push({t:'s',c:S.cur});S.rev=S.cur;S.revUntil=Date.now()+5000;draw();push()}
+function undo(){if(S.screen!='turn'||S.paused)return;var h=S.hist.pop();if(!h)return;if(h=='r'){S.turnC--;S.teams[S.ti].sc[S.si]--}else{S.turnS--;S.pool.unshift(S.cur);S.cur=h.c;S.rev=null}push()}
+function pause(){if(S.screen!='turn')return;if(S.paused){S.endsAt=Date.now()+S.left;if(S.revLeft>0){S.revUntil=Date.now()+S.revLeft}S.revLeft=0;S.paused=false}else{S.left=left();S.revLeft=revOn()?S.revUntil-Date.now():0;S.paused=true}push()}
 function endTurn(){clearInterval(tm);S.screen='turnend';push()}
 function nextTeam(){if(S.ti<S.teams.length-1){S.ti++;go('ready')}else go('sessionend')}
 function nextSession(){if(S.si<2){S.si++;go('sessionintro')}else go('final')}
@@ -124,6 +125,6 @@ function late(){var n=document.getElementById('ln').value.trim();if(!n)return;al
 document.addEventListener('keydown',function(e){if(TV||/INPUT|TEXTAREA/.test(e.target.tagName))return;
  if(e.code=='Space'){e.preventDefault();right()}else if(e.key=='a'||e.key=='A')agoo();else if(e.key=='u'||e.key=='U')undo();else if(e.key=='p'||e.key=='P')pause();else if(e.key=='n'||e.key=='N'){if(S.screen=='turnend')nextTeam()}});
 if(S.screen=='turn'){if(!S.paused){S.left=0}}
-if(TV){document.body.style.containerType='inline-size'}
+if(TV){document.body.style.containerType='inline-size';setInterval(function(){if(S.screen=='turn'&&!S.paused)paint()},200)}
 paint();if(!TV&&S.screen=='turn')tick();
 </script></body></html>

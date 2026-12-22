@@ -29,10 +29,11 @@ a = a.replace(_wb, '')
 # ?fresh is a true clean start: it also forgets the family's names, ages, voices, scores, saved game and the rules screen
 rep('Object.keys(localStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) localStorage.removeItem(k); });', 'Object.keys(localStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) localStorage.removeItem(k); });')
 rep('Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("gcg-pass") === 0) sessionStorage.removeItem(k); });', 'Object.keys(sessionStorage).forEach(function (k) { if (/^gcg-(pass|home|agoo|pop)/.test(k)) sessionStorage.removeItem(k); });')
-# tilt is off for now: no motion permission prompt, no motion listeners, never switched on from a saved game
-rep('function ensureTilt() { if (S.tilt && !tiltAsked) { tiltAsked = true; askTilt(); } }', 'function ensureTilt() {}')
-rep('function askTilt() {', 'function askTilt() { return;')
-rep('function listenTilt() { if (tiltOn) return;', 'function listenTilt() { return; if (tiltOn) return;')
+# tilt DOWN = Correct. Tilt up does nothing: skipping is by saying Agoo or the button. ?notilt turns tilt off.
+rep('var IOSD = /iPhone', 'var HMTILT = !/[?&]notilt\\b/.test(location.search); var IOSD = /iPhone')
+rep('else { tiltArmed = false; tiltLast = now; if (S.phase === "practice") practiceHit("wrong", "tilt"); else if (S.skipLeft) skipCard(); else missCard("wrong"); }', 'else { tiltArmed = false; tiltLast = now; }')
+rep('if (S.phase === "practice") practiceHit("ok", "tilt"); else correct(); }', 'if (S.phase === "practice") practiceHit("ok", "tilt"); else { if (window.__voiceLearn) window.__voiceLearn(); correct(); } }')
+rep(' + tk(p.b, "Tilt UP = Wrong")', '')
 # checkerboard: a tonal checker that swaps in on every other card, and a black and white finish-line strip on the setup and result screens
 rep('<div id="glow"></div><canvas id="morph"></canvas>', '<div id="glow"></div><canvas id="morph"></canvas><div id="chk"></div>')
 rep('syncShape(); syncPause(); }', 'syncShape(); syncPause(); chkSync(); }')
@@ -49,7 +50,7 @@ rep('({ setup: setupView, join: joinView,', '({ setup: hmView, join: hmView, rul
 rep('applyEvent(); render();\n})();', 'hmBoot(); render();\n})();')
 # the word screen says Agoo, like the voice rule
 rep('<i>&#8631;</i> Pass (', '<i>&#8631;</i> Agoo! (')
-rep('Tilt the screen down for Correct, up for Wrong. Or tap a button.', 'Say the word. Say Agoo to move on. Or tap a button.')
+rep('Tilt the screen down for Correct, up for Wrong. Or tap a button.', 'Tilt the screen down when you get it. Say Agoo to move on. Or tap a button.')
 # voice is on by default here; its pill only shows on the practice and word screens
 rep('rec = null, on = false, running = false,', 'rec = null, on = true, running = false,')
 rep("if (Date.now() < noteT + 50) paint(); else if (noteT) { noteT = 0; paint(); } }, 300);", "if (noteT && Date.now() >= noteT) noteT = 0; paint(); }, 300);")
@@ -107,7 +108,7 @@ HOME = r'''
   function hmCfg(i) { var pl = hmPlayers(i), ro = {}, ag = {}; pl.forEach(function (p) { var q = HM.prof[p.replace(/ \(again\)$/, "")]; if (q && q.r && q.r.length) ro[p] = q.r; if (q && q.a) ag[p] = q.a; }); return { cs: hmEff(), co: HM.countries.slice(), ro: ro, ag: ag, g: HM.gid, t: hmTN(i), i: i + 1, p: pl, n: 1, l: HM.l, k: 99, all: HM.split.map(function (x, q) { return hmTN(q); }) }; }
   function hmLink(i) { return location.origin + location.pathname + "?d=" + hmB64(hmCfg(i)); }
   function hmStart(c) {
-    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = 0; S.voice = false; S.df = 0;
+    resetTeam(false); S.turnsEach = c.n || 1; S.limit = c.l; S.limit30 = true; S.skipsPer = c.k; S.tilt = HMTILT ? 1 : 0; S.voice = false; S.df = 0;
     S.ev = { id: "home", t: (c.all || []).length || 2, s: c.p.length, n: S.turnsEach, l: c.l, k: c.k, tl: 1, vo: 0, df: 0 }; S.gid = c.g; S.tno = c.i || 1;
     S.team = c.t; S.roster = c.p.slice(); S.ban = c.ban || []; hmDeck(c.cs); S.roles = c.ro || {}; S.ages = c.ag || {}; S.desc = {}; S.spies = null; S.slots = null; lockTeam();
   }
@@ -322,7 +323,7 @@ HOME = r'''
     { bg: "#F2B735", rgb: [242, 183, 53], fg: "#32194F", ol: "#F7F0DF" }, { bg: "#32194F", rgb: [50, 25, 79], fg: "#ED4F83", ol: "#14101C" }
   ];
   function chkSync() {
-    S.tilt = 0; var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
+    S.tilt = HMTILT ? (S.tilt === 2 ? 2 : 1) : 0; var e = document.getElementById("chk"); if (!e) return; var ph = S.phase, cls = "", bw = false, pc = false, p;
     window.__pb = null;
     if (ph === "word" || ph === "practice") {
       if (S.word !== chkW) { chkW = S.word; chkN++; }

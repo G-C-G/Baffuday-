@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // AGOO! card validator. Run from the repo root:  node tools/validate-cards.js
-// Reads every deck file in assets/ and reports ERRORS (must fix) and WARNINGS (a person should look).
+// Reads every deck file in assets/ (or in the folder you pass as the first argument) and reports ERRORS (must fix) and WARNINGS (a person should look).
 // Exit code 1 if there are errors. Reviewed exceptions go in tools/cards-allow.json.
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -32,7 +32,7 @@ function loadWin(file) {
   try { vm.runInNewContext(fs.readFileSync(file, "utf8"), ctx); } catch (e) { errors.push(`${path.basename(file)}: cannot load: ${e.message}`); }
   return win;
 }
-const assets = path.join(root, "assets");
+const assets = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, "assets"); // optional: node tools/validate-cards.js some-folder
 for (const f of fs.readdirSync(assets).filter(n => /\.js$/.test(n))) {
   const full = path.join(assets, f);
   if (!/WA_ORDER|window\.PACKS|RC_2026/.test(fs.readFileSync(full, "utf8"))) continue; // not a deck file

@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,220)+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const P=await (await b.newContext({viewport:{width:430,height:1400}})).newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
+await P.goto('http://localhost:8124/kin-host.html?real');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html?real');await sleep(500);
+const r=await P.evaluate(()=>({roll:S.roll,size:S.size,ts:(document.getElementById('ts')||{}).value,txt:document.getElementById('app').innerText,det:document.querySelector('details')&&document.querySelector('details').open}));
+T('a fresh host page is already set to the night: one team at a time, 10 each',r.roll==1&&r.ts==='10',JSON.stringify({roll:r.roll,ts:r.ts}));
+T('no mode buttons, rounds boxes or group/shuffle on the page',!/Group similar people|Shuffle instead|Every team plays every round|turns per team/.test(await P.evaluate(()=>{const d=document.querySelector('details');const c=d.cloneNode(true);c.remove();const a=document.getElementById('app').cloneNode(true);a.querySelectorAll('details').forEach(x=>x.remove());return a.innerText})));
+T('the extra settings are tucked away and closed',r.det===false,r.det);
+T('says rounds go on until you announce the winners',/until you tap Announce the winners/.test(r.txt));
+T('max 12 per team is enforced on the field',await P.evaluate(()=>document.getElementById('ts').max==='12'));
+await P.evaluate(()=>{const e=document.getElementById('ts');e.value='15';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(200);
+await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/hostsetup.png',fullPage:true});
+T('no JavaScript errors',errs.length===0,errs.join('|'));
+console.log('pass',ok,'fail',bad);await b.close()})();

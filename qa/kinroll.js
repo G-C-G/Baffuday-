@@ -11,7 +11,7 @@ const add=async(a)=>{await P.click('[data-a=pastebox]').catch(()=>{});await P.fi
 await add(mk(0,24));
 await P.click('[data-a=night]');await sleep(150);
 let tx=await P.evaluate(()=>document.body.innerText);
-T('night mode: setup says teams come from a waiting pool, no group buttons',/How teams are made/.test(tx)&&/people in each team/.test(tx)&&!/Group similar people/.test(tx),'');
+T('night mode: setup asks only people per team, no group buttons',/people in each team/.test(tx)&&!/Group similar people/.test(tx),'');
 await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(300);await P.evaluate(()=>unpresent());await sleep(150);
 let st=await P.evaluate(()=>({teams:S.teams.length,t0:S.teams[0].m.map(x=>x.n),pool:S.pool.length,scr:S.screen,roll:S.roll}));
 T('start: only ONE team exists (10 people from the pool), the rest wait',st.teams===1&&st.t0.length===10&&st.pool===24,JSON.stringify(st));
@@ -58,8 +58,8 @@ const Q=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage(
 await Q.goto(U);await Q.evaluate(()=>localStorage.clear());await Q.goto(U);
 await Q.click('[data-a=pastebox]');await Q.fill('#pst',enc(mk(0,6))+'\n');await Q.click('[data-a=addpaste]');await sleep(150);
 await Q.click('[data-a=night]');await sleep(100);
-let t2=await Q.evaluate(()=>document.body.innerText);T('setup shows both numbers: people per team and turns per team (max 12)',/people in each team \(up to 12\)/.test(t2)&&/turns per team \(up to 12/.test(t2),'');
-await Q.fill('#ts','12');await Q.fill('#rc','40');await Q.click('[data-a=startshow]');await sleep(250);
+let t2=await Q.evaluate(()=>document.body.innerText);T('setup shows both numbers: people per team and turns per team (max 12)',/people in each team \(max 12\)/.test(t2)&&await Q.evaluate(()=>document.getElementById('rc').max==='12'),'');
+await Q.fill('#ts','12');await Q.evaluate(()=>{document.querySelector('details').open=true});await Q.fill('#rc','40');await Q.click('[data-a=startshow]');await sleep(250);
 let g=await Q.evaluate(()=>({size:S.size,rounds:S.rounds,team:S.teams[0].m.length}));
 T('team size and turns are both capped at 12; a team smaller than 12 still gets 12 turns',g.size===12&&g.rounds===12&&g.team===6,JSON.stringify(g));
 await Q.evaluate(()=>{go('sessionintro');beginSession()});await sleep(100);

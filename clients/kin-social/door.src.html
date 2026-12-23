@@ -31,7 +31,7 @@ function load(){try{return JSON.parse(localStorage.getItem('kinDoor'))}catch(e){
 function save(){try{localStorage.setItem('kinDoor',JSON.stringify(D))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-function chunks(){var o=[];for(var i=0;i<D.p.length;i+=CH)o.push(D.p.slice(i,i+CH));return o}
+var LIM=1100;function chunks(){var o=[],cur2=[];D.p.forEach(function(x){if(cur2.length&&code(cur2.concat([x])).length>LIM){o.push(cur2);cur2=[]}cur2.push(x)});if(cur2.length)o.push(cur2);return o}
 function code(c){return'KP1:'+b64(JSON.stringify(c.map(function(x){return[x.id,x.n,x.b,x.t,x.w,x.h||'',x.k||'']})))}
 function allCode(){return code(D.p)}
 function ready(){return cur.n.trim()&&cur.b&&cur.t!=null&&cur.t!==''&&cur.w!=null&&cur.w!==''}
@@ -47,8 +47,8 @@ function render(){
     h='<h2>On this device</h2>'+(D.p.length?D.p.map(function(x,i){return'<div class=row><b>'+esc(x.n)+(x.k?' \u201c'+esc(x.k)+'\u201d':'')+'</b><span>'+esc(x.b)+' &middot; '+esc(th(x))+' &middot; '+esc(wh(x))+'</span><button class=ghost data-rm='+i+'>Remove</button></div>'}).join(''):'<p>Nobody yet.</p>')+'<button class=ghost data-a=form>Back</button>';
   }else{
     var cs=chunks();if(qi>=cs.length)qi=Math.max(0,cs.length-1);
-    h='<h2>Codes for the host</h2><p>'+(cs.length?'QR '+(qi+1)+' of '+cs.length+'. The host scans each one. Scanning the same one twice is fine.':'No people saved yet.')+'</p>'+(cs.length?'<canvas class=qr id=qr></canvas><button class=ghost data-a=prev>Previous</button><button class=ghost data-a=next>Next</button>':'')
-     +'<p><button class=ghost data-a=copy>Copy everything as text</button><button class=ghost data-a=share>Send everything</button></p><p id=m2 style="font-weight:700"></p><button class=ghost data-a=form>Back to check-in</button>';
+    h='<h2>Everyone on this tablet: '+D.p.length+'</h2>'+(D.p.length?'<p style="margin:0 0 8px"><b>Best: one file with everyone.</b> Save it, then email or AirDrop it to the host laptop. It holds all '+D.p.length+' people at once.</p><button class=go data-a=file>Save one file with everyone ('+D.p.length+')</button><button class=ghost data-a=sharefile>Share or email the file</button><h2>Or scan QR codes</h2><p>QR '+(qi+1)+' of '+cs.length+'. Scan each one with the host phone. Scanning one twice is fine.</p><canvas class=qr id=qr></canvas><button class=ghost data-a=prev>Previous</button><button class=ghost data-a=next>Next</button>':'<p>No people saved yet.</p>')
+     +'<p><button class=ghost data-a=copy>Copy everything as text</button></p><p id=m2 style="font-weight:700"></p><button class=ghost data-a=form>Back to check-in</button>';
   }
   a.innerHTML=h;if(view=='codes'&&chunks().length)draw();
 }
@@ -64,7 +64,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
   else if(a=='list'){view='list';render()}else if(a=='form'){view='form';render()}else if(a=='codes'){view='codes';qi=0;render()}
   else if(a=='next'){qi=Math.min(chunks().length-1,qi+1);render()}else if(a=='prev'){qi=Math.max(0,qi-1);render()}
   else if(a=='copy'){var m=document.getElementById('m2');(navigator.clipboard?navigator.clipboard.writeText(allCode()):Promise.reject()).then(function(){m.textContent='Copied. Paste it into the host page.'},function(){m.textContent='Could not copy. Use Send everything.'})}
-  else if(a=='share'){if(navigator.share)navigator.share({title:'Kin Social check-in',text:allCode()}).catch(function(){});else document.getElementById('m2').textContent='Sharing is not available here. Use Copy everything.'}
+  else if(a=='file'||a=='sharefile'||a=='share'){var t=allCode()+'\n',fn='kin-social-'+D.dev+'-'+D.p.length+'-people.txt',m2=document.getElementById('m2'),dl=function(){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));l.download=fn;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);if(m2)m2.textContent='Saved '+fn+' with '+D.p.length+' people. Email or AirDrop it to the host laptop.'};
+    if(a=='file'){dl()}else{try{var fl=new File([t],fn,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:'Kin Social check-in'}).catch(function(){})}else{dl();if(m2)m2.textContent+=' (This browser cannot share a file, so it was saved instead.)'}}catch(e){dl()}}}
 });
 render();
 // kiosk care: keep the tablet awake, and wipe a half-filled form if the guest walks away

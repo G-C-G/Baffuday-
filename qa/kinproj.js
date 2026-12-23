@@ -8,9 +8,9 @@ const dec=async(P,sel)=>{await P.addScriptTag({url:'http://localhost:8124/assets
 // ---- 1. the TV page when it first loads
 const V=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();V.on('pageerror',e=>errs.push('tv:'+e.message));
 await V.goto('http://localhost:8124/kin-host.html?tv');await V.evaluate(()=>localStorage.clear());await V.goto('http://localhost:8124/kin-host.html?tv');await sleep(400);
-let t=await V.evaluate(()=>document.body.innerText);T('TV waiting page: "Haven" with the address shown',/Scan to check in/.test(t)&&/kin-door\.html\?me=1/.test(t),t.replace(/\n+/g,' / '));
+let t=await V.evaluate(()=>document.body.innerText);T('TV waiting page: says scan this code and show the host',/scanned in/.test(t)&&/Scan this code/.test(t)&&/Show the result to the host/.test(t),t.replace(/\n+/g,' / '));
 T('TV waiting page: the QR scans to the audience check-in link',(await dec(V,'#idleqr'))==='http://localhost:8124/kin-door.html?me=1','');
-const bg=await V.evaluate(()=>{const im=document.querySelector('.stage img');return{img:im&&im.complete&&im.naturalWidth,bg:getComputedStyle(im.parentElement).backgroundColor}});T('TV waiting page: flyer shown and the page is the flyer colour',bg.img>0&&bg.bg==='rgb(238, 231, 215)',JSON.stringify(bg));await V.screenshot({path:SH+'tvidle.png'});
+const bg=await V.evaluate(()=>{const im=document.querySelector('.stage img');return{img:im&&im.complete&&im.naturalWidth,bg:getComputedStyle(im.parentElement.parentElement).backgroundColor}});T('TV waiting page: flyer shown and the page is the flyer colour',bg.img>0&&bg.bg==='rgb(238, 231, 215)',JSON.stringify(bg));await V.screenshot({path:SH+'tvidle.png'});
 // ---- 2. phone intro: flyer step
 const C=await b.newContext({...devices['iPhone 13']});const P=await C.newPage();P.on('pageerror',e=>errs.push('ph:'+e.message));await P.goto('http://localhost:8124/kin-door.html?me=1');await P.waitForSelector('#introgo',{timeout:9000});await sleep(150);
 const g=await P.evaluate(()=>{const d=document.getElementById('intro'),im=d.querySelector('img').getBoundingClientRect(),bt=document.getElementById('introgo').getBoundingClientRect(),H=innerHeight;return{bg:getComputedStyle(d).backgroundColor,top:im.top,bot:bt.bottom,H,mid:(im.top+bt.bottom)/2,imgW:im.width,vw:innerWidth}});

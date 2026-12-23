@@ -1,0 +1,215 @@
+Ice-breakers|Group chat|Where everyone talks and nobody replies.|1|all
+Ice-breakers|Seen zone|Message read, no reply.|1|all
+Ice-breakers|Voice note|A message you talk instead of type.|1|all
+Ice-breakers|Long voice note|Five minutes you could have texted.|1|all
+Ice-breakers|Typing bubble|Dots that appear, then vanish.|1|all
+Ice-breakers|Left on read|Opened your message, ignored it.|1|all
+Ice-breakers|Wrong number|Texting a stranger by mistake.|1|all
+Ice-breakers|Low battery|Phone at one percent.|1|all
+Ice-breakers|Dead phone|Black screen, no charger.|1|all
+Ice-breakers|Charger borrower|Always asks to charge.|1|all
+Ice-breakers|Plus one|The guest you bring along.|1|all
+Ice-breakers|First impression|What people decide in seconds.|1|all
+Ice-breakers|Small talk|Weather and traffic chat.|1|all
+Ice-breakers|Name tag|Sticker saying who you are.|1|all
+Ice-breakers|Forgot name|Greeting someone you cannot name.|1|all
+Ice-breakers|Fake laugh|Laughing to be polite.|1|all
+Ice-breakers|Group selfie|Squeezing everyone into one photo.|1|all
+Ice-breakers|Photo dump|Twenty pictures posted at once.|1|all
+Ice-breakers|Blurry photo|The picture everyone looks terrible in.|1|all
+Ice-breakers|Tagged photo|Someone posted you without asking.|1|all
+Ice-breakers|Running late|Always five minutes away.|1|all
+Ice-breakers|Fashionably late|Arriving after everyone else.|1|all
+Ice-breakers|First one|Arriving before the host.|1|all
+Ice-breakers|Cancelled plans|Relief when the meetup is off.|1|all
+Ice-breakers|Plans change|The venue moved again.|1|all
+Ice-breakers|Group project|One person does everything.|1|all
+Ice-breakers|Icebreaker game|The thing nobody admits they enjoy.|1|all
+Ice-breakers|Two truths|Game where one answer is false.|1|all
+Ice-breakers|Fun fact|Something surprising about yourself.|1|all
+Ice-breakers|Hidden talent|Skill nobody knows you have.|1|all
+Ice-breakers|Guilty pleasure|Something you secretly love.|1|all
+Ice-breakers|Comfort show|The series you rewatch forever.|1|all
+Ice-breakers|Binge watch|Whole season in one weekend.|1|all
+Ice-breakers|Spoiler alert|Ruining the ending for someone.|1|all
+Ice-breakers|Playlist king|Always controls the music.|1|all
+Ice-breakers|Aux cord|Whoever picks the music.|1|all
+Ice-breakers|Song stuck|Tune repeating in your head.|1|all
+Ice-breakers|Shower singer|Great voice, only alone.|1|all
+Ice-breakers|Dance floor|Where the brave go to dance.|1|all
+Ice-breakers|Wall flower|Stands at the edge, watching.|1|all
+Ice-breakers|Early bird|Awake before the sun.|1|all
+Ice-breakers|Night owl|Most alive after midnight.|1|all
+Ice-breakers|Snooze button|Pressed five times already.|1|all
+Ice-breakers|Monday mood|Dreading the week ahead.|1|all
+Ice-breakers|Payday|The best day of the month.|1|all
+Ice-breakers|Broke season|Waiting for the next salary.|1|all
+Ice-breakers|Free food|Everyone suddenly appears.|1|all
+Ice-breakers|Last slice|Nobody wants to take it.|1|all
+Ice-breakers|Bad joke|Told with total confidence.|1|all
+Ice-breakers|Dad joke|A pun that makes people groan.|1|all
+Culture shock|Home visit|Going back to see family.|1|all
+Culture shock|Two passports|Belonging to more than one country.|1|all
+Culture shock|Accent switch|Speaking differently with different people.|1|all
+Culture shock|Mispronounced name|Everyone says it wrong.|1|all
+Culture shock|Nickname|What only family calls you.|1|all
+Culture shock|Language mix|Switching languages mid sentence.|1|all
+Culture shock|Lost translation|A phrase that does not translate.|1|all
+Culture shock|Heavy suitcase|Packed with gifts for everyone.|1|all
+Culture shock|Airport hug|Seeing family after a long time.|1|all
+Culture shock|Jet lag|Tired in the wrong time zone.|1|all
+Culture shock|Visa queue|Long wait at the embassy.|1|all
+Culture shock|Customs desk|Where bags get checked.|1|all
+Culture shock|Layover|Hours stuck between flights.|1|all
+Culture shock|Cold weather|Why the coat stays packed.|1|all
+Culture shock|Warm weather|What December feels like here.|1|all
+Culture shock|Sun cream|Protection you forget to wear.|1|all
+Culture shock|Mosquito net|Bed protection against bites.|1|all
+Culture shock|Power cut|The lights suddenly go out.|1|all
+Culture shock|Generator|Backup power when lights fail.|1|all
+Culture shock|Traffic jam|Hours stuck on the road.|1|all
+Culture shock|Taxi fare|Price you negotiate before riding.|1|all
+Culture shock|Mobile money|Sending cash with your phone.|1|all
+Culture shock|Cash only|No cards accepted here.|1|all
+Culture shock|Exchange rate|What your money is worth today.|1|all
+Culture shock|Roadside seller|Someone selling through your car window.|1|all
+Culture shock|Open market|Where bargaining is expected.|1|all
+Culture shock|Fixed price|No haggling allowed.|1|all
+Culture shock|Dress code|What you are expected to wear.|1|all
+Culture shock|Church clothes|Your best outfit on Sunday.|1|all
+Culture shock|Sunday best|Dressing up for the weekend service.|1|all
+Culture shock|Family WhatsApp|Fifty relatives in one chat.|1|all
+Culture shock|Good morning|Greeting that every chat begins with.|1|all
+Culture shock|Greet elders|Say hello before anything else.|1|all
+Culture shock|Right hand|The one you use to greet.|1|all
+Culture shock|Wedding invite|Whole family expects to attend.|1|all
+Culture shock|Funeral attire|Black and red cloth.|1|all
+Culture shock|Naming ceremony|Welcoming a baby to the family.|1|all
+Food and taste|Hot pepper|Tears, hiccups, still more please.|1|all
+Food and taste|Mild spice|Barely any heat at all.|1|all
+Food and taste|Jollof rice|Rice every country says it owns.|1|all
+Food and taste|Fried rice|Rice cooked with vegetables.|1|all
+Food and taste|Fried plantain|Sweet slices fried until golden.|1|all
+Food and taste|Boiled yam|Starchy root served with stew.|1|all
+Food and taste|Fried yam|Yam fried into golden chunks.|1|all
+Food and taste|Kenkey|Fermented maize dumpling.|1|all
+Food and taste|Garri soakings|Cassava flakes soaked in cold water.|1|all
+Food and taste|Hausa koko|Spicy millet porridge.|1|all
+Food and taste|Bofrot|Fried dough puffs.|1|all
+Food and taste|Meat pie|Pastry filled with minced meat.|1|all
+Food and taste|Sobolo|Sweet red hibiscus drink.|1|all
+Food and taste|Pure water|Sachet water sold everywhere.|1|all
+Food and taste|Chilled coke|Cold soft drink in glass.|1|all
+Food and taste|Ice cream|Frozen dessert melting fast.|1|all
+Food and taste|Birthday cake|Dessert with candles on top.|1|all
+Food and taste|Chocolate bar|Sweet treat in a wrapper.|1|all
+Food and taste|Sweet tooth|Always craving sugar.|1|all
+Food and taste|Salty snacks|Chips, nuts, crackers.|1|all
+Food and taste|Late night|Craving food after midnight.|1|all
+Food and taste|Second plate|Going back for more.|1|all
+Food and taste|Leftovers|Tomorrow's lunch from today.|1|all
+Food and taste|Food coma|Sleepy after a big meal.|1|all
+Food and taste|Home cooking|Nothing beats what mum makes.|1|all
+Food and taste|Mum's recipe|The one she never writes down.|1|all
+Food and taste|Family recipe|Cooked the same way for generations.|1|all
+Food and taste|Overcooked rice|Soft and mushy grains.|1|all
+Food and taste|Burnt bottom|Crispy rice stuck to the pot.|1|all
+Food and taste|Party rice|Smoky rice from a big pot.|1|all
+Food and taste|Buffet line|Queue for unlimited food.|1|all
+Food and taste|Finger food|Eaten without cutlery.|1|all
+Food and taste|Wash hands|Done before eating with fingers.|1|all
+Food and taste|Pizza night|Takeaway slices with friends.|1|all
+Food and taste|Fast food|Quick meal handed through a window.|1|all
+Food and taste|Street food|Cooked and sold at the roadside.|1|all
+Food and taste|Hot sauce|Bottle that comes with everything.|1|all
+Food and taste|Fresh juice|Squeezed from real fruit.|1|all
+Food and taste|Coconut water|Drink straight from the fruit.|1|all
+Food and taste|Fresh mango|Sweet fruit that drips everywhere.|1|all
+Food and taste|Ripe pineapple|Sweet tropical fruit.|1|all
+Slang|No cap|Telling the truth.|1|all
+Slang|For real|Said to stress honesty.|1|all
+Slang|Big up|Praise someone's effort.|1|all
+Slang|Well done|Said to cheer someone on.|1|all
+Slang|My guy|Casual name for a friend.|1|all
+Slang|My people|Your close friends and family.|1|all
+Slang|Too much|More than anyone can handle.|1|all
+Slang|Not me|Said when embarrassed.|1|all
+Slang|Hold on|Wait a moment.|1|all
+Slang|Come again|Asking someone to repeat themselves.|1|all
+Slang|Swear down|Promising you are truthful.|1|all
+Slang|Dead serious|Not joking at all.|1|all
+Slang|Hype man|The person who builds excitement.|1|all
+Slang|Main character|Acting like the star of the story.|1|all
+Slang|Side quest|A small tangent from the plan.|1|all
+Slang|Low key|Quietly, not obviously.|1|all
+Slang|High key|Openly, no hiding it.|1|all
+Slang|Big mood|Perfectly sums up how you feel.|1|all
+Slang|Vibe check|Seeing how the room feels.|1|all
+Slang|Good vibes|Positive atmosphere only.|1|all
+Slang|Bad vibes|Something feels off.|1|all
+Slang|Run mad|Panic or go wild.|1|all
+Slang|Just saying|Adding a small opinion.|1|all
+Slang|Easy now|Calm down or slow down.|1|all
+Slang|All good|Everything is fine.|1|all
+Slang|Safe trip|Wishing someone a good journey.|1|all
+Cheeky|Crush alert|Someone you secretly like.|1|all
+Cheeky|Butterflies|Nervous flutter near your crush.|1|all
+Cheeky|Slide in|Messaging someone out of nowhere.|1|all
+Cheeky|Red flag|Early sign of trouble.|1|all
+Cheeky|Green flag|Sign someone is a good match.|1|all
+Cheeky|Situationship|Neither dating nor just friends.|1|all
+Cheeky|Blind date|Meeting someone you have never seen.|1|all
+Cheeky|First date|Nervous, new, and awkward.|1|all
+Cheeky|Matchmaker|Friend who sets people up.|1|all
+Cheeky|Bad texter|Replies after three days.|1|all
+Cheeky|Double text|Messaging twice before they reply.|1|all
+Cheeky|Ex text|A message from the past.|1|all
+Cheeky|Third wheel|The extra person on the date.|1|all
+Cheeky|Wing man|Friend helping you meet someone.|1|all
+Cheeky|Pick up|A cheesy line to meet someone.|1|all
+Cheeky|Hot gossip|News everyone wants to hear.|1|all
+Cheeky|Spill tea|Share the juicy story.|1|all
+Cheeky|Secret keeper|Someone you can trust.|1|all
+Cheeky|Little lie|A harmless fib.|1|all
+Cheeky|Caught out|Your story did not add up.|1|all
+Cheeky|Busted|Caught doing something you hid.|1|all
+Cheeky|Dramatic exit|Leaving a party with a scene.|1|all
+Cheeky|Mic drop|Ending an argument perfectly.|1|all
+Cheeky|Hot take|A bold opinion nobody asked for.|1|all
+Cheeky|Unpopular opinion|What you believe alone.|1|all
+Cheeky|Petty move|Small, silly revenge.|1|all
+Cheeky|Shade thrown|A subtle insult.|1|all
+Cheeky|Sweet talk|Flattering words to win someone.|1|all
+Cheeky|Gift receipt|Hint that you may not like it.|1|all
+Cheeky|Secret Santa|Anonymous gift swap.|1|all
+Cheeky|Mistletoe moment|Awkward holiday kiss rule.|1|all
+Cheeky|Regift|Passing along a present you got.|1|all
+Cheeky|Dance battle|Two people showing off moves.|1|all
+Cheeky|Bad singer|Loud and off key.|1|all
+Cheeky|Karaoke night|Singing badly in front of everyone.|1|all
+Ghana right now|Accra mall|Shopping centre in the capital.|1|all
+Ghana right now|Kotoka Airport|Where most visitors arrive in Accra.|1|all
+Ghana right now|Independence Square|Large public square in Accra.|2|all
+Ghana right now|Jamestown|Historic fishing district of Accra.|2|all
+Ghana right now|Cape Coast|Coastal city known for its castle.|2|all
+Ghana right now|Elmina Castle|Historic fort on the coast.|2|all
+Ghana right now|Lake Volta|One of the largest man made lakes.|2|all
+Ghana right now|Aburi Gardens|Botanical gardens in the hills.|2|all
+Ghana right now|Kumasi market|Huge market in Ashanti region.|2|all
+Ghana right now|Black Star|Symbol on the national flag.|1|all
+Ghana right now|Ghana flag|Red, gold, green, with a black star.|1|all
+Ghana right now|Kente cloth|Colourful woven cloth from Ghana.|1|all
+Ghana right now|Adinkra symbols|Cloth stamps with proverb meanings.|2|all
+Ghana right now|Highlife music|Classic Ghanaian music style.|2|all
+Ghana right now|Hiplife|Ghanaian blend of hip hop and highlife.|2|all
+Ghana right now|December season|Visitors flood Ghana for the holidays.|1|all
+Ghana right now|Beach day|Relaxing by the sea.|1|all
+Ghana right now|Hot weather|Sticky heat even in the evening.|1|all
+Ghana right now|Rainy season|Months of heavy downpours.|1|all
+Ghana right now|Harmattan season|Dry dusty winds from the Sahara.|2|all
+Ghana right now|Trotro station|Where shared minibuses gather.|1|all
+Ghana right now|Okada ride|Motorbike taxi.|1|all
+Ghana right now|Ride hailing|Booking a car with an app.|1|all
+Ghana right now|Chop bar|Local casual restaurant.|1|all
+Ghana right now|Night market|Evening stalls selling everything.|1|all
+Ghana right now|Street dance|Everyone dancing in public.|1|all

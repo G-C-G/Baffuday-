@@ -15,13 +15,13 @@ await P.fill('#sc','45');await P.fill('#rc','1');await P.click('[data-a=startsho
 async function round(){let g=0;while(g++<120){const s=await P.evaluate(()=>S.screen);if(s==='sessionend')return;if(s==='opening'){await P.evaluate(()=>go('sessionintro'));continue}if(s==='turn'){await P.evaluate(()=>{right();endTurn()});continue}await P.evaluate(()=>adv())}}
 await round();const r1=await P.evaluate(()=>S.teams.map(t=>t.sc[0]));T('round 1: only teams 1 and 2 scored',r1[0]>0&&r1[1]>0&&r1.slice(2).every(x=>x===0),JSON.stringify(r1));
 await P.evaluate(()=>adv());await sleep(100);
-let st=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('standby after round 1: Teams 3 and 4 up next, 7 to 8pm',/up next/.test(st)&&/Team 3 and Team 4/.test(st)&&/Around 7 to 8pm/.test(st),st);
+let st=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('standby after round 1: Teams 3 and 4 up next, 7 to 8pm',/up next/i.test(st)&&/Team 3 and Team 4/.test(st)&&/Around 7 to 8pm/.test(st),st);
 // board new people on the standby, before round 2
 await P.evaluate((c)=>addCode(c),enc([mk('n1','New One','Ghana',1,1),mk('n2','New Two','Ghana',2,2)]));
 const where=await P.evaluate(()=>['n1','n2'].map(id=>S.teams.findIndex(t=>t.m.some(x=>x.id===id))));T('new people boarded on the standby go to teams that have not played (not 1 or 2)',where.every(i=>i>=2),JSON.stringify(where));
 const hostTxt=await P.evaluate(()=>document.body.innerText);T('the host screen offers scan and paste on the standby',/Scan QR codes/.test(hostTxt)&&/Paste a code/.test(hostTxt)&&/press the \+/i.test(hostTxt),'');
 // call-out: the TV names who comes up for Teams 3 and 4; the late arrival on Team 3 goes first
-const co=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('the standby TV names who to call up for each team',/Come meet your team: Team 3: .+Team 4: /.test(co),co);
+const co=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('the standby TV names who to call up for each team',/COME MEET YOUR TEAM/i.test(co)&&/Team 3 \/ .+ \/ Team 4 \/ /.test(co),co);
 const planned=await P.evaluate(()=>callNames(2,1)[0]);const newOn3=await P.evaluate(()=>S.teams[2].m.some(x=>x.id==='n2'));
 // someone is missing: swap them out for another team member, the missing person stays unplayed
 const T3=await P.evaluate(()=>S.teams[2].m.map(x=>dn(x)));const sub=T3.find(n=>n!==planned);

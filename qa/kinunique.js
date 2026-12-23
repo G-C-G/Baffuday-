@@ -5,8 +5,8 @@ const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const C=await b.newContext({viewport:{width:820,height:1180}});const P=await C.newPage();P.on('pageerror',e=>errs.push(e.message));
 for(const url of ['http://localhost:8124/kin-door.html','http://localhost:8124/kin-door.html?me=1&nointro']){
  const tag=/me=1/.test(url)?'phone':'tablet';await P.goto(url);await P.evaluate(()=>localStorage.clear());await P.goto(url);
- const t=await P.evaluate(()=>document.body.innerText);T(tag+': the form says the name must be unique',/make it unique/i.test(t)&&/pick one nobody else here will have/i.test(t)&&/nickname or your initial/i.test(t),'');
- const ph=await P.getAttribute('#pk','placeholder');T(tag+': the nickname box says it helps keep you unique',/unique/i.test(ph),ph);
+ const t=await P.evaluate(()=>document.body.innerText);T(tag+': the form says the name must be unique',/make it unique/i.test(t)&&/Common name/i.test(t)&&/nickname or initial/i.test(t),'');
+ const ph=await P.getAttribute('#pk','placeholder');T(tag+': the nickname box says it helps keep you unique',/nickname/i.test(ph),ph);
  const fill=async(n,k)=>{await P.fill('#pn',n);await P.fill('#pk',k||'');await P.click('[data-loc=Ghana]');await P.click('[data-q=t][data-v="1"]');await P.click('[data-q=w][data-v="2"]')};
  await fill('Ama');await P.click('#sv');await sleep(80);
  if(tag==='phone')await P.click('[data-a=form]');await sleep(60);

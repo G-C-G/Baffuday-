@@ -22,7 +22,7 @@ const keys=Object.keys(played).filter(k=>/^\d:\d$/.test(k)).sort();
 T('2 of the 3 teams play each topic (12 turns in the 6-topic game)',keys.length===12&&turns===12,keys.join(' ')+' turns '+turns);
 const ti=[0,1,2,3,4,5].map(si=>keys.filter(k=>k[0]==si).map(k=>+k[2]));T('themes use teams {0,1}, {1,2}, {0,2}: each team plays two',JSON.stringify(ti.slice(0,3))==='[[0,1],[1,2],[0,2]]',JSON.stringify(ti));
 T('the theme intro lists who is playing',/Team 1 and Team 2/.test(played.intro0||''),played.intro0);
-const fin=await P.evaluate(()=>({end:S.screen,ig:document.querySelector('.stage img[src^="data:image/jpeg"]')?1:0}));T('closing screen shows the Instagram QR',fin.end==='end'&&fin.ig===1,JSON.stringify(fin));
+const fin=await P.evaluate(()=>({end:S.screen,ig:document.querySelectorAll('.stage img[src^="data:image/png"]').length>=2?1:0}));T('closing screen shows the Instagram QR',fin.end==='end'&&fin.ig===1,JSON.stringify(fin));
 // theme-1 result only ranks the 2 teams that played
 await P.evaluate(()=>{S.si=0;go('sessionend')});await sleep(100);const rows=await P.evaluate(()=>document.querySelectorAll('.stage table tr').length);T('theme 1 result lists only the 2 teams that played',rows===2,rows);
 // late arrival during theme 1 goes to a team that plays theme 2 or 3

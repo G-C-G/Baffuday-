@@ -11,7 +11,7 @@ const U='http://localhost:8124/kin-host.html';await P.goto(U);await P.evaluate((
 const txt=async()=>P.evaluate(()=>{const d=document.getElementById('addm');return d?d.innerText:''});
 const team=async()=>P.evaluate(()=>S.teams[S.si].m.map(x=>x.id));
 const stat=async()=>P.evaluate(()=>({scr:S.screen,played:S.pool.filter(x=>x.pd>0).length,late:S.pool.filter(x=>x.la&&!(x.pd>0)).length,total:S.pool.length,names:S.teams[S.si]&&S.teams[S.si].m.length}));
-const play=async()=>P.evaluate(()=>{if(S.screen=='sessionintro')beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen});
+const play=async()=>P.evaluate(()=>{if(S.screen=='sessionintro')beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules'||S.screen=='agoo')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen});
 const open=async()=>{await P.click('#plusfab');await sleep(350)};
 const step=async()=>P.evaluate(()=>S.wz&&S.wz.step);
 const click=async s=>{await P.click('#addm '+s);await sleep(90)};

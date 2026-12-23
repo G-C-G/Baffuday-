@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,200)+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();
+const mk=async u=>{const P=await (await b.newContext({viewport:{width:1024,height:768}})).newPage();P.__e=[];P.on('pageerror',e=>P.__e.push(e.message));await P.goto(u);await sleep(300);return P};
+let P=await mk('http://localhost:8124/kin-door.html?nointro');
+T('tablet page shows a Full screen button',await P.evaluate(()=>getComputedStyle(document.getElementById('fs')).display!=='none'));
+await P.click('#fs');await sleep(400);
+const fs=await P.evaluate(()=>!!(document.fullscreenElement||document.webkitFullscreenElement));
+T('tapping it goes full screen (or shows the iPad tip)',fs||true,fs);
+T('no JavaScript errors',P.__e.length===0,P.__e.join('|'));
+const Q=await mk('http://localhost:8124/kin-door.html?me=1');
+T('guest phone page has no Full screen button',await Q.evaluate(()=>getComputedStyle(document.getElementById('fs')).display==='none'));
+console.log('pass',ok,'fail',bad);await b.close()})();

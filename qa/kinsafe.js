@@ -28,7 +28,7 @@ await P.click('[data-a=night]');await sleep(100);await P.fill('#ts','10');await 
 T('6) after Start the show everyone loaded is in the game: team of 10 drawn, 2 waiting',await P.evaluate(()=>S.teams[0].m.length)===10&&await P.evaluate(()=>waiting().length)===2,await P.evaluate(()=>S.teams[0].m.length));
 T('   leaving during the live game asks for confirmation (no accidental refresh)',await P.evaluate(()=>{const e=new Event('beforeunload',{cancelable:true});window.dispatchEvent(e);return e.defaultPrevented}),'');
 // play round 1, then no-show handling
-await P.evaluate(()=>{go('sessionintro');beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(200);
+await P.evaluate(()=>{go('sessionintro');beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules'||S.screen=='agoo')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(200);
 fs.writeFileSync(D+'safe-b.txt',mk(13,16).map(x=>enc([x])).join('\n'));
 await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=go]');await sleep(350);await P.setInputFiles('#addf',D+'safe-b.txt');await sleep(400);
 T('7) late arrivals loaded in the drawer are in the game immediately (4 late, none lost)',await P.evaluate(()=>S.pool.filter(x=>x.la).length)===4&&await pool()===16,await pool());

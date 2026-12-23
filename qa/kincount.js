@@ -12,7 +12,7 @@ let t=await txt();T('1) starting a round shows a 10 second countdown first',/Get
 await sleep(3400);const mid=await P.evaluate(()=>({s:S.screen,n:Math.ceil((S.cdEnd-Date.now())/1000)}));T('   it counts down (about 6 left after 4 seconds)',mid.s==='count'&&mid.n>=5&&mid.n<=7,JSON.stringify(mid));
 await sleep(6800);t=await txt();T('2) after the countdown the ground rules come up, nothing starts',await P.evaluate(()=>S.screen)==='rules'&&/Never say the word itself/.test(t)&&/first letter/.test(t)&&/how many words or letters/.test(t)&&/rhymes with/.test(t)&&/Actions are allowed/.test(t)&&/social media/i.test(t),t.slice(0,330));
 await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/rules.png'});
-await P.keyboard.press('Enter');await sleep(250);t=await txt();T('3) Enter moves on to the first player ("Meet ...")',await P.evaluate(()=>S.screen)==='ready'&&/Meet/.test(t)&&/Guest0/.test(t),t.slice(0,90));
+await P.keyboard.press('Enter');await sleep(250);t=await txt();T('2b) next comes the loud AGOO slide: shout it to move on',await P.evaluate(()=>S.screen)==='agoo'&&/AGOO!/.test(t)&&/you or your teammates shout it/i.test(t),t);await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/agoo.png'});await P.keyboard.press('Enter');await sleep(250);t=await txt();T('3) Enter moves on to the first player ("Meet ...")',await P.evaluate(()=>S.screen)==='ready'&&/Meet/.test(t)&&/Guest0/.test(t),t.slice(0,90));
 await sleep(1500);T('   it waits for the host to start',await P.evaluate(()=>S.screen)==='ready','');
 await P.keyboard.press('Enter');await sleep(300);T('4) Start begins the turn straight away, no countdown',await P.evaluate(()=>S.screen)==='turn','');
 await P.evaluate(()=>{right();endTurn()});await sleep(100);

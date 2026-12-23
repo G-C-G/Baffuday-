@@ -12,7 +12,7 @@ await P.click('[data-a=night]');await P.fill('#ts','4');await P.click('[data-a=s
 // ---- from here on we stay in projector mode: nothing but the stage on screen
 await P.evaluate(()=>{PRES=true;go('sessionintro')});await sleep(150);
 const inPres=async()=>P.evaluate(()=>PRES&&!!document.querySelector('.stage')&&!document.querySelector('.host'));
-let k=0;const play=async(boost)=>P.evaluate(b=>{if(S.screen=='sessionintro')beginSession();let g=0,n=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){const c=(b&&n==1)?9:(n%3)+1;for(let i=0;i<c;i++)right();n++;endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen},boost);
+let k=0;const play=async(boost)=>P.evaluate(b=>{if(S.screen=='sessionintro')beginSession();let g=0,n=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules'||S.screen=='agoo')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){const c=(b&&n==1)?9:(n%3)+1;for(let i=0;i<c;i++)right();n++;endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen},boost);
 let sc=await play(false);T('round 1 played while in projector mode',sc==='sessionend'&&await inPres(),sc);
 // sessionend -> + panel, add late people
 await P.keyboard.press('i');await sleep(150);

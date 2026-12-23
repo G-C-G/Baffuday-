@@ -5,7 +5,7 @@ const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const mk=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(['g'+i,'Guest'+String(i).padStart(2,'0'),'Ghana',i%13,i%12,'','',i%12]);return r};
 (async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());
 const U='http://localhost:8124/kin-host.html';await P.goto(U);await P.evaluate(()=>localStorage.clear());await P.goto(U);
-const play=async()=>P.evaluate(()=>{if(S.screen=='sessionintro')beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen});
+const play=async()=>P.evaluate(()=>{if(S.screen=='sessionintro')beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='count'||S.screen=='rules'||S.screen=='agoo')adv();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen});
 await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,30).map(x=>enc([x])).join('\n'));await P.click('[data-a=addpaste]');await sleep(200);
 await P.click('[data-a=night]');await sleep(100);await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(200);
 await P.evaluate(()=>{go('sessionintro')});

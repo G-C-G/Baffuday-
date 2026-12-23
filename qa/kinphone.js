@@ -12,7 +12,7 @@ const st=await S.evaluate(()=>document.body.innerText);T('the sign tells guests 
 const codes=[];
 for(let i=0;i<22;i++){const C=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}});const P=await C.newPage();P.on('pageerror',e=>errs.push('g'+i+':'+e.message));
  await P.goto('http://localhost:8124/kin-door.html?me=1&nointro');
- if(i===0){const t0=await P.evaluate(()=>document.body.innerText);T('phone mode: page asks the guest to show their QR code to the host',/show your QR code to the host/i.test(t0),'');
+ if(i===0){const t0=await P.evaluate(()=>document.body.innerText);T('phone mode: the form ends with a Show my QR code button, and no "fill this in" line',/Show my QR code/i.test(t0)&&!/fill this in/i.test(t0),'');
    const bt=await P.evaluate(()=>[...document.querySelectorAll('button')].map(x=>x.innerText));T('phone mode: no "welcome the next person" or "see everyone" buttons',!bt.some(x=>/next person|everyone on this device/i.test(x))&&bt.some(x=>/Show my QR code/.test(x)),JSON.stringify(bt).slice(0,160))}
  await P.fill('#pn','Phone Guest '+i);if(i%2)await P.fill('#pk','Nick'+i);await P.fill('#ht',i%3?'':'Pineapple belongs on pizza');await P.click('[data-loc=Ghana]');
  for(const q of ['t','g','w']){await P.click(`[data-q=${q}][data-v="${i%5}"]`)}

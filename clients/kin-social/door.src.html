@@ -85,7 +85,7 @@ function syncBar(){var b=document.getElementById('savebar'),un=D.p.length-(D.sv|
 window.addEventListener('beforeunload',function(e){if(!ME&&D.p.length-(D.sv||0)>0){e.preventDefault();e.returnValue='';return ''}});
 ['input','click','change'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){saveDraft();syncBar()},0)},true)});
 var _render=render;render=function(){_render();syncBar()};
-if(ME){var sm=document.querySelector('.top small');if(sm)sm.textContent='Fill this in, then show your QR code to the host.'}
+if(ME){var sm=document.querySelector('.top small');if(sm)sm.remove()}
 render();
 // guest phones: Gold Coast Games logo, then Kin Social logo, then the flyer, then the form
 function intro(){var d=document.createElement('div');d.id='intro';d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto';document.body.appendChild(d);var step=-1,tm=0;

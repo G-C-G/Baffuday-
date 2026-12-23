@@ -5,9 +5,9 @@ const people=Array.from({length:63},(_,i)=>mk('p'+i,'P'+i,i%13,(i*5)%12));
 (async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1100,height:2400}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
 await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html');
 let t=await P.evaluate(()=>document.body.innerText);
-T('quick links: TV screen button, check-in page, phone collector and plan are on the host page',/QUICK LINKS/i.test(t)&&/Open the TV \/ projector screen/.test(t)&&/Check-in page/.test(t)&&/Phone QR collector/.test(t),'');
+T('host page: TV button, and separate blocks for tablet check-in, audience check-in and your phone collector',/Open the TV \/ projector screen/.test(t)&&/FOR THE 2 TABLETS/i.test(t)&&/Tablet check-in/.test(t)&&/FOR THE AUDIENCE/i.test(t)&&/Audience check-in/.test(t)&&/Phone QR collector/.test(t),'');
 const hrefs=await P.evaluate(()=>[...document.querySelectorAll('a[target=_blank]')].map(a=>a.getAttribute('href')));T('the links point to kin-door, kin-collect and kin-plan',['kin-door.html','kin-collect.html','kin-plan.html'].every(h=>hrefs.includes(h)),hrefs.join(','));
-T('full addresses are shown so they can be typed on a tablet',/http:\/\/localhost:8124\/kin-door\.html/.test(t),'');
+T('links: tablets kin-door, audience kin-door?me=1, sign, collector, plan',['kin-door.html','kin-door.html?me=1','kin-sign.html','kin-collect.html','kin-plan.html'].every(h=>hrefs.includes(h)),hrefs.join(','));
 for(const h of ['kin-door.html','kin-collect.html','kin-plan.html']){const r=await P.request.get('http://localhost:8124/'+h);T('link target loads: '+h,r.status()===200,r.status())}
 await P.click('[data-a=pastebox]');await P.fill('#pst',enc(people));await P.click('[data-a=addpaste]');await sleep(100);
 await P.click('[data-a=night]');await sleep(200);

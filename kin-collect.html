@@ -35,17 +35,17 @@ function unb64(x){return decodeURIComponent(escape(atob(x)))}
 function parse(tk){try{var a=JSON.parse(unb64(tk.slice(4)));if(!Array.isArray(a))return null;return a.filter(function(x){return x&&x[0]&&String(x[1]||'').trim()})}catch(e){return null}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function save(){localStorage.setItem(KEY,JSON.stringify(C))}
-function people(){var seen={},n=[];C.forEach(function(tk){(parse(tk)||[]).forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;n.push(x[1]+(x[6]?' \u201c'+x[6]+'\u201d':''))}})});return n}
+function people(){var seen={},n=[];C.forEach(function(tk){(parse(tk)||[]).forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;n.push(x[1]+(x[6]?' \u201c'+x[6]+'\u201d':''))}})});n.ids=Object.keys(seen);return n}
 function paint(){var p=people();document.getElementById('cnt').textContent=p.length+' '+(p.length==1?'person':'people');
  document.getElementById('lst').innerHTML=p.map(function(n){return'<li>'+esc(n)+'</li>'}).join('');
  if(!C.length)document.getElementById('msg').textContent='Nothing scanned yet.'}
 function say(t,bad){var m=document.getElementById('msg');m.textContent=t;m.className=bad?'bad':'ok'}
-function add(txt){var toks=String(txt||'').match(/KP1:[A-Za-z0-9+\/=_-]+/g)||[],n=0,dup=0,bad=0;
- toks.forEach(function(tk){if(C.indexOf(tk)>-1){dup++;return}var a=parse(tk);if(!a||!a.length){bad++;return}C.push(tk);n++});
+function add(txt){var toks=String(txt||'').match(/KP1:[A-Za-z0-9+\/=_-]+/g)||[],n=0,dup=0,bad=0,fresh=[],before={};people().ids.forEach(function(i){before[i]=1});
+ toks.forEach(function(tk){if(C.indexOf(tk)>-1){dup++;return}var a=parse(tk);if(!a||!a.length){bad++;return}C.push(tk);n++;a.forEach(function(x){if(!before[x[0]]){before[x[0]]=1;fresh.push(x[1])}})});
  save();paint();
  if(!toks.length)say('That is not a check-in code. A code starts with KP1:',true);
  else if(bad)say(n+' added, '+bad+' could not be read.',true);
- else if(n)say('Added '+n+' code'+(n==1?'':'s')+'. Keep scanning.');
+ else if(n)say(fresh.length?'Added '+fresh.slice(0,4).join(', ')+(fresh.length>4?' and '+(fresh.length-4)+' more':'')+'. Keep scanning.':'Those people were already collected. Keep scanning.');
  else say('Already had '+(dup==1?'that code':'those codes')+'.');
  if(n&&navigator.vibrate)navigator.vibrate(60);return n}
 function file(){var t=C.join('\n')+'\n',name='kin-social-people-'+people().length+'.txt';return {t:t,name:name}}
@@ -62,5 +62,6 @@ document.getElementById('sh').onclick=function(){if(!C.length){say('Scan somethi
  say('Sharing a file is not supported here. Use Save one file, then email it.',true)};
 document.getElementById('cp').onclick=function(){if(!C.length){say('Scan something first.',true);return}var t=file().t;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('Copied. Paste it into an email or note.')},function(){say('Could not copy. Use Save one file.',true)})}else say('Could not copy. Use Save one file.',true)};
 document.getElementById('clr').onclick=function(){if(confirm('Delete everything collected so far on this phone?')){C=[];save();paint();say('Cleared.')}};
+try{if('wakeLock' in navigator){var rw=function(){navigator.wakeLock.request('screen').catch(function(){})};rw();document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')rw()})}}catch(e){}
 paint();if(C.length)say('Kept from before: '+C.length+' code'+(C.length==1?'':'s')+'. Press Start over to clear.');
 </script></body></html>

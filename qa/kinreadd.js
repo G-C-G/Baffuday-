@@ -27,7 +27,7 @@ T('typed names join the same new team (10 people), and a name that does not exis
 T('the report says who was added and what was not found',/Nobody Here/.test(s2.msg||'')||/Not found: Nobody Here/.test(txt),(s2.msg||'').slice(0,160));
 T('the old team keeps its played marks and its score',await P.evaluate(()=>S.teams[0].m.every(x=>x.pd>0))&&await P.evaluate((a)=>JSON.stringify(S.teams[0].sc)===a,t1score),'');
 const cnt=await P.evaluate(()=>document.body.innerText.match(/(\d+) yet to play[^\n]*?(\d+) played/));T('totals count each person once (30 people, 10 yet to play again)',cnt&&+cnt[1]===10&&+cnt[2]===20,cnt&&cnt[0]);
-txt=await P.evaluate(()=>document.body.innerText);T('the host button now offers another round instead of the final',/Break, then topic 4|Topic 4/.test(txt)&&!/Show overall winner/.test(txt),(txt.match(/(Break, then topic \d|Topic \d)/)||[])[0]);
+txt=await P.evaluate(()=>document.body.innerText);T('the host button now offers another round instead of the final',/Break, then round 4|Round 4/.test(txt)&&!/Show overall winner/.test(txt),(txt.match(/(Break, then round \d|Round \d)/)||[])[0]);
 // go on: the new team plays round 4, topic 4, everyone yet to play
 await P.evaluate(()=>adv());await sleep(80);let b1=await P.evaluate(()=>({scr:S.screen,tv:document.body.innerText.match(/Come meet your team:[^\n]*/)}));T('standby calls up Team 4 with the re-added people',b1.scr==='break'&&b1.tv&&/Team 4/.test(b1.tv[0]),b1.tv&&b1.tv[0].slice(0,120));
 await P.evaluate(()=>adv());await sleep(80);await round();

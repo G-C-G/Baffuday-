@@ -8,14 +8,14 @@ await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localSt
 await P.click('[data-a=pastebox]');await P.fill('#pst',enc(people));await P.click('[data-a=addpaste]');await sleep(100);
 await P.fill('#nt','6');await P.click('[data-a=split]');await sleep(100);await P.click('[data-a=modeo]');await P.click('[data-a=per2]');await sleep(100);
 let t=await P.evaluate(()=>document.body.innerText);T('setup lists 3 rounds with topic and time per round',/Round 1: Team 1 and Team 2/.test(t)&&/Round 3: Team 5 and Team 6/.test(t)&&!/Round 4/.test(t),'');
-const tv=await P.evaluate(()=>[...document.querySelectorAll('select')].length);T('each round has a topic picker',tv>=3,tv);
+const tv=await P.evaluate(()=>[...document.querySelectorAll('select')].length);T('no topic picker: every team gets a mix',tv===0,tv);
 // choose topics: round1 Ice-breakers(0), round2 Food and taste(2), round3 Slang(3); times
 await P.evaluate(()=>{S.ord=[0,2,3];S.win=['Around 6 to 7pm','Around 7 to 8pm','Around 8 to 9pm'];push()});
 await P.fill('#sc','45');await P.fill('#rc','1');await P.click('[data-a=startshow]');await sleep(150);
 async function round(){let g=0;while(g++<120){const s=await P.evaluate(()=>S.screen);if(s==='sessionend')return;if(s==='opening'){await P.evaluate(()=>go('sessionintro'));continue}if(s==='turn'){await P.evaluate(()=>{right();endTurn()});continue}await P.evaluate(()=>adv())}}
 await round();const r1=await P.evaluate(()=>S.teams.map(t=>t.sc[0]));T('round 1: only teams 1 and 2 scored',r1[0]>0&&r1[1]>0&&r1.slice(2).every(x=>x===0),JSON.stringify(r1));
 await P.evaluate(()=>adv());await sleep(100);
-let st=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('standby after round 1: Food and taste, Teams 3 and 4, 7 to 8pm',/Food and taste/.test(st)&&/Playing: Team 3 and Team 4/.test(st)&&/Around 7 to 8pm/.test(st),st);
+let st=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('standby after round 1: Teams 3 and 4 up next, 7 to 8pm',/up next/.test(st)&&/Team 3 and Team 4/.test(st)&&/Around 7 to 8pm/.test(st),st);
 // board new people on the standby, before round 2
 await P.evaluate((c)=>addCode(c),enc([mk('n1','New One','Ghana',1,1),mk('n2','New Two','Ghana',2,2)]));
 const where=await P.evaluate(()=>['n1','n2'].map(id=>S.teams.findIndex(t=>t.m.some(x=>x.id===id))));T('new people boarded on the standby go to teams that have not played (not 1 or 2)',where.every(i=>i>=2),JSON.stringify(where));

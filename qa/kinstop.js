@@ -13,18 +13,18 @@ await load(6,'split');
 const nt=await P.evaluate(()=>NT);T('there are 6 topics in line',nt===6,nt);
 const poolSizes=await P.evaluate(()=>SESS.map((_,i)=>pool(i).length));T('every topic has enough cards (30+ each)',poolSizes.every(n=>n>=20),JSON.stringify(poolSizes));
 await playTopic();await P.evaluate(()=>adv());await sleep(100);
-let br=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('break shows the next topic and the ones after it',/Next: topic 2, Culture shock/.test(br)&&/Then: Food and taste, Slang, Cheeky, Ghana right now/.test(br),br);
+let br=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('break shows the next round, no topic names',/Next: Round 2/.test(br)&&!/Culture shock|Slang|Cheeky/.test(br),br);
 await P.evaluate(()=>adv());await P.evaluate(()=>adv());await playTopic();await P.evaluate(()=>adv());await P.evaluate(()=>adv());await P.evaluate(()=>adv());await playTopic();
 // stop at the end of topic 3 (round 3)
 await P.evaluate(()=>stopHere());await sleep(100);
 let fin=await P.evaluate(()=>({s:S.screen,t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));
-T('stopping after topic 3 shows champions for 3 topics only',fin.s==='final'&&/Topic champions/.test(fin.t)&&/Ice-breakers: Team/.test(fin.t)&&/Food and taste: Team/.test(fin.t)&&!/Slang:/.test(fin.t),fin.t);
+T('stopping after round 3 shows champions for 3 rounds only',fin.s==='final'&&/Round champions/.test(fin.t)&&/Round 1: Team/.test(fin.t)&&/Round 3: Team/.test(fin.t)&&!/Round 4:/.test(fin.t),fin.t);
 // stop mid-game in all-teams mode after 2 topics
 await load(3,'all');await playTopic();await P.evaluate(()=>adv());await P.evaluate(()=>adv());await P.evaluate(()=>adv());await playTopic();await P.evaluate(()=>adv());
 await P.evaluate(()=>stopHere());await sleep(100);fin=await P.evaluate(()=>({s:S.screen,t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));
-T('3 teams: stopping after topic 2 shows the winner after 2 topics',fin.s==='final'&&/After 2 topics/.test(fin.t)&&/Tied|Today/.test(fin.t)&&/Team \d/.test(fin.t),fin.t);
+T('3 teams: stopping after topic 2 shows the winner after 2 topics',fin.s==='final'&&/After 2 rounds/.test(fin.t)&&/Tied|Today/.test(fin.t)&&/Team \d/.test(fin.t),fin.t);
 // stop in the middle of a topic (before its turns), counts topics started
-await load(3,'all');await P.evaluate(()=>stopHere());fin=await P.evaluate(()=>({t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));T('stopping at the very start says After 1 topic and no points yet (no fake winner)',/After 1 topic\b/.test(fin.t)&&/No points yet/.test(fin.t),fin.t);
+await load(3,'all');await P.evaluate(()=>stopHere());fin=await P.evaluate(()=>({t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));T('stopping at the very start says After 1 topic and no points yet (no fake winner)',/After 1 round\b/.test(fin.t)&&/No points yet/.test(fin.t),fin.t);
 // the guesser list: nobody repeats, played people are marked
 await load(3,'all');
 for(let k=0;k<3;k++){await P.evaluate(()=>{if(S.screen==='sessionintro')adv();});}

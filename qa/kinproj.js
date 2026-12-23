@@ -24,9 +24,9 @@ await H.click('[data-a=pastebox]');await H.fill('#pst',enc(people));await H.clic
 let g2=0;while(g2++<200){const sc=await H.evaluate(()=>S.screen);if(sc==='sessionend')break;if(sc==='opening'){await H.evaluate(()=>go('sessionintro'));continue}if(sc==='turn'){await H.evaluate(()=>{right();endTurn()});continue}await H.evaluate(()=>adv())}
 await H.evaluate(()=>adv());await sleep(80);
 await H.evaluate(()=>present());await sleep(300);
-let st=await H.evaluate(()=>({pres:PRES,scr:S.screen,hostUI:!!document.querySelector('.host'),fab:!!document.getElementById('plusfab'),late:!!document.getElementById('lateqr')}));
+let st=await H.evaluate(()=>({pres:PRES,scr:S.screen,hostUI:!!document.querySelector('.host'),fab:!!document.getElementById('plusfab'),late:!!document.getElementById('idleqr')}));
 T('projector mode on the standby: only the stage is showing (no host page), with the + button and a late-arrival QR',st.pres&&st.scr==='break'&&!st.hostUI&&st.fab&&st.late,JSON.stringify(st));
-T('standby QR scans to the audience check-in link',(await dec(H,'#lateqr'))==='http://localhost:8124/kin-door.html?me=1','');await H.screenshot({path:SH+'standby.png'});
+T('standby QR scans to the audience check-in link',(await dec(H,'#idleqr'))==='http://localhost:8124/kin-door.html?me=1','');await H.screenshot({path:SH+'standby.png'});
 await H.keyboard.press('i');await sleep(350);T('pressing I opens the Between Games drawer over the projector view',!!(await H.$('#addm.wz'))&&st.pres,'');
 const f=SH+'late.txt';fs.writeFileSync(f,enc([mk('n1','Late One',1,2),mk('n2','Late Two',3,4),mk('n3','Late Three',5,6)])+'\n');
 await H.setInputFiles('#addf',f);await sleep(350);let rep=await H.evaluate(()=>document.getElementById('addm').innerText);T('inside the drawer: a file adds new people to Late arrivals and reports them',/3 added to Late arrivals/.test(rep)&&/Late One/.test(rep),rep.slice(0,300));

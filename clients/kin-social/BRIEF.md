@@ -85,3 +85,9 @@ The night mode goes straight to the full-screen game (`present()`), the host pag
 
 ## Data safety
 Tablet: draft form kept, unsaved-guests bar + beforeunload, red bar if storage fails, phone returns to QR. Host: kinTV + kinTV_bak (restore on damage), Reset keeps kinTV_undo (Undo reset), beforeunload while presenting, `gone` flag (Not coming tonight) excluded from `waiting()`. Tests: `qa/kinsafe.js`.
+
+## Mixed deck, no topics
+Every team gets a mix of all six kinds of cards (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now), dealt in a shuffled round robin, so nobody gets a kind they dislike. Cards seen earlier in the night come last (`S.usedC`). Two teams in one round never share a card. Screens say Round N and the team name, never a topic. The break screen shows who is up next, the people to call, standings, and a large QR (guest phone check-in) with "Want to play? Scan to check in."
+
+## Turn rules
+Only two answers: correct or Agoo. When the time runs out, the card on screen counts as Agoo and its meaning shows. The meaning shows for 7 seconds (`REVMS`). Going back returns to the previous card, and moving forward again always gives a new card, never one already seen. Meanings are 7 words or fewer. Cards are two words or fewer. New cards live in `cards-batch*.txt` (topic|card|meaning|tier|audience) and `CARD_PROMPT.md` writes them with ChatGPT.

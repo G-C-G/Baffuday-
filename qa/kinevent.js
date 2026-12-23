@@ -29,13 +29,13 @@ let t2=await names();const scr=await P.evaluate(()=>S.screen);
 c=await chk();T('round 2: from the original 30 only, includes the longest-waiting, no late arrivals',scr==='break'&&c.n===10&&c.oldestIn&&c.tierOk&&c.late===0&&c.fresh,c.names);
 // break screen on the projector: next topic + names to come up
 const bt=await P.evaluate(()=>{PRES=true;paint();return document.body.innerText});
-T('break screen shows the next topic and who to call up',/Next round/i.test(bt)&&/Guest\d\d/.test(bt)&&/Come meet your team/i.test(bt),(bt.match(/Come meet[^\n]*/)||[])[0]);
+T('break screen shows the next topic and who to call up',/up next/i.test(bt)&&/Guest\d\d/.test(bt)&&/Come meet your team/i.test(bt),(bt.match(/Come meet[^\n]*/)||[])[0]);
 // team name + here checks + clean TV
 await P.evaluate(()=>{PRES=false;paint()});await sleep(100);
 await P.fill('#tnm','The Lions');await P.press('#tnm','Tab');await sleep(150);
 let bt2=await P.evaluate(()=>{PRES=true;paint();return document.body.innerText});
 T('team name shows on the projector: Playing: The Lions',/The Lions/.test(bt2),(bt2.match(/Playing[^\n]*/)||[])[0]);
-T('no topic tagline on the break screen (just the topic)',!/Compare your two worlds/.test(bt2)&&/Culture shock/.test(bt2),'');
+T('no topic name or tagline on the break screen',!/Compare your two worlds|Culture shock|Slang|Cheeky/.test(bt2),'');
 await P.evaluate(()=>{PRES=false;paint()});await sleep(100);
 let ht=await P.evaluate(()=>document.body.innerText);
 T('host sees: team name box, 10 names with Here / Missing, and a Start button saying 10 not here yet',/Team name/.test(ht)&&/Call these 10 names \(The Lions\)/.test(ht)&&/Start round 2 \(10 not here yet\)/.test(ht)&&/0 of 10 here/.test(ht),(ht.match(/Start round[^\n]*/)||[])[0]);

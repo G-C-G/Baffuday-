@@ -14,14 +14,14 @@ async function playRound(){let g=0,turns=0;while(g++<120){const s=await P.evalua
 const t1=await playRound();T('round 1: only Team 1 plays, 2 guessers',t1===2&&await P.evaluate(()=>S.teams[0].sc[0]>0&&S.teams.slice(1).every(t=>t.sc[0]===0)),t1);
 await P.evaluate(()=>adv());await sleep(100);
 let tv=await P.evaluate(()=>({s:S.screen,t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));
-T('between rounds the TV shows standings and the next team, no countdown',tv.s==='break'&&/Standings/.test(tv.t)&&/Next round \/ Culture shock/.test(tv.t)&&/Playing: Team 2/.test(tv.t)&&!/\d:\d\d/.test(tv.t.replace(/Team \d.\d+/g,'')),tv.t);
+T('between rounds the TV shows standings and the next team, no countdown',tv.s==='break'&&/Standings/.test(tv.t)&&/up next/.test(tv.t)&&/Team 2/.test(tv.t)&&!/\d:\d\d/.test(tv.t.replace(/Team \d.\d+/g,'')),tv.t);
 // an hour passes: reload the host page (state kept), add a late arrival, set a note
 await P.reload();await sleep(400);
 const kept=await P.evaluate(()=>({s:S.screen,p:S.pool.length,mode:S.mode,sc:S.teams[0].sc[0]}));T('after a reload (an hour later) everything is still there',kept.s==='break'&&kept.p===60&&kept.mode==='solo'&&kept.sc>0,JSON.stringify(kept));
 await P.evaluate((c)=>addCode(c),enc([mk('late','Late Guest','Ghana',1,1)]));
 const lt=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='late')));T('a late guest goes to a team that has not played yet (not Team 1)',lt>=1,lt);
 await P.evaluate(()=>{S.nextAt='Next round around 9pm';push();paint()});tv=await P.evaluate(()=>document.querySelector('.stage').innerText);T('host note shows on the standby screen',/Next round around 9pm/.test(tv),'');
-await P.evaluate(()=>adv());await sleep(100);const intro=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('round 2 intro says Team 2 plays this round',/Playing this round: Team 2/.test(intro),intro);
+await P.evaluate(()=>adv());await sleep(100);const intro=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));T('round 2 intro says Team 2 plays this round',/Team 2/.test(intro)&&/Round 2 of/.test(intro),intro);
 const t2=await (async()=>{await P.evaluate(()=>adv());let g=0,turns=0;while(g++<120){const s=await P.evaluate(()=>S.screen);if(s==='sessionend')return turns;if(s==='turn'){await P.evaluate(()=>{right();endTurn()});turns++;continue}await P.evaluate(()=>adv())}return turns})();
 T('round 2: only Team 2 played',await P.evaluate(()=>S.teams[1].sc[1]>0&&S.teams[2].sc[1]===0&&S.teams[0].sc[1]===0),t2);
 await P.evaluate(()=>stopHere());await sleep(100);const fin=await P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' / '));

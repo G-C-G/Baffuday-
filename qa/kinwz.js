@@ -95,7 +95,7 @@ await click('[data-wz=next]');
 await P.fill('#wztn','The Lions');await P.press('#wztn','Tab');await sleep(120);
 T('step 4: team name saved on the team, final players and confirmation shown',await P.evaluate(()=>S.teams[S.si].name)==='The Lions'&&/10 players . 10 confirmed/.test(await txt()),(await txt()).slice(0,160));
 await click('[data-wz=next]');t=await txt();
-T('step 5 summary: round, topic, team name, players, everyone confirmed, START ROUND',(await step())===5&&/ROUND 2/.test(t)&&/CULTURE SHOCK/i.test(t)&&/The Lions/.test(t)&&/Everyone is confirmed/.test(t)&&/START ROUND/.test(t),t.slice(0,200));
+T('step 5 summary: round, topic, team name, players, everyone confirmed, START ROUND',(await step())===5&&/ROUND 2/.test(t)&&!/CULTURE SHOCK/i.test(t)&&/The Lions/.test(t)&&/Everyone is confirmed/.test(t)&&/START ROUND/.test(t),t.slice(0,200));
 
 // 10. close and reopen
 await click('[data-wz=close]');

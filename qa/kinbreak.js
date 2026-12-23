@@ -18,10 +18,10 @@ await P.evaluate((c)=>addCode(c),enc([mk('brk1','Break Joiner','Ghana',1,1)]));
 const bt=await P.evaluate(()=>S.teams.findIndex(t=>t.m.some(x=>x.id==='brk1')));T('someone added in the break is placed in a team',bt>=0,bt);
 await P.evaluate(()=>adv());await sleep(120);
 const intro=await P.evaluate(()=>({scr:S.screen,t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));
-T('ending the break goes to the theme 2 intro, naming the new player',intro.scr==='sessionintro'&&/Culture shock/.test(intro.t)&&/Break Joiner/.test(intro.t),intro.t);
+T('ending the break goes to the theme 2 intro, naming the new player',intro.scr==='sessionintro'&&/Team/.test(intro.t)&&/Break Joiner/.test(intro.t),intro.t);
 await P.evaluate(()=>adv());await playTheme();await P.evaluate(()=>adv());await P.evaluate(()=>adv());await playTheme();await P.evaluate(()=>stopHere());await sleep(150);
 const fin=await P.evaluate(()=>({scr:S.screen,t:document.querySelector('.stage').innerText.replace(/\n+/g,' / ')}));
-T('stopping after topic 3 shows a champion for each of those 3 topics, not one overall winner',fin.scr==='final'&&/Topic champions/.test(fin.t)&&/Ice-breakers: Team/.test(fin.t)&&/Food and taste: Team/.test(fin.t),fin.t);
+T('stopping after topic 3 shows a champion for each of those 3 topics, not one overall winner',fin.scr==='final'&&/Round champions/.test(fin.t)&&/Round 1: Team/.test(fin.t)&&/Round 3: Team/.test(fin.t),fin.t);
 // no break when set to 0
 await P.evaluate(()=>{S.brk=0;S.si=0;S.screen='sessionend';push()});await P.evaluate(()=>adv());const nb=await P.evaluate(()=>S.screen);T('a break of 0 minutes skips straight to the intro',nb==='sessionintro',nb);
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

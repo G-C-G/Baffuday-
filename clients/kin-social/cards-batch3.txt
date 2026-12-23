@@ -1,0 +1,45 @@
+Ice-breakers|Family interrogation|Relatives asking about your whole life.|1|all
+Ice-breakers|Wedding detective|The guest investigating everyone’s relationship status.|1|all
+Ice-breakers|Auntie network|Gossip travelling faster than WhatsApp.|1|all
+Ice-breakers|Unofficial photographer|The one who photographs everyone, always.|1|all
+Ice-breakers|Phone inspection|Someone grabs your phone and scrolls.|1|all
+Ice-breakers|Family comparison|Relatives comparing everyone’s achievements.|1|all
+Ice-breakers|Food packaging|Relative refusing to let you leave hungry.|1|all
+Ice-breakers|Unplanned visitor|Guest arrives when the house isn’t ready.|1|all
+Ice-breakers|Family translator|The one explaining what everyone said.|1|all
+Culture shock|Arrival applause|Passengers clap when the plane lands.|1|all
+Culture shock|Ghana packing|Four suitcases for a two-week trip.|2|all
+Culture shock|Christmas suitcase|A bag packed with gifts for everyone.|1|all
+Culture shock|Airport shopping|Last-minute gifts bought before boarding.|1|all
+Culture shock|Visiting relatives|A ‘quick’ visit that takes all afternoon.|1|all
+Culture shock|Family introduction|Meeting twelve relatives, forgetting every name.|1|all
+Culture shock|Currency conversion|Converting every price into your own money.|1|all
+Culture shock|Returnee accent|Your accent shifts after living abroad.|2|all
+Food and taste|Extra shito|More hot pepper sauce on the side.|1|all
+Food and taste|Meat sharing|Who gets the biggest piece?|1|all
+Food and taste|Soup splash|Your clothes joined the meal.|1|all
+Food and taste|Pepper challenge|Everyone’s tough until the heat arrives.|1|all
+Food and taste|Bone picking|Eating every last bit off the bone.|1|all
+Food and taste|Jollof inspection|Judging the rice before tasting it.|1|all
+Food and taste|Rice mountain|A serving far too big to finish.|1|all
+Food and taste|Sauce negotiation|Getting just the right amount of sauce.|1|all
+Food and taste|Chorkor|Accra fishing community famed for smoked fish.|2|all
+Slang|Massa|Friendly Ghanaian way to address someone.|2|all
+Slang|Tweaa|Twi sound of disgust or dismissal.|2|all
+Slang|Small boy|Someone seen as young or inexperienced.|2|all
+Cheeky|Wedding pressure|Everyone asking when it’s your turn.|1|all
+Cheeky|Family approval|Waiting to see if relatives like them.|1|all
+Cheeky|Dance invitation|Someone asks you to dance.|1|all
+Cheeky|Compliment fishing|Asking if you look good, repeatedly.|1|all
+Cheeky|Wedding seating|Deciding who sits next to whom.|1|all
+Cheeky|Cousin’s friend|The stranger you notice at family events.|1|all
+Cheeky|Matchmaking auntie|Relative convinced everyone needs a partner.|1|all
+Cheeky|Wedding entrance|The grand arrival everyone turns to watch.|1|all
+Cheeky|Dance chemistry|Two people who move perfectly together.|1|all
+Ghana right now|OB Amponsah|Ghanaian comedian.|2|all
+Ghana right now|Dr Likee|Ghanaian comic actor.|2|all
+Ghana right now|Kwaku Manu|Ghanaian actor and comedian.|2|all
+Ghana right now|Ghana Twitter|Where Ghana’s jokes and debates spread.|1|all
+Ghana right now|TikTok skits|Short comedy videos of everyday situations.|1|all
+Ghana right now|December traffic|Festive-season jams that test your patience.|1|all
+Ghana right now|Christmas hampers|Gift baskets given at Christmas.|1|all

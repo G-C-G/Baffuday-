@@ -436,6 +436,16 @@ for d in deck:
     k=d['card'].lower()
     if k in OVERRIDE: d['en'], d['fr'] = OVERRIDE[k]
 for d in deck: d['for']=aud(d['card'])
+# Extra cards written in batches (clients/kin-social/cards-batch*.txt): topic|card|hint|tier|audience. Two words at most.
+import glob
+_RND={'Ice-breakers':'1 Welcome home','Culture shock':'3 Both worlds','Food and taste':'2 Teach me','Slang':'5 Slang','Cheeky':'4 Cheeky (clean)','Ghana right now':'9 More Ghana'}
+_have={d['card'].lower() for d in deck}
+for _f in sorted(glob.glob('clients/kin-social/cards-batch*.txt')):
+    for _l in open(_f,encoding='utf8').read().strip().split('\n'):
+        _t,_c,_h,_tier,_a=_l.split('|')
+        if _c.lower() in _have or len(_c.split())>2: missing.append('(batch skipped) '+_c); continue
+        _have.add(_c.lower())
+        deck.append(dict(round=_RND[_t],card=_c,tier=int(_tier),en=_h,src='batch '+_f.split('-')[-1][:-4],new=True,**{'for':_a}))
 for d in deck: d.pop('fr', None)  # Kin Social is English only; the French text stays in this file if ever needed
 
 GH_SLANG = {"Small small","Ei!","Fine girl","Fine boy","Gist","Japa","Sapa"}

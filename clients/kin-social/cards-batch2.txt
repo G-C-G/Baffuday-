@@ -1,0 +1,88 @@
+Ice-breakers|Screenshot|A picture of your phone screen.|1|all
+Ice-breakers|Autocorrect|Phone changes your word wrongly.|1|all
+Ice-breakers|Read receipt|Proof they opened your message.|1|all
+Ice-breakers|Phone storage|Why you can’t take another photo.|1|all
+Ice-breakers|Password reset|When you forget your login code.|1|all
+Ice-breakers|Family resemblance|When two relatives look almost exactly alike.|1|all
+Ice-breakers|Name pronunciation|Saying someone’s name the right way.|1|all
+Ice-breakers|Birthday twins|Two people, one birthday date.|1|all
+Ice-breakers|Last-minute plans|Arrangements made just before something happens.|1|all
+Ice-breakers|Camera shy|Hates having a camera on them.|1|all
+Ice-breakers|Lost keys|That sinking search for your keys.|1|all
+Ice-breakers|Food delivery|A meal brought directly to your door.|1|all
+Ice-breakers|Overpacking|Packing way too much.|2|all
+Ice-breakers|Social stalking|Scrolling someone’s profile before you meet.|2|all
+Ice-breakers|Conversation starter|A line that gets people talking.|1|all
+Ice-breakers|Name tag|A sticker saying who you are.|1|all
+Ice-breakers|Awkward hug|Neither person knows how to hug.|1|all
+Culture shock|Plug adapter|Makes your charger fit abroad.|1|all
+Culture shock|Fahrenheit|Temperature scale used in the US.|2|US
+Culture shock|Celsius|A temperature scale used in many countries.|1|all
+Culture shock|Snow boots|Thick shoes for walking in snow.|1|all
+Culture shock|Coat check|Where you leave your jacket.|2|all
+Culture shock|Recycling bin|Bin for things to be reused.|1|all
+Culture shock|Parking meter|Pay here to park the car.|2|all
+Culture shock|Shopping trolley|The wheeled basket in supermarkets.|1|all
+Culture shock|Lift button|Press it to change floors.|1|all
+Culture shock|Elevator music|Soft tunes in a short ride.|1|all
+Culture shock|School uniform|Matching clothes students wear to school.|1|all
+Culture shock|Cash machine|Where you take out money.|1|all
+Culture shock|Bank holiday|A day off when banks close.|2|UK
+Culture shock|Public library|Free place to borrow books.|1|all
+Culture shock|Road trip|A long drive with friends.|1|all
+Culture shock|Boarding pass|Needed to get on the plane.|1|all
+Culture shock|Layover|Time spent waiting between connecting flights.|2|all
+Culture shock|Jet bridge|The tunnel from airport to plane.|2|all
+Food and taste|Jerk chicken|Chicken seasoned with a spicy Jamaican-style mixture.|2|all
+Food and taste|Fish fingers|Crumb-coated fish sticks.|1|all
+Food and taste|Potato wedges|Thick slices of potato baked or fried.|1|all
+Food and taste|Chicken nuggets|Small bite-sized pieces of coated chicken.|1|all
+Food and taste|Onion rings|Sliced onions covered in batter and fried.|1|all
+Food and taste|Mashed potatoes|Soft, buttery heap served beside the gravy.|1|all
+Food and taste|Grilled cheese|Bread toasted around a melted cheese filling.|2|US
+Food and taste|Cornbread|A baked bread often made with cornmeal.|2|all
+Food and taste|Banana bread|A sweet loaf made using ripe bananas.|1|all
+Food and taste|Carrot cake|A sweet cake made with grated carrots.|1|all
+Food and taste|Apple crumble|Baked apples under a sweet crumb.|2|all
+Food and taste|Ice cream|Frozen sweet treat in many flavours.|1|all
+Food and taste|Milkshake|Thick cold drink of ice cream.|1|all
+Food and taste|Lemonade|Sweet-sour lemon drink.|1|all
+Food and taste|Iced coffee|Cold morning pick-me-up poured over cubes.|1|all
+Food and taste|Peanut butter|Sticky nut spread for bread.|1|all
+Food and taste|Maple syrup|A sweet topping commonly poured over pancakes.|2|all
+Food and taste|Dumplings|Dough pockets, boiled or fried.|1|all
+Slang|Main squeeze|A playful name for someone’s romantic partner.|2|all
+Slang|Big deal|Something considered especially important or impressive.|1|all
+Slang|Good shout|A way to praise someone’s suggestion.|2|UK
+Slang|Fair enough|Accepting someone’s explanation or decision.|1|all
+Slang|That’s wild|Reacting to something surprising or unbelievable.|1|all
+Slang|Vibe check|Seeing if the mood feels right.|1|all
+Slang|Hard pass|A very definite refusal.|1|all
+Slang|Big flex|Showing off something impressive.|2|all
+Slang|Throwing shade|Making a subtle, unfriendly comment about someone.|2|all
+Cheeky|Wedding crasher|A guest nobody invited.|1|all
+Cheeky|Dance partner|The person you choose to dance with.|1|all
+Cheeky|Secret handshake|A special greeting shared between two people.|1|all
+Cheeky|Love song|Music written about romantic feelings.|1|all
+Cheeky|Double date|Two couples going out together.|1|all
+Cheeky|Wedding planner|The person organising someone’s big day.|1|all
+Cheeky|Matching rings|Two people, same jewellery.|1|all
+Cheeky|Love confession|Finally telling someone how you feel.|1|all
+Cheeky|Dance battle|Two people compete with moves.|1|all
+Cheeky|Secret date|A romantic outing kept quiet from others.|1|all
+Cheeky|Plus-one drama|When bringing a guest creates unexpected complications.|2|all
+Cheeky|Anniversary trip|A holiday celebrating a couple’s relationship milestone.|1|all
+Cheeky|Wedding hashtag|The tag for wedding posts.|2|all
+Cheeky|Cupid’s arrow|What makes people fall in love.|2|all
+Ghana right now|Yaw Tog|Ghanaian drill rapper behind ‘Sore’.|2|all
+Ghana right now|Cina Soul|Ghanaian singer known for soulful music.|2|all
+Ghana right now|Fameye|Ghanaian singer known for emotional storytelling.|2|all
+Ghana right now|Mzbel|Ghanaian musician known for popular hiplife songs.|2|all
+Ghana right now|Kofi Jamar|Ghanaian rapper and musician.|2|all
+Ghana right now|Yaa Pono|Ghanaian rapper known for his distinctive delivery.|2|all
+Ghana right now|Independence Arch|Monument standing beside Black Star Square.|2|all
+Ghana right now|Legon Campus|University of Ghana’s main campus.|1|all
+Ghana right now|Peduase|Cool hilltop getaway outside Accra.|2|all
+Ghana right now|Jamestown|Old Accra area known for boxing.|2|all
+Ghana right now|Shai Hills|Wildlife and nature reserve near Accra.|2|all
+Ghana right now|AfroFuture|Ghana-based festival celebrating African music and culture.|2|all

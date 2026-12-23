@@ -1,0 +1,92 @@
+Ice-breakers|Awkward silence|When nobody knows what to say next.|1|all
+Ice-breakers|Phone battery|The percentage that suddenly becomes everyone’s problem.|1|all
+Ice-breakers|Wrong chat|A message sent to the unintended people.|1|all
+Ice-breakers|Family photo|Everyone squeezes in for one shot.|1|all
+Ice-breakers|Missed call|They rang. You didn’t pick up.|1|all
+Ice-breakers|Voice memo|A spoken message instead of typing.|1|all
+Ice-breakers|Inside joke|Something funny only certain people understand.|1|all
+Ice-breakers|Photo dump|A collection of random pictures posted together.|1|all
+Ice-breakers|Small talk|Conversation about ordinary things with someone new.|1|all
+Ice-breakers|Outfit change|Changing clothes because the look failed.|1|all
+Ice-breakers|Phone charger|What everyone begs for at parties.|1|all
+Ice-breakers|Family nickname|A special name relatives use for someone.|1|all
+Ice-breakers|Party playlist|The songs keeping everyone entertained.|1|all
+Ice-breakers|Birthday reminder|Alert to wish someone happy birthday.|1|all
+Ice-breakers|Social battery|How much people-energy you have left.|2|all
+Ice-breakers|Family gossip|News about relatives that somehow travels everywhere.|2|all
+Ice-breakers|Photo evidence|Pictures proving that something actually happened.|1|all
+Culture shock|Driving side|Left or right? Depends where you are.|1|all
+Culture shock|Tap water|Drinkable straight from the tap.|1|all
+Culture shock|Cash culture|Places where physical money is still preferred.|1|all
+Culture shock|Snow day|No school because of heavy snow.|1|all
+Culture shock|Heating bill|The cost of keeping your home warm.|1|all
+Culture shock|Sunday roast|A traditional British family meal.|2|UK
+Culture shock|Potluck dinner|Everyone brings a dish to share.|1|all
+Culture shock|Shoes indoors|The household debate about footwear inside.|1|all
+Culture shock|Public holiday|A day off that differs between countries.|1|all
+Culture shock|Drive-through|Ordering food without leaving your vehicle.|1|all
+Culture shock|Winter blues|Feeling low during the darker, colder months.|2|all
+Culture shock|Customs declaration|Form listing what you’re bringing in.|2|all
+Culture shock|Time difference|Checking the clock before calling home.|1|all
+Culture shock|Language switch|Changing language depending on who’s listening.|1|all
+Food and taste|French toast|Egg-dipped bread, fried golden.|1|all
+Food and taste|Chicken wings|Small chicken pieces tossed in sauce.|1|all
+Food and taste|Garlic bread|Toasted bread with garlic butter.|1|all
+Food and taste|Street tacos|Small folded tortillas filled with tasty ingredients.|2|all
+Food and taste|Pancake stack|Soft breakfast rounds piled high.|1|all
+Food and taste|Spring rolls|Crispy fried wraps with filling.|1|all
+Food and taste|Fruit salad|A bowl of chopped mixed fruit.|1|all
+Food and taste|Sunday dinner|Big family meal on Sunday.|1|all
+Food and taste|Food coma|Sleepy after a huge meal.|1|all
+Food and taste|Sweet tooth|A strong love for sugary treats.|1|all
+Food and taste|Midnight snack|Something delicious eaten long after dinner.|1|all
+Food and taste|Food envy|Wanting someone else’s meal after seeing it.|1|all
+Food and taste|Cheese pull|The stretchy string from melted cheese.|1|all
+Food and taste|Breakfast burrito|A tortilla wrapped around a morning meal.|2|all
+Food and taste|Loaded fries|Chips piled with cheese and sauce.|1|all
+Food and taste|Spice tolerance|How much heat your mouth can handle.|1|all
+Food and taste|Leftover makeover|Turning yesterday’s meal into something new.|1|all
+Food and taste|Dessert first|Sweet course before the main meal.|1|all
+Food and taste|Secret ingredient|What makes the dish special.|1|all
+Slang|No worries|Don’t stress, it’s all fine.|1|all
+Slang|My bad|Admitting that you made a mistake.|1|all
+Slang|Big yikes|A reaction to something extremely awkward.|1|all
+Slang|It’s calm|Saying everything is okay or under control.|2|UK
+Slang|Periodt|Said to end the discussion.|2|US
+Slang|Deadass|Saying something is completely serious.|2|US
+Slang|Bare minimum|Doing only what is absolutely necessary.|1|all
+Slang|Rent free|Something you cannot stop thinking about.|1|all
+Slang|Big mood|Something that perfectly matches your feelings.|1|all
+Slang|Low effort|Something done with very little energy.|1|all
+Slang|Hard launch|Publicly revealing a relationship or major news.|2|all
+Slang|Soft life|Choosing comfort, ease and less unnecessary stress.|2|all
+Slang|Moving mad|Behaving in a surprising or unreasonable way.|2|UK
+Slang|Big up|Giving someone praise or recognition.|2|UK
+Slang|Mad ting|Something surprising, wild or unbelievable.|2|UK
+Slang|No shade|Saying something without intending disrespect.|1|all
+Cheeky|Eye contact|Holding someone’s gaze a moment longer.|1|all
+Cheeky|First move|Being the person who starts the romance.|1|all
+Cheeky|Love letter|A written message expressing romantic feelings.|1|all
+Cheeky|Secret admirer|Someone who likes you without revealing themselves.|1|all
+Cheeky|Wedding speech|A toast to the newlyweds.|1|all
+Cheeky|Meet cute|An unexpectedly charming first encounter.|2|all
+Cheeky|Matching energy|Giving back the same effort.|1|all
+Cheeky|Nervous laugh|The giggle that gives you away.|1|all
+Cheeky|Love triangle|Three people caught in a romantic situation.|1|all
+Cheeky|Bouquet toss|Bride throws flowers to the guests.|1|all
+Cheeky|Cute aggression|Wanting to squeeze something because it’s adorable.|2|all
+Cheeky|First impression|What people decide when you meet.|1|all
+Cheeky|Romantic gesture|A thoughtful action showing someone you care.|1|all
+Ghana right now|Wendy Shay|Ghanaian musician known for popular Afrobeats releases.|2|all
+Ghana right now|King Paluta|Ghanaian musician behind widely heard local hits.|2|all
+Ghana right now|Lasmid|Ghanaian singer known for catchy popular songs.|2|all
+Ghana right now|Mr Drew|Ghanaian singer and dancer.|2|all
+Ghana right now|Kofi Kinaata|Ghanaian musician known for storytelling songs.|2|all
+Ghana right now|D Black|Ghanaian entertainer and entrepreneur.|2|all
+Ghana right now|Accra Mall|Big shopping centre at Tetteh Quarshie.|1|all
+Ghana right now|East Legon|Accra neighbourhood known for restaurants and nightlife.|1|all
+Ghana right now|Ghanaian TikTok|Local creators’ viral videos and trends.|1|all
+Ghana right now|Afrobeats dance|Moves for when the hits play.|1|all
+Ghana right now|December concert|Big live music in December.|1|all
+Cheeky|Pillow talk|Quiet conversations between romantic partners.|2|all
+Cheeky|Love bombing|Overwhelming someone with affection very quickly.|2|all

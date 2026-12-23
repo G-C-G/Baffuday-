@@ -2928,5 +2928,2255 @@
   "new": true,
   "for": "all",
   "session": "5 Cheeky"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Awkward silence",
+  "tier": 1,
+  "en": "When nobody knows what to say next.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Phone battery",
+  "tier": 1,
+  "en": "The percentage that suddenly becomes everyone’s problem.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Wrong chat",
+  "tier": 1,
+  "en": "A message sent to the unintended people.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family photo",
+  "tier": 1,
+  "en": "Everyone squeezes in for one shot.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Missed call",
+  "tier": 1,
+  "en": "They rang. You didn’t pick up.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Voice memo",
+  "tier": 1,
+  "en": "A spoken message instead of typing.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Inside joke",
+  "tier": 1,
+  "en": "Something funny only certain people understand.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Photo dump",
+  "tier": 1,
+  "en": "A collection of random pictures posted together.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Small talk",
+  "tier": 1,
+  "en": "Conversation about ordinary things with someone new.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Outfit change",
+  "tier": 1,
+  "en": "Changing clothes because the look failed.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Phone charger",
+  "tier": 1,
+  "en": "What everyone begs for at parties.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family nickname",
+  "tier": 1,
+  "en": "A special name relatives use for someone.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Party playlist",
+  "tier": 1,
+  "en": "The songs keeping everyone entertained.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Birthday reminder",
+  "tier": 1,
+  "en": "Alert to wish someone happy birthday.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Social battery",
+  "tier": 2,
+  "en": "How much people-energy you have left.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family gossip",
+  "tier": 2,
+  "en": "News about relatives that somehow travels everywhere.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Photo evidence",
+  "tier": 1,
+  "en": "Pictures proving that something actually happened.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Driving side",
+  "tier": 1,
+  "en": "Left or right? Depends where you are.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Tap water",
+  "tier": 1,
+  "en": "Drinkable straight from the tap.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Cash culture",
+  "tier": 1,
+  "en": "Places where physical money is still preferred.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Snow day",
+  "tier": 1,
+  "en": "No school because of heavy snow.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Heating bill",
+  "tier": 1,
+  "en": "The cost of keeping your home warm.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Sunday roast",
+  "tier": 2,
+  "en": "A traditional British family meal.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "UK",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Potluck dinner",
+  "tier": 1,
+  "en": "Everyone brings a dish to share.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Shoes indoors",
+  "tier": 1,
+  "en": "The household debate about footwear inside.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Public holiday",
+  "tier": 1,
+  "en": "A day off that differs between countries.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Drive-through",
+  "tier": 1,
+  "en": "Ordering food without leaving your vehicle.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Winter blues",
+  "tier": 2,
+  "en": "Feeling low during the darker, colder months.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Customs declaration",
+  "tier": 2,
+  "en": "Form listing what you’re bringing in.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Time difference",
+  "tier": 1,
+  "en": "Checking the clock before calling home.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Language switch",
+  "tier": 1,
+  "en": "Changing language depending on who’s listening.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "French toast",
+  "tier": 1,
+  "en": "Egg-dipped bread, fried golden.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Chicken wings",
+  "tier": 1,
+  "en": "Small chicken pieces tossed in sauce.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Garlic bread",
+  "tier": 1,
+  "en": "Toasted bread with garlic butter.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Street tacos",
+  "tier": 2,
+  "en": "Small folded tortillas filled with tasty ingredients.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Pancake stack",
+  "tier": 1,
+  "en": "Soft breakfast rounds piled high.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Spring rolls",
+  "tier": 1,
+  "en": "Crispy fried wraps with filling.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Fruit salad",
+  "tier": 1,
+  "en": "A bowl of chopped mixed fruit.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Sunday dinner",
+  "tier": 1,
+  "en": "Big family meal on Sunday.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Food coma",
+  "tier": 1,
+  "en": "Sleepy after a huge meal.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Sweet tooth",
+  "tier": 1,
+  "en": "A strong love for sugary treats.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Midnight snack",
+  "tier": 1,
+  "en": "Something delicious eaten long after dinner.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Food envy",
+  "tier": 1,
+  "en": "Wanting someone else’s meal after seeing it.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Cheese pull",
+  "tier": 1,
+  "en": "The stretchy string from melted cheese.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Breakfast burrito",
+  "tier": 2,
+  "en": "A tortilla wrapped around a morning meal.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Loaded fries",
+  "tier": 1,
+  "en": "Chips piled with cheese and sauce.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Spice tolerance",
+  "tier": 1,
+  "en": "How much heat your mouth can handle.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Leftover makeover",
+  "tier": 1,
+  "en": "Turning yesterday’s meal into something new.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Dessert first",
+  "tier": 1,
+  "en": "Sweet course before the main meal.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Secret ingredient",
+  "tier": 1,
+  "en": "What makes the dish special.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "5 Slang",
+  "card": "No worries",
+  "tier": 1,
+  "en": "Don’t stress, it’s all fine.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "My bad",
+  "tier": 1,
+  "en": "Admitting that you made a mistake.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Big yikes",
+  "tier": 1,
+  "en": "A reaction to something extremely awkward.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "It’s calm",
+  "tier": 2,
+  "en": "Saying everything is okay or under control.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "UK",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Periodt",
+  "tier": 2,
+  "en": "Said to end the discussion.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "US",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Deadass",
+  "tier": 2,
+  "en": "Saying something is completely serious.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "US",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Bare minimum",
+  "tier": 1,
+  "en": "Doing only what is absolutely necessary.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Rent free",
+  "tier": 1,
+  "en": "Something you cannot stop thinking about.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Big mood",
+  "tier": 1,
+  "en": "Something that perfectly matches your feelings.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Low effort",
+  "tier": 1,
+  "en": "Something done with very little energy.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Hard launch",
+  "tier": 2,
+  "en": "Publicly revealing a relationship or major news.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Soft life",
+  "tier": 2,
+  "en": "Choosing comfort, ease and less unnecessary stress.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Moving mad",
+  "tier": 2,
+  "en": "Behaving in a surprising or unreasonable way.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "UK",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Big up",
+  "tier": 2,
+  "en": "Giving someone praise or recognition.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "UK",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Mad ting",
+  "tier": 2,
+  "en": "Something surprising, wild or unbelievable.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "UK",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "No shade",
+  "tier": 1,
+  "en": "Saying something without intending disrespect.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Eye contact",
+  "tier": 1,
+  "en": "Holding someone’s gaze a moment longer.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "First move",
+  "tier": 1,
+  "en": "Being the person who starts the romance.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love letter",
+  "tier": 1,
+  "en": "A written message expressing romantic feelings.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Secret admirer",
+  "tier": 1,
+  "en": "Someone who likes you without revealing themselves.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding speech",
+  "tier": 1,
+  "en": "A toast to the newlyweds.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Meet cute",
+  "tier": 2,
+  "en": "An unexpectedly charming first encounter.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Matching energy",
+  "tier": 1,
+  "en": "Giving back the same effort.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Nervous laugh",
+  "tier": 1,
+  "en": "The giggle that gives you away.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love triangle",
+  "tier": 1,
+  "en": "Three people caught in a romantic situation.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Bouquet toss",
+  "tier": 1,
+  "en": "Bride throws flowers to the guests.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Cute aggression",
+  "tier": 2,
+  "en": "Wanting to squeeze something because it’s adorable.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "First impression",
+  "tier": 1,
+  "en": "What people decide when you meet.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Romantic gesture",
+  "tier": 1,
+  "en": "A thoughtful action showing someone you care.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Wendy Shay",
+  "tier": 2,
+  "en": "Ghanaian musician known for popular Afrobeats releases.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "King Paluta",
+  "tier": 2,
+  "en": "Ghanaian musician behind widely heard local hits.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Lasmid",
+  "tier": 2,
+  "en": "Ghanaian singer known for catchy popular songs.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Mr Drew",
+  "tier": 2,
+  "en": "Ghanaian singer and dancer.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Kofi Kinaata",
+  "tier": 2,
+  "en": "Ghanaian musician known for storytelling songs.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "D Black",
+  "tier": 2,
+  "en": "Ghanaian entertainer and entrepreneur.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Accra Mall",
+  "tier": 1,
+  "en": "Big shopping centre at Tetteh Quarshie.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "East Legon",
+  "tier": 1,
+  "en": "Accra neighbourhood known for restaurants and nightlife.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Ghanaian TikTok",
+  "tier": 1,
+  "en": "Local creators’ viral videos and trends.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Afrobeats dance",
+  "tier": 1,
+  "en": "Moves for when the hits play.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "December concert",
+  "tier": 1,
+  "en": "Big live music in December.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Pillow talk",
+  "tier": 2,
+  "en": "Quiet conversations between romantic partners.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love bombing",
+  "tier": 2,
+  "en": "Overwhelming someone with affection very quickly.",
+  "src": "batch batch1",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Screenshot",
+  "tier": 1,
+  "en": "A picture of your phone screen.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Autocorrect",
+  "tier": 1,
+  "en": "Phone changes your word wrongly.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Read receipt",
+  "tier": 1,
+  "en": "Proof they opened your message.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Phone storage",
+  "tier": 1,
+  "en": "Why you can’t take another photo.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Password reset",
+  "tier": 1,
+  "en": "When you forget your login code.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family resemblance",
+  "tier": 1,
+  "en": "When two relatives look almost exactly alike.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Name pronunciation",
+  "tier": 1,
+  "en": "Saying someone’s name the right way.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Birthday twins",
+  "tier": 1,
+  "en": "Two people, one birthday date.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Last-minute plans",
+  "tier": 1,
+  "en": "Arrangements made just before something happens.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Camera shy",
+  "tier": 1,
+  "en": "Hates having a camera on them.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Lost keys",
+  "tier": 1,
+  "en": "That sinking search for your keys.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Food delivery",
+  "tier": 1,
+  "en": "A meal brought directly to your door.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Overpacking",
+  "tier": 2,
+  "en": "Packing way too much.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Social stalking",
+  "tier": 2,
+  "en": "Scrolling someone’s profile before you meet.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Conversation starter",
+  "tier": 1,
+  "en": "A line that gets people talking.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Name tag",
+  "tier": 1,
+  "en": "A sticker saying who you are.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Awkward hug",
+  "tier": 1,
+  "en": "Neither person knows how to hug.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Plug adapter",
+  "tier": 1,
+  "en": "Makes your charger fit abroad.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Fahrenheit",
+  "tier": 2,
+  "en": "Temperature scale used in the US.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "US",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Celsius",
+  "tier": 1,
+  "en": "A temperature scale used in many countries.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Snow boots",
+  "tier": 1,
+  "en": "Thick shoes for walking in snow.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Coat check",
+  "tier": 2,
+  "en": "Where you leave your jacket.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Recycling bin",
+  "tier": 1,
+  "en": "Bin for things to be reused.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Parking meter",
+  "tier": 2,
+  "en": "Pay here to park the car.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Shopping trolley",
+  "tier": 1,
+  "en": "The wheeled basket in supermarkets.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Lift button",
+  "tier": 1,
+  "en": "Press it to change floors.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Elevator music",
+  "tier": 1,
+  "en": "Soft tunes in a short ride.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "School uniform",
+  "tier": 1,
+  "en": "Matching clothes students wear to school.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Cash machine",
+  "tier": 1,
+  "en": "Where you take out money.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Bank holiday",
+  "tier": 2,
+  "en": "A day off when banks close.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "UK",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Public library",
+  "tier": 1,
+  "en": "Free place to borrow books.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Road trip",
+  "tier": 1,
+  "en": "A long drive with friends.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Boarding pass",
+  "tier": 1,
+  "en": "Needed to get on the plane.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Layover",
+  "tier": 2,
+  "en": "Time spent waiting between connecting flights.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Jet bridge",
+  "tier": 2,
+  "en": "The tunnel from airport to plane.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Jerk chicken",
+  "tier": 2,
+  "en": "Chicken seasoned with a spicy Jamaican-style mixture.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Fish fingers",
+  "tier": 1,
+  "en": "Crumb-coated fish sticks.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Potato wedges",
+  "tier": 1,
+  "en": "Thick slices of potato baked or fried.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Chicken nuggets",
+  "tier": 1,
+  "en": "Small bite-sized pieces of coated chicken.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Onion rings",
+  "tier": 1,
+  "en": "Sliced onions covered in batter and fried.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Mashed potatoes",
+  "tier": 1,
+  "en": "Soft, buttery heap served beside the gravy.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Grilled cheese",
+  "tier": 2,
+  "en": "Bread toasted around a melted cheese filling.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "US",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Cornbread",
+  "tier": 2,
+  "en": "A baked bread often made with cornmeal.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Banana bread",
+  "tier": 1,
+  "en": "A sweet loaf made using ripe bananas.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Carrot cake",
+  "tier": 1,
+  "en": "A sweet cake made with grated carrots.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Apple crumble",
+  "tier": 2,
+  "en": "Baked apples under a sweet crumb.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Ice cream",
+  "tier": 1,
+  "en": "Frozen sweet treat in many flavours.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Milkshake",
+  "tier": 1,
+  "en": "Thick cold drink of ice cream.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Lemonade",
+  "tier": 1,
+  "en": "Sweet-sour lemon drink.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Iced coffee",
+  "tier": 1,
+  "en": "Cold morning pick-me-up poured over cubes.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Peanut butter",
+  "tier": 1,
+  "en": "Sticky nut spread for bread.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Maple syrup",
+  "tier": 2,
+  "en": "A sweet topping commonly poured over pancakes.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Dumplings",
+  "tier": 1,
+  "en": "Dough pockets, boiled or fried.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Main squeeze",
+  "tier": 2,
+  "en": "A playful name for someone’s romantic partner.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Big deal",
+  "tier": 1,
+  "en": "Something considered especially important or impressive.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Good shout",
+  "tier": 2,
+  "en": "A way to praise someone’s suggestion.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "UK",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Fair enough",
+  "tier": 1,
+  "en": "Accepting someone’s explanation or decision.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "That’s wild",
+  "tier": 1,
+  "en": "Reacting to something surprising or unbelievable.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Vibe check",
+  "tier": 1,
+  "en": "Seeing if the mood feels right.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Hard pass",
+  "tier": 1,
+  "en": "A very definite refusal.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Big flex",
+  "tier": 2,
+  "en": "Showing off something impressive.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Throwing shade",
+  "tier": 2,
+  "en": "Making a subtle, unfriendly comment about someone.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding crasher",
+  "tier": 1,
+  "en": "A guest nobody invited.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Dance partner",
+  "tier": 1,
+  "en": "The person you choose to dance with.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Secret handshake",
+  "tier": 1,
+  "en": "A special greeting shared between two people.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love song",
+  "tier": 1,
+  "en": "Music written about romantic feelings.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Double date",
+  "tier": 1,
+  "en": "Two couples going out together.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding planner",
+  "tier": 1,
+  "en": "The person organising someone’s big day.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Matching rings",
+  "tier": 1,
+  "en": "Two people, same jewellery.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Love confession",
+  "tier": 1,
+  "en": "Finally telling someone how you feel.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Dance battle",
+  "tier": 1,
+  "en": "Two people compete with moves.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Secret date",
+  "tier": 1,
+  "en": "A romantic outing kept quiet from others.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Plus-one drama",
+  "tier": 2,
+  "en": "When bringing a guest creates unexpected complications.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Anniversary trip",
+  "tier": 1,
+  "en": "A holiday celebrating a couple’s relationship milestone.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding hashtag",
+  "tier": 2,
+  "en": "The tag for wedding posts.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Cupid’s arrow",
+  "tier": 2,
+  "en": "What makes people fall in love.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Yaw Tog",
+  "tier": 2,
+  "en": "Ghanaian drill rapper behind ‘Sore’.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Cina Soul",
+  "tier": 2,
+  "en": "Ghanaian singer known for soulful music.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Fameye",
+  "tier": 2,
+  "en": "Ghanaian singer known for emotional storytelling.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Mzbel",
+  "tier": 2,
+  "en": "Ghanaian musician known for popular hiplife songs.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Kofi Jamar",
+  "tier": 2,
+  "en": "Ghanaian rapper and musician.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Yaa Pono",
+  "tier": 2,
+  "en": "Ghanaian rapper known for his distinctive delivery.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Independence Arch",
+  "tier": 2,
+  "en": "Monument standing beside Black Star Square.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Legon Campus",
+  "tier": 1,
+  "en": "University of Ghana’s main campus.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Peduase",
+  "tier": 2,
+  "en": "Cool hilltop getaway outside Accra.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Jamestown",
+  "tier": 2,
+  "en": "Old Accra area known for boxing.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Shai Hills",
+  "tier": 2,
+  "en": "Wildlife and nature reserve near Accra.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "AfroFuture",
+  "tier": 2,
+  "en": "Ghana-based festival celebrating African music and culture.",
+  "src": "batch batch2",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family interrogation",
+  "tier": 1,
+  "en": "Relatives asking about your whole life.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Wedding detective",
+  "tier": 1,
+  "en": "The guest investigating everyone’s relationship status.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Auntie network",
+  "tier": 1,
+  "en": "Gossip travelling faster than WhatsApp.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Unofficial photographer",
+  "tier": 1,
+  "en": "The one who photographs everyone, always.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Phone inspection",
+  "tier": 1,
+  "en": "Someone grabs your phone and scrolls.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family comparison",
+  "tier": 1,
+  "en": "Relatives comparing everyone’s achievements.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Food packaging",
+  "tier": 1,
+  "en": "Relative refusing to let you leave hungry.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Unplanned visitor",
+  "tier": 1,
+  "en": "Guest arrives when the house isn’t ready.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family translator",
+  "tier": 1,
+  "en": "The one explaining what everyone said.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Arrival applause",
+  "tier": 1,
+  "en": "Passengers clap when the plane lands.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Ghana packing",
+  "tier": 2,
+  "en": "Four suitcases for a two-week trip.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Christmas suitcase",
+  "tier": 1,
+  "en": "A bag packed with gifts for everyone.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Airport shopping",
+  "tier": 1,
+  "en": "Last-minute gifts bought before boarding.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Visiting relatives",
+  "tier": 1,
+  "en": "A ‘quick’ visit that takes all afternoon.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Family introduction",
+  "tier": 1,
+  "en": "Meeting twelve relatives, forgetting every name.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Currency conversion",
+  "tier": 1,
+  "en": "Converting every price into your own money.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "3 Both worlds",
+  "card": "Returnee accent",
+  "tier": 2,
+  "en": "Your accent shifts after living abroad.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "2 Culture shock"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Extra shito",
+  "tier": 1,
+  "en": "More hot pepper sauce on the side.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Meat sharing",
+  "tier": 1,
+  "en": "Who gets the biggest piece?",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Soup splash",
+  "tier": 1,
+  "en": "Your clothes joined the meal.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Pepper challenge",
+  "tier": 1,
+  "en": "Everyone’s tough until the heat arrives.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Bone picking",
+  "tier": 1,
+  "en": "Eating every last bit off the bone.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Jollof inspection",
+  "tier": 1,
+  "en": "Judging the rice before tasting it.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Rice mountain",
+  "tier": 1,
+  "en": "A serving far too big to finish.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Sauce negotiation",
+  "tier": 1,
+  "en": "Getting just the right amount of sauce.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "2 Teach me",
+  "card": "Chorkor",
+  "tier": 2,
+  "en": "Accra fishing community famed for smoked fish.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "3 Food and taste"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Massa",
+  "tier": 2,
+  "en": "Friendly Ghanaian way to address someone.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Tweaa",
+  "tier": 2,
+  "en": "Twi sound of disgust or dismissal.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Small boy",
+  "tier": 2,
+  "en": "Someone seen as young or inexperienced.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding pressure",
+  "tier": 1,
+  "en": "Everyone asking when it’s your turn.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Family approval",
+  "tier": 1,
+  "en": "Waiting to see if relatives like them.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Dance invitation",
+  "tier": 1,
+  "en": "Someone asks you to dance.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Compliment fishing",
+  "tier": 1,
+  "en": "Asking if you look good, repeatedly.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding seating",
+  "tier": 1,
+  "en": "Deciding who sits next to whom.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Cousin’s friend",
+  "tier": 1,
+  "en": "The stranger you notice at family events.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Matchmaking auntie",
+  "tier": 1,
+  "en": "Relative convinced everyone needs a partner.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding entrance",
+  "tier": 1,
+  "en": "The grand arrival everyone turns to watch.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Dance chemistry",
+  "tier": 1,
+  "en": "Two people who move perfectly together.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "OB Amponsah",
+  "tier": 2,
+  "en": "Ghanaian comedian.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Dr Likee",
+  "tier": 2,
+  "en": "Ghanaian comic actor.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Kwaku Manu",
+  "tier": 2,
+  "en": "Ghanaian actor and comedian.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Ghana Twitter",
+  "tier": 1,
+  "en": "Where Ghana’s jokes and debates spread.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "TikTok skits",
+  "tier": 1,
+  "en": "Short comedy videos of everyday situations.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "December traffic",
+  "tier": 1,
+  "en": "Festive-season jams that test your patience.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
+ },
+ {
+  "round": "9 More Ghana",
+  "card": "Christmas hampers",
+  "tier": 1,
+  "en": "Gift baskets given at Christmas.",
+  "src": "batch batch3",
+  "new": true,
+  "for": "all",
+  "session": "6 Ghana right now"
  }
 ]

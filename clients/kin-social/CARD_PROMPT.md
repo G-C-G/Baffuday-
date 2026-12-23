@@ -16,7 +16,7 @@ You are writing cards for a live party guessing game called Kin Social, played a
 - One player (the guesser) faces the team. The card is shown to everyone else.
 - The team has 60 seconds. They explain the card without saying the card word, and the guesser says what it is.
 - The audience watches, so a card should be fun to watch someone explain, act out or argue about.
-- The host also sees a short hint under each card.
+- Nobody ever sees a hint during the turn. If the guesser gets it wrong and shouts "Agoo!", the card's meaning appears on the big screen for 5 seconds so the whole room learns it, then the next card comes.
 
 ## The hard rules for every card
 1. The card is ONE or TWO words. Never three or more. (Numbers count as a word.)
@@ -26,6 +26,7 @@ You are writing cards for a live party guessing game called Kin Social, played a
 5. Not a duplicate of any card in EXISTING CARDS, and not a spelling variation of one.
 6. Mix easy and harder: roughly 70% tier 1 (almost everyone gets it) and 30% tier 2 (some people will need help, which makes them explain it).
 7. Prefer things people can act out, describe or argue about over plain facts.
+8. The best cards make someone laugh because they recognise the situation: a pushy auntie, the suitcase full of gifts, being sent home with food. Lean into Ghanaian family behaviour, Accra life, Ghanaian English, diaspora parents, December homecoming and food habits. Make them recognisable without making diaspora guests feel left out, and prefer situations over celebrity names.
 
 ## The six topics (write for the one I name)
 1. Ice-breakers: everyday shared things any stranger can explain. Group chats, phone life, family calls, party moments, small talk. Not Ghana-only.
@@ -38,17 +39,19 @@ You are writing cards for a live party guessing game called Kin Social, played a
 ## Output format
 Give me a table with exactly these columns, one card per row, no other text:
 
-| topic | card | hint | tier | audience |
+| topic | card | meaning | tier | audience |
 
-- hint: a short, plain sentence of 12 words or fewer that explains the card WITHOUT using the card word.
+- meaning: a plain sentence of 7 words or fewer saying what the card means, written for someone who has never heard of it. It must be accurate, because people learn from it. You may use the card word.
 - tier: 1 or 2.
 - audience: write `all` unless the card only makes sense to people from one country, then write the country code (`US`, `UK`, `CA`, `DE`, `CH`, or another code). Use `all` as much as you can.
 
 ## Before you answer, check yourself
 - Count the words in every card. Delete any with three or more.
 - Remove anything already in EXISTING CARDS.
+- Count the words in every meaning. Cut any over 7.
 - Remove anything a stranger who has never been to Ghana could not explain, unless it is tier 2 and fun to explain.
 - Remove anything that touches the clean rules in rule 4.
+- Check every meaning is true. If you are not sure of a fact (a person, place, song, event), delete the card.
 - If you cannot reach the number I ask for without breaking a rule, give me fewer. Do not pad.
 
 ## My request

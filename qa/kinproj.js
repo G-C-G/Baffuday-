@@ -1,3 +1,4 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium,devices}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,240)+']':''));c?ok++:bad++};
 const SH='/tmp/claude-0/s/844489681158/scratchpad/kin/';const mk=(id,n,t,w)=>[id,n,'Ghana',t,w,''];const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
@@ -17,7 +18,7 @@ T('phone flyer step: the whole page is the flyer colour',g.bg==='rgb(238, 231, 2
 T('phone flyer step: flyer and Check in are centred on the screen, nothing cut off',Math.abs(g.mid-g.H/2)<40&&g.top>=20&&g.bot<=g.H-20,JSON.stringify(g));
 await P.screenshot({path:SH+'phoneflyer.png'});
 // ---- 3. projector (Present) mode: add people and choose next round without leaving
-const H=await (await b.newContext({viewport:{width:1280,height:720},acceptDownloads:true})).newPage();H.on('pageerror',e=>errs.push('host:'+e.message));H.on('dialog',d=>d.accept());
+const H=await (await b.newContext({viewport:{width:1280,height:720},acceptDownloads:true})).newPage();H.on('pageerror',e=>errs.push('host:'+e.message));H.addInitScript(AUTOASK);H.evaluate(AUTOASK).catch(()=>{});H.on('dialog',d=>d.accept());
 await H.goto('http://localhost:8124/kin-host.html');await H.evaluate(()=>localStorage.clear());await H.goto('http://localhost:8124/kin-host.html');
 await H.click('[data-a=pastebox]');await H.fill('#pst',enc(people));await H.click('[data-a=addpaste]');await sleep(100);await H.click('[data-a=night]');await sleep(200);await H.click('[data-a=startshow]');await sleep(150);
 let g2=0;while(g2++<200){const sc=await H.evaluate(()=>S.screen);if(sc==='sessionend')break;if(sc==='opening'){await H.evaluate(()=>go('sessionintro'));continue}if(sc==='turn'){await H.evaluate(()=>{right();endTurn()});continue}await H.evaluate(()=>adv())}

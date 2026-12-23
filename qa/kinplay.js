@@ -1,3 +1,4 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));const fs=require('fs');
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,160)+']':''));c?ok++:bad++};
 const mk=(id,n,loc,t,w)=>[id,n,loc,t,w,''];const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
@@ -52,7 +53,7 @@ const snap=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.string
 await P.reload();await sleep(400);const aft=await P.evaluate(()=>({pool:S.pool.length,scr:S.screen,sc:JSON.stringify(S.teams.map(t=>t.sc)),pl:JSON.stringify(S.teams.map(t=>t.m.map(x=>x.pl||0)))}));
 T('reloading the host page mid-game keeps people, teams, scores, whose turn',JSON.stringify(snap)===JSON.stringify(aft),JSON.stringify(aft).slice(0,120));
 // 5) reset asks first
-let asked=0;P.on('dialog',d=>{asked++;d.dismiss()});
+let asked=0;P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>{asked++;d.dismiss()});
 await P.evaluate(()=>{document.querySelector('button[onclick*="fresh()"]').click()});await sleep(150);
 T('Reset asks first, and "cancel" keeps everyone',asked===1&&(await P.evaluate(()=>S.pool.length))===13,asked+' '+await P.evaluate(()=>S.pool.length));
 // 6) backup file round trip

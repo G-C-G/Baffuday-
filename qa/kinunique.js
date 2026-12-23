@@ -1,3 +1,4 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,220)+']':''));c?ok++:bad++};
 const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
@@ -15,7 +16,7 @@ for(const url of ['http://localhost:8124/kin-door.html','http://localhost:8124/k
  await P.fill('#pk','DJ');await P.click('#sv');await sleep(80);const n2=await P.evaluate(()=>JSON.parse(localStorage.getItem('kinDoor')).p.length);T(tag+': with a nickname it saves',n2===2,n2)}
 // host: two phones both typed "Ama"
 const H=await (await b.newContext({viewport:{width:1100,height:1600}})).newPage();H.on('pageerror',e=>errs.push('host:'+e.message));
-H.on('dialog',async d=>{if(d.type()==='prompt')await d.accept('Ama B');else await d.accept()});
+H.addInitScript(()=>{window.__askVal='Ama B'});H.evaluate(()=>{window.__askVal='Ama B'}).catch(()=>{});H.addInitScript(AUTOASK);H.evaluate(AUTOASK).catch(()=>{});H.on('dialog',async d=>{if(d.type()==='prompt')await d.accept('Ama B');else await d.accept()});
 await H.goto('http://localhost:8124/kin-host.html');await H.evaluate(()=>localStorage.clear());await H.goto('http://localhost:8124/kin-host.html');
 await H.click('[data-a=pastebox]');await H.fill('#pst',enc([['a1','Ama','Ghana',1,1,''],['b2','Kofi','Ghana',2,2,''],['c3','Ama','Ghana',3,3,'Pineapple on pizza']])+'\n');await H.click('[data-a=addpaste]');await sleep(150);
 let tx=await H.evaluate(()=>document.body.innerText);T('host: two people called Ama triggers a red warning',/1 name is shared by more than one person/.test(tx)&&/Ama/.test(tx),(tx.match(/\d+ names? (is|are) shared[^\n]*/)||[])[0]);

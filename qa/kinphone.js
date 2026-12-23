@@ -1,3 +1,4 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium,devices}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,230)+']':''));c?ok++:bad++};
 const D='/tmp/claude-0/s/844489681158/scratchpad/kin/';
@@ -34,7 +35,7 @@ const txt=fs.readFileSync(pf,'utf8');T('one file holds all 22 guests',(txt.match
 const mkTab=(dev,N)=>({dev,n:N,p:Array.from({length:N},(_,i)=>({id:dev+'-'+(i+1),n:'Tab '+dev+' '+(i+1),k:'',b:'Ghana',t:i%5,w:i%7,h:''}))});
 const tabFile=async(dev,N)=>{const Cx=await b.newContext({viewport:{width:820,height:1180},acceptDownloads:true});const P=await Cx.newPage();await P.goto('http://localhost:8124/kin-door.html');await P.evaluate((d)=>localStorage.setItem('kinDoor',JSON.stringify(d)),mkTab(dev,N));await P.goto('http://localhost:8124/kin-door.html');await P.click('[data-a=codes]');const [d]=await Promise.all([P.waitForEvent('download'),P.click('[data-a=file]')]);const f=D+dev+'.txt';await d.saveAs(f);await Cx.close();return f};
 const fa=await tabFile('tabA',25),fb=await tabFile('tabB',25);
-const H=await (await b.newContext({viewport:{width:1100,height:1600}})).newPage();H.on('pageerror',e=>errs.push('host:'+e.message));H.on('dialog',d=>d.accept());
+const H=await (await b.newContext({viewport:{width:1100,height:1600}})).newPage();H.on('pageerror',e=>errs.push('host:'+e.message));H.addInitScript(AUTOASK);H.evaluate(AUTOASK).catch(()=>{});H.on('dialog',d=>d.accept());
 await H.goto('http://localhost:8124/kin-host.html');await H.evaluate(()=>localStorage.clear());await H.goto('http://localhost:8124/kin-host.html');
 await H.setInputFiles('#kfile',[fa,fb,pf]);await sleep(400);const pool=await H.evaluate(()=>S.pool.length);const msg=await H.evaluate(()=>document.getElementById('msg')&&document.getElementById('msg').textContent);
 T('choosing all 3 files at once puts 72 people in the game (25 + 25 + 22)',pool===72,pool+' | '+msg);

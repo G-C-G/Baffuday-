@@ -1,8 +1,9 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,260)+']':''));c?ok++:bad++};
 const mk=(id,n,loc,t,w,h,k)=>[id,n,loc,t,w,h||'',k||''];const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const base=Array.from({length:24},(_,i)=>mk('p'+i,'P'+i,'Ghana',i%13,(i*5)%12));
-(async()=>{const b=await chromium.launch();const errs=[];const C=await b.newContext({viewport:{width:1100,height:1400},acceptDownloads:true});const P=await C.newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+(async()=>{const b=await chromium.launch();const errs=[];const C=await b.newContext({viewport:{width:1100,height:1400},acceptDownloads:true});const P=await C.newPage();P.on('pageerror',e=>errs.push(e.message));P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());
 // ---- phone collector page
 const M=await C.newPage();M.on('pageerror',e=>errs.push('collect:'+e.message));await M.goto('http://localhost:8124/kin-collect.html');await M.evaluate(()=>localStorage.clear());await M.goto('http://localhost:8124/kin-collect.html');
 const c1=enc([mk('n1','Ama','Ghana',1,1,'','Sparkle'),mk('n2','Kofi','Ghana',2,2)]),c2=enc([mk('n3','Esi','Ghana',3,3),mk('n1','Ama','Ghana',1,1,'','Sparkle')]);

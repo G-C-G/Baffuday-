@@ -1,3 +1,4 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,170)+']':''));c?ok++:bad++};
 const mk=(id,n,loc,t,w)=>[id,n,loc,t,w,''];const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
@@ -8,7 +9,7 @@ await P.click('[data-a=pastebox]');for(let i=0;i<60;i+=20){await P.fill('#pst',e
 await P.fill('#nt','6');await P.click('[data-a=split]');await sleep(150);
 const sz=await P.evaluate(()=>S.draft.map(t=>t.m.length));T('60 people into 6 teams of 10',JSON.stringify(sz)==='[10,10,10,10,10,10]',JSON.stringify(sz));
 await P.fill('#sc','45');await P.fill('#rc','1');await P.fill('#bk','2');await P.click('[data-a=startshow]');await sleep(200);
-P.on('dialog',d=>d.accept());const mode=await P.evaluate(()=>({m:S.mode,brk:S.brk}));T('6 teams default to one topic each, break set to 2 min',mode.m==='split'&&mode.brk===2,JSON.stringify(mode));
+P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());const mode=await P.evaluate(()=>({m:S.mode,brk:S.brk}));T('6 teams default to one topic each, break set to 2 min',mode.m==='split'&&mode.brk===2,JSON.stringify(mode));
 async function playTheme(){let g=0;while(g++<200){const st=await P.evaluate(()=>S.screen);if(st==='sessionend')return;if(st==='opening'){await P.evaluate(()=>go('sessionintro'));continue}if(st==='turn'){await P.evaluate(()=>{right();right();endTurn()});continue}await P.evaluate(()=>adv())}}
 await playTheme();await P.evaluate(()=>adv());await sleep(150);
 let bs=await P.evaluate(()=>({scr:S.screen,tv:(document.querySelector('.stage')||{innerText:''}).innerText.replace(/\n+/g,' / ')}));

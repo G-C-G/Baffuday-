@@ -1,8 +1,9 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,220)+']':''));c?ok++:bad++};
 const mk=(id,n,loc,t,w,h)=>[id,n,loc,t,w,h||''];const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const N=100;const people=Array.from({length:N},(_,i)=>mk('p'+i,'Guest'+i,['Ghana','United Kingdom','United States','Canada','Germany','Nigeria'][i%6],i%13,(i*5)%12,i%7==0?'take '+i:''));
-(async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1100,height:1400}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+(async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1100,height:1400}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());
 await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html');
 const t0=Date.now();await P.click('[data-a=pastebox]');for(let i=0;i<N;i+=20){await P.fill('#pst',enc(people.slice(i,i+20)));await P.click('[data-a=addpaste]');await sleep(60)}
 const n=await P.evaluate(()=>S.pool.length);T('100 people loaded from 5 chunks',n===100,n);

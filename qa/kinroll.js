@@ -1,17 +1,18 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,230)+']':''));c?ok++:bad++};
 const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const names=['Ama','Kofi','Esi','Yaw','Abena','Kojo','Akosua','Kwame','Efua','Nana','Selasi','Mensah','Dede','Kwesi','Adjoa','Fiifi','Araba','Kweku','Maame','Ato','Sena','Kobby','Akua','Yaa','Eli','Naa','Kafui','Dzifa','Edem','Setor'];
 const mk=(a,b)=>names.slice(a,b).map((n,i)=>['id'+(a+i),n,'Ghana',(a+i)%5+1,(a+i)%4+1,'']);
 (async()=>{const b=await chromium.launch();const errs=[];
-const P=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+const P=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());
 const U='http://localhost:8124/kin-host.html';await P.goto(U);await P.evaluate(()=>localStorage.clear());await P.goto(U);
 const add=async(a)=>{await P.click('[data-a=pastebox]').catch(()=>{});await P.fill('#pst',enc(a)+'\n');await P.click('[data-a=addpaste]');await sleep(150)};
 await add(mk(0,24));
 await P.click('[data-a=night]');await sleep(150);
 let tx=await P.evaluate(()=>document.body.innerText);
 T('night mode: setup says teams come from a waiting pool, no group buttons',/How teams are made/.test(tx)&&/people in each team/.test(tx)&&!/Group similar people/.test(tx),'');
-await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(300);
+await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(300);await P.evaluate(()=>unpresent());await sleep(150);
 let st=await P.evaluate(()=>({teams:S.teams.length,t0:S.teams[0].m.map(x=>x.n),pool:S.pool.length,scr:S.screen,roll:S.roll}));
 T('start: only ONE team exists (10 people from the pool), the rest wait',st.teams===1&&st.t0.length===10&&st.pool===24,JSON.stringify(st));
 await P.evaluate(()=>go('sessionintro'));await sleep(100);
@@ -53,7 +54,7 @@ tx=await P.evaluate(()=>document.body.innerText);const sc=await P.evaluate(()=>S
 T('pool empty: it does not start an empty round, it asks to add people or end the game',sc==='sessionend'&&/Nobody is left to play/.test(tx),sc);
 
 // ---- turns per team vs team size
-const Q=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();Q.on('pageerror',e=>errs.push('Q:'+e.message));Q.on('dialog',d=>d.accept());
+const Q=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();Q.on('pageerror',e=>errs.push('Q:'+e.message));Q.addInitScript(AUTOASK);Q.evaluate(AUTOASK).catch(()=>{});Q.on('dialog',d=>d.accept());
 await Q.goto(U);await Q.evaluate(()=>localStorage.clear());await Q.goto(U);
 await Q.click('[data-a=pastebox]');await Q.fill('#pst',enc(mk(0,6))+'\n');await Q.click('[data-a=addpaste]');await sleep(150);
 await Q.click('[data-a=night]');await sleep(100);

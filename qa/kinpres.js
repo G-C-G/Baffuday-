@@ -1,10 +1,11 @@
+const AUTOASK=()=>{new MutationObserver(()=>{const y=document.querySelector('#askm [data-ask=yes]');if(y&&!y._d){y._d=1;const i=document.getElementById('askin');if(i&&window.__askVal!=null)i.value=window.__askVal;setTimeout(()=>y.click(),0)}}).observe(document,{childList:true,subtree:true})};
 const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,260)+']':''));c?ok++:bad++};
 const D='/tmp/claude-0/s/844489681158/scratchpad/kin/';
 const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
 const mk=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(['g'+i,'Guest'+String(i).padStart(2,'0'),'Ghana',i%13,i%12,'','',i%12]);return r};
 (async()=>{const b=await chromium.launch();const errs=[];
-const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>d.accept());
 const U='http://localhost:8124/kin-host.html';await P.goto(U);await P.evaluate(()=>localStorage.clear());await P.goto(U);
 await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,24).map(x=>enc([x])).join('\n'));await P.click('[data-a=addpaste]');await sleep(150);
 await P.click('[data-a=night]');await P.fill('#ts','4');await P.click('[data-a=startshow]');await sleep(200);

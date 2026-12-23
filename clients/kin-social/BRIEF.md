@@ -79,3 +79,6 @@ Data safety: each tablet saves locally; host state survives a reload; Reset asks
 
 ## Between games drawer (+ button)
 Compact right-hand drawer (440px), game visible behind. Steps: 1 Arrivals, 2 Players, 3 Attendance, 4 Team name, 5 Start. Back / Skip / Continue are separate; going back keeps all data; Skip never changes a status; closing and reopening keeps the step. New people always enter Late arrivals. Same pool, same rotation rules (`drawTeam`, `simPick`, tiers) every round. Test: `qa/kinwz.js` (50 checks, 5+ consecutive rounds).
+
+## After Start the show
+The night mode goes straight to the full-screen game (`present()`), the host page is not used again. Guesser swap and hide-hot-take are a bar on the ready screen (`syncGuest`). No native confirm/prompt dialogs anywhere in the game (`askUI`), because they exit full screen. Tests: `qa/kinlive.js`.

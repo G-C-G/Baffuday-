@@ -54,7 +54,7 @@ await P.reload();await sleep(400);const aft=await P.evaluate(()=>({pool:S.pool.l
 T('reloading the host page mid-game keeps people, teams, scores, whose turn',JSON.stringify(snap)===JSON.stringify(aft),JSON.stringify(aft).slice(0,120));
 // 5) reset asks first
 let asked=0;P.addInitScript(AUTOASK);P.evaluate(AUTOASK).catch(()=>{});P.on('dialog',d=>{asked++;d.dismiss()});
-await P.evaluate(()=>{document.querySelector('button[onclick*="fresh()"]').click()});await sleep(150);
+await P.evaluate(()=>{document.querySelector('button[onclick*="resetAll()"]').click()});await sleep(150);
 T('Reset asks first, and "cancel" keeps everyone',asked===1&&(await P.evaluate(()=>S.pool.length))===13,asked+' '+await P.evaluate(()=>S.pool.length));
 // 6) backup file round trip
 const [dl]=await Promise.all([P.waitForEvent('download'),P.evaluate(()=>backup())]);const path=await dl.path();const txt=fs.readFileSync(path,'utf8');

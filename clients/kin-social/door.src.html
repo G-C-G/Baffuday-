@@ -27,8 +27,13 @@ var ME=/[?&]me\b/.test(location.search),CH=20,other=false,oth={t:false,g:false,w
 function th(x){return typeof x.t=='number'?THING[x.t]:x.t}function wh(x){return typeof x.w=='number'?WHO[x.w]:x.w}
 function clip(v){var w=v.replace(/\s+/g,' ').replace(/^\s/,'').split(' ');return w.slice(0,MAXW).join(' ').slice(0,40)}
 var D=load()||{dev:Math.random().toString(36).slice(2,8),n:0,p:[]},cur={n:'',k:'',b:null,t:null,g:null,w:null,h:''},view='form',qi=0,msg='';
+try{var _dr=JSON.parse(localStorage.getItem('kinDoorDraft')||'null');if(_dr&&_dr.cur){cur=_dr.cur;other=!!_dr.other;oth=_dr.oth||oth}}catch(e){}
+if(ME&&D.p.length)view='codes';
 function load(){try{return JSON.parse(localStorage.getItem('kinDoor'))}catch(e){return null}}
-function save(){try{localStorage.setItem('kinDoor',JSON.stringify(D))}catch(e){}}
+function saveDraft(){try{var e=!(cur.n||cur.k||cur.b||cur.t!=null&&cur.t!==''||cur.g!=null&&cur.g!==''||cur.w!=null&&cur.w!==''||cur.h);if(e)localStorage.removeItem('kinDoorDraft');else localStorage.setItem('kinDoorDraft',JSON.stringify({cur:cur,other:other,oth:oth}))}catch(x){}}
+var SAVEFAIL=false;try{localStorage.setItem('kinT','1');localStorage.removeItem('kinT')}catch(e){SAVEFAIL=true}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function save(){try{localStorage.setItem('kinDoor',JSON.stringify(D));if(localStorage.getItem('kinDoor')==null)SAVEFAIL=true}catch(e){SAVEFAIL=true}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
 var LIM=1100;function chunks(){var o=[],cur2=[];D.p.forEach(function(x){if(cur2.length&&code(cur2.concat([x])).length>LIM){o.push(cur2);cur2=[]}cur2.push(x)});if(cur2.length)o.push(cur2);return o}
@@ -64,10 +69,20 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
   if(a=='save'){if(!ready())return;var dnew=(cur.n.trim()+' '+(cur.k||'').trim()).trim().toLowerCase(),clash=D.p.some(function(x){return (x.n+' '+(x.k||'')).trim().toLowerCase()===dnew});if(clash){msg='Someone here already used that name. Add an A or D so we can tell you apart.';render();window.scrollTo(0,0);return}D.n++;D.p.push({id:D.dev+'-'+D.n,n:cur.n.trim(),k:(cur.k||'').trim(),b:cur.b,t:cur.t,g:cur.g,w:cur.w,h:(cur.h||'').trim().slice(0,140)});save();msg=cur.n.trim()+' saved. '+D.p.length+' on this device.';cur={n:'',k:'',b:null,t:null,g:null,w:null,h:''};other=false;oth={t:false,g:false,w:false};if(ME){view='codes';qi=0}render();window.scrollTo(0,0)}
   else if(a=='list'){view='list';render()}else if(a=='form'){view='form';render()}else if(a=='codes'){view='codes';qi=0;render()}
   else if(a=='next'){qi=Math.min(chunks().length-1,qi+1);render()}else if(a=='prev'){qi=Math.max(0,qi-1);render()}
-  else if(a=='copy'){var m=document.getElementById('m2');(navigator.clipboard?navigator.clipboard.writeText(allCode()):Promise.reject()).then(function(){m.textContent='Copied. Paste it into the host page.'},function(){m.textContent='Could not copy. Use Send everything.'})}
-  else if(a=='file'||a=='sharefile'||a=='share'){var t=allCode()+'\n',fn='kin-social-'+D.dev+'-'+D.p.length+'-people.txt',m2=document.getElementById('m2'),dl=function(){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));l.download=fn;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);if(m2)m2.textContent='Saved '+fn+' with '+D.p.length+' people. Email or AirDrop it to the host laptop.'};
+  else if(a=='copy'){D.sv=D.p.length;save();var m=document.getElementById('m2');(navigator.clipboard?navigator.clipboard.writeText(allCode()):Promise.reject()).then(function(){m.textContent='Copied. Paste it into the host page.'},function(){m.textContent='Could not copy. Use Send everything.'})}
+  else if(a=='file'||a=='sharefile'||a=='share'){D.sv=D.p.length;save();syncBar();var t=allCode()+'\n',fn='kin-social-'+D.dev+'-'+D.p.length+'-people.txt',m2=document.getElementById('m2'),dl=function(){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));l.download=fn;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);if(m2)m2.textContent='Saved '+fn+' with '+D.p.length+' people. Email or AirDrop it to the host laptop.'};
     if(a=='file'){dl()}else{try{var fl=new File([t],fn,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:'Kin Social check-in'}).catch(function(){})}else{dl();if(m2)m2.textContent+=' (This browser cannot share a file, so it was saved instead.)'}}catch(e){dl()}}}
 });
+
+function syncBar(){var b=document.getElementById('savebar'),un=D.p.length-(D.sv||0),show=!ME&&(un>0||SAVEFAIL)||(ME&&SAVEFAIL);
+  if(!show){if(b)b.remove();document.body.style.paddingBottom='';return}
+  if(!b){b=document.createElement('div');b.id='savebar';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px;font:700 15px system-ui,Arial,sans-serif;color:#EEE7D7';document.body.appendChild(b)}
+  var h=SAVEFAIL?'<span>This device cannot save guests (private tab or full storage). Save a file now.</span>':'<span>'+un+' guest'+(un==1?' is':'s are')+' only on this tablet. Save a file.</span>';
+  if(!ME)h+='<button data-a=file style="font:inherit;padding:9px 14px;border:2px solid #EEE7D7;background:#EEE7D7;color:#17241B;cursor:pointer">Save a file now</button>';
+  b.style.background=SAVEFAIL?'#C9382F':'#17241B';if(b._h!==h){b._h=h;b.innerHTML=h}document.body.style.paddingBottom=(b.offsetHeight+24)+'px'}
+window.addEventListener('beforeunload',function(e){if(!ME&&D.p.length-(D.sv||0)>0){e.preventDefault();e.returnValue='';return ''}});
+['input','click','change'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){saveDraft();syncBar()},0)},true)});
+var _render=render;render=function(){_render();syncBar()};
 if(ME){var sm=document.querySelector('.top small');if(sm)sm.textContent='Fill this in, then show your QR code to the host.'}
 render();
 // guest phones: Gold Coast Games logo, then Kin Social logo, then the flyer, then the form

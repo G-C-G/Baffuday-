@@ -82,3 +82,6 @@ Compact right-hand drawer (440px), game visible behind. Steps: 1 Arrivals, 2 Pla
 
 ## After Start the show
 The night mode goes straight to the full-screen game (`present()`), the host page is not used again. Guesser swap and hide-hot-take are a bar on the ready screen (`syncGuest`). No native confirm/prompt dialogs anywhere in the game (`askUI`), because they exit full screen. Tests: `qa/kinlive.js`.
+
+## Data safety
+Tablet: draft form kept, unsaved-guests bar + beforeunload, red bar if storage fails, phone returns to QR. Host: kinTV + kinTV_bak (restore on damage), Reset keeps kinTV_undo (Undo reset), beforeunload while presenting, `gone` flag (Not coming tonight) excluded from `waiting()`. Tests: `qa/kinsafe.js`.

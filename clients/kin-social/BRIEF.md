@@ -25,6 +25,8 @@ Opening: Gold Coast Games logo, then Kin Social logo, then the poster. Closing: 
 
 Teams: even sizes, similar people grouped together (or shuffled). Suggested splits shown once there are enough people. Up to 3 big teams (3 of 20) or 6 teams of 10. Nobody who has guessed guesses again; if the person called up is not there, the host picks someone else. Late arrivals added during a topic play from the next topic; those added in a break or before a topic can play straight away. They are named on the TV.
 
+Event-long format (if the event is about 4 hours): "One team per round" mode. Round k is played by Team k, a few guessers each, once an hour while everyone watches. Between rounds the TV shows standings and the next team (optional note); the host presses start. Scores are on different topics, so standings are for fun.
+
 Topics: 6 in a fixed order (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now). A short break screen between topics shows a countdown, the next topic and the topics after it. The host can stop at any point ("Stop here and show the winners", or key F) and gets the winner after N topics, or topic champions in 6-team mode. Ties are shown as ties; no points shows "No points yet".
 
 Host keys: Enter next, Space correct, A Agoo, U undo, P pause, N next team, F finish, Esc exit.

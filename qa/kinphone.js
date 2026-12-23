@@ -14,7 +14,7 @@ for(let i=0;i<22;i++){const C=await b.newContext({...devices['iPhone 13'],viewpo
  if(i===0){const t0=await P.evaluate(()=>document.body.innerText);T('phone mode: page asks the guest to show their QR code to the host',/show your QR code to the host/i.test(t0),'');
    const bt=await P.evaluate(()=>[...document.querySelectorAll('button')].map(x=>x.innerText));T('phone mode: no "welcome the next person" or "see everyone" buttons',!bt.some(x=>/next person|everyone on this device/i.test(x))&&bt.some(x=>/Save and show my QR code/.test(x)),JSON.stringify(bt).slice(0,160))}
  await P.fill('#pn','Phone Guest '+i);if(i%2)await P.fill('#pk','Nick'+i);await P.fill('#ht',i%3?'':'Pineapple belongs on pizza');await P.click('[data-loc=Ghana]');
- for(const q of ['t','w']){await P.click(`[data-q=${q}][data-v="${i%5}"]`)}
+ for(const q of ['t','g','w']){await P.click(`[data-q=${q}][data-v="${i%5}"]`)}
  await P.click('#sv');await sleep(60);
  if(i===0){const t1=await P.evaluate(()=>document.body.innerText);T('after saving, the guest immediately sees "You are checked in" and a QR to show the host',/You are checked in/i.test(t1)&&/Show this code to the host/i.test(t1),'')}
  await P.addScriptTag({url:'http://localhost:8124/assets/jsqr.js'});

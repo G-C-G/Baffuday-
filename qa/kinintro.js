@@ -14,7 +14,7 @@ T('no image failed to load',bad404.length===0,bad404.join(' '));
 // tapping skips ahead
 const C2=await b.newContext({...devices['iPhone 13']});const Q=await C2.newPage();await Q.goto('http://localhost:8124/kin-door.html?me=1');await Q.mouse.click(180,400);await Q.mouse.click(180,400);await sleep(200);T('tapping skips to the flyer',!!(await Q.$('#introgo')),'');
 // someone who already saved does not see it again (goes straight to their QR / form)
-await Q.click('#introgo');await Q.fill('#pn','Back Again');await Q.click('[data-loc=Ghana]');await Q.click('[data-q=t][data-v="1"]');await Q.click('[data-q=w][data-v="2"]');await Q.click('#sv');await sleep(80);
+await Q.click('#introgo');await Q.fill('#pn','Back Again');await Q.click('[data-loc=Ghana]');await Q.click('[data-q=t][data-v="1"]');await Q.click('[data-q=g][data-v="1"]');await Q.click('[data-q=w][data-v="2"]');await Q.click('#sv');await sleep(80);
 await Q.goto('http://localhost:8124/kin-door.html?me=1');await sleep(300);T('a guest who already checked in is not shown the intro again',!(await Q.$('#intro')),'');
 // tablets (no ?me) go straight to the form
 const C3=await b.newContext({viewport:{width:820,height:1180}});const R=await C3.newPage();await R.goto('http://localhost:8124/kin-door.html');await sleep(200);T('the tablet kiosk has no intro, straight to the form',!(await R.$('#intro'))&&!!(await R.$('#pn')),'');

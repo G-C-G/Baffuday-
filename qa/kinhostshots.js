@@ -33,7 +33,7 @@ await shot('B','Live host screen: turn over','Shows the cards got right and skip
 await P.evaluate(()=>{let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(300);
 await shot('B','Live host screen: round over, the choice','The round is finished. Two buttons: Continue: next round, or End here and announce results.');
 // ---- C. drawer
-await P.click('#endbar [data-es=go]');await sleep(450);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=go]');await sleep(450);
 await shot('C','Between games drawer, step 1: Arrivals','Add late arrivals from saved files or pasted codes. They go to Late arrivals. Nobody new: Skip.');
 const L=D+'late.txt';fs.writeFileSync(L,mk(31,34).map(x=>enc([x])).join('\n'));await P.setInputFiles('#addf',L);await sleep(400);
 await shot('C','Drawer step 1 after adding 4 arrivals','Reports how many were added, shows them under Late arrivals, and flags shared names.');
@@ -53,7 +53,7 @@ await P.click('#addm [data-wz=start]');await sleep(300);
 await shot('C','After START ROUND: round 2 intro on the host screen','Same flow repeats every round.');
 // ---- D. end
 await P.evaluate(()=>{beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){for(let i=0;i<(g%5)+1;i++)right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(250);
-await P.click('#endbar [data-es=end]');await sleep(400);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=end]');await sleep(400);
 await shot('D','Winners: end of the game, host view','1st / 2nd / 3rd teams from the rounds played, plus the fastest player. Then the closing screen with the Gold Coast Games line and Instagram QR.');
 await P.evaluate(()=>{adv()});await sleep(300);
 await shot('D','Closing screen, host view','Thanks, plus the Instagram QR to follow Gold Coast Games.');

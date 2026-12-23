@@ -32,21 +32,21 @@ await P.evaluate(()=>endTurn());await sleep(200);await P.keyboard.press('n');awa
 T('N goes to the next guesser; Hide hot take resets for them',await scr()==='ready'&&await P.evaluate(()=>S.nohot)===false,await scr());
 // finish round with the keyboard-free helper
 await P.evaluate(()=>{let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(250);
-T('round over: Continue and End here buttons on the game screen',!!(await P.$('#endbar [data-es=go]'))&&!!(await P.$('#endbar [data-es=end]')),'');
+T('round over: nothing shown until the logo is clicked, then Next round and Announce the winners',!(await P.$('#endbar')),'');await P.evaluate(()=>{MENUOPEN=true;syncEnd()});T('   the logo menu offers both',!!(await P.$('#endbar [data-es=go]'))&&!!(await P.$('#endbar [data-es=end]')),'');
 // late arrivals: files via the drawer
 const fs=require('fs');const f='/tmp/claude-0/s/844489681158/scratchpad/live-late.txt';fs.writeFileSync(f,mk(31,36).map(x=>enc([x])).join('\n'));
-await P.click('#endbar [data-es=go]');await sleep(350);await P.setInputFiles('#addf',f);await sleep(400);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=go]');await sleep(350);await P.setInputFiles('#addf',f);await sleep(400);
 T('drawer step 1 takes the late-arrival file inside the game screen',await P.evaluate(()=>S.pool.filter(x=>x.la).length)===6&&await P.evaluate(()=>PRES),'');
 await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=all]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=start]');await sleep(250);
 T('START ROUND: round 2 intro, still full screen, no host page used at any point',await scr()==='sessionintro'&&await P.evaluate(()=>PRES),await scr());
 await P.keyboard.press('Enter');await sleep(150);
 T('round 2 guesser bar shows again',!!(await P.$('#guestbar')),'');
 await P.evaluate(()=>{let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(250);
-await P.click('#endbar [data-es=end]');await sleep(300);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=end]');await sleep(300);
 T('End here shows an on-screen question (not a browser pop-up) and the game stays full screen',!!(await P.$('#askm'))&&await P.evaluate(()=>PRES)&&await scr()==='sessionend','');
 await P.keyboard.press('Escape');await sleep(150);
 T('Esc cancels the question and nothing changes',!(await P.$('#askm'))&&await scr()==='sessionend','');
-await P.click('#endbar [data-es=end]');await sleep(200);await P.click('#askm [data-ask=yes]');await sleep(300);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=end]');await sleep(200);await P.click('#askm [data-ask=yes]');await sleep(300);
 T('End here and announce results: winners screen, still inside the game',await scr()==='final'&&await P.evaluate(()=>PRES),await scr()+' pres='+await P.evaluate(()=>PRES));
 await P.keyboard.press('Escape');await sleep(250);
 T('Esc is the way back to the host page if ever needed',!(await P.evaluate(()=>PRES)),'');

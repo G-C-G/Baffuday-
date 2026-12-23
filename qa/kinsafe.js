@@ -30,7 +30,7 @@ T('   leaving during the live game asks for confirmation (no accidental refresh)
 // play round 1, then no-show handling
 await P.evaluate(()=>{go('sessionintro');beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(200);
 fs.writeFileSync(D+'safe-b.txt',mk(13,16).map(x=>enc([x])).join('\n'));
-await P.click('#endbar [data-es=go]');await sleep(350);await P.setInputFiles('#addf',D+'safe-b.txt');await sleep(400);
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=go]');await sleep(350);await P.setInputFiles('#addf',D+'safe-b.txt');await sleep(400);
 T('7) late arrivals loaded in the drawer are in the game immediately (4 late, none lost)',await P.evaluate(()=>S.pool.filter(x=>x.la).length)===4&&await pool()===16,await pool());
 await P.click('#addm [data-wz=next]');await sleep(150);
 const t2=await P.evaluate(()=>S.teams[S.si].m.map(x=>x.id));

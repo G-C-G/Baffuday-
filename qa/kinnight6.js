@@ -21,9 +21,9 @@ await P.click('[data-a=startshow]');await sleep(150);
 async function round(){let g=0;while(g++<200){const sc=await P.evaluate(()=>S.screen);if(sc==='sessionend')return;if(sc==='opening'){await P.evaluate(()=>go('sessionintro'));continue}if(sc==='turn'){await P.evaluate(()=>{right();endTurn()});continue}await P.evaluate(()=>adv())}}
 await round();await sleep(100);
 const r1=await P.evaluate(()=>S.teams.map(t=>t.m.filter(x=>x.pd>0).length));T('round 1: all 10 or 11 people of Team 1 played, nobody else',r1[0]>=10&&r1.slice(1).every(n=>n===0),JSON.stringify(r1));
-T('when the round ends the game screen offers End here and announce results',!!(await P.$('#endbar [data-es=end]')),'');
+await P.evaluate(()=>{MENUOPEN=true;syncEnd()});T('when the round ends, the Gold Coast logo menu offers Announce the winners',!!(await P.$('#endbar [data-es=end]')),'');await P.evaluate(()=>{MENUOPEN=false;syncEnd()});
 await P.evaluate(()=>adv());await sleep(80);
 await P.evaluate(()=>stopHere());await sleep(120);
 let fin=await P.evaluate(()=>({s:S.screen,t:document.body.innerText}));T('ending after round 1 goes to the winners screen',fin.s==='final',fin.s);
-await P.evaluate(()=>{adv()});await sleep(80);const e=await P.evaluate(()=>S.screen);T('then the game ends completely on the closing screen',e==='end',e);
+for(let k=0;k<12;k++){await P.evaluate(()=>{adv()});await sleep(60)}const e=await P.evaluate(()=>S.screen);T('then the game ends completely on the closing screen',e==='end',e);
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

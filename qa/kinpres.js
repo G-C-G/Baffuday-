@@ -55,8 +55,8 @@ await P.keyboard.press('i');await sleep(150);
 await P.click('#addm [data-wz=end]');await sleep(300);
 scr=await P.evaluate(()=>S.screen);T('End the game link in the drawer goes to the winners screen',scr==='final'&&await inPres(),scr);
 tv=await P.evaluate(()=>document.getElementById('st').innerText);
-T('winners screen: 1st and 2nd teams (ties share a place)',/1st/.test(tv)&&/2nd/.test(tv),tv.replace(/\n+/g,' | '));
-T('winners screen: fastest player with their team',/Fastest player/.test(tv)&&/9 right in one turn/.test(tv),(tv.match(/Fastest[^\n]*/)||[])[0]);
+const fsd=await P.evaluate(()=>fsData(finPn()).map(x=>x.lab+': '+(x.n||'')));T('winners screen: opens with drum roll text, reveals runner-ups, best team',/winners are/i.test(tv)&&fsd.some(x=>/Best team/.test(x)),tv.replace(/\n+/g,' | ')+' // '+fsd.join(' ; '));
+T('winners screen: fastest player with their team',fsd.some(x=>/Fastest player/.test(x)&&/\(/.test(x)),fsd.join(' ; '));
 await P.screenshot({path:D+'pres_final.png'});
-await P.keyboard.press('Enter');await sleep(150);scr=await P.evaluate(()=>S.screen);T('Enter then shows the closing screen, still in projector mode',scr==='end'&&await inPres(),scr);
+for(let k=0;k<14;k++){await P.keyboard.press('Enter');await sleep(80)}scr=await P.evaluate(()=>S.screen);T('Enter reveals each result, then shows the closing screen, still in projector mode',scr==='end'&&await inPres(),scr);
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

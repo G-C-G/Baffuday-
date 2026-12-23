@@ -11,8 +11,8 @@ T('links: tablets kin-door, audience kin-door?me=1, sign, collector, plan',['kin
 for(const h of ['kin-door.html','kin-collect.html','kin-plan.html']){const r=await P.request.get('http://localhost:8124/'+h);T('link target loads: '+h,r.status()===200,r.status())}
 await P.click('[data-a=pastebox]');await P.fill('#pst',enc(people));await P.click('[data-a=addpaste]');await sleep(100);
 await P.click('[data-a=night]');await sleep(200);
-let s=await P.evaluate(()=>({m:S.mode,per:S.per,rounds:S.rounds,teams:S.draft.map(t=>t.m.length)}));
-T('"The night" makes 6 teams of 10 or 11, one team per round, everyone plays',s.m==='solo'&&s.per===1&&s.rounds===0&&s.teams.length===6&&s.teams.every(n=>n>=10&&n<=11),JSON.stringify(s));
+let s=await P.evaluate(()=>({m:S.mode,per:S.per,rounds:S.rounds,roll:S.roll,size:S.size,teams:S.draft.map(t=>t.m.length)}));
+T('"The night" uses the waiting pool: no teams made in advance, one team of up to 10 per round',s.m==='solo'&&s.per===1&&s.roll===1&&s.size===10&&s.teams.length===0,JSON.stringify(s));
 t=await P.evaluate(()=>document.body.innerText);T('setup says 6 rounds, 2 an hour, 20 to 22 people each hour',/6 rounds, 2 an hour/.test(t)&&/20 to 22 people/.test(t),(t.match(/6 rounds, 2 an hour[^\n]*/)||[])[0]);
 const wins=await P.evaluate(()=>[...document.querySelectorAll('input[placeholder^="Time window"]')].map(i=>i.value));
 T('time windows: rounds 1-2 6 to 7pm, 3-4 7 to 8pm, 5-6 8 to 9pm',JSON.stringify(wins)===JSON.stringify(['Around 6 to 7pm','Around 6 to 7pm','Around 7 to 8pm','Around 7 to 8pm','Around 8 to 9pm','Around 8 to 9pm']),JSON.stringify(wins));

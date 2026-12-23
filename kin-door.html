@@ -67,4 +67,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
   else if(a=='share'){if(navigator.share)navigator.share({title:'Kin Social check-in',text:allCode()}).catch(function(){});else document.getElementById('m2').textContent='Sharing is not available here. Use Copy everything.'}
 });
 render();
+// kiosk care: keep the tablet awake, and wipe a half-filled form if the guest walks away
+var lastAct=Date.now();['click','input','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},true)});
+function blank(){return !!(cur.n||cur.k||cur.b||(cur.t!=null&&cur.t!=='')||(cur.w!=null&&cur.w!=='')||cur.h)}
+setInterval(function(){if(view=='form'&&blank()&&Date.now()-lastAct>120000){cur={n:'',k:'',b:null,t:null,w:null,h:''};other=false;oth={t:false,w:false};msg='Form cleared after 2 minutes with no activity.';render();window.scrollTo(0,0)}},5000);
+try{if('wakeLock' in navigator){var reqWL=function(){navigator.wakeLock.request('screen').catch(function(){})};reqWL();document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')reqWL()})}}catch(e){}
 </script></body></html>

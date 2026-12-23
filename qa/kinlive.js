@@ -27,7 +27,7 @@ T('Hide hot take ticks and is remembered for this turn',await P.evaluate(()=>S.n
 await P.keyboard.press('Enter');await sleep(250);
 T('Enter then starts the clock as normal',await scr()==='turn'&&!(await P.$('#guestbar')),await scr());
 await P.keyboard.press('Space');await P.keyboard.press('Space');await P.keyboard.press('a');await sleep(150);await P.keyboard.press('Space');
-T('keys score during the turn (Space correct)',await P.evaluate(()=>S.turnC)>=2,await P.evaluate(()=>S.turnC));
+T('Space (correct) scores one point and ends the turn',await P.evaluate(()=>S.turnC)===1&&await scr()==='turnend',await P.evaluate(()=>S.turnC));
 await P.evaluate(()=>endTurn());await sleep(200);await P.keyboard.press('n');await sleep(200);
 T('N goes to the next guesser; Hide hot take resets for them',await scr()==='ready'&&await P.evaluate(()=>S.nohot)===false,await scr());
 // finish round with the keyboard-free helper

@@ -23,8 +23,8 @@ async function runEvent(rounds,cardsPerTurn,late){
   if(st==='opening'){await P.evaluate(()=>go('sessionintro'));continue}
   if(st==='turn'){
     await P.evaluate(({cpt,log})=>{
-      var key=S.si+'|'+S.ti;window.__log=window.__log||{};var L=window.__log[key]=window.__log[key]||[];
-      for(var i=0;i<cpt;i++){L.push(S.cur);if(!card(S.cur))window.__bad=(window.__bad||0)+1;if(i==3){agoo();S.revUntil=0}else right()}
+      var cardsN=cpt;var key=S.si+'|'+S.ti;window.__log=window.__log||{};var L=window.__log[key]=window.__log[key]||[];
+      for(var i=0;i<cpt;i++){L.push(S.cur);if(!card(S.cur))window.__bad=(window.__bad||0)+1;if(i<cardsN-1){agoo();S.revUntil=0;S.rev=null;draw()}else right()}
       endTurn()},{cpt:cardsPerTurn,log});turns++;continue}
   if(late&&st==='sessionintro'){const si=await P.evaluate(()=>S.si);if(si===1&&!(await P.evaluate(()=>window.__late))){
      await P.evaluate(()=>{window.__late=1});

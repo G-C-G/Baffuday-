@@ -16,7 +16,7 @@ await P.keyboard.press('Enter');await sleep(250);t=await txt();T('2b) next comes
 await sleep(1500);T('   it waits for the host to start',await P.evaluate(()=>S.screen)==='ready','');
 await P.keyboard.press('Enter');await sleep(300);T('4) Start begins the turn straight away, no countdown',await P.evaluate(()=>S.screen)==='turn','');
 await P.evaluate(()=>{right();endTurn()});await sleep(100);
-t=await txt();T('5) after a turn the TV shows no score: "Time\'s up" and thanks to the guesser who played',/Time.s up/.test(t)&&/Thank you, Guest0\b/.test(t)&&!/\bcard/.test(t),t);
+t=await txt();T('5) after a turn the TV shows no score: "Time\'s up" and thanks to the guesser who played',/(Time.s up|Got it)/.test(t)&&/Thank you, Guest0\b/.test(t)&&!/\bcard/.test(t),t);
 await P.evaluate(()=>nextTeam());await sleep(100);
 await P.keyboard.press('Enter');await sleep(200);
 T('6) the second guesser of the round starts straight away too',await P.evaluate(()=>S.screen)==='turn','');

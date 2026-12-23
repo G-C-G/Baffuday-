@@ -31,17 +31,16 @@ await P.evaluate(()=>{S.revUntil=Date.now()+150});await sleep(600);
 T('   then the turn ends',(await P.evaluate(()=>S.screen))==='turnend','');
 // 5. going back after Agoo: back to the missed card, forward gives a NEW card
 await fresh();
-const r5=await P.evaluate(()=>{const first=S.cur;agoo();const seenAfter=S.cur;S.rev=null;undo();const back=S.cur;const nowS=S.turnS;S.hist.length;right();const forward=S.cur;return{first,seenAfter,back,nowS,forward}});
+const r5=await P.evaluate(()=>{const first=S.cur;agoo();const seenAfter=S.cur;S.rev=null;undo();const back=S.cur;const nowS=S.turnS;S.hist.length;agoo();S.revUntil=0;S.rev=null;draw();const forward=S.cur;return{first,seenAfter,back,nowS,forward}});
 T('5) back after Agoo returns to the missed card and un-counts the miss',r5.back===r5.first&&r5.nowS===0,JSON.stringify(r5));
 T('   going forward again shows a different card, not the one they already saw',r5.forward!==r5.seenAfter&&r5.forward!==r5.first,JSON.stringify(r5));
 // 6. going back after a correct answer
 await fresh();
-const r6=await P.evaluate(()=>{const first=S.cur;const sc0=S.teams[S.ti].sc[S.si];right();const seenAfter=S.cur;undo();const back=S.cur,sc1=S.teams[S.ti].sc[S.si];right();const forward=S.cur;return{first,seenAfter,back,sc0,sc1,forward,turnC:S.turnC}});
-T('6) back after a correct answer returns to that card and takes the point away',r6.back===r6.first&&r6.sc1===r6.sc0,JSON.stringify(r6));
-T('   going forward again shows a different card',r6.forward!==r6.seenAfter&&r6.forward!==r6.first,JSON.stringify(r6));
+const r6=await P.evaluate(()=>{const first=S.cur;const t0=(S.turns||[]).length;const sc0=S.teams[S.ti].sc[S.si];right();const ended=S.screen;undo();const back=S.cur,sc1=S.teams[S.ti].sc[S.si];return{first,ended,back,sc0,sc1,screen:S.screen,turnC:S.turnC,turns:(S.turns||[]).length-t0}});
+T('6) a right answer ends the turn; Undo reopens it on the same card and takes the point away',r6.ended==='turnend'&&r6.screen==='turn'&&r6.back===r6.first&&r6.sc1===r6.sc0&&r6.turnC===0&&r6.turns===0,JSON.stringify(r6));
 // 7. no repeats while stepping back and forth through a whole turn
 await fresh();
-const r7=await P.evaluate(()=>{const seen=[S.cur];let dup=0;for(let i=0;i<20;i++){if(i%3==2){undo()}else if(i%2){agoo();S.rev=null}else{right()}if(seen.indexOf(S.cur)>=0&&i%3!=2)dup++;seen.push(S.cur)}return{dup,n:seen.length}});
+const r7=await P.evaluate(()=>{const seen=[S.cur];let dup=0;for(let i=0;i<20;i++){if(i%3==2){undo()}else{agoo();S.rev=null}if(seen.indexOf(S.cur)>=0&&i%3!=2)dup++;seen.push(S.cur)}return{dup,n:seen.length}});
 T('7) stepping back and forth never brings the same new card twice',r7.dup===0,JSON.stringify(r7));
 T('no JavaScript errors',errs.length===0,errs.join(' | '));
 console.log('pass',ok,'fail',bad);await b.close()})();

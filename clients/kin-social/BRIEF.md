@@ -31,6 +31,8 @@ Night schedule (6 to 11pm): 3 slots (6-7, 7-8, 8-9pm), 6 teams with 2 per round,
 
 People can only be added between rounds: a + at the top of the host (and projected) screen opens a file chooser. Flow: tablets/phones show QR codes; the host's phone page `kin-collect.html` scans them into one file (one KP1 code per line), emailed to the laptop; the + imports it and reports who was added, to which team, any duplicates, unreadable codes and teams with no round left, plus an import line kept on the host page until the next round starts.
 
+Played status: every person is saved as played (`pd`, with `pr` = rounds played) or yet to play. Between rounds the host page shows a Players list with tap-to-toggle and an "Everyone back to yet to play" reset. People yet to play are always scheduled and offered first; a played person only plays again if the host toggles them or picks them by hand. The backup file (KP1 plus a KPS1 line) carries the statuses so a restore on a new laptop keeps them.
+
 Topics: 6 in a fixed order (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now). A short break screen between topics shows a countdown, the next topic and the topics after it. The host can stop at any point ("Stop here and show the winners", or key F) and gets the winner after N topics, or topic champions in 6-team mode. Ties are shown as ties; no points shows "No points yet".
 
 Host keys: Enter next, Space correct, A Agoo, U undo, P pause, N next team, F finish, Esc exit.

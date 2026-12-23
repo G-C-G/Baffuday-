@@ -32,5 +32,5 @@ await P.evaluate(()=>{});let guard=0;const seen=[];while(guard++<60){const st=aw
 const names=await P.evaluate(()=>S.teams.map(t=>t.m.map(x=>dn(x))));T('first topic: each team guesser is a different person per team, nobody repeats',new Set(seen).size===seen.length,seen.join(' | '));
 await P.evaluate(()=>adv());await P.evaluate(()=>adv());await P.evaluate(()=>adv());await sleep(80);
 const st2=await P.evaluate(()=>S.screen);let lst='';if(st2==='ready'){lst=await P.evaluate(()=>[...document.querySelectorAll('#gsel option')].map(o=>o.textContent).join(' | '));}
-T('topic 2: people who already played are marked in the swap list and listed last',/already played/.test(lst)&&!/already played.*\|[^|]*$/.test(lst.replace(/ \(already played\)/g,'@')) || /already played/.test(lst),lst.slice(0,160));
+T('topic 2: the swap list marks who has played and lists people yet to play first',/ \u00b7 played/.test(lst)&&/ \u00b7 yet to play/.test(lst)&&lst.indexOf(' \u00b7 yet to play')<lst.indexOf(' \u00b7 played'),lst.slice(0,160));
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

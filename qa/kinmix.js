@@ -36,7 +36,7 @@ await P.evaluate(()=>{S.mode='solo';S.per=1;S.si=Math.min(S.si,3);S.brk=2;S.brkE
 await P.evaluate(()=>{present()});await sleep(300);
 const br=await P.evaluate(()=>({txt:document.querySelector('.stage').innerText,qr:!!document.getElementById('idleqr'),w:document.getElementById('idleqr')&&document.getElementById('idleqr').width}));
 T('6) the break screen says who is up next',/up next/i.test(br.txt)&&/Team|Round/i.test(br.txt),br.txt.replace(/\n+/g,' | '));
-T('   it invites people to scan and join',/Scan to check in/i.test(br.txt)&&/next team is up soon/i.test(br.txt),'');
+T('   it invites people to scan and join',/Scan here to join the next game/i.test(br.txt)&&/next team is up soon/i.test(br.txt),'');
 T('   and shows a QR code that is drawn',br.qr&&br.w>50,br.w);
 const dec=await P.evaluate(()=>{const c=document.getElementById('idleqr');return c.toDataURL()});
 fs.writeFileSync('/tmp/claude-0/s/844489681158/scratchpad/jq.png',Buffer.from(dec.split(',')[1],'base64'));

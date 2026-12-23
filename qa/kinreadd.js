@@ -29,7 +29,7 @@ T('the old team keeps its played marks and its score',await P.evaluate(()=>S.tea
 const cnt=await P.evaluate(()=>document.body.innerText.match(/(\d+) yet to play[^\n]*?(\d+) played/));T('totals count each person once (30 people, 10 yet to play again)',cnt&&+cnt[1]===10&&+cnt[2]===20,cnt&&cnt[0]);
 txt=await P.evaluate(()=>document.body.innerText);T('the host button now offers another round instead of the final',/Break, then round 4|Round 4/.test(txt)&&!/Show overall winner/.test(txt),(txt.match(/(Break, then round \d|Round \d)/)||[])[0]);
 // go on: the new team plays round 4, topic 4, everyone yet to play
-await P.evaluate(()=>adv());await sleep(80);let b1=await P.evaluate(()=>({scr:S.screen,tv:document.body.innerText.match(/COME MEET YOUR TEAM[\s\S]*?STANDINGS/i)}));T('standby calls up Team 4 with the re-added people',b1.scr==='break'&&b1.tv&&/Team 4/.test(await P.evaluate(()=>document.body.innerText)),b1.tv&&b1.tv[0].slice(0,120));
+await P.evaluate(()=>adv());await sleep(80);let b1=await P.evaluate(()=>({scr:S.screen,tv:document.body.innerText.match(/COME MEET YOUR TEAM[\s\S]*?Want to play/i)}));T('standby calls up Team 4 with the re-added people',b1.scr==='break'&&b1.tv&&/Team 4/.test(await P.evaluate(()=>document.body.innerText)),b1.tv&&b1.tv[0].slice(0,120));
 await P.evaluate(()=>adv());await sleep(80);await round();
 const r4=await P.evaluate(()=>({si:S.si,t4:S.teams[3].m.map(x=>x.pd),t4sc:S.teams[3].sc}));T('round 4: all 10 people on Team 4 guessed once again',r4.si===3&&r4.t4.every(v=>v===1)&&r4.t4.length===10,JSON.stringify(r4));
 // next round: add one more person into a team that already exists is not needed; add to round 5 -> creates Team 5

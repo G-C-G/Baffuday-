@@ -1,0 +1,37 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,260)+']':''));c?ok++:bad++};
+const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
+const people=[];for(let i=0;i<40;i++)people.push(['p'+i,'Guest'+i,i%5?0:1,i%13,i%12,'','',(i+3)%12]);
+(async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();P.on('pageerror',e=>errs.push(e.message));
+await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html');
+await P.click('[data-a=pastebox]');await P.fill('#pst',enc(people));await P.click('[data-a=addpaste]');await sleep(150);
+await P.click('[data-a=night]');await sleep(100);await P.click('[data-a=startshow]');await sleep(250);
+await P.evaluate(()=>{present();go('sessionintro');beginSession()});await sleep(300);
+const txt=()=>P.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' | '));
+let t=await txt();T('1) starting a round shows a 10 second countdown first',/Get ready/.test(t)&&/\b(10|9)\b/.test(t)&&await P.evaluate(()=>S.screen)==='count',t);
+await sleep(3400);const mid=await P.evaluate(()=>({s:S.screen,n:Math.ceil((S.cdEnd-Date.now())/1000)}));T('   it counts down (about 6 left after 4 seconds)',mid.s==='count'&&mid.n>=5&&mid.n<=7,JSON.stringify(mid));
+await sleep(6800);t=await txt();T('2) after the countdown the ground rules come up, nothing starts',await P.evaluate(()=>S.screen)==='rules'&&/Never say the word itself/.test(t)&&/first letter/.test(t)&&/how many words or letters/.test(t)&&/rhymes with/.test(t)&&/Actions are allowed/.test(t)&&/social media/i.test(t),t.slice(0,330));
+await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/rules.png'});
+await P.keyboard.press('Enter');await sleep(250);t=await txt();T('3) Enter moves on to the first player ("Meet ...")',await P.evaluate(()=>S.screen)==='ready'&&/Meet/.test(t)&&/Guest0/.test(t),t.slice(0,90));
+await sleep(1500);T('   it waits for the host to start',await P.evaluate(()=>S.screen)==='ready','');
+await P.keyboard.press('Enter');await sleep(300);T('4) Start begins the turn straight away, no countdown',await P.evaluate(()=>S.screen)==='turn','');
+await P.evaluate(()=>{right();endTurn()});await sleep(100);
+t=await txt();T('5) after a turn the TV shows no score: "Time\'s up" and thanks to the guesser who played',/Time.s up/.test(t)&&/Thank you, Guest0\b/.test(t)&&!/\bcard/.test(t),t);
+await P.evaluate(()=>nextTeam());await sleep(100);
+await P.keyboard.press('Enter');await sleep(200);
+T('6) the second guesser of the round starts straight away too',await P.evaluate(()=>S.screen)==='turn','');
+const rec=await P.evaluate(()=>S.turns.map(x=>x.n));T('   the turns are recorded against the people who played (Guest0 then the next)',rec[0]==='Guest0'&&rec.length===1,JSON.stringify(rec));
+// finish the round
+await P.evaluate(()=>{endTurn();for(let g=0;g<40&&S.screen!='sessionend';g++){if(S.screen=='turnend')nextTeam();else if(S.screen=='ready')startTurn();else if(S.screen=='turn'&&false)0;else if(S.screen=='turn'){right();endTurn()}}});await sleep(200);
+t=await txt();
+T('5) round done screen: "Round 1 done", next up, and the join QR, with no points',/Round 1 done/i.test(t)&&/Next up/i.test(t)&&/Round 2/.test(t)&&/Scan here/i.test(t)&&!/\bpoints?\b/i.test(t)&&!/\d+\s*$/.test(t.replace(/Round \d/g,'')),t);
+T('   the join QR is drawn',await P.evaluate(()=>{const c=document.getElementById('idleqr');return !!c&&c.width>50}),'');
+await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/done.png'});
+// next round: break screen has no standings either
+await P.evaluate(()=>nextSession());await sleep(300);
+t=await txt();T('6) break screen: up next, who to call, join QR, and no standings',/up next/i.test(t)&&/COME MEET/i.test(t)&&!/STANDINGS/i.test(t)&&/Round 1 done/i.test(t),t.slice(0,200));
+await P.evaluate(()=>go('sessionintro'));await P.evaluate(()=>beginSession());await sleep(150);
+T('7) the next round gets its own 10 second countdown',await P.evaluate(()=>S.screen)==='count','');
+await P.keyboard.press('Enter');await sleep(200);T('   Enter during the countdown skips to the rules (the host can skip any step)',await P.evaluate(()=>S.screen)==='rules','');
+T('no JavaScript errors',errs.length===0,errs.join(' | '));
+console.log('pass',ok,'fail',bad);await b.close()})();

@@ -53,7 +53,7 @@ for(let r=0;r<8;r++){
  if(r<7){ // a late arrival file between rounds, loaded without leaving the projector
   await H.evaluate((c)=>{c.forEach(z=>addCode(z))},[enc(late(r,6))]);
   await H.evaluate(()=>adv());await sleep(100);
-  if(r==0){const bt=await H.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' | '));T('5) the break screen shows who is up next, who to call, and the join QR',/up next/i.test(bt)&&/COME MEET YOUR TEAM/i.test(bt)&&/scan to check in/i.test(bt),bt.slice(0,200))}
+  if(r==0){const bt=await H.evaluate(()=>document.querySelector('.stage').innerText.replace(/\n+/g,' | '));T('5) the break screen shows who is up next, who to call, and the join QR',/up next/i.test(bt)&&/COME MEET YOUR TEAM/i.test(bt)&&/scan here to join/i.test(bt),bt.slice(0,200))}
   // move on: break -> intro -> ready
   await H.evaluate(()=>{if(S.screen=='break')go('sessionintro')});
  }}

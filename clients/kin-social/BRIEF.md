@@ -91,3 +91,6 @@ Every team gets a mix of all six kinds of cards (Ice-breakers, Culture shock, Fo
 
 ## Turn rules
 Only two answers: correct or Agoo. When the time runs out, the card on screen counts as Agoo and its meaning shows. The meaning shows for 7 seconds (`REVMS`). Going back returns to the previous card, and moving forward again always gives a new card, never one already seen. Meanings are 7 words or fewer. Cards are two words or fewer. New cards live in `cards-batch*.txt` (topic|card|meaning|tier|audience) and `CARD_PROMPT.md` writes them with ChatGPT.
+
+## Round flow (night mode)
+Break screen (Round N done, up next, who to call, join QR) -> host starts the round from the Gold Coast logo menu -> 10 second countdown (Enter skips) -> ground rules (Enter skips) -> first player slide (Meet ...) -> host presses Start -> turn runs. Later turns in the same round go straight from the player slide to the turn. No points are shown anywhere until the host chooses "Announce the winners" from the logo menu. The ending reveals second runner-up, first runner-up, best team, fastest team (best average right per turn), fastest player, then the scores, with a drum roll before each and confetti for the winners. There is no round limit.

@@ -33,6 +33,8 @@ People can only be added between rounds: a + at the top of the host (and project
 
 Played status: every person is saved as played (`pd`, with `pr` = rounds played) or yet to play. Between rounds the host page shows a Players list with tap-to-toggle and an "Everyone back to yet to play" reset. People yet to play are always scheduled and offered first; a played person only plays again if the host toggles them or picks them by hand. The backup file (KP1 plus a KPS1 line) carries the statuses so a restore on a new laptop keeps them.
 
+Re-adding people (not enough people left): between rounds the host can add anyone to the next round, played or not, by typing names or pressing "+ next round" in the Players list. The person is copied into the next round's team (or a new team if none is set, solo mode), as yet to play (`cp:1`); the old team keeps its score and marks. Works until topic 6.
+
 Topics: 6 in a fixed order (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now). A short break screen between topics shows a countdown, the next topic and the topics after it. The host can stop at any point ("Stop here and show the winners", or key F) and gets the winner after N topics, or topic champions in 6-team mode. Ties are shown as ties; no points shows "No points yet".
 
 Host keys: Enter next, Space correct, A Agoo, U undo, P pause, N next team, F finish, Esc exit.

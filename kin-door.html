@@ -71,12 +71,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
 if(ME){var sm=document.querySelector('.top small');if(sm)sm.textContent='Fill this in, then show your QR code to the host.'}
 render();
 // guest phones: Gold Coast Games logo, then Kin Social logo, then the flyer, then the form
-function intro(){var d=document.createElement('div');d.id='intro';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto';document.body.appendChild(d);var step=-1,tm=0;
+function intro(){var d=document.createElement('div');d.id='intro';d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:auto';document.body.appendChild(d);var step=-1,tm=0;
   function fin(){clearTimeout(tm);if(d.parentNode)d.remove()}
   function next(){clearTimeout(tm);step++;
     if(step==0){d.innerHTML='<img src="assets/gcg-logo.png" alt="Gold Coast Games" style="width:min(70vw,320px);height:auto">';tm=setTimeout(next,1700)}
     else if(step==1){d.innerHTML='<img src="clients/kin-social/logo.png" alt="kin social" style="width:min(70vw,320px);height:auto">';tm=setTimeout(next,1700)}
-    else{d.style.justifyContent='flex-start';d.innerHTML='<img src="clients/kin-social/poster.jpg" alt="Friendsmas Pregame Community Mixer" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto"><button class=go id=introgo style="position:sticky;bottom:12px;margin:14px auto 0;max-width:520px;width:100%">Check in</button>';document.getElementById('introgo').onclick=fin}}
+    else{d.style.background='#EEE7D7';d.innerHTML='<img src="clients/kin-social/poster.jpg" alt="Friendsmas Pregame Community Mixer" style="width:auto;height:auto;max-width:min(100%,520px);max-height:66vh;max-height:66dvh;display:block;margin:0 auto"><button class=go id=introgo style="margin:22px auto 0;max-width:520px;width:100%">Check in</button>';document.getElementById('introgo').onclick=fin}}
   d.addEventListener('click',function(e){if(step<2&&!(e.target&&e.target.id=='introgo'))next()});next()}
 if(ME&&!D.p.length&&!/[?&]nointro\b/.test(location.search))intro();
 

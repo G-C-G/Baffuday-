@@ -1,0 +1,41 @@
+const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,260)+']':''));c?ok++:bad++};
+const mk=async(b,dl)=>{const C=await b.newContext({viewport:{width:1280,height:720},acceptDownloads:true});const P=await C.newPage();P.on('dialog',d=>d.accept());await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html');await sleep(300);return P};
+const seed=P=>P.evaluate(()=>{const ppl=[];for(let i=0;i<24;i++)ppl.push({id:'p'+i,n:'Guest'+i,b:'Ghana',t:i%13,w:i%12,h:'',k:'',g:i%5,pl:0});S.pool=ppl;S.roll=1;S.mode='solo';S.per=1;S.size=10;S.rounds=0;push();start()});
+const turn=(P,right)=>P.evaluate(r=>{let g=0;while(S.screen!='ready'&&g++<12){if(S.screen=='count')S.cdEnd=Date.now();adv()}startTurn();if(r)right();else{S.endsAt=Date.now()-1;endTurn()}},right);
+(async()=>{const b=await chromium.launch();const errs=[];
+// ---- game A
+const A=await mk(b);A.on('pageerror',e=>errs.push(e.message));await seed(A);await sleep(400);
+await A.evaluate(()=>{S.teams[0].name='Alpha'});
+await turn(A,true);await sleep(100);await A.evaluate(()=>{adv()});await turn(A,true);await sleep(100);
+const noLimit=await A.evaluate(()=>{startTurn();return{rem:S.endsAt-Date.now(),txt:document.querySelector('.stage').innerText.replace(/\n+/g,' ')}});
+T('night mode has no 60 second limit (an hour cap, clock counts up from 0:0x)',noLimit.rem>3500000&&/0:0\d/.test(noLimit.txt),JSON.stringify(noLimit));
+await A.evaluate(()=>{S.endsAt=S.endsAt-70000;paint()});await sleep(300);
+const after70=await A.evaluate(()=>({sc:S.screen,txt:document.querySelector('.stage').innerText.replace(/\n+/g,' ')}));
+T('after 70 seconds the turn is still going and the clock reads 1:10',after70.sc==='turn'&&/1:1\d/.test(after70.txt),JSON.stringify(after70));
+await A.evaluate(()=>right());await sleep(100);
+const [dl]=await Promise.all([A.waitForEvent('download',{timeout:5000}),A.evaluate(()=>backup())]);const bk=fs.readFileSync(await dl.path(),'utf8');
+T('backup file now carries results (KTR1) plus people and played status',/KP1:/.test(bk)&&/KTR1:/.test(bk)&&/KPS1:/.test(bk),bk.length);
+const [d2]=await Promise.all([A.waitForEvent('download',{timeout:5000}),A.evaluate(()=>saveResults())]);const rs=fs.readFileSync(await d2.path(),'utf8');
+T('results file carries a KTR1 line so it can be imported',/KTR1:/.test(rs)&&/Round winners/.test(rs));
+fs.writeFileSync('/tmp/claude-0/s/844489681158/scratchpad/ri-backup.txt',bk);fs.writeFileSync('/tmp/claude-0/s/844489681158/scratchpad/ri-results.csv',rs);
+// ---- game B (fresh), import the backup file
+const B=await mk(b);B.on('pageerror',e=>errs.push(e.message));
+await B.evaluate(bk=>{importText(bk)},bk);await sleep(200);
+const r1=await B.evaluate(()=>({pool:S.pool.length,prior:(S.prior||[]).map(x=>x.n+':'+x.p),turns:(S.turns||[]).length,played:S.pool.filter(x=>x.pd>0).length}));
+T('importing the backup brings back the people, the earlier team and its turns',r1.pool===24&&r1.prior.join()==='Alpha:3'&&r1.turns===3,JSON.stringify(r1));
+T('the guessers who already played are marked played',r1.played>=1,r1.played);
+await B.evaluate(bk=>{importText(bk)},bk);await sleep(100);
+T('importing the same file twice does not double count',await B.evaluate(()=>(S.turns||[]).length)===3&&await B.evaluate(()=>S.prior.length)===1);
+await B.evaluate(()=>{S.roll=1;S.mode='solo';S.per=1;S.size=10;S.rounds=0;push();start()});await sleep(500);
+await B.evaluate(()=>{S.teams[0].name='Alpha'});
+await turn(B,true);await sleep(100);
+const fin=await B.evaluate(()=>{S.fin=1;return JSON.stringify(fsData(1).map(x=>x.k+':'+(x.n||'')+':'+(x.x||'')))});
+T('the imported Alpha (3 points) beats the new team that also chose the name Alpha (1 point), listed as Alpha (earlier)',/Alpha \(earlier\)/.test(fin)&&/3 points/.test(fin),fin);
+// ---- game C: import the csv results file only
+const Cc=await mk(b);Cc.on('pageerror',e=>errs.push(e.message));
+await Cc.evaluate(rs=>{window.__R=importText(rs)},rs);await sleep(100);
+const r3=await Cc.evaluate(()=>({res:window.__R.res,prior:(S.prior||[]).length,turns:(S.turns||[]).length}));
+T('a results-only file imports too',r3.res===1&&r3.prior===1&&r3.turns===3,JSON.stringify(r3));
+T('no JavaScript errors',errs.length===0,errs.join('|'));
+console.log('pass',ok,'fail',bad);await b.close()})();

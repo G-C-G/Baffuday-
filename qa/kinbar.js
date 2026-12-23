@@ -8,8 +8,11 @@ await sleep(200);
 const st=()=>P.evaluate(()=>({sc:S.screen,c:S.turnC,s:S.turnS,paused:!!S.paused}));
 const btn=a=>P.locator('#hbar [data-hb='+a+']');
 // slides before the turn: no bar at all
-let g=0;while((await st()).sc!=='ready'&&g++<8){const s0=await st();if(s0.sc==='count'){await P.evaluate(()=>{S.cdEnd=Date.now()})}T('no bar on the '+s0.sc+' slide',!(await P.$('#hbar')),s0.sc);await P.evaluate(()=>adv());await sleep(250)}
-T('no bar on the first-player introduction',(await st()).sc==='ready'&&!(await P.$('#hbar')));
+const seq=[];let g=0;while((await st()).sc!=='ready'&&g++<8){const s0=await st();if(s0.sc==='opening'||s0.sc==='sessionintro'){await P.evaluate(()=>adv());await sleep(250);continue}seq.push(s0.sc);const lab=await P.evaluate(()=>{const x=document.querySelector('#hbar [data-hb=next]');return x?x.textContent:''});T('the '+s0.sc+' slide has one on-screen button and no Correct/Agoo',lab==='Continue'&&!(await P.$('#hbar [data-hb=right]')),lab);await P.evaluate(()=>adv());await sleep(250)}
+T('order is ground rules, then Agoo, then first player',seq.join()==='rules,agoo',seq.join());
+T('first-player slide has a Start button',(await st()).sc==='ready'&&(await P.locator('#hbar [data-hb=next]').innerText())==='Start');
+await P.evaluate(()=>adv());await sleep(250);let cd=await st();T('Start leads to the 10 second countdown, after the first player is announced',cd.sc==='count',cd.sc);
+T('countdown slide has Skip countdown',(await P.locator('#hbar [data-hb=next]').innerText())==='Skip countdown');
 await P.evaluate(()=>adv());await sleep(300);let a=await st();T('turn starts',a.sc==='turn',a.sc);
 T('bar appears for the turn with Correct, Agoo, Undo, Pause',!!(await P.$('#hbar [data-hb=right]'))&&!!(await P.$('#hbar [data-hb=agoo]'))&&!!(await P.$('#hbar [data-hb=undo]'))&&!!(await P.$('#hbar [data-hb=pause]'))&&!(await P.$('#hbar [data-hb=next]')));
 await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/bar_turn.png'});await btn('agoo').click();await sleep(200);a=await st();T('Agoo button skips (one miss, turn stays open)',a.sc==='turn'&&a.s===1&&a.c===0,JSON.stringify(a));
@@ -19,7 +22,7 @@ T('and the button now says Resume',/Resume/.test(await btn('pause').innerText())
 await btn('pause').click();await sleep(150);a=await st();T('Resume continues',a.paused===false,JSON.stringify(a));
 await btn('right').click();await sleep(250);a=await st();T('Correct button scores and ends the turn',a.sc==='turnend'&&a.c===1,JSON.stringify(a));
 await btn('undo').click();await sleep(250);a=await st();T('Undo button reopens the turn and removes the point',a.sc==='turn'&&a.c===0,JSON.stringify(a));
-await btn('right').click();await sleep(250);T('after a correct answer the bar offers Undo and Next',!!(await P.$('#hbar [data-hb=undo]'))&&!!(await P.$('#hbar [data-hb=next]'))&&!(await P.$('#hbar [data-hb=right]')));await btn('next').click();await sleep(300);a=await st();T('Next after a turn goes to the next guesser and the bar goes away',a.sc==='ready'&&!(await P.$('#hbar')),JSON.stringify(a));await P.evaluate(()=>adv());await sleep(300);
+await btn('right').click();await sleep(250);T('after a correct answer the bar offers Undo and Next',!!(await P.$('#hbar [data-hb=undo]'))&&!!(await P.$('#hbar [data-hb=next]'))&&!(await P.$('#hbar [data-hb=right]')));await btn('next').click();await sleep(300);a=await st();T('Next after a turn goes to the next guesser, with a Start button and no Correct/Agoo',a.sc==='ready'&&!(await P.$('#hbar [data-hb=right]'))&&(await P.locator('#hbar [data-hb=next]').innerText())==='Start',JSON.stringify(a));await P.evaluate(()=>adv());await sleep(300);
 await btn('hide').click();await sleep(200);T('Hide collapses the bar to a small Controls button',!!(await P.$('#hbar [data-hb=show]'))&&!(await P.$('#hbar [data-hb=right]')));
 await btn('show').click();await sleep(200);T('Controls brings it back',!!(await P.$('#hbar [data-hb=right]')));
 const f=await P.evaluate(()=>document.activeElement&&document.activeElement.tagName);T('clicking a button does not steal the keyboard (Space still works)',f!=='BUTTON',f);

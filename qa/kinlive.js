@@ -11,7 +11,7 @@ await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,30).map(x=>enc([x]))
 await P.click('[data-a=night]');await sleep(100);await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(500);
 T('Start the show goes straight into the full-screen game (no host page)',await P.evaluate(()=>PRES)&&await scr()==='opening'&&await P.evaluate(()=>{const c=document.getElementById('ctl');return !c||c.offsetParent===null||getComputedStyle(c).display==='none'||!c.innerText.trim()}),await scr());
 await P.keyboard.press('Enter');await sleep(150);T('Enter: round 1 intro',await scr()==='sessionintro',await scr());
-await P.keyboard.press('Enter');await sleep(200);T('Enter: 10 second countdown, then the ground rules, then the guesser',await scr()==='count','');await P.keyboard.press('Enter');await sleep(150);T('   Enter skips the countdown and shows the ground rules',await scr()==='rules'&&/Never say the word itself/.test(await P.evaluate(()=>document.querySelector('.stage').innerText)),await scr());await P.keyboard.press('Enter');await sleep(150);T('   then the loud AGOO slide',await scr()==='agoo'&&/AGOO!/.test(await P.evaluate(()=>document.querySelector('.stage').innerText)),await scr());await P.keyboard.press('Enter');await sleep(200);
+await P.keyboard.press('Enter');await sleep(200);T('Enter: ground rules first',await scr()==='rules'&&/Never say the word itself/.test(await P.evaluate(()=>document.querySelector('.stage').innerText)),await scr());await P.keyboard.press('Enter');await sleep(150);T('   then the loud AGOO slide',await scr()==='agoo'&&/AGOO!/.test(await P.evaluate(()=>document.querySelector('.stage').innerText)),await scr());await P.keyboard.press('Enter');await sleep(200);
 T('Enter: guesser introduced, and the guesser bar is on the game screen',await scr()==='ready'&&!!(await P.$('#guestbar')),await scr());
 const g0=await P.evaluate(()=>who(S.teams[S.ti]));
 const other=await P.evaluate(()=>{const T=S.teams[S.ti],g=who(T);return dn(T.m.find(x=>dn(x)!==g))});
@@ -24,7 +24,7 @@ const tvt=await P.evaluate(()=>document.getElementById('st')?document.getElement
 T('the projected screen now introduces the new guesser',tvt.includes(other),tvt.replace(/\n+/g,' | ').slice(0,120));
 await P.click('#guestbar #gnh');await sleep(150);
 T('Hide hot take ticks and is remembered for this turn',await P.evaluate(()=>S.nohot===true),'');
-await P.keyboard.press('Enter');await sleep(250);
+await P.keyboard.press('Enter');await sleep(250);if(await scr()==='count'){await P.keyboard.press('Enter');await sleep(250)}
 T('Enter then starts the clock as normal',await scr()==='turn'&&!(await P.$('#guestbar')),await scr());
 await P.keyboard.press('Space');await P.keyboard.press('Space');await P.keyboard.press('a');await sleep(150);await P.keyboard.press('Space');
 T('Space (correct) scores one point and ends the turn',await P.evaluate(()=>S.turnC)===1&&await scr()==='turnend',await P.evaluate(()=>S.turnC));
@@ -39,7 +39,7 @@ await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=
 T('drawer step 1 takes the late-arrival file inside the game screen',await P.evaluate(()=>S.pool.filter(x=>x.la).length)===6&&await P.evaluate(()=>PRES),'');
 await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=all]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=next]');await P.click('#addm [data-wz=start]');await sleep(250);
 T('START ROUND: round 2 intro, still full screen, no host page used at any point',await scr()==='sessionintro'&&await P.evaluate(()=>PRES),await scr());
-for(let k=0;k<4;k++){await P.keyboard.press('Enter');await sleep(150)}
+for(let k=0;k<3;k++){await P.keyboard.press('Enter');await sleep(150)}
 T('round 2 guesser bar shows again',!!(await P.$('#guestbar')),'');
 await P.evaluate(()=>{let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}});await sleep(250);
 await P.evaluate(()=>{MENUOPEN=true;syncEnd()});await P.click('#endbar [data-es=end]');await sleep(300);

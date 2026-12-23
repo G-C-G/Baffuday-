@@ -30,7 +30,7 @@ await P.evaluate(()=>nextSession());await sleep(150);
 st=await P.evaluate(()=>({scr:S.screen,si:S.si,t:S.teams[S.si].m.map(x=>x.n),ids:S.teams[S.si].m.map(x=>x.id)}));
 T('break: team 2 is picked from the pool, nobody from team 1',st.scr==='break'&&st.si===1&&st.t.length===10&&st.ids.every(id=>!t1.includes(id)),JSON.stringify(st.t));
 tx=await P.evaluate(()=>document.body.innerText);
-console.log((tx.match(/[^\n]*call these names[^\n]*|[^\n]*Waiting pool[^\n]*/gi)||[]).join(' || '));T('host sees the names to call, a Missing button each, and the waiting pool',/call these names \(10\)/i.test(tx)&&/Missing, swap/.test(tx)&&/waiting pool: 7 people/i.test(tx),(tx.match(/Waiting pool[^\n]*/)||[])[0]);
+console.log((tx.match(/[^\n]*call these names[^\n]*|[^\n]*Waiting pool[^\n]*/gi)||[]).join(' || '));T('host sees the names to call, a Missing button each, and the waiting pool',/call these 10 names/i.test(tx)&&/Missing, swap/.test(tx)&&/not played yet \(14\)/i.test(tx)&&/late arrivals \(3\)/i.test(tx),(tx.match(/[^\n]*not played yet[^\n]*/gi)||[]).join(' || '));
 // someone missing
 const first=await P.evaluate(()=>dn(S.teams[S.si].m[0]));
 const btn=await P.$('[data-a=miss]');await btn.click();await sleep(150);
@@ -38,7 +38,7 @@ st=await P.evaluate(()=>({t:S.teams[S.si].m.map(x=>dn(x)),n:waiting().map(x=>dn(
 T('Missing: that person leaves the team and goes back to the waiting pool, someone else takes their slot',st.t.length===10&&!st.t.includes(first)&&st.n.includes(first),first+' -> '+st.t[0]);
 // add someone who already played (in team 1)
 const pl=await P.evaluate(()=>dn(S.teams[0].m[0]));
-await P.fill('#ann',pl);await P.click('[data-a=addnext]');await sleep(150);
+await P.fill('input[list=allp2]',pl);await P.click('[data-a=addnext]');await sleep(150);
 const ln=await P.evaluate(p=>S.teams[S.si].m.filter(x=>dn(x)===p).length,pl);
 T('a person who already played can be added by name to the next team',ln===1,pl+' x'+ln);
 // the pool never loses anyone
@@ -50,7 +50,7 @@ await P.evaluate(()=>{S.screen='sessionend';push();paint()});
 await P.evaluate(()=>{S.teams.forEach(t=>t.m.forEach(x=>{x.pd=1}));S.teams.push({name:'x',m:waiting(),sc:[0,0,0,0,0,0]});S.si=S.teams.length-1;S.screen='sessionend';push()});
 await P.evaluate(()=>nextSession());await sleep(120);
 tx=await P.evaluate(()=>document.body.innerText);const sc=await P.evaluate(()=>S.screen);
-T('pool empty: it does not start an empty round, it asks to add people or end the game',sc==='sessionend'&&/Nobody is waiting/.test(tx),sc);
+T('pool empty: it does not start an empty round, it asks to add people or end the game',sc==='sessionend'&&/Nobody is left to play/.test(tx),sc);
 
 // ---- turns per team vs team size
 const Q=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();Q.on('pageerror',e=>errs.push('Q:'+e.message));Q.on('dialog',d=>d.accept());

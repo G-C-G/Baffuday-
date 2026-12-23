@@ -29,11 +29,11 @@ T('standby QR scans to the audience check-in link',(await dec(H,'#lateqr'))==='h
 await H.keyboard.press('i');await sleep(150);T('pressing I opens the people panel over the projector view',!!(await H.$('#addm'))&&st.pres,'');
 const f=SH+'late.txt';fs.writeFileSync(f,enc([mk('n1','Late One',1,2),mk('n2','Late Two',3,4),mk('n3','Late Three',5,6)])+'\n');
 await H.setInputFiles('#addf',f);await H.click('#addgo');await sleep(250);let rep=await H.textContent('#addr');T('inside the panel: a file adds new people and reports them',/3 players added/.test(rep)&&/Late One/.test(rep),rep);
-await H.fill('#ann2','P0, P1, P2');await H.keyboard.press('Enter');await sleep(100);
+await H.fill('#addm input[list=allp4]','P0, P1, P2');await H.keyboard.press('Enter');await sleep(100);
 let s2=await H.evaluate(()=>({scr:S.screen,pres:PRES,nxt:nextDesc()}));T('pressing Enter in the panel does NOT advance the game',s2.scr==='break'&&s2.pres,JSON.stringify(s2));
-await H.click('[data-a=addnext2]');await sleep(150);const msg=await H.textContent('#addmsg');const lv=await H.textContent('#addlive');
+await H.click('#addm [data-a=addnext]');await sleep(150);const msg=await H.textContent('#addmsg');const lv=await H.textContent('#addlive');
 T('inside the panel: adding played people to the next round works and says so',/Added P\d/.test(msg),msg);
-T('the panel shows the next round and the players list with played / yet to play',/Next round: Team \d/.test(lv)&&/played/.test(lv),lv.slice(0,120));await H.screenshot({path:SH+'panel.png'});
+T('the panel shows the players list: Played, Not played yet, Late arrivals',/Played \(\d+\)/.test(lv)&&/Not played yet/.test(lv),lv.slice(0,120));await H.screenshot({path:SH+'panel.png'});
 await H.keyboard.press('Escape');await sleep(100);s2=await H.evaluate(()=>({pres:PRES,modal:!!document.getElementById('addm'),scr:S.screen}));T('Esc closes the panel but stays in projector mode',!s2.modal&&s2.pres&&s2.scr==='break',JSON.stringify(s2));
 await H.keyboard.press('Enter');await sleep(150);const nx=await H.evaluate(()=>S.screen);T('then Enter starts the next round as normal, still in projector mode',nx==='sessionintro'&&(await H.evaluate(()=>PRES)),nx);
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

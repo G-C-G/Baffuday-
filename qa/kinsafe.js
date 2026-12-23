@@ -81,6 +81,11 @@ const GC=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:
 await G.goto('http://localhost:8124/kin-door.html?me=1&nointro');await G.fill('#pn','Phone Person');await G.click('[data-loc=Ghana]');for(const q of ['t','g','w'])await G.click('[data-q='+q+'][data-v="1"]');await G.click('#sv');await sleep(150);
 await G.reload();await sleep(300);
 T('15) guest phone: after a refresh the guest sees their QR code again, not an empty form',/You are checked in/i.test(await G.evaluate(()=>document.body.innerText))&&!!(await G.$('#qr')),'');
+const gt=await G.evaluate(()=>document.body.innerText);
+T('15b) guest phone never tells the guest to save anything (only the QR code)',!/\bsave\b|\bsaved\b/i.test(gt)&&!(await G.$('#savebar')),gt.match(/.{0,30}save.{0,30}/i));
+await G.click('[data-a=form]');await sleep(200);
+const gf=await G.evaluate(()=>document.body.innerText);
+T('15c) guest phone form button says "Show my QR code", with no save wording',/Show my QR code/.test(gf)&&!/\bsave\b/i.test(gf),gf.match(/.{0,30}save.{0,30}/i));
 // =================== COLLECTOR keeps its list through a refresh
 const CC=await b.newContext({viewport:{width:390,height:844}});const M=await CC.newPage();await M.goto('http://localhost:8124/kin-collect.html');await M.evaluate(()=>localStorage.clear());await M.goto('http://localhost:8124/kin-collect.html');
 await M.evaluate(c=>add(c),enc([mk(1,1)[0]]));await M.evaluate(c=>add(c),enc([mk(2,2)[0]]));await M.reload();await sleep(250);

@@ -80,7 +80,7 @@ T('14) a tablet that cannot store anything says so in red straight away',/cannot
 const GC=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}});const G=await GC.newPage();
 await G.goto('http://localhost:8124/kin-door.html?me=1&nointro');await G.fill('#pn','Phone Person');await G.click('[data-loc=Ghana]');for(const q of ['t','g','w'])await G.click('[data-q='+q+'][data-v="1"]');await G.click('#sv');await sleep(150);
 await G.reload();await sleep(300);
-T('15) guest phone: after a refresh the guest sees their QR code again, not an empty form',/You are checked in/i.test(await G.evaluate(()=>document.body.innerText))&&!!(await G.$('#qr')),'');
+T('15) guest phone: after a refresh the guest sees their QR code again, not an empty form',/Not in the game yet/i.test(await G.evaluate(()=>document.body.innerText))&&!!(await G.$('#qr')),'');
 const gt=await G.evaluate(()=>document.body.innerText);
 T('15b) guest phone never tells the guest to save anything (only the QR code)',!/\bsave\b|\bsaved\b/i.test(gt)&&!(await G.$('#savebar')),gt.match(/.{0,30}save.{0,30}/i));
 await G.click('[data-a=form]');await sleep(200);

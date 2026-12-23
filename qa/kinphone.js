@@ -17,7 +17,7 @@ for(let i=0;i<22;i++){const C=await b.newContext({...devices['iPhone 13'],viewpo
  await P.fill('#pn','Phone Guest '+i);if(i%2)await P.fill('#pk','Nick'+i);await P.fill('#ht',i%3?'':'Pineapple belongs on pizza');await P.click('[data-loc=Ghana]');
  for(const q of ['t','g','w']){await P.click(`[data-q=${q}][data-v="${i%5}"]`)}
  await P.click('#sv');await sleep(60);
- if(i===0){const t1=await P.evaluate(()=>document.body.innerText);T('after saving, the guest immediately sees "You are checked in" and a QR to show the host',/You are checked in/i.test(t1)&&/Show this code to the host/i.test(t1),'')}
+ if(i===0){const t1=await P.evaluate(()=>document.body.innerText);T('after saving, the guest immediately sees "Not in the game yet" and a QR to show the host',/Not in the game yet/i.test(t1)&&/Show this code to the host/i.test(t1),'')}
  await P.addScriptTag({url:'http://localhost:8124/assets/jsqr.js'});
  const r=await P.evaluate(()=>{const c=document.getElementById('qr'),g=c.getContext('2d'),im=g.getImageData(0,0,c.width,c.height),q=jsQR(im.data,im.width,im.height);return q&&q.data});
  if(!/^KP1:/.test(r||''))errs.push('guest '+i+' QR did not scan');codes.push(r);await C.close()}

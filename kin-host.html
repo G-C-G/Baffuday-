@@ -154,7 +154,7 @@ function stage(){
   return chrome+h;
 }
 function paint(){
-  countFx();syncPlus();syncEnd();syncGuest();syncWarn();if(document.getElementById('addm'))refreshAdd();var a=document.getElementById('app');
+  countFx();syncPlus();syncEnd();syncBar();syncTname();syncGuest();syncWarn();if(document.getElementById('addm'))refreshAdd();var a=document.getElementById('app');
   if(!TV&&!PRES&&a&&a.querySelector('.host')&&window._lv!==(S.screen!='setup')){hostUI();return}
   if(TV||PRES){var inn=stage();a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+(SK?' '+SK:'')+'" id=st>'+inn+'</div>';startFire();finaleFx();document.body.style.containerType='inline-size';if(PRES&&S.screen=='turn')tick();return}
   var p=document.getElementById('pv');
@@ -173,9 +173,9 @@ function hostUI(){
   var a=document.getElementById('app');
   var live=S.screen!='setup',links=linksHtml();window._lv=live;
   a.innerHTML='<div class=host><div class=hb><img class=k src="'+KINT+'" alt="kin social"><b>Friendsmas Pregame Community Mixer<br><small style="font-weight:400;color:#ccc">Host screen</small></b><img class=g src="'+GCG+'" alt="Gold Coast Games"></div>'
-  +(live?'<div id=msg class=hint style="font-weight:700"></div><div id=ctl></div><div class=row id=stopr></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button><button onclick="openTV()">Open TV screen (second screen)</button></div><video id=vid playsinline muted style="display:none;width:min(100%,360px);border:3px solid #000"></video><details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Check-in links, keys and reset</summary><p class=hint>Keys: Space = correct, A = Agoo (skip), U = undo, F = finish and show winners, P = pause, N = next.</p>'+links+'<div class=row><button onclick="resetAll()">Reset</button></div></details></div>'
+  +(live?'<div id=msg class=hint style="font-weight:700"></div><div id=ctl></div><div class=row id=stopr></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button><button onclick="openTV()">Open TV screen (second screen)</button></div><video id=vid playsinline muted style="display:none;width:min(100%,360px);border:3px solid #000"></video><details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Check-in links, keys and reset</summary><p class=hint>Keys: Space = correct, A = Agoo (skip), U = undo, F = finish and show winners, P = pause, N = next.</p>'+links+'<div class=row><button onclick="restartKeep()">Restart game, keep people</button><button onclick="resetAll()">Reset</button></div></details></div>'
    :'<p class=hint>You are on the host screen. Open the TV screen in a second window, drag it to the TV. Keys: Space = correct, A = Agoo (skip), U = undo, F = finish and show winners, P = pause, N = next.</p>'+links
-  +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="resetAll()">Reset</button></div>'
+  +'<div class=row><button onclick="openTV()">Open TV screen (second screen)</button><button onclick="restartKeep()">Restart game, keep people</button><button onclick="resetAll()">Reset</button></div>'
   +'<video id=vid playsinline muted style="display:none;width:min(100%,360px);border:3px solid #000"></video><div id=msg class=hint style="font-weight:700"></div><div class=prev id=pv></div><div class=row><button class=p onclick="present()">Present (one screen, keyboard only)</button></div><div id=ctl></div><div class=row id=stopr></div></div>');
   paint();
 }
@@ -344,6 +344,7 @@ function askUI(msg,o,cb){var old=document.getElementById('askm');if(old)old.remo
   d.onkeydown=function(e){e.stopPropagation();if(e.key=='Escape'){e.preventDefault();done(false)}else if(e.key=='Enter'&&e.target.tagName!='BUTTON'){e.preventDefault();done(true)}};
   (inp||d.querySelector('[data-ask=yes]')).focus();if(inp)inp.select()}
 function undoSnap(){try{var v=JSON.parse(localStorage.getItem('kinTV_undo'));return v&&v.pool&&v.pool.length?v:null}catch(e){return null}}
+function restartKeep(){if(!confirm('Restart the game? Everyone stays loaded and goes back to not played yet. Rounds and scores are cleared. You can undo this right after.'))return;try{localStorage.setItem('kinTV_undo',JSON.stringify(S))}catch(e){}var keep=(S.pool||[]).map(function(x){var y={};Object.keys(x).forEach(function(k){y[k]=x[k]});delete y.pl;delete y.pd;delete y.pr;delete y.la;return y});var sz=S.size;S=fresh();S.pool=keep;S.roll=1;S.mode='solo';S.per=1;S.rounds=0;S.size=sz||10;if(document.fullscreenElement){try{document.exitFullscreen()}catch(e){}}PRES=false;document.body.style.containerType='';push();hostUI()}
 function resetAll(){if(!confirm('Wipe everyone and the whole game and start over? You can undo this right after.'))return;try{localStorage.setItem('kinTV_undo',JSON.stringify(S))}catch(e){}S=fresh();push();hostUI()}
 function syncWarn(){var b=document.getElementById('warnbar'),msg=SAVEFAIL?'This browser cannot save the game. Press Save backup file now, and do not close this tab.':(window.RESTORED&&!window._rsDone?'The game was restored from the automatic backup copy.':'');
   if(window.RESTORED)setTimeout(function(){window._rsDone=1;syncWarn()},8000);
@@ -352,9 +353,20 @@ function syncWarn(){var b=document.getElementById('warnbar'),msg=SAVEFAIL?'This 
   b.textContent=msg}
 window.addEventListener('beforeunload',function(e){if(!TV&&PRES&&S.screen!='final'&&S.screen!='end'){e.preventDefault();e.returnValue='';return ''}});
 function startNext(){if(S.rep&&(S.rep.bad>0||S.rep.probs>0)){askUI('The last import had problems. Start anyway?',{yes:'Start anyway'},function(){adv()});return}adv()}
+function syncTname(){var b=document.getElementById('tnbar'),ai=actv(S.si)[0],T=S.teams[ai],show=!TV&&PRES&&S.screen=='sessionintro'&&!!T&&!document.getElementById('addm')&&!document.getElementById('askm');
+  if(!show){if(b)b.remove();return}
+  if(b&&b._t!==ai+'|'+S.si){b.remove();b=null}
+  if(!b){b=document.createElement('div');b.id='tnbar';b._t=ai+'|'+S.si;b.style.cssText='position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:#EEE7D7;border:3px solid #17241B;padding:6px 10px;font:700 16px system-ui,Arial,sans-serif;color:#17241B';
+    b.innerHTML='<span>Team name</span><input id=tni maxlength=24 placeholder="the team picks one" style="font:inherit;padding:6px 8px;border:2px solid #17241B;background:#fff;width:230px"><button id=tnb style="font:inherit;padding:6px 14px;border:2px solid #17241B;background:#17241B;color:#EEE7D7;cursor:pointer">Set</button><span id=tnm style="font-weight:600;color:#2F7D4A"></span>';
+    document.body.appendChild(b);var inp=b.querySelector('input'),m=b.querySelector('#tnm');inp.value=/^Team \d+$/.test(T.name)?'':T.name;
+    var set=function(){var v=inp.value.trim().replace(/\s+/g,' ');if(!v){m.style.color='#C9382F';m.textContent='Type a name first';return}
+      if(S.teams.some(function(x,i){return i!=ai&&String(x.name).toLowerCase()==v.toLowerCase()})){m.style.color='#C9382F';m.textContent='Taken. Pick another.';return}
+      T.name=v;push();m.style.color='#2F7D4A';m.textContent='Saved';inp.blur()};
+    inp.onkeydown=function(e){e.stopPropagation();if(e.key=='Enter'){e.preventDefault();set()}};
+    b.querySelector('#tnb').onclick=set}}
 function syncGuest(){var b=document.getElementById('guestbar'),T=S.teams[S.ti],show=!TV&&PRES&&S.screen=='ready'&&!!T&&!document.getElementById('addm');
   if(!show){if(b)b.remove();return}
-  if(!b){b=document.createElement('div');b.id='guestbar';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw;background:#EEE7D7;border:3px solid #17241B;padding:8px 12px;font:700 15px system-ui,Arial,sans-serif;color:#17241B;opacity:.95';document.body.appendChild(b)}
+  if(!b){b=document.createElement('div');b.id='guestbar';b.style.cssText='position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;justify-content:center;max-width:70vw;background:#EEE7D7;border:2px solid #17241B;padding:3px 10px;font:700 14px system-ui,Arial,sans-serif;color:#17241B;opacity:.95';document.body.appendChild(b)}
   var ae=document.activeElement;if(ae&&b.contains(ae)&&ae.tagName=='INPUT'&&ae.type!='checkbox')return;
   var g=who(T),open=!!b._open,btn='font:inherit;padding:9px 14px;border:2px solid #17241B;background:#F7F2E5;color:#17241B;cursor:pointer',h;
   if(!open)h='<span>Guesser: <b>'+esc(g)+'</b></span><button data-gs=open style="'+btn+'">Not here? Swap guesser</button><label style="cursor:pointer"><input type=checkbox id=gnh data-gs=hot '+(S.nohot?'checked':'')+' style="width:auto;margin-right:6px">Hide hot take</label>';
@@ -372,6 +384,21 @@ function gcgMenuItems(){var n=S.si+1,sc=S.screen,it=[];
   if(/^(sessionend|break|sessionintro|ready|turnend)$/.test(sc))it.push(['end','Announce the winners']);
   if(PRES)it.push(['back','Back to host page']);
   return it}
+var BARHIDE=false;
+function syncBar(){var b=document.getElementById('hbar'),sc=S.screen,show=PRES&&!TV&&(sc=='turn'||sc=='turnend')&&!document.getElementById('addm')&&!document.getElementById('askm');
+  if(!show){if(b)b.remove();return}
+  var h;
+  if(BARHIDE)h='<button data-hb=show class=hbs tabindex=-1>Controls</button>';
+  else if(sc=='turn')h='<button data-hb=right class="hb hg hw" tabindex=-1><span>Correct</span><small>Space</small></button><button data-hb=agoo class="hb hr hw" tabindex=-1><span>Agoo</span><small>A &middot; skip</small></button><button data-hb=undo class=hb tabindex=-1><span>Undo</span><small>U</small></button><button data-hb=pause class=hb tabindex=-1><span>'+(S.paused?'Resume':'Pause')+'</span><small>P</small></button><button data-hb=hide class=hbs tabindex=-1>Hide</button>';
+  else h='<button data-hb=undo class=hb tabindex=-1><span>Undo</span><small>U &middot; wrong tap</small></button><button data-hb=next class="hb hn hw" tabindex=-1><span>Next</span><small>Enter</small></button><button data-hb=hide class=hbs tabindex=-1>Hide</button>';
+  if(!b){b=document.createElement('div');b.id='hbar';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;gap:12px;justify-content:center;align-items:stretch;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font:700 22px system-ui,Arial,sans-serif;background:linear-gradient(#17241B00,#17241BE6 38%)';
+    var st=document.createElement('style');st.textContent='#hbar .hb{flex:1;max-width:190px;min-height:78px;border:3px solid #EEE7D7;background:#17241B;color:#EEE7D7;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:0;touch-action:manipulation}#hbar .hw{flex:2;max-width:330px;min-height:88px;font-size:30px}#hbar .hb small{font-size:13px;font-weight:600;opacity:.8}#hbar .hg{background:#2F7D4A;border-color:#2F7D4A}#hbar .hr{background:#C9382F;border-color:#C9382F}#hbar .hn{background:#EEE7D7;color:#17241B}#hbar .hb:active{transform:scale(.97)}#hbar .hbs{align-self:flex-end;margin-left:10px;font:600 14px system-ui,Arial,sans-serif;border:2px solid #EEE7D7;background:#17241B;color:#EEE7D7;padding:8px 12px;cursor:pointer;border-radius:0}';b.appendChild(st);
+    b.onmousedown=function(e){e.preventDefault()};
+    b.onclick=function(e){var x=e.target.closest&&e.target.closest('[data-hb]');if(!x||x.disabled)return;var a=x.getAttribute('data-hb');
+      if(a=='right')right();else if(a=='agoo')agoo();else if(a=='undo')undo();else if(a=='pause')pause();else if(a=='next')adv();else if(a=='hide'){BARHIDE=true;b._h='';syncBar()}else if(a=='show'){BARHIDE=false;b._h='';syncBar()}};
+    document.body.appendChild(b)}
+  b.style.justifyContent=BARHIDE?'flex-end':'center';b.style.background=BARHIDE?'transparent':'linear-gradient(#17241B00,#17241BE6 38%)';
+  var k=h+'|'+BARHIDE;if(b._h!==k){b._h=k;var s=b.querySelector('style');b.innerHTML=h;if(s)b.insertBefore(s,b.firstChild)}}
 function syncEnd(){var b=document.getElementById('endbar'),it=gcgMenuItems(),show=!TV&&MENUOPEN&&it.length&&!document.getElementById('addm');
   if(!show){if(b)b.remove();if(MENUOPEN&&!it.length)MENUOPEN=false;return}
   if(!b){b=document.createElement('div');b.id='endbar';b.style.cssText='position:fixed;top:1.6vw;right:calc(7.2vw + 14px);z-index:70;display:flex;flex-direction:column;gap:0;min-width:230px;background:#17241B;border:2px solid #17241B;box-shadow:0 6px 20px #0006;font:700 16px system-ui,Arial,sans-serif';document.body.appendChild(b)}

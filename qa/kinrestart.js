@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,220)+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+await P.goto('http://localhost:8124/kin-host.html');await P.evaluate(()=>localStorage.clear());await P.goto('http://localhost:8124/kin-host.html');await sleep(300);
+await P.evaluate(()=>{const ppl=[];for(let i=0;i<24;i++)ppl.push({id:'p'+i,n:'Guest'+i,b:'Ghana',t:i%13,w:i%12,h:'',k:'',g:i%5,pl:0});S.pool=ppl;S.roll=1;S.mode='solo';S.per=1;S.size=10;S.rounds=0;push();start()});await sleep(500);
+await P.evaluate(()=>{let g=0;while(S.screen!='ready'&&g++<10){if(S.screen=='count')S.cdEnd=Date.now();adv()}});await P.evaluate(()=>{startTurn();right()});await sleep(200);
+const before=await P.evaluate(()=>({turns:(S.turns||[]).length,played:S.pool.filter(x=>x.pd>0||x.pl>0).length+S.teams.reduce((a,t)=>a+t.m.filter(x=>x.pd>0).length,0),n:S.pool.length,sc:S.screen}));
+T('a game is under way with a played guest',before.turns===1&&before.played>0,JSON.stringify(before));
+await P.evaluate(()=>restartKeep());await sleep(400);
+const after=await P.evaluate(()=>({sc:S.screen,n:S.pool.length,played:S.pool.filter(x=>x.pd>0||x.pl>0||x.pr).length,turns:(S.turns||[]).length,teams:S.teams.length,pres:PRES,ts:(document.getElementById('ts')||{}).value,names:S.pool.slice(0,3).map(x=>x.n)}));
+T('back on the setup page with the same 24 people',after.sc==='setup'&&after.n===24,JSON.stringify(after));
+T('everyone is marked not played yet; rounds and turns cleared',after.played===0&&after.turns===0&&after.teams===0,JSON.stringify(after));
+T('names kept',after.names.join()==='Guest0,Guest1,Guest2',after.names.join());
+T('out of present mode, team size field still there',after.pres===false&&after.ts==='10',after.ts);
+await P.evaluate(()=>{start()});await sleep(500);
+const again=await P.evaluate(()=>({sc:S.screen,t1:S.teams[0]&&S.teams[0].m.length}));
+T('Start works again straight away with a full team of 10',again.t1===10,JSON.stringify(again));
+// undo
+await P.evaluate(()=>{try{hostUI()}catch(e){}});
+T('no JavaScript errors',errs.length===0,errs.join('|'));
+console.log('pass',ok,'fail',bad);await b.close()})();

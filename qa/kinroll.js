@@ -51,4 +51,17 @@ await P.evaluate(()=>{S.teams.forEach(t=>t.m.forEach(x=>{x.pd=1}));S.teams.push(
 await P.evaluate(()=>nextSession());await sleep(120);
 tx=await P.evaluate(()=>document.body.innerText);const sc=await P.evaluate(()=>S.screen);
 T('pool empty: it does not start an empty round, it asks to add people or end the game',sc==='sessionend'&&/Nobody is waiting/.test(tx),sc);
+
+// ---- turns per team vs team size
+const Q=await (await b.newContext({viewport:{width:1100,height:1800}})).newPage();Q.on('pageerror',e=>errs.push('Q:'+e.message));Q.on('dialog',d=>d.accept());
+await Q.goto(U);await Q.evaluate(()=>localStorage.clear());await Q.goto(U);
+await Q.click('[data-a=pastebox]');await Q.fill('#pst',enc(mk(0,6))+'\n');await Q.click('[data-a=addpaste]');await sleep(150);
+await Q.click('[data-a=night]');await sleep(100);
+let t2=await Q.evaluate(()=>document.body.innerText);T('setup shows both numbers: people per team and turns per team (max 12)',/people in each team \(up to 12\)/.test(t2)&&/turns per team \(up to 12/.test(t2),'');
+await Q.fill('#ts','12');await Q.fill('#rc','40');await Q.click('[data-a=startshow]');await sleep(250);
+let g=await Q.evaluate(()=>({size:S.size,rounds:S.rounds,team:S.teams[0].m.length}));
+T('team size and turns are both capped at 12; a team smaller than 12 still gets 12 turns',g.size===12&&g.rounds===12&&g.team===6,JSON.stringify(g));
+await Q.evaluate(()=>{go('sessionintro');beginSession()});await sleep(100);
+const plays=await Q.evaluate(()=>{const c={};for(let i=0;i<12;i++){const T0=S.teams[0],m=sched(T0,i);m.pl=(m.pl||0)+1;m.pd=1;c[m.n]=(c[m.n]||0)+1}return Object.values(c).sort()});
+T('12 turns over 6 people: everyone plays exactly twice',plays.length===6&&plays.every(x=>x===2),JSON.stringify(plays));
 console.log('errs',JSON.stringify(errs));console.log('pass',ok,'fail',bad);await b.close()})()

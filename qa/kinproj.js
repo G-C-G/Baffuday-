@@ -8,7 +8,7 @@ const dec=async(P,sel)=>{await P.addScriptTag({url:'http://localhost:8124/assets
 // ---- 1. the TV page when it first loads
 const V=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();V.on('pageerror',e=>errs.push('tv:'+e.message));
 await V.goto('http://localhost:8124/kin-host.html?tv');await V.evaluate(()=>localStorage.clear());await V.goto('http://localhost:8124/kin-host.html?tv');await sleep(400);
-let t=await V.evaluate(()=>document.body.innerText);T('TV waiting page: "Scan to check in" with the address shown',/Scan to check in/.test(t)&&/kin-door\.html\?me=1/.test(t),t.replace(/\n+/g,' / '));
+let t=await V.evaluate(()=>document.body.innerText);T('TV waiting page: "Haven" with the address shown',/Scan to check in/.test(t)&&/kin-door\.html\?me=1/.test(t),t.replace(/\n+/g,' / '));
 T('TV waiting page: the QR scans to the audience check-in link',(await dec(V,'#idleqr'))==='http://localhost:8124/kin-door.html?me=1','');
 const bg=await V.evaluate(()=>{const im=document.querySelector('.stage img');return{img:im&&im.complete&&im.naturalWidth,bg:getComputedStyle(im.parentElement).backgroundColor}});T('TV waiting page: flyer shown and the page is the flyer colour',bg.img>0&&bg.bg==='rgb(238, 231, 215)',JSON.stringify(bg));await V.screenshot({path:SH+'tvidle.png'});
 // ---- 2. phone intro: flyer step

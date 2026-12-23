@@ -141,7 +141,7 @@ function stage(){
   return chrome+h;
 }
 function paint(){
-  syncPlus();if(document.getElementById('addm'))refreshAdd();var a=document.getElementById('app');
+  syncPlus();syncEnd();if(document.getElementById('addm'))refreshAdd();var a=document.getElementById('app');
   if(!TV&&!PRES&&a&&a.querySelector('.host')&&window._lv!==(S.screen!='setup')){hostUI();return}
   if(TV||PRES){var inn=stage();a.innerHTML='<div class="stage tv'+(revOn()?' red':'')+(SK?' '+SK:'')+'" id=st>'+inn+'</div>';startFire();document.body.style.containerType='inline-size';if(PRES&&S.screen=='turn')tick();return}
   var p=document.getElementById('pv');
@@ -315,6 +315,11 @@ function importText(text){
   R.ok=ok;var o=S.rep||{added:0,dup:0,bad:0,probs:0};S.rep={added:o.added+R.added.length,dup:o.dup+R.dup,bad:o.bad+R.bad,probs:o.probs+R.probs.length,at:Date.now()};push();return R}
 function repHtml(){var r=S.rep;if(!r)return'';var bad=r.bad>0||r.probs>0;return'<div class=hint style="margin-top:8px;font-weight:700;color:'+(bad?'#C9382F':'#2F7D4A')+'">Last import: '+r.added+' player'+(r.added==1?'':'s')+' added'+(r.dup?', '+r.dup+' already in the game':'')+(r.bad?', '+r.bad+' code'+(r.bad==1?'':'s')+' could not be read':'')+(r.probs?', '+r.probs+' problem'+(r.probs==1?'':'s'):'')+'. '+(bad?'Check before you start.':'All ready.')+'</div>'}
 function startNext(){if(S.rep&&(S.rep.bad>0||S.rep.probs>0)&&!confirm('The last import had problems. Start anyway?'))return;adv()}
+function syncEnd(){var b=document.getElementById('endbar'),show=!TV&&S.screen=='sessionend'&&!document.getElementById('addm'),last=S.si>=lastSi();
+  if(show&&!b){b=document.createElement('div');b.id='endbar';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;font:700 16px system-ui,Arial,sans-serif';document.body.appendChild(b)}
+  else if(!show&&b){b.remove();return}
+  if(!b)return;var h=(last?'':'<button data-es=go style="font:inherit;padding:13px 22px;border:3px solid #17241B;background:#17241B;color:#EEE7D7;cursor:pointer">Continue: next round</button>')+'<button data-es=end style="font:inherit;padding:13px 22px;border:3px solid #C9382F;background:#EEE7D7;color:#C9382F;cursor:pointer">'+(last?'Announce the results':'End here and announce results')+'</button>';
+  if(b._h!==h){b._h=h;b.innerHTML=h;b.onclick=function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-es');if(t=='go'){if(S.roll)openAdd();else adv()}else if(t=='end'){if(last)adv();else stopHere()}}}}
 function syncPlus(){var f=document.getElementById('plusfab'),show=!TV&&between();if(show&&!f){f=document.createElement('button');f.id='plusfab';f.textContent='+';f.title='Between games: add arrivals, pick the team, start the round';f.setAttribute('aria-label','Between games');f.style.cssText='position:fixed;top:12px;right:12px;width:52px;height:52px;border-radius:50%;border:3px solid #17241B;background:#17241B;color:#EEE7D7;font:700 34px/1 system-ui,Arial,sans-serif;cursor:pointer;z-index:50;padding:0';f.onclick=function(){f.blur();openAdd()};document.body.appendChild(f)}else if(!show&&f)f.remove();f=document.getElementById('plusfab');if(f)if(f){f.style.opacity=PRES?'.55':'1';if(PRES){f.style.top='10.4vw';f.style.right='calc(6.5vw - 26px)'}else{f.style.top='12px';f.style.right='12px'}}}
 function openAdd(){if(document.getElementById('addm'))return;if(S.roll){openWizard();return}var d=document.createElement('div');d.id='addm';d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;background:#000b;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;box-sizing:border-box';
   var hs='margin:16px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em';
@@ -331,7 +336,7 @@ function refreshAdd(){var wd=document.getElementById('addm');if(wd&&wd.getAttrib
   var st0=document.getElementById('addstat');if(st0)st0.innerHTML=S.roll?(rollEditable()?rollCall(1):rollStatus()):'';
   L.innerHTML=(S.roll?'':'<p style="margin:8px 0">Next round: <b>'+esc(nextDesc())+'</b>.'+((S.nextAdded&&S.nextAdded.length)?' Added so far: '+esc(S.nextAdded.join(', '))+'.':'')+'</p>')+(S.roll?threeHtml():playersHtml(true)).replace(/class=hint/g,'style="color:#444;margin:4px 0"').replace(/<h2>/g,'<h3 style="margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em">').replace(/<\/h2>/g,'</h3>');
   var dl=document.getElementById('allp3');if(dl)dl.innerHTML=all.map(function(x){return'<option value="'+esc(dn(x))+'">'+(x.pd>0?'played':'yet to play')+'</option>'}).join('')}
-function closeAdd(){var d=document.getElementById('addm');if(d)d.remove();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+function closeAdd(){var d=document.getElementById('addm');if(d)d.remove();syncEnd();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 function showRep(R,nf){var o=document.getElementById('addr');if(!o)return;var bad=R.bad>0||R.probs.length>0,h='';
   if(!R.codes){h='<p style="color:#C9382F;font-weight:700">No check-in codes found'+(nf?' in that file':'')+'. A code starts with KP1:</p>'}
   else{h+='<p style="font-weight:700;font-size:18px;color:'+(bad?'#C9382F':'#2F7D4A')+'">'+(R.added.length?R.added.length+' player'+(R.added.length==1?'':'s')+' added'+(bad?', with problems':' and ready'):'Nobody new in this file')+(R.filled?'. '+R.filled+' joined the next team':'')+'.</p>';
@@ -433,7 +438,7 @@ function wzRender(){var d=document.getElementById('addm');if(!d||!d.getAttribute
   var f=document.getElementById('addf');if(f)f.onchange=function(){if(this.files&&this.files.length)wzImport([].slice.call(this.files),'')};
   var g=document.getElementById('addgo');if(g)g.onclick=function(){var t=(document.getElementById('addt').value||'');if(!t.trim())return;document.getElementById('addt').value='';wzImport([],t)};
   var tnm=document.getElementById('wztn');if(tnm)tnm.onchange=function(){var T2=S.teams[S.si],v=String(this.value||'').trim().slice(0,24);if(T2){T2.name=v||('Team '+(S.si+1));push();paint();wzRender()}}}
-function openWizard(){if(document.getElementById('addm'))return;var d=document.createElement('div');d.id='addm';d.className='wz';d.setAttribute('data-wz','1');document.body.appendChild(d);wzAnim=true;var w=wzState();if(w.step>=2)wzTeam();wzRender()}
+function openWizard(){if(document.getElementById('addm'))return;var d=document.createElement('div');d.id='addm';d.className='wz';d.setAttribute('data-wz','1');document.body.appendChild(d);syncEnd();wzAnim=true;var w=wzState();if(w.step>=2)wzTeam();wzRender()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wz]'),d=document.getElementById('addm');if(!b||!d||!d.contains(b)||!d.getAttribute('data-wz')||b.getAttribute('data-wz')=='1')return;var a=b.getAttribute('data-wz'),id=b.getAttribute('data-id'),w=wzState();wzFlags();
   if(a=='close'){closeAdd();return}
   if(a=='go'){wzGo(+b.getAttribute('data-s'));return}

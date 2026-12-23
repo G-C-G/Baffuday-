@@ -1,0 +1,34 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+String(x).slice(0,200)+']':''));c?ok++:bad++};
+const enc=a=>'KP1:'+Buffer.from(JSON.stringify(a)).toString('base64');
+const mk=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(['g'+i,'Guest'+String(i).padStart(2,'0'),'Ghana',i%13,i%12,'','',i%12]);return r};
+(async()=>{const b=await chromium.launch();const errs=[];const P=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();P.on('pageerror',e=>errs.push(e.message));P.on('dialog',d=>d.accept());
+const U='http://localhost:8124/kin-host.html';await P.goto(U);await P.evaluate(()=>localStorage.clear());await P.goto(U);
+const play=async()=>P.evaluate(()=>{if(S.screen=='sessionintro')beginSession();let g=0;while(S.screen!='sessionend'&&g++<300){if(S.screen=='ready')startTurn();else if(S.screen=='turn'){right();endTurn()}else if(S.screen=='turnend')nextTeam();else break}return S.screen});
+await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,30).map(x=>enc([x])).join('\n'));await P.click('[data-a=addpaste]');await sleep(200);
+await P.click('[data-a=night]');await sleep(100);await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(200);
+await P.evaluate(()=>{go('sessionintro')});
+T('no choice bar while a round is being played',!(await P.$('#endbar')),'');
+await play();await sleep(150);
+let t=await P.evaluate(()=>{const e=document.getElementById('endbar');return e?e.innerText:''});
+T('round over: bar offers Continue and End here and announce results',/Continue: next round/.test(t)&&/End here and announce results/.test(t),t);
+await P.click('#endbar [data-es=go]');await sleep(350);
+T('Continue opens the Between Games drawer, and the bar steps aside',!!(await P.$('#addm.wz'))&&!(await P.$('#endbar')),'');
+await P.click('#addm [data-wz=close]');await sleep(150);
+T('closing the drawer brings the choice back (nothing was lost)',!!(await P.$('#endbar'))&&await P.evaluate(()=>S.screen)==='sessionend','');
+await P.click('#endbar [data-es=end]');await sleep(300);
+const s=await P.evaluate(()=>S.screen);
+T('End here goes to the winners screen with results from the rounds played',s==='final'&&!(await P.$('#endbar')),s);
+// start over and play all 6 rounds for real; on the last one only the announce button is offered
+await P.evaluate(()=>localStorage.clear());await P.goto(U);
+await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,70).map(x=>enc([x])).join('\n'));await P.click('[data-a=addpaste]');await sleep(200);
+await P.click('[data-a=night]');await sleep(100);await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(200);
+await P.evaluate(()=>{go('sessionintro')});await play();
+for(let i=0;i<5;i++){await P.evaluate(()=>{nextSession();if(S.screen=='break')adv()});await play()}
+await sleep(150);
+t=await P.evaluate(()=>{const e=document.getElementById('endbar');return e?e.innerText:''});
+T('on the last round only "Announce the results" is offered',/Announce the results/.test(t)&&!/Continue/.test(t)&&await P.evaluate(()=>S.si===lastSi()),t);
+await P.click('#endbar [data-es=end]');await sleep(250);
+T('it goes to the winners screen',await P.evaluate(()=>S.screen)==='final','');
+T('no JavaScript errors',errs.length===0,errs.join('|'));
+console.log('pass',ok,'fail',bad);await b.close()})();

@@ -2931,6 +2931,66 @@
  },
  {
   "round": "1 Welcome home",
+  "card": "Who Is Your Father?",
+  "tier": 1,
+  "en": "Wanting to know your family connections.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "1 Welcome home",
+  "card": "Family Favourite",
+  "tier": 1,
+  "en": "Gets away with absolutely everything.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "1 Ice-breakers"
+ },
+ {
+  "round": "5 Slang",
+  "card": "You Dey Mad",
+  "tier": 2,
+  "en": "Reaction to unbelievable behaviour.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "What Be This",
+  "tier": 2,
+  "en": "Reaction when nothing makes sense.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "5 Slang",
+  "card": "Make We Go",
+  "tier": 2,
+  "en": "Someone decides the outing is over.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "4 Slang"
+ },
+ {
+  "round": "4 Cheeky (clean)",
+  "card": "Wedding Suitor",
+  "tier": 2,
+  "en": "Suddenly interested after seeing you at a celebration.",
+  "src": "batch approved",
+  "new": true,
+  "for": "all",
+  "session": "5 Cheeky"
+ },
+ {
+  "round": "1 Welcome home",
   "card": "Awkward silence",
   "tier": 1,
   "en": "When nobody knows what to say next.",

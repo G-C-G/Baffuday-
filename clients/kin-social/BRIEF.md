@@ -23,7 +23,7 @@ Before each turn the TV introduces the guesser: name, lives in, "If we became fr
 
 Opening: Gold Coast Games logo, then Kin Social logo, then the poster. Closing: Gold Coast Games line plus the Instagram QR (@gold_coast_games).
 
-Teams: even sizes, similar people grouped together (or shuffled). Suggested splits shown once there are enough people. Up to 3 big teams (3 of 20) or 6 teams of 10. Nobody who has guessed guesses again; if the person called up is not there, the host picks someone else. Late arrivals added during a topic play from the next topic; those added in a break or before a topic can play straight away. They are named on the TV.
+Teams: even sizes, similar people grouped together (or shuffled), never more than 12 people in a team. Suggested splits shown once there are enough people (60 people: 5 or 6 teams; 100: about 10). Nobody who has guessed guesses again; if the person called up is not there, the host picks someone else. Late arrivals added during a topic play from the next topic; those added in a break or before a topic can play straight away. They are named on the TV.
 
 Event-long format (if the event is about 4 hours): "One team per round" mode. Round k is played by Team k, a few guessers each, once an hour while everyone watches. Between rounds the TV shows standings and the next team (optional note); the host presses start. Scores are on different topics, so standings are for fun.
 

@@ -29,6 +29,8 @@ Event-long format (if the event is about 4 hours): "One team per round" mode. Ro
 
 Night schedule (6 to 11pm): 3 slots (6-7, 7-8, 8-9pm), 6 teams with 2 per round, host starts each round whenever. Each round's topic and time window are chosen in setup and shown on the standby. Before each round the host boards new people and uses the call-out list; a missing person is swapped for a teammate or someone from the crowd and stays in the unplayed pool. Anyone who has guessed never guesses again (flag `pd`, separate from the ordering counter `pl`).
 
+People can only be added between rounds: a + at the top of the host (and projected) screen opens a file chooser. Flow: tablets/phones show QR codes; the host's phone page `kin-collect.html` scans them into one file (one KP1 code per line), emailed to the laptop; the + imports it and reports who was added, to which team, any duplicates, unreadable codes and teams with no round left, plus an import line kept on the host page until the next round starts.
+
 Topics: 6 in a fixed order (Ice-breakers, Culture shock, Food and taste, Slang, Cheeky, Ghana right now). A short break screen between topics shows a countdown, the next topic and the topics after it. The host can stop at any point ("Stop here and show the winners", or key F) and gets the winner after N topics, or topic champions in 6-team mode. Ties are shown as ties; no points shows "No points yet".
 
 Host keys: Enter next, Space correct, A Agoo, U undo, P pause, N next team, F finish, Esc exit.

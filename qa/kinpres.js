@@ -16,37 +16,43 @@ let sc=await play(false);T('round 1 played while in projector mode',sc==='sessio
 // sessionend -> + panel, add late people
 await P.keyboard.press('i');await sleep(150);
 let pt=await P.evaluate(()=>document.getElementById('addm').innerText);
-T('+ opens the control panel on top of the projected screen (still presenting)',/People for the next round/.test(pt)&&await inPres(),'');
+T('+ opens the control panel on top of the projected screen (still presenting)',/BETWEEN GAMES/.test(pt)&&await inPres(),'');
 fs.writeFileSync(D+'pres-a.txt',mk(25,30).map(x=>enc([x])).join('\n'));await P.setInputFiles('#addf',D+'pres-a.txt');await sleep(300);
 pt=await P.evaluate(()=>document.getElementById('addm').innerText);
-T('late people added from a file; Played / Not played yet / Late arrivals sections show',/6 players added and ready/.test(pt)&&/Late arrivals \(6\)/.test(pt)&&/Played \(4\)/.test(pt),(pt.match(/Late arrivals \(\d+\)/)||[])[0]);
-T('end-game button is in the panel',/End the game here and announce the winners/.test(pt),'');
+T('late people added from a file; they show under Late arrivals and the played count is 4',/6 added to Late arrivals/.test(pt)&&/Late arrivals \(6\)/i.test(pt)&&/4 already played/.test(pt),(pt.match(/Late arrivals \(\d+\)|\d+ already played/g)||[]).join(' | '));
+T('end-game link is in the drawer',/End the game and announce the winners/.test(pt),'');
 await P.keyboard.press('Escape');await sleep(100);await P.keyboard.press('Enter');await sleep(200);
 let scr=await P.evaluate(()=>S.screen);T('Enter goes to the break, still presenting',scr==='break'&&await inPres(),scr);
-// break: panel has the call box
-await P.keyboard.press('i');await sleep(150);
+// break: the drawer walks through the five steps, all over the projector
+await P.keyboard.press('i');await sleep(350);
+let wst=await P.evaluate(()=>S.wz&&S.wz.step);T('after arrivals were added, Skip is disabled so Continue is the only way on',await P.evaluate(()=>document.querySelector('#addm [data-wz=skip]').disabled),'');await P.click('#addm [data-wz=next]');await sleep(120);
 pt=await P.evaluate(()=>document.getElementById('addm').innerText);
-T('panel at the break has team name, Call these 4 names, Here / Missing swap, and Start round 2',/Team name/.test(pt)&&/Call these 4 names/.test(pt)&&/Missing, swap/.test(pt)&&/Start round 2/.test(pt),(pt.match(/Start round[^\n]*/)||[])[0]);
-await P.fill('#tnm2','Red Stars');await P.press('#tnm2','Tab');await sleep(200);
-let tv=await P.evaluate(()=>{const a=document.getElementById('st');return a?a.innerText:''});
-T('team name appears on the projected screen behind the panel',/Red Stars/.test(tv),(tv.match(/Playing[^\n]*/)||[])[0]);
-const before=await P.evaluate(()=>S.teams[S.si].m.map(x=>x.n));
-await (await P.$$('#addm [data-a=miss]'))[1].click();await sleep(200);
+T('drawer at the break: step 2 lists the 4 selected for the next round',wst===1&&/Select players/.test(pt)&&/Selected\s*4/i.test(pt.replace(/\n/g,' ')),pt.replace(/\n/g,' ').slice(0,160));
+await P.click('#addm [data-wz=next]');await sleep(120);
+pt=await P.evaluate(()=>document.getElementById('addm').innerText);
+T('step 3: Call them forward with HERE / NOT HERE for each of the 4',/Call them forward/.test(pt)&&/NOT HERE/.test(pt)&&/0 of 4 confirmed/.test(pt),(pt.match(/\d of 4 confirmed/)||[])[0]);
+const before=await P.evaluate(()=>S.teams[S.si].m.map(x=>x.n)),bid=await P.evaluate(()=>S.teams[S.si].m[1].id);
+await P.click('#addm [data-wz=away][data-id="'+bid+'"]');await P.click('#addm [data-wz=rep][data-id="'+bid+'"]');await sleep(100);
+await P.click('#addm [data-wz=swap]');await sleep(200);
 const after=await P.evaluate(()=>S.teams[S.si].m.map(x=>x.n));
-T('Missing, swap inside the panel: one person replaced, team still 4',after.length===4&&after.join()!==before.join()&&before[1]!==after[1],before[1]+' -> '+after[1]);
-tv=await P.evaluate(()=>document.getElementById('st').innerText);T('the projected list updates straight away',tv.includes(after[1]),'');
-for(let i=0;i<4;i++){await (await P.$$('#addm [data-a=here]'))[i].click();await sleep(60)}
-pt=await P.evaluate(()=>document.getElementById('addm').innerText);T('all 4 tapped Here: panel says 4 of 4 here',/4 of 4 here/.test(pt)&&!/not here yet\)/.test(pt),(pt.match(/\d of 4 here/)||[])[0]);
+T('REPLACE inside the drawer: one person replaced, team still 4',after.length===4&&after.join()!==before.join()&&before[1]!==after[1],before[1]+' -> '+after[1]);
+let tv=await P.evaluate(()=>document.getElementById('st').innerText);T('the projected list updates straight away',tv.includes(after[1]),'');
+await P.click('#addm [data-wz=all]');await sleep(100);
+pt=await P.evaluate(()=>document.getElementById('addm').innerText);T('all tapped HERE: drawer says 4 of 4 confirmed',/4 of 4 confirmed/.test(pt),(pt.match(/\d of 4 confirmed/)||[])[0]);
+await P.click('#addm [data-wz=next]');await sleep(100);
+await P.fill('#wztn','Red Stars');await P.press('#wztn','Tab');await sleep(200);
+tv=await P.evaluate(()=>{const a=document.getElementById('st');return a?a.innerText:''});
+T('team name appears on the projected screen behind the drawer',/Red Stars/.test(tv),(tv.match(/Playing[^\n]*/)||[])[0]);
 await P.screenshot({path:D+'pres_panel.png'});
-await P.click('#addm [data-a=rollgo]');await sleep(200);
-scr=await P.evaluate(()=>S.screen+'|'+!!document.getElementById('addm'));T('Start in the panel closes it and starts the round',scr==='sessionintro|false'&&await inPres(),scr);
+await P.click('#addm [data-wz=next]');await sleep(100);await P.click('#addm [data-wz=start]');await sleep(200);
+scr=await P.evaluate(()=>S.screen+'|'+!!document.getElementById('addm'));T('START ROUND in the drawer closes it and starts the round',scr==='sessionintro|false'&&await inPres(),scr);
 await P.keyboard.press('Enter');await sleep(100);sc=await play(true);
 // round 3 then end the game from the panel
 await P.keyboard.press('Enter');await sleep(150);await P.keyboard.press('Enter');await sleep(100);await P.keyboard.press('Enter');await sleep(100);
 sc=await play(false);T('round 3 played',sc==='sessionend',sc);
 await P.keyboard.press('i');await sleep(150);
-await P.click('#addm [data-a=endgame]');await sleep(300);
-scr=await P.evaluate(()=>S.screen);T('End the game button in the panel goes to the winners screen',scr==='final'&&await inPres(),scr);
+await P.click('#addm [data-wz=end]');await sleep(300);
+scr=await P.evaluate(()=>S.screen);T('End the game link in the drawer goes to the winners screen',scr==='final'&&await inPres(),scr);
 tv=await P.evaluate(()=>document.getElementById('st').innerText);
 T('winners screen: 1st and 2nd teams (ties share a place)',/1st/.test(tv)&&/2nd/.test(tv),tv.replace(/\n+/g,' | '));
 T('winners screen: fastest player with their team',/Fastest player/.test(tv)&&/9 right in one turn/.test(tv),(tv.match(/Fastest[^\n]*/)||[])[0]);

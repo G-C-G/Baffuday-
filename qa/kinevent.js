@@ -20,8 +20,8 @@ let t1=await names();let c=await chk();T('round 1: 10 people from the first 30, 
 let sc=await play();T('round 1 played through to the end of the round',sc==='sessionend',sc);
 // ---- 15 more arrive while round 1 was on; host adds them at the end of round 1
 let rp=await addFile(31,45,'a');
-T('panel: tells the host they were added and are ready',/15 players added and ready/.test(rp),(rp.match(/\d+ players? added[^\n]*/)||[])[0]);
-T('panel: three sections, with counts: Played 10, Not played yet 20, Late arrivals 15',/Played \(10\)/i.test(rp)&&/Not played yet \(20\)/i.test(rp)&&/Late arrivals \(15\)/i.test(rp),(rp.match(/Played \(\d+\)|Not played yet \(\d+\)|Late arrivals \(\d+\)/gi)||[]).join(' | '));
+T('panel: tells the host they were added and are ready',/15 added to Late arrivals/.test(rp),(rp.match(/\d+ added[^\n]*/)||[])[0]);
+T('drawer step 1: counts 15 late arrivals, 20 waiting from the start, 10 already played',/Late arrivals \(15\)/i.test(rp)&&/20 waiting from the start/.test(rp)&&/10 already played/.test(rp),(rp.match(/Late arrivals \(\d+\)|\d+ waiting from the start|\d+ already played/gi)||[]).join(' | '));
 await closeP();
 await P.keyboard.press('Enter');await sleep(150);
 let t2=await names();const scr=await P.evaluate(()=>S.screen);
@@ -46,9 +46,9 @@ T('Missing, swap: that person is replaced, the team stays 10, TV list updates',a
 await P.evaluate(()=>{S.here={};push();paint()});
 // more arrive at the break
 rp=await addFile(46,57,'b');
-T('break: status says the team is ready (10 of 10) and offers Start',/Call these 10 names \(The Lions\)/.test(rp)&&/Start round 2/.test(rp),(rp.match(/(Ready|Only)[^\n]*/)||[])[0]);
+T('break: 12 more arrive in the drawer; team The Lions is untouched (still 10, still named)',/12 added to Late arrivals/.test(rp)&&await P.evaluate(()=>S.teams[S.si].name==='The Lions'&&S.teams[S.si].m.length===10),(rp.match(/\d+ added[^\n]*/)||[])[0]);
 await P.screenshot({path:D+'ev_panel.png'});
-await P.click('#addm [data-a=rollgo]');await sleep(200);
+await P.click('#addm [data-wz=go][data-s="5"]');await P.click('#addm [data-wz=start]');await sleep(200);
 const sc2=await P.evaluate(()=>S.screen);T('Start button in the panel closes it and starts the round intro',sc2==='sessionintro'&&!(await P.$('#addm')),sc2);
 sc=await play();
 await P.keyboard.press('Enter');await sleep(150);let t3=await names();
@@ -72,12 +72,13 @@ await P.click('[data-a=pastebox]');await P.fill('#pst',mk(1,12).map(x=>enc([x]))
 await P.click('[data-a=night]');await P.fill('#ts','10');await P.click('[data-a=startshow]');await sleep(150);await P.evaluate(()=>{go('sessionintro')});await play();
 await P.keyboard.press('Enter');await sleep(150);
 let sh=await names();
-await P.click('#plusfab');await sleep(120);let pt=await P.evaluate(()=>document.getElementById('addm').innerText);
-T('only 2 people left: panel says so in plain words and keeps Start available',sh.length===2&&/Call these 2 names/.test(pt)&&/Start round 2/.test(pt),(pt.match(/Call these[^\n]*/)||[])[0]);
+await P.click('#plusfab');await sleep(350);await P.click('#addm [data-wz=go][data-s="2"]');await sleep(150);let pt=await P.evaluate(()=>document.getElementById('addm').innerText);
+await P.click('#addm [data-wz=go][data-s="5"]');await sleep(120);const stOk=await P.evaluate(()=>!document.querySelector('#addm [data-wz=start]').disabled);
+T('only 2 people left: drawer says Selected 2 of 10 needed in plain words and keeps START ROUND available',sh.length===2&&/Needed\s*10/i.test(pt.replace(/\n/g,' '))&&/Selected\s*2/i.test(pt.replace(/\n/g,' '))&&/Nobody else is waiting/.test(pt)&&stOk,pt.replace(/\n/g,' ').slice(0,220));
 await closeP();
-const f2=D+'arr-d.txt';fs.writeFileSync(f2,mk(13,30).map(x=>enc([x])).join('\n'));await P.click('#plusfab');await sleep(100);await P.setInputFiles('#addf',f2);await sleep(300);
+const f2=D+'arr-d.txt';fs.writeFileSync(f2,mk(13,30).map(x=>enc([x])).join('\n'));await P.click('#plusfab');await sleep(350);await P.click('#addm [data-wz=go][data-s="1"]');await sleep(120);await P.setInputFiles('#addf',f2);await sleep(350);
 pt=await P.evaluate(()=>document.getElementById('addm').innerText);sh=await names();
-T('18 arrive: the short team is topped up in order (11,12 then 13-20) and the panel says it is ready',sh.length===10&&sh[0]==='Guest11'&&sh[2]==='Guest13'&&sh[9]==='Guest20'&&/Call these 10 names/.test(pt)&&/joined the next team/.test(pt),sh.join(',')+' | '+(pt.match(/joined[^\n]*/)||[])[0]);
+T('18 arrive: the short team is topped up in order (11,12 then 13-20) and the drawer says so',sh.length===10&&sh[0]==='Guest11'&&sh[2]==='Guest13'&&sh[9]==='Guest20'&&/18 added to Late arrivals/.test(pt)&&/joined the suggested team/.test(pt),sh.join(',')+' | '+(pt.match(/joined[^\n]*/)||[])[0]);
 await closeP();
 // plus button placement in projector mode
 await P.evaluate(()=>{PRES=true;paint();syncPlus()});await sleep(100);

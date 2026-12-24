@@ -15,7 +15,6 @@ Culture shock|House Shoes|Footwear that never leaves the house.|1|all
 Culture shock|Changed Accent|Relatives notice how you now speak.|1|all
 Culture shock|Airport Gifts|Nobody must be forgotten on return.|1|all
 Food and taste|Soup Mathematics|Working out enough soup for everyone.|1|all
-Food and taste|Extra Meat|Asking for another piece when sharing.|1|all
 Food and taste|Mother's Cooking|The meal nobody else can copy.|1|all
 Food and taste|Food Inspection|Relative checking what is on your plate.|1|all
 Food and taste|Sunday Leftovers|Tastes even better the next day.|1|all

@@ -7151,16 +7151,6 @@
  },
  {
   "round": "2 Teach me",
-  "card": "Extra Meat",
-  "tier": 1,
-  "en": "Asking for another piece when sharing.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "3 Food and taste"
- },
- {
-  "round": "2 Teach me",
   "card": "Mother's Cooking",
   "tier": 1,
   "en": "The meal nobody else can copy.",

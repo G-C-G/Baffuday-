@@ -1,28 +1,22 @@
-Ice-breakers|Marriage Committee|Relatives who decided you should be married.|1|all
 Ice-breakers|Village Cousins|Relatives who love you during visits.|1|all
 Ice-breakers|Family Meeting|Everyone summoned, nobody knows why.|1|all
 Ice-breakers|Favourite Child|The sibling who gets special treatment.|1|all
 Ice-breakers|Family Treasurer|Relative who knows everyone's money business.|2|all
 Ice-breakers|Sunday Visitor|Arrives just as the family eats.|1|all
-Ice-breakers|Wedding Committee|Turns one wedding into a national project.|1|all
 Ice-breakers|Family Historian|Remembers all your childhood mistakes.|1|all
 Ice-breakers|Long Introduction|Introduced with your whole family history.|1|all
 Culture shock|Overseas Package|The parcel everyone awaits from abroad.|1|all
 Culture shock|Returnee Treatment|Everyone suddenly expects you to have money.|1|all
 Culture shock|Ghana Time|Start time treated as a suggestion.|1|all
 Culture shock|Airport Welcome|Whole family arrives to collect one person.|1|all
-Culture shock|Suitcase Politics|Family negotiates space in your luggage.|1|all
 Culture shock|Abroad Money|Relatives assume foreign currency means riches.|1|all
 Culture shock|Winter Complaints|First real cold, endless complaining.|1|all
 Culture shock|House Shoes|Footwear that never leaves the house.|1|all
 Culture shock|Changed Accent|Relatives notice how you now speak.|1|all
 Culture shock|Airport Gifts|Nobody must be forgotten on return.|1|all
-Food and taste|Meat Politics|Arguments over the biggest piece.|1|all
 Food and taste|Soup Mathematics|Working out enough soup for everyone.|1|all
 Food and taste|Extra Meat|Asking for another piece when sharing.|1|all
-Food and taste|Pepper Negotiation|Insisting the food is not spicy enough.|1|all
 Food and taste|Mother's Cooking|The meal nobody else can copy.|1|all
-Food and taste|Kitchen Committee|Everyone instructing while one person cooks.|1|all
 Food and taste|Food Inspection|Relative checking what is on your plate.|1|all
 Food and taste|Sunday Leftovers|Tastes even better the next day.|1|all
 Food and taste|Secret Portion|Food hidden before everyone else arrives.|1|all
@@ -37,7 +31,6 @@ Cheeky|Marriage Question|When are you bringing someone home?|1|all
 Cheeky|Wedding Investigation|Guests asking how the couple met.|1|all
 Cheeky|Hidden Partner|Someone whose partner is never seen.|1|all
 Cheeky|Auntie Matchmaker|Has a suitable partner for everybody.|1|all
-Cheeky|Relationship Audit|Relatives asking how serious things are.|1|all
 Cheeky|Family Approval|Partner must impress the entire household.|1|all
 Ghana right now|Ghanaian Wedding|Outfits deserve their own photographs.|1|all
 Ghana right now|Funeral Cloth|Fabric chosen to honour someone.|2|all

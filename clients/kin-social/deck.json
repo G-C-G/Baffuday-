@@ -5031,16 +5031,6 @@
  },
  {
   "round": "2 Teach me",
-  "card": "Sauce negotiation",
-  "tier": 1,
-  "en": "Getting just the right amount of sauce.",
-  "src": "batch batch3",
-  "new": true,
-  "for": "all",
-  "session": "3 Food and taste"
- },
- {
-  "round": "2 Teach me",
   "card": "Chorkor",
   "tier": 2,
   "en": "Accra fishing community famed for smoked fish.",
@@ -7001,16 +6991,6 @@
  },
  {
   "round": "1 Welcome home",
-  "card": "Marriage Committee",
-  "tier": 1,
-  "en": "Relatives who decided you should be married.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "1 Ice-breakers"
- },
- {
-  "round": "1 Welcome home",
   "card": "Village Cousins",
   "tier": 1,
   "en": "Relatives who love you during visits.",
@@ -7054,16 +7034,6 @@
   "card": "Sunday Visitor",
   "tier": 1,
   "en": "Arrives just as the family eats.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "1 Ice-breakers"
- },
- {
-  "round": "1 Welcome home",
-  "card": "Wedding Committee",
-  "tier": 1,
-  "en": "Turns one wedding into a national project.",
   "src": "batch batch5",
   "new": true,
   "for": "all",
@@ -7121,16 +7091,6 @@
  },
  {
   "round": "3 Both worlds",
-  "card": "Suitcase Politics",
-  "tier": 1,
-  "en": "Family negotiates space in your luggage.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "2 Culture shock"
- },
- {
-  "round": "3 Both worlds",
   "card": "Abroad Money",
   "tier": 1,
   "en": "Relatives assume foreign currency means riches.",
@@ -7181,16 +7141,6 @@
  },
  {
   "round": "2 Teach me",
-  "card": "Meat Politics",
-  "tier": 1,
-  "en": "Arguments over the biggest piece.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "3 Food and taste"
- },
- {
-  "round": "2 Teach me",
   "card": "Soup Mathematics",
   "tier": 1,
   "en": "Working out enough soup for everyone.",
@@ -7211,29 +7161,9 @@
  },
  {
   "round": "2 Teach me",
-  "card": "Pepper Negotiation",
-  "tier": 1,
-  "en": "Insisting the food is not spicy enough.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "3 Food and taste"
- },
- {
-  "round": "2 Teach me",
   "card": "Mother's Cooking",
   "tier": 1,
   "en": "The meal nobody else can copy.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "3 Food and taste"
- },
- {
-  "round": "2 Teach me",
-  "card": "Kitchen Committee",
-  "tier": 1,
-  "en": "Everyone instructing while one person cooks.",
   "src": "batch batch5",
   "new": true,
   "for": "all",
@@ -7354,16 +7284,6 @@
   "card": "Auntie Matchmaker",
   "tier": 1,
   "en": "Has a suitable partner for everybody.",
-  "src": "batch batch5",
-  "new": true,
-  "for": "all",
-  "session": "5 Cheeky"
- },
- {
-  "round": "4 Cheeky (clean)",
-  "card": "Relationship Audit",
-  "tier": 1,
-  "en": "Relatives asking how serious things are.",
   "src": "batch batch5",
   "new": true,
   "for": "all",

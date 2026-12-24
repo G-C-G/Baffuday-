@@ -22,7 +22,6 @@ Food and taste|Pepper challenge|Everyone’s tough until the heat arrives.|1|all
 Food and taste|Bone picking|Eating every last bit off the bone.|1|all
 Food and taste|Jollof inspection|Judging the rice before tasting it.|1|all
 Food and taste|Rice mountain|A serving far too big to finish.|1|all
-Food and taste|Sauce negotiation|Getting just the right amount of sauce.|1|all
 Food and taste|Chorkor|Accra fishing community famed for smoked fish.|2|all
 Slang|Massa|Friendly Ghanaian way to address someone.|2|all
 Slang|Tweaa|Twi sound of disgust or dismissal.|2|all

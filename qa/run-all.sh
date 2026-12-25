@@ -9,7 +9,7 @@ sleep 1
 export NODE_PATH="${NODE_PATH:-$(npm root -g)}"
 bad=0
 cd qa || exit 1
-for t in fam ros ac vs need ill two fix mic wk learn tilt packs twi brief; do
+for t in fam ros ac vs need ill two fix mic wk learn tilt packs twi brief age; do
   out=$(timeout 240 node "$t.js" 2>&1); code=$?
   fails=$(printf '%s\n' "$out" | grep -c '^FAIL')
   retried=""

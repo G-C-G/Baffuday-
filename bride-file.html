@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your file</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--n:#0A2C22;--n2:#0F3D2E;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;line-height:1.4}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--y)}
+main{flex:1;width:min(640px,100%);margin:0 auto;padding:.5rem 1.2rem 7rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+h1{font-size:2.9rem}h2{font-size:2.1rem}
+h1 i,h2 i{color:var(--y)}
+.k{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--g)}
+p{margin:0}.soft{opacity:.8}
+.opt{display:flex;gap:.8rem;align-items:flex-start;text-align:left;width:100%;background:transparent;color:var(--yl);border:1.5px solid rgba(232,217,181,.5);border-radius:6px;padding:.9rem 1rem;font:inherit;font-size:1rem;cursor:pointer;min-height:3.2rem}
+.opt.on{background:var(--y);color:var(--n);border-color:var(--y)}
+.opt .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.opt.on .b{background:var(--n);color:var(--y);border-color:var(--n)}
+textarea,input[type=password]{font:inherit;font-size:1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.8rem 1rem}
+textarea{min-height:6rem;resize:vertical}
+label{font-size:.9rem;font-weight:700;color:var(--y)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.7rem;padding:.8rem 1.2rem calc(.8rem + env(safe-area-inset-bottom));background:rgba(6,26,20,.97);border-top:1px solid rgba(232,217,181,.2);justify-content:center}
+nav .in{display:flex;gap:.7rem;width:min(640px,100%)}
+button.p,a.p{flex:1;font:inherit;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.95rem;color:var(--n);background:var(--r);border:2px solid var(--r);border-radius:6px;min-height:3.2rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.p.g{background:transparent;color:var(--y);border-color:var(--y);flex:0 0 auto;padding:0 1.2rem}
+button.p:disabled{opacity:.35}
+.err{color:var(--g);font-weight:700}
+.code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;max-height:5rem}
+.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
+</style></head><body>
+<header><span>The bride's file</span><span id="pg"></span></header>
+<main id="m"></main>
+<nav><div class="in" id="nv"></div></nav>
+<script src="assets/ks-core.js"></script>
+<script>
+(function(){
+"use strict";
+var KEY="gcg-bf-v1",TEST=/[?&]test\b/.test(location.search);
+var N=KS.items.length,SC=KS.scenarios.length;
+var D={step:0,rank:[],rate:[],pick:[],note:[],extra:"",name:"",code:""};
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.rank)D=o;}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function $(i){return document.getElementById(i);}
+var TOTAL=SC+5; /* intro, rank, rate, scenarios, extra, seal */
+function nav(back,label,enabled,fn){
+  $("nv").innerHTML=(back?'<button class="p g" id="bk">Back</button>':"")+(label?'<button class="p" id="nx"'+(enabled?"":" disabled")+'>'+label+'</button>':"");
+  if(back)$("bk").onclick=function(){D.step--;save();draw();};
+  if(label)$("nx").onclick=fn;
+}
+function draw(){
+  var m=$("m"),s=D.step;$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
+  window.scrollTo(0,0);
+  if(s===0){
+    m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what actually matters to you on the wedding days. About 5 minutes.</p><p class="soft">Nobody sees your answers. At the end you seal them with a passphrase only you know, and send the sealed file on. You will open it yourself, in front of everyone, when the game reaches your answers.</p><p class="soft">Be honest, not polite. The point is that your people get it right on the day.</p>';
+    nav(false,"Begin",true,function(){D.step=1;save();draw();});
+  }else if(s===1){
+    var done=D.rank.length===N;
+    m.innerHTML='<div class="k">Part one</div><h2>What would upset you <i>most?</i></h2><p class="soft">Tap these in order. Your first tap is the one that would upset you or leave you feeling least supported <b>the most</b>. Your last tap is the one you could shrug off.</p>'+
+      KS.items.map(function(it,i){var p=D.rank.indexOf(i);return '<button class="opt'+(p>-1?" on":"")+'" data-i="'+i+'"><span class="b">'+(p>-1?p+1:"")+'</span><span>'+esc(it.t)+'</span></button>';}).join("")+
+      '<div style="display:flex;gap:.7rem"><button class="p g" id="ud"'+(D.rank.length?"":" disabled")+'>Undo last</button><button class="p g" id="so"'+(D.rank.length?"":" disabled")+'>Start over</button></div>';
+    document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(D.rank.indexOf(i)<0){D.rank.push(i);save();draw();}};});
+    $("ud").onclick=function(){D.rank.pop();save();draw();};$("so").onclick=function(){D.rank=[];save();draw();};
+    nav(true,"Continue",done,function(){D.step=2;save();draw();});
+  }else if(s===2){
+    var ok=D.rate.every(function(v){return v!==null;});
+    m.innerHTML='<div class="k">Part one, continued</div><h2>How <i>strongly</i> do you feel?</h2><p class="soft">A low place in your list does not mean you do not care. Rate each one from 0 (would not bother me) to 10 (would really upset me). It is fine to give lots of high numbers.</p>'+
+      D.rank.map(function(i){return '<div class="rt"><div>'+esc(KS.items[i].t)+'</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[i]===v?" on":"")+'" data-r="'+i+':'+v+'" aria-label="Rate '+v+'">'+v+'</button>';}).join("")+'</div></div>';}).join("");
+    document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-r").split(":");D.rate[+p[0]]=+p[1];save();var y=window.scrollY;draw();window.scrollTo(0,y);};});
+    nav(true,"Continue",ok,function(){D.step=3;save();draw();});
+  }else if(s>=3&&s<3+SC){
+    var k=s-3,sc=KS.scenarios[k];
+    m.innerHTML='<div class="k">Part two · '+(k+1)+' of '+SC+'</div><h2>'+esc(sc.t)+'</h2><p class="soft">'+esc(sc.d)+' How would you want your people to handle it?</p>'+
+      sc.o.map(function(o,j){return '<button class="opt'+(D.pick[k]===j?" on":"")+'" data-j="'+j+'"><span class="b">'+"ABCD"[j]+'</span><span>'+esc(o)+'</span></button>';}).join("")+
+      '<label for="nt">In your own words (optional): what do you want, and what should nobody ever do?</label><textarea id="nt">'+esc(D.note[k])+'</textarea>';
+    document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;D.pick[k]=+b.getAttribute("data-j");save();draw();};});
+    $("nt").oninput=function(){D.note[k]=$("nt").value;save();};
+    nav(true,"Continue",D.pick[k]!==null,function(){D.note[k]=$("nt").value;D.step++;save();draw();});
+  }else if(s===3+SC){
+    m.innerHTML='<div class="k">One more</div><h2>Looking <i>back</i></h2><label for="ex">'+esc(KS.extra)+' (optional)</label><textarea id="ex" style="min-height:9rem">'+esc(D.extra)+'</textarea>';
+    $("ex").oninput=function(){D.extra=$("ex").value;save();};
+    nav(true,"Continue",true,function(){D.extra=$("ex").value;D.step++;save();draw();});
+  }else if(s===4+SC){
+    m.innerHTML='<div class="k">Seal it</div><h2>Choose a <i>passphrase.</i></h2><p class="soft">Only you will know it. You will type it in front of everyone when the game reaches your answers. <b>If you forget it, nobody can open the file.</b></p><label for="p1">Passphrase (6 or more characters)</label><input id="p1" type="password" autocomplete="new-password"><label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div>';
+    nav(true,"Seal my answers",true,function(){
+      var a=$("p1").value,b=$("p2").value,er=$("er");
+      if(a.length<6){er.textContent="Use at least 6 characters.";return;}
+      if(a!==b){er.textContent="The two passphrases do not match.";return;}
+      $("nx").disabled=true;er.textContent="Sealing...";
+      KS.seal({cv:KS.cv,rank:D.rank,rate:D.rate,pick:D.pick,note:D.note,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rank=[];D.rate=[];D.pick=[];D.note=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
+  }else{
+    m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase, so keep the passphrase safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
+    $("nv").innerHTML='<button class="p" id="dl">Download the file</button><button class="p g" id="cp">Copy</button>';
+    $("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([D.code],{type:"text/plain"}));a.download="bride-sealed.txt";document.body.appendChild(a);a.click();a.remove();$("ms").textContent="Downloaded. Send the file to the host.";};
+    $("cp").onclick=function(){var t=$("cd");t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(D.code).then(function(){$("ms").textContent="Copied. Paste it into a message to the host.";});else $("ms").textContent=ok?"Copied.":"Select the text and copy it.";};
+  }
+}
+load();
+var h=/[#&]n=([^&]*)/.exec(location.hash||"");if(h){try{D.name=decodeURIComponent(h[1]);}catch(e){}history.replaceState(null,"",location.pathname+location.search);}
+if(D.code)D.step=TOTAL;
+save();draw();
+if(TEST)window.__bf={D:function(){return D;}};
+})();
+</script></body></html>

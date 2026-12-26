@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-game="ks"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Support System</title>
@@ -77,7 +77,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .pb .card h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.5rem,1.9vw,2.3rem)}
 .print-owner{display:none}@media print{.print-owner{display:block;font-weight:700}}.bar{height:.5rem;background:rgba(232,217,181,.2);border-radius:3px;flex:1;min-width:4rem}.bar i{display:block;height:100%;background:var(--g);border-radius:3px}
 @media print{body{background:#fff;color:#111}header,#dock,.noprint{display:none!important}.card,.insight{background:#fff;border:1px solid #bbb;color:#111}main{padding:0;display:block}.kick{color:#555}select{border:1px solid #999}}
-</style></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"></head>
 <body>
 <header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
 <main id="m"></main>
@@ -155,11 +155,11 @@ function setup(m){var c=S.cfg;m.className="top";
     if(names().length<2){er.textContent="Add at least 2 names.";return;}
     if(!KS.valid(S.sealed)){er.textContent="Add her sealed file first.";save();return;}
     S.run=fresh();save();render();};}
-function render(){var m=$("m"),R=S.run;m.className="";$("br").textContent=(S.cfg.bride&&S.cfg.bride!=="the bride")?S.cfg.bride+"'s Support System":"The Support System";
+function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");$("br").textContent=(S.cfg.bride&&S.cfg.bride!=="the bride")?S.cfg.bride+"'s Support System":"The Support System";
   if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);return;}
   var key=PLAN[R.step],nm=names(),part=key.split(":"),sidx=/^s\d+$/.test(part[0])?+part[0].slice(1):-1;
   $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
-  var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
+  document.body.setAttribute("data-scr",(key==="final"||key==="playbook")?"result":((part[1]==="reveal"||key==="rank:reveal")?"reveal":"play"));var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
   if(needData){m.innerHTML=unlockPanel("");dockRender();bindUnlock();return;}
   if(key==="rank:enter"){
     var done=nm.every(function(n){return R.rank[n];});
@@ -234,4 +234,4 @@ load();
 render();
 if(TEST)window.__kg={S:function(){return S;},DATA:function(){return DATA;}};
 })();
-</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script></body></html>
+</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script><script src="assets/night-theme.js"></script></body></html>

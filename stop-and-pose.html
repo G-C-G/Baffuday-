@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-game="sp"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stop and Pose</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
@@ -91,7 +91,7 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 /* ---- projector view: audience only, no controls */
 .aud .hostonly,.aud #dock,.aud .row button,.aud .row .btn{display:none!important}
 .aud main{padding-bottom:2.4rem}
-</style></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"></head>
 <body>
 <header><b class="brand">Stop and Pose</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
 <div id="steps"></div>
@@ -199,7 +199,7 @@ function frame(R){
 }
 function glabel(r,x){return r.pose.g?"Everyone together":label(x);}
 function pairsHtml(r){if(r.pose.g)return '<div class="row"><div class="pair">Everyone together, no one left out</div></div>';return r.pose.p?'<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div>':"";}
-function render(){var R=S.run,m=$("m");m.className=R?"":"top";frame(R);
+function render(){var R=S.run,m=$("m");document.body.setAttribute("data-scr",!R?"setup":(R.phase==="final"?"result":"play"));m.className=R?"":"top";frame(R);
   if(!R){if(AUD){m.className="";m.innerHTML='<div class="pose">Stop and Pose</div><div class="instr">Waiting for the host to start the game.</div>';$("dock").innerHTML="";return;}setup(m);$("dock").innerHTML="";return;}
   var r=R.rounds[R.i];
   var G=!!r.pose.g;
@@ -294,4 +294,4 @@ else{musicLoad().then(function(it){if(it.length){setTracks(it);if(!S.run)render(
 if(S.run&&S.run.phase==="dance")enter("dance");}
 if(TEST)window.__sp={music:function(){return music;},S:function(){return S;},enter:enter,mainAction:mainAction,back:back};
 })();
-</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script></body></html>
+</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script><script src="assets/night-theme.js"></script></body></html>

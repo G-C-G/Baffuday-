@@ -1,0 +1,95 @@
+/* Bridal Night colour system. Loaded after each page's own styles.
+   Game pages set <html data-game> and <body data-scr> = setup | play | reveal | result. */
+:root{--iv:#F3E9D6;--sg:#DCE6D9;--cg:#D8BE82;--fg:#103B2D;--gd:#7A5F23;--acc:#D8BE82;--accd:#103B2D}
+html[data-game=sp]{--acc:#E9805F}
+html[data-game=ag]{--acc:#E7B93E}
+html[data-game=ws]{--acc:#A9C8A6}
+html[data-game=wa]{--acc:#D9A0A6}
+html[data-game=ks]{--acc:#D8BE82}
+
+/* Accents: round label, small labels, primary buttons, progress */
+.rpill{border-color:var(--acc);color:var(--acc)}
+.kick{color:var(--acc)}
+.cta{background:var(--acc);color:#0A2C22;border-color:var(--acc)}
+.cta[disabled]{background:rgba(232,217,181,.18);color:rgba(232,217,181,.55);border-color:transparent}
+.dot.on{background:var(--acc)!important}.dot.done{background:var(--acc)!important;opacity:.55}
+.st.on{color:var(--acc)!important;border-color:var(--acc)!important}
+
+/* Readability from across a room */
+.instr{font-size:clamp(1.3rem,1.5vw,1.9rem)}
+.note{font-size:clamp(1.05rem,1.15vw,1.4rem)}
+.kick{font-size:clamp(1.05rem,1.1vw,1.4rem)}
+
+/* Host controls: restart is separated and clearly different from navigation */
+#dock #rg{border-color:#E39A88;color:#F2B9AB;margin-left:2.2rem}
+#dock::after{content:"H hides these controls";position:absolute;right:1rem;bottom:.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
+.hc #dock,.hc #nnav{display:none!important}
+.hc main{padding-bottom:2vh}
+
+/* Setup screens: ivory panels on green */
+body[data-scr=setup] .panel{background:var(--iv);color:var(--fg);border-color:var(--cg)}
+body[data-scr=setup] .panel .kick{color:var(--gd)}
+body[data-scr=setup] .panel h1,body[data-scr=setup] .panel .sub{color:var(--fg)}
+body[data-scr=setup] .panel label,body[data-scr=setup] .panel .note{color:var(--fg);opacity:1}
+body[data-scr=setup] .panel textarea,body[data-scr=setup] .panel input[type=text],body[data-scr=setup] .panel input[type=number],body[data-scr=setup] .panel input[type=password],body[data-scr=setup] .panel select{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.35)}
+body[data-scr=setup] .panel .err{color:#A23B2A}
+body[data-scr=setup] .panel .cta{background:var(--fg);color:var(--iv);border-color:var(--fg)}
+body[data-scr=setup] .panel .ghost{color:var(--fg);border-color:var(--fg)}
+
+/* Reveals: a lighter green, an accent band and a short entrance */
+body[data-scr=reveal]{background:var(--n3)}
+body[data-scr=reveal] #m{animation:rv .55s ease both;border-top:6px solid var(--acc)}
+body[data-scr=reveal] .win,body[data-scr=reveal] .meaning{color:var(--r)}
+body[data-scr=reveal] .lb div:first-child{background:var(--acc);color:#0A2C22}
+@keyframes rv{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Results: ivory, green type, champagne details */
+body[data-scr=result]{background:var(--iv);color:var(--fg)}
+body[data-scr=result] header .brand,body[data-scr=result] .rpill{color:var(--fg);border-color:var(--cg);background:transparent}
+body[data-scr=result] #m,body[data-scr=result] #m .instr,body[data-scr=result] #m .note,body[data-scr=result] #m .sub,body[data-scr=result] #m p,body[data-scr=result] #m h1,body[data-scr=result] #m h2,body[data-scr=result] #m .title,body[data-scr=result] #m .win,body[data-scr=result] #m .who,body[data-scr=result] #m .pose,body[data-scr=result] #m .pts,body[data-scr=result] #m .card{color:var(--fg)}
+body[data-scr=result] #m .kick{color:var(--gd)}
+body[data-scr=result] #m .win,body[data-scr=result] #m .who{text-shadow:none}
+body[data-scr=result] #m .lb div{background:#fff;color:var(--fg);border:1px solid rgba(16,59,45,.18)}
+body[data-scr=result] #m .lb div:first-child{background:var(--fg);color:var(--iv);border-color:var(--fg)}
+body[data-scr=result] #m .chip{background:transparent;color:var(--fg);border:1px solid rgba(16,59,45,.4)}
+body[data-scr=result] #m .insight{background:#fff;color:var(--fg);border:1px solid var(--cg)}
+body[data-scr=result] #m .insight b{color:var(--gd)}
+body[data-scr=result] #m .cta{background:var(--fg);color:var(--iv);border-color:var(--fg)}
+body[data-scr=result] #m .ghost{color:var(--fg);border-color:var(--fg);background:transparent}
+body[data-scr=result] #m .tcard{background:#fff;color:var(--fg);border:1px solid var(--cg)}
+body[data-scr=result] #m .tcard h2,body[data-scr=result] #m .tcard div{color:var(--fg)}
+
+/* Hub: chapter / title / finale overlays */
+#ln.on{animation:chap .6s ease both}
+@keyframes chap{from{opacity:0}to{opacity:1}}
+#ln.ivory{background:var(--iv);color:var(--fg)}
+#ln.ivory .k,#ln.ivory .step,#ln.ivory .fs{color:var(--gd)}
+#ln.ivory h1,#ln.ivory .names,#ln.ivory .pts{color:var(--fg)}
+#ln.ivory h1 i{color:var(--gd)}
+#ln.ivory .sub,#ln.ivory .fnote,#ln.ivory li span.d{color:var(--fg);opacity:.85}
+#ln.ivory li{background:#fff;border:1px solid rgba(16,59,45,.18)}
+#ln.ivory li .nn{color:var(--acc-d,var(--gd))}
+#ln.ivory li b{color:var(--fg)}
+#ln.ivory .how li{color:var(--fg)}
+#ln.ivory input{background:#fff;color:var(--fg);border-color:var(--fg)}
+#ln.ivory button.go,#ln.ivory a.go{background:var(--fg);color:var(--iv);border-color:var(--fg)}
+#ln.ivory .gh,#ln.ivory button.gh{background:transparent;color:var(--fg);border-color:var(--fg)}
+#ln.ivory table.bd{color:var(--fg)}
+#ln.ivory table.bd th{color:var(--gd)}
+#ln.ivory table.bd td{color:var(--fg);border-color:rgba(16,59,45,.15)}
+#ln.ivory table.bd tr.t1 td{background:rgba(216,190,130,.35)}
+#ln .chapter-bar{width:min(420px,60vw);height:8px;border-radius:99px;background:var(--acc)}
+
+/* Fixes found in review */
+body[data-scr=result] #m .state,body[data-scr=result] #m .state.wrap{color:var(--gd)!important;opacity:1!important}
+#ln.ivory .how li{background:transparent;border:0;padding:.2em 0;color:var(--fg)}
+#ln.ivory .gh,#ln.ivory button.gh{font-size:clamp(14px,1.2vw,20px);padding:.7em 1.6em}
+body[data-scr=setup] .sec{background:var(--iv);color:var(--fg);border-color:var(--cg)}
+body[data-scr=setup] .sec h2,body[data-scr=setup] .sec label,body[data-scr=setup] .sec .note,body[data-scr=setup] .sec .hint,body[data-scr=setup] .sec p{color:var(--fg)}
+body[data-scr=setup] .sec .sn{color:var(--gd)}
+body[data-scr=setup] .sec textarea,body[data-scr=setup] .sec input,body[data-scr=setup] .sec select{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.35)}
+body[data-scr=setup] .sec .cta{background:var(--fg);color:var(--iv)}
+body[data-scr=setup] .sec .ghost{color:var(--fg);border-color:var(--fg)}
+body[data-scr=setup] .sec .lbl,body[data-scr=setup] .sec .chk,body[data-scr=setup] .sec .field,body[data-scr=setup] .sec .toggles{color:var(--fg)}
+body[data-scr=setup] .sec .static{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.25)}
+body[data-scr=setup] .sec .lbl{opacity:.8}

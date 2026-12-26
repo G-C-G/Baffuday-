@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-game="ag"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Agoo</title>
@@ -59,7 +59,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
 .lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
 .lb div:first-child{background:var(--y);color:var(--n)}
-</style></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"></head>
 <body>
 <header><b class="brand">Agoo</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
 <main id="m"></main>
@@ -123,9 +123,9 @@ function setup(m){var c=S.cfg;m.className="top";
     S.run=fresh();save();render();};}
 function teamsHtml(R,active){return '<div class="teams">'+R.teams.map(function(t,i){return '<div class="tcard'+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x){return '<div class="mem">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+t.pts+(R.ph==="teams"?"":" pts")+'</div></div>';}).join("")+'</div>';}
 function timerHtml(R){var l=left(R),tot=R.ph==="card"?CARDMS:REVMS;return '<div class="tm" id="tm">'+Math.ceil(l/1000)+'</div><div class="bar"><i id="bf" style="width:'+Math.max(0,Math.min(100,l/tot*100))+'%"></i></div>';}
-function render(){var m=$("m"),R=S.run;m.className="";
+function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");
   if(!R){$("rc").textContent="";$("dock").innerHTML="";if(SCREEN){m.innerHTML='<div class="kick">Agoo</div><div class="who">Waiting for the host</div>';}else{setup(m);}syncNight(false);return;}
-  var html="",tn=total(R),c=R.ph==="teams"||R.ph==="final"?null:cur(R);
+  var html="",tn=total(R),c=R.ph==="teams"||R.ph==="final"?null:cur(R);document.body.setAttribute("data-scr",R.ph==="final"?"result":(R.ph==="rev"?"reveal":"play"));
   $("rc").textContent=R.ph==="teams"?"The teams":(R.ph==="final"?"The result":"Turn "+(R.turn+1)+" of "+tn);
   if(R.ph==="teams"){
     html='<div class="kick">Tonight\'s teams</div><div class="sub">Shuffled just now</div>'+teamsHtml(R,-1)+(SCREEN?"":'<div class="row"><button class="ghost" id="rs">Shuffle again</button><button class="cta" id="bg">Start the game</button></div>');
@@ -166,4 +166,4 @@ if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.
 render();setInterval(tick,200);
 if(TEST)window.__ag={S:function(){return S;}};
 })();
-</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script></body></html>
+</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script><script src="assets/night-theme.js"></script></body></html>

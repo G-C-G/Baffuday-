@@ -39,7 +39,7 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln canvas{width:min(1100px,90vw);height:auto;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
 #ln .fnote{font-size:clamp(12px,1.1vw,18px);opacity:.7;max-width:60em}
 #pr{display:none}@media print{body>*:not(#pr){display:none!important}#pr{display:block}#pr img{width:100%;display:block;page-break-after:always}@page{size:landscape;margin:0}}
-</style></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
+</style><link rel="stylesheet" href="assets/night-theme.css"></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
 <div id="pr"></div><script src="assets/suspense.js"></script><script src="assets/finale.js"></script><script>
 (function(){"use strict";
 var KEY="gcg-night-v1";
@@ -63,7 +63,8 @@ var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyon
  "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Everyone guesses who wrote it.","One point for each right guess."],
  "worst-advice":["A situation appears. Every bridesmaid gives the worst advice she can.","The bride scores every answer out of 10 and crowns a winner each round (+5).","Most points at the end wins."],
  "know-the-bride":["The bride answered privately before tonight. Nobody has seen it.","Bridesmaids guess her priorities and her answers on paper.","Real life, then in an ideal world. The playbook is the prize."]};
-function ov(h){var L=document.getElementById("ln");L.innerHTML=h;L.classList.add("on");L.scrollTop=0;return L;}
+var ACC={"stop-and-pose":"#E9805F","agoo":"#E7B93E","who-said-it":"#A9C8A6","worst-advice":"#D9A0A6","know-the-bride":"#D8BE82"};
+function ov(h){var L=document.getElementById("ln");L.innerHTML=h;L.className="on ivory";L.style.setProperty("--acc",window.__acc||"#D8BE82");window.__acc="";L.scrollTop=0;return L;}
 function cover(){var nm=bride();
  var L=ov('<div class="k">Gold Coast Games</div><h1>'+(nm?esc(nm)+"'s ":'')+'<i>Bridal Night</i></h1><p class="sub">Five games. One shared screen. You play along, the game keeps score.</p>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name (optional)" aria-label="The bride\'s name">')+'<button class="go" id="c1">See the games</button>');
  document.getElementById("c1").onclick=function(){var i=document.getElementById("bn");if(i&&i.value.trim()){try{localStorage.setItem("gcg-night-bride-v1",i.value.trim());}catch(e){}}outline();};}
@@ -71,8 +72,8 @@ function outline(){
  var L=ov('<div class="k">Gold Coast Games</div><h1>Tonight, <i>five games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(gt(g))+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Start game 1</button>');
  document.getElementById("lg").onclick=function(){try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}title(GAMES[0].id);};}
 function lineup(){outline();}
-function title(id){var i=0;GAMES.forEach(function(g,k){if(g.id===id)i=k;});var g=GAMES[i];
- ov('<div class="step">Game '+(i+1)+' of '+GAMES.length+'</div><h1 class="big">'+esc(gt(g))+'</h1><p class="sub">'+esc(LEAD[g.id]||g.what)+'</p><ul class="how">'+(HOW[g.id]||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><div class="row2"><a class="btn go" id="ts" href="'+g.href+'">Start</a><button class="gh" id="tb">The lineup</button></div>');
+function title(id){window.__acc=ACC[id];var i=0;GAMES.forEach(function(g,k){if(g.id===id)i=k;});var g=GAMES[i];
+ ov('<div class="chapter-bar"></div><div class="step">Game '+(i+1)+' of '+GAMES.length+'</div><h1 class="big">'+esc(gt(g))+'</h1><p class="sub">'+esc(LEAD[g.id]||g.what)+'</p><ul class="how">'+(HOW[g.id]||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><div class="row2"><a class="btn go" id="ts" href="'+g.href+'">Start</a><button class="gh" id="tb">The lineup</button></div>');
  document.getElementById("tb").onclick=outline;
  try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}}
 function closeOv(){document.getElementById("ln").classList.remove("on");draw();}

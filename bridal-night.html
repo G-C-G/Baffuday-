@@ -26,7 +26,7 @@ var GAMES=[
  {id:"agoo",title:"Agoo",what:"The guessing game, with the bridal deck."},
  {id:"who-said-it",title:"Who said it?",what:"Match the answer to the bridesmaid."},
  {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins."},
- {id:"audition",title:"The audition",what:"Apply for a very odd position, or sell a product."}];
+ {id:"audition",title:"The audition",what:"Apply for a very odd position, like Plantain Officer of the Year, or sell a product."}];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
 function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';

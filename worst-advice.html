@@ -43,6 +43,7 @@ textarea{min-height:8rem;resize:vertical}
 .pl .p b{font-size:clamp(1.05rem,1.3vw,1.6rem)}
 .pl input{font-size:1rem}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:.8rem;width:min(1300px,95vw)}
+.pk .nums{flex-wrap:nowrap;gap:.25rem}.pk .nm{width:auto;flex:1;min-width:0;height:2.3rem;min-height:0;padding:0;font-size:1rem}.pk .sb{padding:.5rem .8rem;gap:.35rem}.pk.j{grid-template-columns:repeat(2,1fr)}
 .pk button{flex-direction:column;align-items:flex-start;text-align:left;text-transform:none;letter-spacing:0;background:var(--n2);color:var(--yl);border:2px solid rgba(232,217,181,.4);min-height:5rem;padding:.8rem 1.1rem;gap:.3rem}
 .pk button.on{background:var(--y);color:var(--n);border-color:var(--y)}
 .sb{background:var(--n2);border:2px solid rgba(232,217,181,.3);border-radius:10px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;text-align:left}.sb i{font-style:normal;opacity:.9}.nums{display:flex;flex-wrap:wrap;gap:.35rem}.nm{width:2.7rem;min-height:2.7rem;padding:0;letter-spacing:0;background:transparent;border:2px solid var(--y);color:var(--yl)}.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.pk b{font-size:clamp(1.2rem,1.6vw,2rem)}
@@ -66,30 +67,38 @@ var KEY="gcg-wa-v1",TEST=/[?&]test\b/.test(location.search);
 var DEF=["{B}'s husband says her plantain consumption is getting out of hand. How should she respond?",
  "{B}'s husband has forgotten their anniversary. What should she do?",
  "{B}'s husband has started calling her \"bro\" instead of babe. What should she do?"];
-var S={cfg:{names:"",bride:"",scen:DEF.join("\n")},run:null};
+var S={cfg:{names:"",bride:"",judges:"",scen:DEF.join("\n")},run:null};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
 function B(){return S.cfg.bride||"the bride";}
 function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
+function judges(){var nm=names(),seen={},out=[];String(S.cfg.judges||"").split(/[\n,]/).forEach(function(x){x=x.trim().toLowerCase();if(!x||seen[x])return;seen[x]=1;nm.forEach(function(n){if(n.toLowerCase()===x)out.push(n);});});return out.slice(0,3);}
+function bIn(i){return !!(S.run&&S.run.bIn&&S.run.bIn[i]);}
+function jAvg(i){var j=((S.run&&S.run.jscore)||{})[i]||{},v=judges().map(function(x){return j[x];}).filter(function(x){return x!==undefined;});return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:0;}
+function r1(x){return Math.round(x*10)/10;}
 function lines(){return String(S.cfg.scen||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
-function fresh(){var sc=lines().map(function(t){return t.replace(/\{B\}/g,B());});return {step:0,sc:sc,score:{},adv:{},hist:[]};}
+function fresh(){var sc=lines().map(function(t){return t.replace(/\{B\}/g,B());});return {step:0,sc:sc,score:{},adv:{},bIn:{},jscore:{},hist:[]};}
 /* steps: for scenario i: play(3i), pick(3i+1), result(3i+2); final = 3n */
-function snap(){var R=S.run;R.hist.push(JSON.stringify({step:R.step,score:R.score,adv:R.adv}));if(R.hist.length>300)R.hist.shift();}
-function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.step=c.step;R.score=c.score;R.adv=c.adv;save();render();}
+function snap(){var R=S.run;R.hist.push(JSON.stringify({step:R.step,score:R.score,adv:R.adv,bIn:R.bIn||{},jscore:R.jscore||{}}));if(R.hist.length>300)R.hist.shift();}
+function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.step=c.step;R.score=c.score;R.adv=c.adv;R.bIn=c.bIn||{};R.jscore=c.jscore||{};save();render();}
 function go(n){snap();S.run.step=n;save();render();}
 function restart(){if(!confirm("Restart this game? Your names and scenarios stay. All scores are cleared."))return;S.run=fresh();save();render();}
-function tally(){var R=S.run,t={};names().forEach(function(n){t[n]=0;});Object.keys(R.score).forEach(function(i){if(R.step>3*(+i)+1)names().forEach(function(n){t[n]+=(R.score[i]||{})[n]||0;});});return t;}
-function board(){var t=tally();return names().map(function(n){return {n:n,w:t[n]};}).sort(function(a,b){return b.w-a.w||a.n.localeCompare(b.n);});}
+function tally(){var R=S.run,t={};names().forEach(function(n){t[n]=0;});Object.keys(R.score).forEach(function(i){if(R.step>3*(+i)+1)names().forEach(function(n){t[n]+=(R.score[i]||{})[n]||0;});});
+  var any=Object.keys(R.bIn||{}).some(function(k){return R.bIn[k];});if(any&&t[B()]===undefined){t[B()]=0;Object.keys(R.bIn).forEach(function(k){if(R.bIn[k]&&R.step>3*(+k)+1)t[B()]+=jAvg(+k);});}return t;}
+function board(){var t=tally();return Object.keys(t).map(function(n){return {n:n,w:r1(t[n])};}).sort(function(a,b){return b.w-a.w||a.n.localeCompare(b.n);});}
 function cont(label,en){return '<div class="row"><button class="cta" id="nx"'+(en===false?" disabled":"")+'>'+label+'</button></div>';}
 function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
   '<label for="nm">The bridesmaids giving advice (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
   '<label for="br">The bride\'s name (she picks the winner)</label><input id="br" type="text" value="'+esc(c.bride)+'" placeholder="Her name">'+
+  '<label for="jd">Judges for the bride\'s own advice (optional, one or two bridesmaids). If you fill this in, she can choose to join in on any situation and these judges score her.</label><textarea id="jd" style="min-height:3.5rem" placeholder="One name per line">'+esc(c.judges||"")+'</textarea>'+
   '<label for="sc">The situations (one per line). Write {B} where her name goes.</label><textarea id="sc" style="min-height:11rem">'+esc(c.scen)+'</textarea>'+
   '<div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button></div></div>';
-  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=$("br").value.trim();S.cfg.scen=$("sc").value;
+  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=$("br").value.trim();S.cfg.scen=$("sc").value;S.cfg.judges=$("jd").value;
+    var jr=String(S.cfg.judges||"").split(/[\n,]/).map(function(x){return x.trim();}).filter(Boolean);
+    if(jr.length&&judges().length!==jr.length){$("er").textContent="Each judge must be one of the bridesmaids named above.";return;}
     if(names().length<2){$("er").textContent="Add at least 2 names.";return;}
     if(!lines().length){$("er").textContent="Add at least one situation.";return;}
     S.run=fresh();save();render();};}
@@ -99,13 +108,13 @@ function render(){var m=$("m"),R=S.run;m.className="";
   $("rc").textContent=final?"The result":"Situation "+(i+1)+" of "+n;
   if(!final){var sit=R.sc[i];
     if(ph===0){
-      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen">'+esc(sit)+'</div><div class="instr">Everyone give '+esc(B())+' your worst advice, one at a time. It has to sound almost reasonable. Type it below if you want it on screen.</div><div class="pl">'+names().map(function(nm){return '<div class="p"><b>'+esc(nm)+'</b><input type="text" data-a="'+esc(nm)+'" placeholder="Their advice (optional)" value="'+esc((R.adv[i]||{})[nm]||"")+'"></div>';}).join("")+'</div>'+cont(esc(B())+" picks the worst");
+      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen">'+esc(sit)+'</div><div class="instr">Everyone give '+esc(B())+' your worst advice, one at a time. It has to sound almost reasonable. Type it below if you want it on screen.</div>'+(judges().length?'<div class="row"><button class="ghost" id="bj" aria-pressed="'+(bIn(i)?"true":"false")+'">'+(bIn(i)?"&#10003; ":"")+esc(B())+(bIn(i)?" is joining in on this one":" wants to give advice on this one")+'</button></div>':"")+'<div class="pl">'+(bIn(i)?'<div class="p"><b>'+esc(B())+'</b><input type="text" data-a="'+esc(B())+'" placeholder="Her advice (optional)" value="'+esc((R.adv[i]||{})[B()]||"")+'"></div>':"")+names().map(function(nm){return '<div class="p"><b>'+esc(nm)+'</b><input type="text" data-a="'+esc(nm)+'" placeholder="Their advice (optional)" value="'+esc((R.adv[i]||{})[nm]||"")+'"></div>';}).join("")+'</div>'+cont(esc(B())+" picks the worst");
     }else if(ph===1){
-      var sc=R.score[i]||{},all=names().every(function(n){return sc[n]!==undefined;});
-      html='<div class="kick">'+esc(B())+' scores them</div><div class="scen sm">'+esc(sit)+'</div><div class="instr">'+esc(B())+', score each one from 0 to 10. <b>0</b> = actually sensible. <b>5</b> = bad. <b>10</b> = awful, and you would almost do it.</div><div class="pk">'+names().map(function(nm){var a=(R.adv[i]||{})[nm],v=sc[nm];return '<div class="sb"><b>'+esc(nm)+'</b>'+(a?'<i>'+esc(a)+'</i>':"")+'<div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){return '<button class="nm'+(v===k?" on":"")+'" data-s="'+esc(nm)+':'+k+'" aria-label="Score '+k+'">'+k+'</button>';}).join("")+'</div></div>';}).join("")+'</div>'+cont("Reveal the scores",all);
+      var sc=R.score[i]||{},js=(R.jscore||{})[i]||{},all=names().every(function(n){return sc[n]!==undefined;})&&(!bIn(i)||judges().every(function(j){return js[j]!==undefined;}));
+      html='<div class="kick">'+esc(B())+' scores them</div><div class="scen sm">'+esc(sit)+'</div><div class="instr">'+esc(B())+', score each one from 0 to 10. <b>0</b> = actually sensible. <b>5</b> = bad. <b>10</b> = awful, and you would almost do it.</div><div class="pk">'+names().map(function(nm){var a=(R.adv[i]||{})[nm],v=sc[nm];return '<div class="sb"><b>'+esc(nm)+'</b>'+(a?'<i>'+esc(a)+'</i>':"")+'<div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){return '<button class="nm'+(v===k?" on":"")+'" data-s="'+esc(nm)+':'+k+'" aria-label="Score '+k+'">'+k+'</button>';}).join("")+'</div></div>';}).join("")+'</div>'+(bIn(i)?'<div class="kick" style="margin-top:.2rem">'+esc(judges().join(" & "))+(judges().length>1?" judge ":" judges ")+esc(B())+'</div><div class="instr" style="margin:0">'+(((R.adv[i]||{})[B()])?'<i>“'+esc((R.adv[i]||{})[B()])+'”</i> Same 0 to 10 scale.':'Same 0 to 10 scale.')+'</div><div class="pk j">'+judges().map(function(j){var v=js[j];return '<div class="sb"><b>'+esc(j)+' scores '+esc(B())+'</b><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){return '<button class="nm'+(v===k?" on":"")+'" data-js="'+esc(j)+':'+k+'" aria-label="Score '+k+'">'+k+'</button>';}).join("")+'</div></div>';}).join("")+'</div>':"")+cont("Reveal the scores",all);
     }else{
-      var sc2=R.score[i]||{},rk=names().slice().sort(function(a,b){return (sc2[b]||0)-(sc2[a]||0)||a.localeCompare(b);}),top=sc2[rk[0]]||0;
-      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen sm">'+esc(sit)+'</div><div class="lb">'+rk.map(function(nm){var a=(R.adv[i]||{})[nm];return '<div><span>'+esc(nm)+(a?' <span style="font-weight:500;opacity:.8">“'+esc(a)+'”</span>':"")+'</span><span>'+(sc2[nm]||0)+' / 10</span></div>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next situation");
+      var sc2=R.score[i]||{},rk=names().slice(),isB=function(n){return bIn(i)&&n===B()&&names().indexOf(n)<0;},val=function(n){return isB(n)?jAvg(i):(sc2[n]||0);};if(bIn(i)&&rk.indexOf(B())<0)rk.push(B());rk.sort(function(a,b){return val(b)-val(a)||a.localeCompare(b);});
+      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen sm">'+esc(sit)+'</div><div class="lb">'+rk.map(function(nm){var a=(R.adv[i]||{})[nm];return '<div><span>'+esc(nm)+(a?' <span style="font-weight:500;opacity:.8">“'+esc(a)+'”</span>':"")+'</span><span>'+r1(val(nm))+' / 10'+(isB(nm)?' <span style="font-weight:500;opacity:.75">(judged)</span>':"")+'</span></div>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next situation");
     }
   }else{
     var b=board(),top=b[0]?b[0].w:0,tied=b.filter(function(x){return x.w===top;});
@@ -118,6 +127,8 @@ function bind(){var R=S.run,i=Math.floor(R.step/3),nx=$("nx");
   if(nx)nx.onclick=function(){if(!nx.disabled)go(R.step+1);};
   document.querySelectorAll("[data-a]").forEach(function(inp){inp.oninput=function(){R.adv[i]=R.adv[i]||{};R.adv[i][inp.getAttribute("data-a")]=inp.value;save();};});
   document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-s"),k=p.lastIndexOf(":");snap();R.score[i]=R.score[i]||{};R.score[i][p.slice(0,k)]=+p.slice(k+1);save();var y=window.scrollY;render();window.scrollTo(0,y);};});
+  var bj=$("bj");if(bj)bj.onclick=function(){snap();R.bIn=R.bIn||{};R.bIn[i]=!R.bIn[i];save();render();};
+  document.querySelectorAll("[data-js]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-js"),k=p.lastIndexOf(":");snap();R.jscore=R.jscore||{};R.jscore[i]=R.jscore[i]||{};R.jscore[i][p.slice(0,k)]=+p.slice(k+1);save();var y=window.scrollY;render();window.scrollTo(0,y);};});
   var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
 function syncNight(final){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
   if(final&&S.run){var b=board(),top=b.length?b[0].w:0;N.games["worst-advice"]={title:"Worst Advice",at:Date.now(),winners:top>0?b.filter(function(x){return x.w===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.w};})};}
@@ -127,7 +138,7 @@ document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName
   if(e.key===" "||e.key==="Enter"){var nx=$("nx");if(nx&&!nx.disabled){e.preventDefault();nx.click();}}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
 load();
-(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
+(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;if(o.judges!==undefined)S.cfg.judges=o.judges;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(TEST)window.__wa={S:function(){return S;}};
 })();

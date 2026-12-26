@@ -10,7 +10,8 @@ async function play(P,{vote=true,skip=false}={}){
     const ph=await P.evaluate(()=>{const R=window.__sp.S().run;return R?R.phase:'setup'});
     if(ph==='final')break;
     if(ph==='intro'){const d=await P.evaluate(()=>{const R=window.__sp.S().run,r=R.rounds[R.i];return {i:R.i,ph:r.photog,pose:r.pose.n,pair:r.pose.p,groups:r.groups,bride:R.bride}});log.push(d);await P.click('#main')}
-    else if(ph==='dance'||ph==='freeze'){await sleep(300)}
+    else if(ph==='dance'){await sleep(300)}
+    else if(ph==='freeze'){await P.click('#main')}
     else if(ph==='snap'){await P.click('#main')}
     else if(ph==='rank'){
       if(skip){await P.click('#skipv')}

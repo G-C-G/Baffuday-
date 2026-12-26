@@ -16,7 +16,7 @@ h1 i{color:var(--y)}.k{font-size:12px;letter-spacing:.16em;text-transform:upperc
 .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0;border-top:1px solid rgba(232,217,181,.12)}
 a.btn,button{font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--n);background:var(--r);border:0;border-radius:4px;padding:.8em 1.4em;text-decoration:none;cursor:pointer;display:inline-block}
 button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
-.soon{opacity:.55}.tally{display:flex;gap:10px;flex-wrap:wrap}.tally span{background:var(--y);color:var(--n);border-radius:4px;padding:.3em .8em;font-weight:700}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.soon{opacity:.55}.tally{display:flex;gap:10px;flex-wrap:wrap}.tally span{background:var(--y);color:var(--n);border-radius:4px;padding:.3em .8em;font-weight:700}
 </style></head><body><main id="m"></main>
 <script>
 (function(){"use strict";
@@ -28,17 +28,21 @@ var GAMES=[
  {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins."},
  {id:"audition",title:"The audition",what:"Apply for a very odd position, like Plantain Officer of the Year, or sell a product."}];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var RUNKEY={"stop-and-pose":"gcg-sp-v1"};
+function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
+function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
 function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';
- GAMES.forEach(function(g,i){var r=N.games[g.id];
+ GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
   if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
-  out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(g.title)+'</h2>'+(g.href?'<a class="btn" href="'+g.href+'">'+(r?"Play again":"Play")+'</a>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+'</div>';
+  out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(g.title)+'</h2>'+(g.href?'<span class="row2"><a class="btn" href="'+g.href+'">'+(pg&&!pg.fin?"Continue":(r?"Play again":"Play"))+'</a>'+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
   if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+x.avg.toFixed(1)+' avg · '+x.total+' pts</span></div>';}).join("");}
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';
- out+='<div><button class="gh" id="rs">Clear the night</button></div>';
+ out+='<div><button class="gh" id="rs">Restart the whole night</button></div>';
  document.getElementById("m").innerHTML=out;
- document.getElementById("rs").onclick=function(){if(confirm("Clear every result from tonight?")){localStorage.removeItem(KEY);draw();}};}
+ document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);GAMES.forEach(function(g){dropRun(g.id);});draw();}};
+ document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+g.title+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
 draw();})();
 </script></body></html>

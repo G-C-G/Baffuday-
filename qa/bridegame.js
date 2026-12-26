@@ -3,26 +3,26 @@ const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const H='http://localhost:8124/';
 const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
-const RANK=[3,1,0,2,4,5,6,7],RATE=[9,8,7,6,5,10,2,7],PICK=[2,0,1,3,1,-1,0,2,1,3,0,2],PASS='open-sesame';
+const RANK=[3,1,0,2,4,5,6,7,8,9],RATE=[9,8,7,6,5,10,2,7,4,3],PICK=[2,0,1,3,1,-1,0,2,1,3,0,2,1,0,3,2,1,0,2,3],PASS='open-sesame';
 const pos=o=>{const p=[];o.forEach((it,k)=>p[it]=k);return p};
-const rp=(g,t)=>{const a=pos(g),b=pos(t);let s=0;for(let i=0;i<8;i++){const d=Math.abs(a[i]-b[i]);s+=d===0?3:d===1?1:0}return s};
-const ORD={Aba:RANK.slice(),Bee:[1,3,0,2,4,5,6,7],Cee:[7,6,5,4,2,0,1,3]};
-const PK={Aba:PICK.slice(),Bee:[2,0,0,0,0,0,0,0,0,0,0,0],Cee:[0,1,0,0,0,0,0,0,0,0,0,0]};
+const rp=(g,t)=>{const a=pos(g),b=pos(t);let s=0;for(let i=0;i<10;i++){const d=Math.abs(a[i]-b[i]);s+=d===0?3:d===1?1:0}return s};
+const ORD={Aba:RANK.slice(),Bee:[1,3,0,2,4,5,6,7,8,9],Cee:[9,8,7,6,5,4,2,0,1,3]};
+const PK={Aba:PICK.slice(),Bee:[2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],Cee:[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1920,height:1080}});const er=[];
 // ===== the bride's private form (phone)
 const F=await c.newPage({viewport:{width:390,height:800}});F.on('pageerror',e=>er.push('form:'+e.message));
 await F.goto(H+'bride-file.html?test#n=Sarah');await sleep(300);
 T('form greets her and says nobody sees her answers',/Nobody sees your answers/.test(await F.evaluate(()=>document.body.innerText)));
 await F.click('#nx');await sleep(100);
-T('rank: continue is locked until all 8 are ranked',await F.locator('#nx').isDisabled());
+T('rank: continue is locked until all 10 are ranked',await F.locator('#nx').isDisabled());
 for(const i of RANK)await F.locator('[data-i="'+i+'"]').click();
-T('rank: continue unlocks when all 8 are ranked',!(await F.locator('#nx').isDisabled()));
+T('rank: continue unlocks when all 10 are ranked',!(await F.locator('#nx').isDisabled()));
 await F.click('#nx');await sleep(100);
-T('rating: continue is locked until all 8 are rated',await F.locator('#nx').isDisabled());
-for(let i=0;i<8;i++)await F.locator('[data-r="'+i+':'+RATE[i]+'"]').click();
+T('rating: continue is locked until all 10 are rated',await F.locator('#nx').isDisabled());
+for(let i=0;i<10;i++)await F.locator('[data-r="'+i+':'+RATE[i]+'"]').click();
 T('rating: unlocks once every item has a 0 to 10 rating',!(await F.locator('#nx').isDisabled()));
 await F.click('#nx');await sleep(100);
-for(let k=0;k<12;k++){T('scenario '+(k+1)+': must pick an option',await F.locator('#nx').isDisabled());await F.locator('[data-j="'+PICK[k]+'"]').click();if(PICK[k]===-1){T('writing your own: continue stays locked until she writes it',await F.locator('#nx').isDisabled());await F.fill('#ow','OWNSOLUTION-ABDUCT-AUNTIE')}await F.fill('#nt','SECRETNOTE-'+k);await F.click('#nx');await sleep(80)}
+for(let k=0;k<20;k++){T('scenario '+(k+1)+': must pick an option',await F.locator('#nx').isDisabled());await F.locator('[data-j="'+PICK[k]+'"]').click();if(PICK[k]===-1){T('writing your own: continue stays locked until she writes it',await F.locator('#nx').isDisabled());await F.fill('#ow','OWNSOLUTION-ABDUCT-AUNTIE')}if(k===2){await F.locator('[data-d="k"]').click();}await F.fill('#nt','SECRETNOTE-'+k);await F.click('#nx');await sleep(80)}
 await F.fill('#ex','SECRETEXTRA');await F.click('#nx');await sleep(80);
 await F.fill('#p1','short');await F.fill('#p2','short');await F.click('#nx');
 T('passphrase: too short is refused',/at least 6/.test(await F.locator('#er').textContent()));
@@ -64,14 +64,14 @@ await P.fill('#pw',PASS);await P.click('#ul');await P.waitForSelector('.c.sa',{t
 txt=await P.evaluate(()=>document.getElementById('m').innerText);
 T('her ranking and 0-10 ratings appear',/\d+\/10/.test(txt)&&/10\/10/.test(txt));
 const exp1={};for(const n of Object.keys(ORD))exp1[n]=rp(ORD[n],RANK);
-T('ranking points are right: exact=3, one off=1',exp1.Aba===24&&exp1.Bee===20,JSON.stringify(exp1));
+T('ranking points are right: exact=3, one off=1',exp1.Aba===30&&exp1.Bee===26,JSON.stringify(exp1));
 T('the points row shows each person\'s ranking score',await P.evaluate(e=>{const t=document.getElementById('m').innerText;return Object.values(e).every(v=>t.includes(String(v)))},exp1));
-T('"how strongly she feels" is shown',/rated \d of 8 at 7 or more/.test(txt));
+T('"how strongly she feels" is shown',/rated \d of 10 at 7 or more/.test(txt));
 T('items low in her list but rated 7+ are called out',/Low in her list but still 7 or more/.test(txt));
 T('blind spots are listed',/Where we are all wrong/.test(txt));
 await P.click('#nx');await sleep(150);
 // ===== scenarios
-for(let k=0;k<12;k++){
+for(let k=0;k<20;k++){
   txt=await P.evaluate(()=>document.body.innerText);
   T('scenario '+(k+1)+': her note is hidden while we choose',!new RegExp('SECRETNOTE-'+k).test(txt));
   for(const n of Object.keys(PK))await P.locator('[data-p="'+n+':'+PK[n][k]+'"]').click();
@@ -80,18 +80,24 @@ for(let k=0;k<12;k++){
   await P.click('#nx');await sleep(150);
   txt=await P.evaluate(()=>document.body.innerText);
   T('scenario '+(k+1)+': her answer and her words appear on reveal',new RegExp('SECRETNOTE-'+k).test(txt)&&(k===5?/OWNSOLUTION-ABDUCT-AUNTIE/.test(txt):/CHOICE/i.test(txt)));
+  if(k===2)T('real life: the day she chose (knocking) is shown',/Where this matters:\s*The knocking/.test(txt));
+  if(k===0)T('real life: default day is both days',/Where this matters:\s*Both days/.test(txt));
+  if(k===1)T('ideal world: no day line',!/Where this matters/.test(txt));
   await P.click('#nx');await sleep(150);
 }
 // ===== final
-const sc={};for(const n of Object.keys(ORD)){let m=0;for(let k=0;k<12;k++)if(PK[n][k]===PICK[k]&&PICK[k]>=0)m++;sc[n]=exp1[n]+3*m}
+const sc={};for(const n of Object.keys(ORD)){let m=0;for(let k=0;k<20;k++)if(PK[n][k]===PICK[k]&&PICK[k]>=0)m++;sc[n]=exp1[n]+3*m}
 txt=await P.evaluate(()=>document.getElementById('m').innerText);
 T('final shows the winner',/ABA/i.test(txt.split('\n').slice(0,6).join(' '))||/Aba/.test(txt),JSON.stringify(sc));
 T('final totals match the hand-worked scores',Object.entries(sc).every(([n,v])=>new RegExp(n+'[\\s\\S]{0,12}'+v+' pts','i').test(txt)),JSON.stringify(sc));
 T('her "wish someone had" note is revealed at the end',/SECRETEXTRA/.test(txt));
+T('final names a real life winner and an ideal world winner',/Real life winner[\s\S]*Ideal world winner/.test(txt));
+T('final splits points into ranking, real life, ideal world',/ranking \+ \d+ real life \+ \d+ ideal world/.test(txt));
 await P.click('#nx');await sleep(200);
 txt=await P.evaluate(()=>document.body.innerText);
 T('playbook shows her own written solution',/OWNSOLUTION-ABDUCT-AUNTIE/.test(await P.evaluate(()=>document.body.innerText)));
 T('the result is saved to the night page',await P.evaluate(()=>{const N=JSON.parse(localStorage.getItem('gcg-night-v1'));const g=N.games['know-the-bride'];return !!g&&g.winners.length>0&&g.board.length===3}));
+T('playbook shows the suggested role and the day for each situation',/Suggested role: MC liaison/.test(txt)&&/Matters on: The knocking/.test(txt)&&/Suggested role: Guest liaison/.test(txt),txt.slice(0,200));
 T('playbook lists her order with ratings and what to do',/day-of playbook/i.test(txt)&&/\/10/.test(txt)&&/SECRETNOTE-2/.test(txt)&&/Do:/.test(txt));
 await P.selectOption('#ow0','Bee');await sleep(100);
 T('an owner can be assigned per scenario',(await P.evaluate(()=>window.__kg.S().run.owners[0]))==='Bee');

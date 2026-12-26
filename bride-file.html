@@ -30,7 +30,7 @@ button.p.g{background:transparent;color:var(--y);border-color:var(--y);flex:0 0 
 button.p:disabled{opacity:.35}
 .err{color:var(--g);font-weight:700}
 .code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;max-height:5rem}
-.rr{display:flex;align-items:center;gap:.6rem;background:var(--n2);border-radius:8px;padding:.5rem .6rem;position:relative}.rr.drag{z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5);background:var(--n3,#14503D)}#rl{display:flex;flex-direction:column;gap:.45rem}.hd{font-size:1.6rem;line-height:1;padding:.4rem .5rem;cursor:grab;touch-action:none;color:var(--y);user-select:none}.rr .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--y);color:var(--n);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}.rx{flex:1;font-size:.98rem}.mv{display:flex;gap:.25rem}.mv button{width:2.4rem;height:2.4rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;cursor:pointer}.mv button:disabled{opacity:.25}.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
+.dy{display:flex;gap:.45rem;flex-wrap:wrap}.dayb{flex:1;min-width:6.5rem;min-height:2.6rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}.dayb.on{background:var(--r);color:var(--n);border-color:var(--r)}.rr{display:flex;align-items:center;gap:.6rem;background:var(--n2);border-radius:8px;padding:.5rem .6rem;position:relative}.rr.drag{z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5);background:var(--n3,#14503D)}#rl{display:flex;flex-direction:column;gap:.45rem}.hd{font-size:1.6rem;line-height:1;padding:.4rem .5rem;cursor:grab;touch-action:none;color:var(--y);user-select:none}.rr .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--y);color:var(--n);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}.rx{flex:1;font-size:.98rem}.mv{display:flex;gap:.25rem}.mv button{width:2.4rem;height:2.4rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;cursor:pointer}.mv button:disabled{opacity:.25}.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
 </style></head><body>
 <header><span id="hd">The Support System</span><span id="pg"></span></header>
 <main id="m"></main>
@@ -41,12 +41,14 @@ button.p:disabled{opacity:.35}
 "use strict";
 var KEY="gcg-bf-v1",TEST=/[?&]test\b/.test(location.search);
 var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH";
-var D={step:0,rank:[],rate:[],pick:[],own:[],note:[],extra:"",name:"",code:""};
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.rank)D=o;}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
+var D={step:0,rank:[],rate:[],pick:[],own:[],note:[],day:[],extra:"",name:"",code:""};
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.rank)D=o;}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 var TOTAL=SC+5; /* intro, rank, rate, scenarios, extra, seal */
+function dayHtml(k,sc){if(sc.kl!=="Real life")return "";var d=D.day[sc.si];return '<div class="k" style="margin-top:.2rem">Where does this matter?</div><div class="dy">'+[["k","Knocking"],["w","White wedding"],["b","Both days"]].map(function(x){return '<button class="dayb'+(d===x[0]?" on":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
+function F(t){return KS.fill(t,D.name);}
 function nav(back,label,enabled,fn){
   $("nv").innerHTML=(back?'<button class="p g" id="bk">Back</button>':"")+(label?'<button class="p" id="nx"'+(enabled?"":" disabled")+'>'+label+'</button>':"");
   if(back)$("bk").onclick=function(){D.step--;save();draw();};
@@ -88,10 +90,11 @@ function draw(){
     nav(true,"Continue",ok,function(){D.step=3;save();draw();});
   }else if(s>=3&&s<3+SC){
     var k=s-3,sc=KS.qs[k];
-    m.innerHTML='<div class="k">Part two · scenario '+sc.n+' of '+(SC/2)+' · '+esc(sc.kl)+'</div><h2>'+esc(sc.t)+'</h2><p class="soft">'+esc(sc.d)+'</p><p><b>'+(sc.kl==="Real life"?'What do you actually want your bridesmaids to do, in real life?':'In an ideal world, with no consequences at all, what would you secretly love to happen?')+'</b></p>'+
-      sc.o.map(function(o,j){return '<button class="opt'+(D.pick[k]===j?" on":"")+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(o)+'</span></button>';}).join("")+
+    m.innerHTML='<div class="k">Part two · scenario '+sc.n+' of '+(SC/2)+' · '+esc(sc.kl)+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+dayHtml(k,sc)+'<p><b>'+(sc.kl==="Real life"?'What do you actually want your bridesmaids to do, in real life?':'In an ideal world, with no consequences at all, what would you secretly love to happen?')+'</b></p>'+
+      sc.o.map(function(o,j){return '<button class="opt'+(D.pick[k]===j?" on":"")+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(F(o))+'</span></button>';}).join("")+
       '<button class="opt'+(D.pick[k]===-1?" on":"")+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+(D.pick[k]===-1?'<label for="ow">Your own solution</label><textarea id="ow" placeholder="What should they do?">'+esc(D.own[k])+'</textarea>':"")+
       '<label for="nt">'+(sc.kl==="Real life"?"In your own words (optional): what do you want, and what should nobody ever do?":"Anything to add? (optional)")+'</label><textarea id="nt">'+esc(D.note[k])+'</textarea>';
+    document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.day[sc.si]=b.getAttribute("data-d");save();var y=window.scrollY;draw();window.scrollTo(0,y);};});
     document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.pick[k]=+b.getAttribute("data-j");save();draw();};});
     $("nt").oninput=function(){D.note[k]=$("nt").value;save();};
     if($("ow"))$("ow").oninput=function(){D.own[k]=$("ow").value;save();};
@@ -108,7 +111,7 @@ function draw(){
       if(a.length<6){er.textContent="Use at least 6 characters.";return;}
       if(a!==b){er.textContent="The two passphrases do not match.";return;}
       $("nx").disabled=true;er.textContent="Sealing...";
-      KS.seal({cv:KS.cv,rank:D.rank,rate:D.rate,pick:D.pick,own:D.own,note:D.note,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rank=[];D.rate=[];D.pick=[];D.own=[];D.note=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
+      KS.seal({cv:KS.cv,rank:D.rank,rate:D.rate,pick:D.pick,own:D.own,note:D.note,day:D.day,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rank=[];D.rate=[];D.pick=[];D.own=[];D.note=[];D.day=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
   }else{
     m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase, so keep the passphrase safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
     $("nv").innerHTML='<button class="p" id="dl">Download the file</button><button class="p g" id="cp">Copy</button>';

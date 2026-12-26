@@ -26,10 +26,10 @@ T('dragging a row to the top works',JSON.stringify(await rank())==='[4,0,3,1,2]'
 const h0=await P.locator('[data-h="0"]').boundingBox(),h4=await P.locator('[data-h="4"]').boundingBox();
 await P.mouse.move(h0.x+h0.width/2,h0.y+h0.height/2);await P.mouse.down();await P.mouse.move(h0.x+h0.width/2,(h0.y+h4.y)/2,{steps:6});await P.mouse.move(h4.x+h4.width/2,h4.y+h4.height+10,{steps:8});await P.mouse.up();await sleep(150);
 T('dragging a row to the bottom works',JSON.stringify(await rank())==='[0,3,1,2,4]',JSON.stringify(await rank()));
-T('continue stays locked until all 8 are placed',await P.locator('#nx').isDisabled());
-for(const i of [5,6,7])await P.locator('[data-i="'+i+'"]').click();
-T('continue unlocks with all 8',!(await P.locator('#nx').isDisabled()));
+T('continue stays locked until all 10 are placed',await P.locator('#nx').isDisabled());
+for(const i of [5,6,7,8,9])await P.locator('[data-i="'+i+'"]').click();
+T('continue unlocks with all 10',!(await P.locator('#nx').isDisabled()));
 await P.reload();await sleep(300);
-T('her order survives a reload',JSON.stringify(await rank())==='[0,3,1,2,4,5,6,7]');
+T('her order survives a reload',JSON.stringify(await rank())==='[0,3,1,2,4,5,6,7,8,9]');
 T('no page errors',er.length===0,JSON.stringify(er));
 console.log('pass '+ok+' fail '+bad);await b.close()})();

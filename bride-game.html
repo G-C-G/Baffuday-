@@ -70,6 +70,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
 .lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
 .lb div:first-child{background:var(--y);color:var(--n)}
+.fin{gap:.6rem!important}.fin .insight{padding:.5rem 1rem}.lb.sm{gap:.3rem}.lb.sm div{padding:.35rem 1.1rem;font-size:clamp(1rem,1.25vw,1.5rem)}
 .insight{background:var(--n2);border-left:4px solid var(--g);border-radius:6px;padding:.8rem 1.1rem;text-align:left;width:min(1100px,94vw);font-size:clamp(1rem,1.2vw,1.5rem)}
 /* playbook */
 .pb{width:min(1100px,94vw);display:flex;flex-direction:column;gap:.9rem;text-align:left}
@@ -185,7 +186,7 @@ function render(){var m=$("m"),R=S.run;m.className="";$("br").textContent=(S.cfg
     html='<div class="kick">Scenario '+KS.qs[sidx].n+' of '+(SC/2)+' · '+esc(KS.qs[sidx].kl)+'</div><h2 class="title">'+esc(F(sc3.t))+'</h2><div class="two" style="grid-template-columns:1fr">'+sc3.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt '+(j===ans?"ans":"dim")+'"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(F(o))+(j===ans?' <b style="color:var(--g)">← '+esc(B())+'\'s choice</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+(j===ans?" ✓":"")+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,true)+'</div>'+(nt?'<div class="quote">“'+esc(nt)+'”</div>':"")+dayLine(sidx)+scoreRow()+cont(sidx===SC-1?"See the results":"Next scenario");
   }else if(key==="final"){
     var b=board(),top=b[0]?b[0].t:0,tied=b.filter(function(x){return x.t===top;}),bl2=blind(),it2=intensity();
-    html='<div class="kick">Who knows '+esc(B())+' best</div><h2 class="title">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"Nobody scored")+'</h2><div class="insight"><b>Real life winner</b> (knows what she actually wants): '+esc(win("rl"))+'</div><div class="insight"><b>Ideal world winner</b> (knows her sense of humour): '+esc(win("iw"))+'</div><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.t+' pts <span style="opacity:.7;font-weight:500">('+x.r+' ranking + '+x.rl+' real life + '+x.iw+' ideal world)</span></span></div>';}).join("")+'</div>'+
+    m.className="fin";html='<div class="kick">Who knows '+esc(B())+' best</div><h2 class="title" style="font-size:clamp(2rem,3.2vw,3.8rem)">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"Nobody scored")+'</h2><div class="insight"><b>Real life winner</b> (what she actually wants): '+esc(win("rl"))+' &nbsp;·&nbsp; <b>Ideal world winner</b> (her sense of humour): '+esc(win("iw"))+'</div><div class="lb sm">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.t+' pts <span style="opacity:.7;font-weight:500">('+x.r+' ranking + '+x.rl+' real life + '+x.iw+' ideal world)</span></span></div>';}).join("")+'</div>'+
       '<div class="insight"><b>Blind spots.</b> '+(bl2.length?bl2.slice(0,4).map(function(x){return esc(KS.items[x.i].s)+": we said about "+Math.round(x.avg)+", she said "+x.tru;}).join(" · "):"None. We read her well.")+'</div><div class="insight"><b>How strongly she feels.</b> '+esc(it2.msg)+'</div>'+
       (DATA.extra&&DATA.extra.trim()?'<div class="insight"><b>Something she wishes someone had done for her:</b> “'+esc(DATA.extra.trim())+'”</div>':"")+cont("Make the playbook");
   }else if(key==="playbook"){
@@ -233,4 +234,4 @@ load();
 render();
 if(TEST)window.__kg={S:function(){return S;},DATA:function(){return DATA;}};
 })();
-</script></body></html>
+</script><script src="assets/night-nav.js"></script></body></html>

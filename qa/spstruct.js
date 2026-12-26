@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const U='http://localhost:8124/stop-and-pose.html?test&fast';
-const cfg=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
+const cfg=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(Object.assign({shufP:false},o)))).toString('base64');
 const C={names:'Sue\nTina\nUna\nVera\nWilma\nXena\nYara',bride:'Sue',points:true,auto:true};
 const R=P=>P.evaluate(()=>{const r=window.__sp.S().run;return r&&{i:r.i,ph:r.phase,tot:Object.values(r.scores).reduce((a,b)=>a+b,0),h:(r.hist||[]).length,marks:r.marks.slice()}});
 async function toRank(P){await P.click('#main');for(let g=0;g<60&&(await R(P)).ph!=='freeze';g++)await sleep(100);await P.click('#main')}

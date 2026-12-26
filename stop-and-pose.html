@@ -102,8 +102,9 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 "use strict";
 var KEY="gcg-sp-v1", FAST=/[?&]fast\b/.test(location.search), TEST=/[?&]test\b/.test(location.search), AUD=/[?&]screen\b/.test(location.search);
 if(AUD)document.body.classList.add("aud");
-var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair | One slaps, one reels in shock","Bridal party group photo | Everyone squeezes in, big smiles","Dramatic proposal | pair | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
-var S = { cfg: { names: "", bride: "", poses: DEF_POSES, points: true, auto: true, shufN: false, shufP: false, dmin: 10, dmax: 25, hold: 5 }, run: null };
+var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair must | One slaps, one reels in shock","Bridesmaids group photo | group must | Everyone together, squeezed in, big smiles","Dramatic proposal | pair must | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair must | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
+var DEF_V=4;
+var S = { cfg: { names: "", bride: "", poses: DEF_POSES, points: true, auto: true, shufN: false, shufP: true, dmin: 10, dmax: 25, pv: DEF_V }, run: null };
 var tm = 0, ac = null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -111,10 +112,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg){S=o;}}catch(e){}}
 function $(id){return document.getElementById(id);}
 function parseNames(t){var seen={},out=[];String(t||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
-var FLAGS=/^(pair|must|pair must|must pair)$/i;
+var FLAGS=/^((pair|must|group)\s*)+$/i;
 function parsePoses(t){var out=[];String(t||"").split("\n").forEach(function(l){l=l.trim();if(!l)return;var p=l.split("|").map(function(x){return x.trim();});if(!p[0])return;
-  if(p.length===2&&!FLAGS.test(p[1]))out.push({n:p[0],p:false,m:false,h:p[1]});
-  else out.push({n:p[0],p:/pair/i.test(p[1]||""),m:/must/i.test(p[1]||""),h:p[2]||""});});return out;}
+  if(p.length===2&&!FLAGS.test(p[1]))out.push({n:p[0],p:false,m:false,g:false,h:p[1]});
+  else{var gr=/group/i.test(p[1]||"");out.push({n:p[0],p:!gr&&/pair/i.test(p[1]||""),m:/must/i.test(p[1]||""),g:gr,h:p[2]||""});}});return out;}
 function clearTimers(){clearTimeout(tm);tm=0;}
 // ---------- playlist (your own files, kept on this device, played inside the game)
 var music={on:false,list:[],q:[],a:null,fails:0};
@@ -130,19 +131,18 @@ function tone(f,d,type,v){try{ac=ac||new (window.AudioContext||window.webkitAudi
 function beepStop(){tone(880,.25,"square",.2);setTimeout(function(){tone(660,.35,"square",.2);},200);}
 function shutter(){tone(1800,.05,"square",.18);setTimeout(function(){tone(1200,.08,"square",.18);},70);}
 // ---------- building a game
-function makeGroups(posers,bride,last){
-  var best=null,tries=0;
-  while(tries++<40){
+function pk(a,b){return a<b?a+"|"+b:b+"|"+a;}
+function pairsOf(g){var o=[];for(var i=0;i<g.length;i++)for(var j=i+1;j<g.length;j++)o.push(pk(g[i],g[j]));return o;}
+function makeGroups(posers,used){
+  var best=null,bc=1e9;
+  for(var t=0;t<400&&bc>0;t++){
     var a=shuf(posers),g=[];
     while(a.length>3||a.length===2){g.push([a.shift(),a.shift()]);}
     if(a.length)g.push(a.splice(0,a.length));
-    best=g;
-    if(!bride||!last[bride])break;
-    var mine=null;g.forEach(function(x){if(x.indexOf(bride)>-1)mine=x;});
-    var partners=mine?mine.filter(function(n){return n!==bride;}):[];
-    if(!partners.some(function(n){return last[bride].indexOf(n)>-1;}))break;
+    var c=0;g.forEach(function(x){pairsOf(x).forEach(function(k){if(used[k])c+=used[k];});});
+    if(c<bc){bc=c;best=g;}
   }
-  if(bride){var m=null;best.forEach(function(x){if(x.indexOf(bride)>-1)m=x;});last[bride]=(last[bride]||[]).concat(m?m.filter(function(n){return n!==bride;}):[]);}
+  best.forEach(function(x){pairsOf(x).forEach(function(k){used[k]=(used[k]||0)+1;});});
   return best;
 }
 function buildRun(cfg){
@@ -157,7 +157,7 @@ function buildRun(cfg){
   var rounds=[],last={};
   photogs.forEach(function(ph,i){
     var pose=poses[i%poses.length],posers=names.filter(function(n){return n!==ph;});
-    var groups=pose.p?makeGroups(posers,bride,last):posers.map(function(n){return [n];});
+    var groups=pose.g?[posers.slice()]:(pose.p?makeGroups(posers,last):posers.map(function(n){return [n];}));
     rounds.push({pose:pose,photog:ph,groups:groups,ranks:null,skipped:false});
   });
   var sc={};names.forEach(function(n){sc[n]=0;});
@@ -196,7 +196,8 @@ function frame(R){
   var cur=STEP_OF[R.phase];if(cur===3&&!R.pts)cur=2;
   st.innerHTML=STEPS.filter(function(_,k){return R.pts||k<3;}).map(function(n,k){return '<span class="st'+(k===cur?" on":(k<cur?" past":""))+'">'+n+'</span>';}).join("");
 }
-function pairsHtml(r){return r.pose.p?'<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div>':"";}
+function glabel(r,x){return r.pose.g?"Everyone together":label(x);}
+function pairsHtml(r){if(r.pose.g)return '<div class="row"><div class="pair">Everyone together, no one left out</div></div>';return r.pose.p?'<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div>':"";}
 function render(){var R=S.run,m=$("m");m.className=R?"":"top";frame(R);
   if(!R){if(AUD){m.className="";m.innerHTML='<div class="pose">Stop and Pose</div><div class="instr">Waiting for the host to start the game.</div>';$("dock").innerHTML="";return;}setup(m);$("dock").innerHTML="";return;}
   var r=R.rounds[R.i];
@@ -212,8 +213,8 @@ function render(){var R=S.run,m=$("m");m.className=R?"":"top";frame(R);
     if(R.marks.length!==r.groups.length){R.marks=r.groups.map(function(){return null;});}
     var done=R.marks.every(function(v){return v!==null;});
     var rows=r.groups.map(function(x,gi){
-      var ctl=AUD?'<span class="badge">'+(R.marks[gi]===null||R.marks[gi]===undefined?"…":R.marks[gi])+'</span>':'<span class="sbtns">'+[0,1,2,3,4,5].map(function(v){return '<button class="sc'+(R.marks[gi]===v?" on":"")+'" data-mark="'+gi+':'+v+'" aria-label="Score '+v+' for '+esc(label(x))+'">'+v+'</button>';}).join("")+'</span>';
-      return '<div class="jrow"><span class="jn">'+esc(label(x))+'</span>'+ctl+'</div>';}).join("");
+      var ctl=AUD?'<span class="badge">'+(R.marks[gi]===null||R.marks[gi]===undefined?"…":R.marks[gi])+'</span>':'<span class="sbtns">'+[0,1,2,3,4,5].map(function(v){return '<button class="sc'+(R.marks[gi]===v?" on":"")+'" data-mark="'+gi+':'+v+'" aria-label="Score '+v+' for '+esc(glabel(r,x))+'">'+v+'</button>';}).join("")+'</span>';
+      return '<div class="jrow"><span class="jn">'+esc(glabel(r,x))+'</span>'+ctl+'</div>';}).join("");
     m.innerHTML='<div class="kick">Round '+(R.i+1)+' · '+esc(r.pose.n)+'</div><h2 class="pose2">Score the poses</h2><div class="instr"><b>'+esc(r.photog)+'</b> is judging.'+(AUD?"":" Tap a score from 0 to 5 for each person.")+'</div><div class="rows'+(r.groups.length>4?" two":"")+'">'+rows+'</div><div class="row"><button class="cta" id="main" data-main'+(done?"":" disabled")+'>Save and continue</button><button class="ghost" id="skipv">Skip scoring</button></div>';
   }else if(R.phase==="final"){final(m,R);dockRender();return;}
   bind();
@@ -246,7 +247,7 @@ function setup(m){
   '<div class="toggles"><label class="chk"><input id="pt" type="checkbox"'+(c.points?" checked":"")+'> The photographer scores everyone out of 5</label><label class="chk"><input id="au" type="checkbox"'+(c.auto?" checked":"")+'> The screen calls STOP by itself</label>'+
   '<label class="chk"><input id="sn" type="checkbox"'+(c.shufN?" checked":"")+'> Shuffle who photographs when</label><label class="chk"><input id="sp" type="checkbox"'+(c.shufP?" checked":"")+'> Shuffle the poses</label></div>'+
   '<div class="field"><label for="mf">Music for the night (optional)</label><input id="mf" type="file" accept="audio/*" multiple><div class="note" id="ml">'+(music.list.length?esc(music.list.length+" song"+(music.list.length>1?"s":"")+" ready: "+music.list.slice(0,4).map(function(t){return t.name;}).join(", ")+(music.list.length>4?" and more":"")):"No songs yet. Pick songs from this device and they play inside the game, stopping by themselves. Without songs the screen beeps and you play your own music.")+'</div>'+(music.list.length?'<div><button class="ghost" id="mc" type="button">Remove the songs</button></div>':"")+'</div></section>'+
-  '<section class="sec"><div class="sn">03</div><h2>Pose deck</h2><label for="ps">Your poses</label><textarea id="ps" style="min-height:14rem">'+esc(c.poses)+'</textarea><div class="note" id="pl"></div><div class="note">One pose per line: <b>Pose | hint</b>. Put <b>pair</b> in the middle for a partner pose, or <b>must</b> for a pose that always plays: <b>Pose | pair | hint</b>. Spare poses are fine; one is used per photographer.</div></section>'+
+  '<section class="sec"><div class="sn">03</div><h2>Pose deck</h2><label for="ps">Your poses</label><textarea id="ps" style="min-height:14rem">'+esc(c.poses)+'</textarea><div class="note" id="pl"></div><div class="note">One pose per line: <b>Pose | hint</b>. Put <b>pair</b> in the middle for a partner pose (new partners every time), <b>group</b> for one photo of everyone together, and <b>must</b> for a pose that always plays: <b>Pose | pair must | hint</b>. Spare poses are fine; one is used per photographer.</div></section>'+
   '<div id="er" class="err"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button><span class="note">Ready to play? Your game begins here.</span></div></div>';
   bind();counts();
 }
@@ -282,7 +283,8 @@ document.addEventListener("keydown",function(e){
   if(e.key===" "||e.key==="Enter"){e.preventDefault();mainAction();}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}
 });
-load();if(S.run&&!S.run.marks)S.run=null;if(S.run&&S.run.phase==="snap")S.run.phase="freeze";
+load();if(S.cfg.pv!==DEF_V){S.cfg.poses=DEF_POSES;S.cfg.shufP=true;S.cfg.pv=DEF_V;S.run=null;save();}
+if(S.run&&!S.run.marks)S.run=null;if(S.run&&S.run.phase==="snap")S.run.phase="freeze";
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||AUD)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));["names","bride","poses","points","auto","shufN","shufP","dmin","dmax"].forEach(function(k){if(o[k]!==undefined)S.cfg[k]=o[k];});S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(AUD){window.addEventListener("storage",function(e){if(e.key===KEY){load();if(S.run&&S.run.phase==="snap")S.run.phase="freeze";render();}});}

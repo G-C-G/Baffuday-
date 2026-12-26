@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const U='http://localhost:8124/stop-and-pose.html?test&fast';
-const cfg=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
+const cfg=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(Object.assign({shufP:false},o)))).toString('base64');
 const NAMES=['Sue','Tina','Una','Vera','Wilma','Xena','Yara'];
 async function play(P,{vote=true,skip=false}={}){
   const log=[];
@@ -38,6 +38,11 @@ const hi=await P.evaluate(()=>{const R=window.__sp.S().run,r=R.rounds[0];const b
 T('pose is the headline, photographer is a smaller footnote and judge',hi.big===hi.pose&&hi.fs>hi.ff*2&&/is the photographer and judge/.test(hi.foot)&&hi.foot.includes(hi.ph),JSON.stringify(hi));
 const log=await play(P);
 const ph=log.map(x=>x.ph);
+const prs=log.filter(x=>x.pair);const seen={};let rep=0;prs.forEach(x=>x.groups.forEach(g=>{for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){const k=[g[a],g[b]].sort().join('|');if(seen[k])rep++;seen[k]=1}}));
+T('partner poses never repeat a pair across the night',prs.length===3&&rep===0,prs.length+' partner rounds, '+rep+' repeats');
+const gp=log.find(x=>/group photo/i.test(x.pose));
+T('the group photo is one group of everyone except the photographer',!!gp&&gp.groups.length===1&&gp.groups[0].length===6&&!gp.groups[0].includes(gp.ph),gp&&JSON.stringify(gp.groups));
+T('the group photo is always in the night',!!gp);
 T('the bride never photographs',!ph.includes('Sue'),ph.join());
 T('everyone else photographs exactly once',new Set(ph).size===6&&ph.length===6);
 T('the bride poses in every round',log.every(x=>x.groups.some(g=>g.includes('Sue'))));

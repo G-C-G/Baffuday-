@@ -78,7 +78,11 @@ T('projector view shows the pose headline',(await A.evaluate(()=>document.queryS
 T('projector view has no buttons or host dock',!(await vis(A,'#main'))&&!(await vis(A,'#dock'))&&!(await vis(A,'#go')));
 await P.click('#main');await sleep(500);
 T('projector follows the host into the dance',/DANCE/.test(await A.evaluate(()=>document.getElementById('m').innerText)));
+const hd=await P.evaluate(()=>{const f=e=>e?parseFloat(getComputedStyle(e).fontSize):0;return {pose:f(document.querySelector('.pose')),state:f(document.querySelector('.state'))}});
+T('the pose is louder than the DANCE label',hd.pose>hd.state*2,JSON.stringify(hd));
 await P.evaluate(()=>window.__sp.enter('freeze'));await sleep(400);
+const hf=await P.evaluate(()=>{const f=e=>e?parseFloat(getComputedStyle(e).fontSize):0;return {pose:f(document.querySelector('.pose')),state:f(document.querySelector('.state'))}});
+T('the pose is louder than the FREEZE label',hf.pose>hf.state*2,JSON.stringify(hf));
 T('projector shows FREEZE',/FREEZE/.test(await A.evaluate(()=>document.getElementById('m').innerText)));
 await P.click('#main');await sleep(300);const nn=await P.evaluate(()=>document.querySelectorAll('.jrow').length);
 await P.locator('[data-mark="0:5"]').click();await sleep(400);

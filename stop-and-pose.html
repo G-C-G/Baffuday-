@@ -24,9 +24,10 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 main.top{justify-content:flex-start;padding-top:1.5rem}
 /* ---- type: serif for the drama, sans for everything you read */
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
-.pose{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,4vw,5rem);line-height:1.05;max-width:18em}
+.pose{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3.2rem,6.6vw,8.6rem);line-height:1.02;max-width:14em}
 .pose2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(2rem,3.2vw,4rem);line-height:1.05}
-.state{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3.4rem,5vw,6.5rem);line-height:1}
+.state{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g);font-size:clamp(1.6rem,2.4vw,3.2rem);line-height:1}
+.state.wrap{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.02em;text-transform:none;color:var(--yl);font-size:clamp(3rem,5vw,6.4rem)}
 .huge{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(5rem,12vw,14rem);line-height:.95;letter-spacing:.02em}
 .instr{font-size:clamp(1.15rem,1.3vw,1.7rem);max-width:34em;opacity:.95}
 .who{font-size:clamp(1rem,.95vw,1.25rem);color:var(--y);opacity:.9}
@@ -204,9 +205,9 @@ function render(){var R=S.run,m=$("m");m.className=R?"":"top";frame(R);
     var g=pairsHtml(r);if(g&&r.groups.some(function(x){return x.length>2;}))g+='<div class="note">One group of three, because the numbers are odd.</div>';
     m.innerHTML='<div class="kick">Everyone poses as</div><div class="pose big">'+esc(r.pose.n)+'</div>'+(r.pose.h?'<div class="instr">'+esc(r.pose.h)+'.</div>':"")+g+'<div class="row"><button class="cta" id="main" data-main>Start the music</button></div>'+who+'<div class="note hostonly">Press space to go on</div>';
   }else if(R.phase==="dance"){
-    m.innerHTML='<div class="rings"><div class="huge pulse">DANCE!</div></div><div class="instr">Keep moving. When the music stops, freeze as <b>'+esc(r.pose.n)+'</b>.</div><div class="row"><button class="cta" id="main" data-main>Stop now</button></div>'+who+'<div class="note hostonly">'+(music.list.length?"The music is playing from the game and will stop by itself.":(R.auto?"The screen will call STOP by itself. Stop your music when you hear the beep.":"Press space when you stop the music."))+'</div>';
+    m.innerHTML='<div class="state pulse">Dance!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Keep moving. When the music stops, freeze like this.</div><div class="row"><button class="cta" id="main" data-main>Stop now</button></div>'+who+'<div class="note hostonly">'+(music.list.length?"The music is playing from the game and will stop by itself.":(R.auto?"The screen will call STOP by itself. Stop your music when you hear the beep.":"Press space when you stop the music."))+'</div>';
   }else if(R.phase==="freeze"||R.phase==="snap"){
-    m.innerHTML='<div class="state">FREEZE!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Hold your pose!</div><div class="row"><button class="cta" id="main" data-main>Photo taken</button></div><div class="who foot">'+esc(r.photog)+' takes the picture, then continues.</div><div class="note hostonly">Press space when the photo is done</div>';
+    m.innerHTML='<div class="state">Freeze!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Hold your pose!</div><div class="row"><button class="cta" id="main" data-main>Photo taken</button></div><div class="who foot">'+esc(r.photog)+' takes the picture, then continues.</div><div class="note hostonly">Press space when the photo is done</div>';
   }else if(R.phase==="rank"){
     if(R.marks.length!==r.groups.length){R.marks=r.groups.map(function(){return null;});}
     var done=R.marks.every(function(v){return v!==null;});
@@ -227,7 +228,7 @@ function final(m,R){
   var b=board(R),top=b.length?b[0].a:0,tied=b.filter(function(x){return x.a===top;});
   var lb=R.pts?'<div class="kick">Winner of Stop and Pose</div><div class="pose">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"No scores were given")+'</div><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.a.toFixed(1)+' avg · '+x.t+' pts</span></div>';}).join("")+'</div><div class="note">Ranked by average score out of 5, so it is fair for people who posed in fewer rounds.</div>':'<div class="kick">Scoring was off</div>';
   var fav=R.bride?'<div class="kick">'+esc(R.bride)+', pick the photo of the night</div><div class="row">'+R.rounds.map(function(x,i){return '<button class="chip'+(R.fav===i?" on":"")+'" data-fav="'+i+'">'+(i+1)+'. '+esc(x.pose.n)+'</button>';}).join("")+'</div>'+(R.fav>-1?'<div class="pose2">Photo of the night: '+esc(R.rounds[R.fav].pose.n)+'</div><div class="instr">Taken by '+esc(R.rounds[R.fav].photog)+'</div>':""):"";
-  m.innerHTML='<div class="state">THAT\'S A WRAP</div>'+lb+fav+'<div class="row hostonly"><a class="btn cta" href="bridal-night.html">See the night so far</a><button class="ghost" id="edit">Back to setup</button><button class="ghost" id="again">Play again</button></div>';
+  m.innerHTML='<div class="state wrap">That\'s a wrap</div>'+lb+fav+'<div class="row hostonly"><a class="btn cta" href="bridal-night.html">See the night so far</a><button class="ghost" id="edit">Back to setup</button><button class="ghost" id="again">Play again</button></div>';
   bind();
 }
 function counts(){var n=parseNames($("nm").value),b=n.indexOf($("br").value)>-1,po=parsePoses($("ps").value);

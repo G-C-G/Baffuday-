@@ -30,7 +30,7 @@ button.p.g{background:transparent;color:var(--y);border-color:var(--y);flex:0 0 
 button.p:disabled{opacity:.35}
 .err{color:var(--g);font-weight:700}
 .code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;max-height:5rem}
-.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
+.rr{display:flex;align-items:center;gap:.6rem;background:var(--n2);border-radius:8px;padding:.5rem .6rem;position:relative}.rr.drag{z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5);background:var(--n3,#14503D)}#rl{display:flex;flex-direction:column;gap:.45rem}.hd{font-size:1.6rem;line-height:1;padding:.4rem .5rem;cursor:grab;touch-action:none;color:var(--y);user-select:none}.rr .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--y);color:var(--n);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}.rx{flex:1;font-size:.98rem}.mv{display:flex;gap:.25rem}.mv button{width:2.4rem;height:2.4rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;cursor:pointer}.mv button:disabled{opacity:.25}.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
 </style></head><body>
 <header><span>The bride's file</span><span id="pg"></span></header>
 <main id="m"></main>
@@ -60,11 +60,25 @@ function draw(){
     nav(false,"Begin",true,function(){D.step=1;save();draw();});
   }else if(s===1){
     var done=D.rank.length===N;
-    m.innerHTML='<div class="k">Part one</div><h2>What would upset you <i>most?</i></h2><p class="soft">Tap these in order. Your first tap is the one that would upset you or leave you feeling least supported <b>the most</b>. Your last tap is the one you could shrug off.</p>'+
-      KS.items.map(function(it,i){var p=D.rank.indexOf(i);return '<button class="opt'+(p>-1?" on":"")+'" data-i="'+i+'"><span class="b">'+(p>-1?p+1:"")+'</span><span>'+esc(it.t)+'</span></button>';}).join("")+
+    var unr=KS.items.map(function(_,i){return i;}).filter(function(i){return D.rank.indexOf(i)<0;});
+    m.innerHTML='<div class="k">Part one</div><h2>What would upset you <i>most?</i></h2><p class="soft">Tap a situation to place it. The first one is what would upset you or leave you feeling least supported <b>the most</b>. Change your mind any time: drag the &#8801; handle, use the arrows, or &#10005; to take one out.</p>'+
+      (D.rank.length?'<div class="k" style="margin-top:.4rem">Your order, most upsetting first</div><div id="rl">'+D.rank.map(function(i,k){return '<div class="rr"><span class="hd" data-h="'+k+'" role="button" aria-label="Drag to reorder">&#8801;</span><span class="b">'+(k+1)+'</span><span class="rx">'+esc(KS.items[i].t)+'</span><span class="mv"><button data-up="'+k+'" aria-label="Move up"'+(k===0?" disabled":"")+'>&#9650;</button><button data-dn="'+k+'" aria-label="Move down"'+(k===D.rank.length-1?" disabled":"")+'>&#9660;</button><button data-rm="'+k+'" aria-label="Remove">&#10005;</button></span></div>';}).join("")+'</div>':"")+
+      (unr.length?'<div class="k" style="margin-top:.4rem">'+(D.rank.length?"Still to place":"Tap to place")+'</div>'+unr.map(function(i){return '<button class="opt" data-i="'+i+'"><span class="b"></span><span>'+esc(KS.items[i].t)+'</span></button>';}).join(""):"")+
       '<div style="display:flex;gap:.7rem"><button class="p g" id="ud"'+(D.rank.length?"":" disabled")+'>Undo last</button><button class="p g" id="so"'+(D.rank.length?"":" disabled")+'>Start over</button></div>';
-    document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(D.rank.indexOf(i)<0){D.rank.push(i);save();draw();}};});
-    $("ud").onclick=function(){D.rank.pop();save();draw();};$("so").onclick=function(){D.rank=[];save();draw();};
+    var redraw=function(){var y=window.scrollY;save();draw();window.scrollTo(0,y);};
+    document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(D.rank.indexOf(i)<0){D.rank.push(i);redraw();}};});
+    document.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-up");if(k>0){var t=D.rank[k];D.rank[k]=D.rank[k-1];D.rank[k-1]=t;redraw();}};});
+    document.querySelectorAll("[data-dn]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-dn");if(k<D.rank.length-1){var t=D.rank[k];D.rank[k]=D.rank[k+1];D.rank[k+1]=t;redraw();}};});
+    document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){D.rank.splice(+b.getAttribute("data-rm"),1);redraw();};});
+    document.querySelectorAll("[data-h]").forEach(function(h){h.onpointerdown=function(e){e.preventDefault();
+      var k=+h.getAttribute("data-h"),rows=[].slice.call(document.querySelectorAll(".rr")),row=rows[k],y0=e.clientY;
+      var mids=rows.map(function(r){var b=r.getBoundingClientRect();return b.top+b.height/2;});
+      row.classList.add("drag");try{h.setPointerCapture(e.pointerId);}catch(x){}
+      h.onpointermove=function(ev){row.style.transform="translateY("+(ev.clientY-y0)+"px)";};
+      h.onpointerup=h.onpointercancel=function(ev){h.onpointermove=h.onpointerup=h.onpointercancel=null;var y=mids[k]+(ev.clientY-y0),to=0;
+        for(var j=0;j<mids.length;j++){if(j!==k&&mids[j]<y)to++;}
+        if(to!==k){var it=D.rank.splice(k,1)[0];D.rank.splice(to,0,it);}redraw();};};});
+    $("ud").onclick=function(){D.rank.pop();redraw();};$("so").onclick=function(){D.rank=[];redraw();};
     nav(true,"Continue",done,function(){D.step=2;save();draw();});
   }else if(s===2){
     var ok=D.rate.every(function(v){return v!==null;});

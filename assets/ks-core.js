@@ -1,7 +1,7 @@
 /* Know the bride: shared content and sealing. No names in here on purpose: names come from the link. */
 (function(){
 "use strict";
-var KS={cv:1,
+var KS={cv:2,
  items:[
   {s:"Photographer late",t:"The photographer is late or missing"},
   {s:"Timeline slips",t:"My own timeline slips behind"},
@@ -12,19 +12,30 @@ var KS={cv:1,
   {s:"Hair, makeup, outfit",t:"My hair, makeup or outfit has a problem"},
   {s:"No time to breathe",t:"I get no time to eat, sit or breathe"}],
  scenarios:[
-  {t:"The photographer is late",d:"Portraits are due to start and the photographer has not arrived.",
-   o:["Call them, sort it, and only tell her once there is a plan.","Tell her straight away so she decides.","A bridesmaid starts taking photos on a phone until they arrive.","Re-order the programme so nothing important happens before they arrive."]},
-  {t:"The programme is an hour behind",d:"Everything is running late and guests are getting restless.",
-   o:["Cut something from the programme without asking her.","Ask her what to cut.","Keep everything and let it run late.","Quietly speak to the MC and keep her out of it."]},
-  {t:"A relative changes the plan in public",d:"An aunty or relative wants something different, in front of the guests.",
-   o:["Smile, step in and redirect them.","Pull her aside and let her decide.","Say yes now and sort it out later.","Send the family spokesman or the MC to deal with it."]},
-  {t:"The food runs short",d:"Guests are still arriving and the caterer says there may not be enough.",
-   o:["Fix it quietly. Nobody tells her.","Tell her and let her decide.","Order more food immediately, whatever it costs.","Make sure she and the wedding party eat first."]},
-  {t:"She is overwhelmed in the middle of the day",d:"She is tearful, tired or upset and the day is not over.",
-   o:["Give her space and stay close by.","A hug, and a bridesmaid stays with her.","Take everything off her plate and send people away.","Make her laugh and lift the mood."]}],
+  {t:"Auntie has hijacked the microphone",d:"Auntie was meant to give a two-minute speech. She is now explaining the history of the family, her childhood, and how she helped raise the bride.",
+   r:["Ask the MC to politely wrap up the speech.","Find a natural moment to move the programme along.","Have someone discreetly speak to the family representative.","Let her finish, then adjust the programme."],
+   f:["Stage a full bridesmaid rescue mission for the microphone.","Send another auntie to challenge her for microphone supremacy.","Announce that Auntie's microphone licence has expired.","Have the DJ play her exit music while two bridesmaids escort the microphone offstage."]},
+  {t:"The marriage-list envelope has disappeared",d:"The envelope containing something important for the ceremony cannot be found. Both families are waiting.",
+   r:["Check with the person responsible for keeping it.","Quietly retrace where it was last seen.","Inform the appropriate family representative and agree on a solution.","Check whether a backup arrangement exists."],
+   f:["Announce that the envelope has been kidnapped and negotiations have begun.","Put the entire bridal party under investigation.","Set up a full crime scene with yellow tape around the last known location.","Offer a reward, a plate of jollof and lifetime bragging rights for its return."]},
+  {t:"The photographer is late",d:"The photographer is nowhere to be found, and the planned photo schedule is falling apart.",
+   r:["Call the photographer and confirm their arrival time.","Ask the second photographer or another vendor for help.","Start taking important photos on their phones.","Adjust the photo schedule to protect the most important shots."],
+   f:["Declare a national emergency and assemble a search party.","Appoint every guest with an iPhone as an official wedding photographer.","Make one bridesmaid recreate the photographer's entire portfolio with a disposable camera.","Put the photographer's face on the projector with the words: HAVE YOU SEEN THIS PERSON?"]},
+  {t:"The food is running out",d:"Guests are still arriving, but the caterer says the food may not be enough.",
+   r:["Speak to the caterer about additional portions.","Find out how much food is left and prioritise serving fairly.","Check whether nearby food can be ordered quickly.","Make sure the bride and immediate family have eaten."],
+   f:["Appoint a Minister of Jollof and National Food Security.","Lock the remaining jollof in a room and issue portions by appointment.","Announce that the kitchen has been shut down for an international investigation.","Introduce a seven-course air-tasting experience."]},
+  {t:"A bridesmaid has disappeared",d:"The bride needs everyone for photographs, but one bridesmaid has vanished.",
+   r:["Call and message her to find out where she is.","Ask someone nearby to check the last place she was seen.","Adjust the photographs and programme while waiting.","Ask another trusted person to help temporarily."],
+   f:["Put her face on the projector with a missing-person announcement.","Replace her with a life-size cardboard cut-out.","Announce her name every 30 seconds until she materialises.","Report her disappearance to Interpol and suspend all bridesmaid privileges."]},
+  {t:"The sound system stops working",d:"The MC is speaking, but nobody can hear anything.",
+   r:["Alert the sound technician immediately.","Ask the MC to pause while the issue is fixed.","Find a backup microphone or speaker.","Adjust the programme until the sound returns."],
+   f:["Appoint the loudest bridesmaid as the human loudspeaker.","Make the entire audience repeat everything the MC says.","Hire a brass band from the nearest street corner.","Declare the wedding a silent retreat and continue with hand gestures."]}],
  extra:"One thing you wish someone had done for you at a past wedding or big event",
  LET:"ABCDEFGH"
 };
+KS.qs=[];KS.scenarios.forEach(function(sc,i){
+  KS.qs.push({t:sc.t,d:sc.d,o:sc.r,n:i+1,kl:"Real life",ask:"What would she actually want her bridesmaids to do in real life?"});
+  KS.qs.push({t:sc.t,d:sc.d,o:sc.f,n:i+1,kl:"In an ideal world",ask:"In an ideal world, with absolutely no consequences, what would she secretly love to happen?"});});
 function b64(u8){var s="";for(var i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s);}
 function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
 function deriveKey(pass,salt,use){var enc=new TextEncoder();

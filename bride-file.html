@@ -40,7 +40,7 @@ button.p:disabled{opacity:.35}
 (function(){
 "use strict";
 var KEY="gcg-bf-v1",TEST=/[?&]test\b/.test(location.search);
-var N=KS.items.length,SC=KS.scenarios.length,LT="ABCDEFGH";
+var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH";
 var D={step:0,rank:[],rate:[],pick:[],own:[],note:[],extra:"",name:"",code:""};
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.rank)D=o;}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
@@ -87,11 +87,11 @@ function draw(){
     document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-r").split(":");D.rate[+p[0]]=+p[1];save();var y=window.scrollY;draw();window.scrollTo(0,y);};});
     nav(true,"Continue",ok,function(){D.step=3;save();draw();});
   }else if(s>=3&&s<3+SC){
-    var k=s-3,sc=KS.scenarios[k];
-    m.innerHTML='<div class="k">Part two · '+(k+1)+' of '+SC+'</div><h2>'+esc(sc.t)+'</h2><p class="soft">'+esc(sc.d)+' How would you want your people to handle it?</p>'+
+    var k=s-3,sc=KS.qs[k];
+    m.innerHTML='<div class="k">Part two · scenario '+sc.n+' of '+(SC/2)+' · '+esc(sc.kl)+'</div><h2>'+esc(sc.t)+'</h2><p class="soft">'+esc(sc.d)+'</p><p><b>'+(sc.kl==="Real life"?'What do you actually want your bridesmaids to do, in real life?':'In an ideal world, with no consequences at all, what would you secretly love to happen?')+'</b></p>'+
       sc.o.map(function(o,j){return '<button class="opt'+(D.pick[k]===j?" on":"")+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(o)+'</span></button>';}).join("")+
       '<button class="opt'+(D.pick[k]===-1?" on":"")+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+(D.pick[k]===-1?'<label for="ow">Your own solution</label><textarea id="ow" placeholder="What should they do?">'+esc(D.own[k])+'</textarea>':"")+
-      '<label for="nt">In your own words (optional): what do you want, and what should nobody ever do?</label><textarea id="nt">'+esc(D.note[k])+'</textarea>';
+      '<label for="nt">'+(sc.kl==="Real life"?"In your own words (optional): what do you want, and what should nobody ever do?":"Anything to add? (optional)")+'</label><textarea id="nt">'+esc(D.note[k])+'</textarea>';
     document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.pick[k]=+b.getAttribute("data-j");save();draw();};});
     $("nt").oninput=function(){D.note[k]=$("nt").value;save();};
     if($("ow"))$("ow").oninput=function(){D.own[k]=$("ow").value;save();};

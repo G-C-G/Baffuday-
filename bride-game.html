@@ -86,7 +86,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 (function(){
 "use strict";
 var KEY="gcg-ks-v1",TEST=/[?&]test\b/.test(location.search);
-var N=KS.items.length,SC=KS.scenarios.length,LET=KS.LET,OL="ABCDEFGH";
+var N=KS.items.length,SC=KS.qs.length,LET=KS.LET,OL="ABCDEFGH";
 var S={cfg:{names:"",bride:"the bride"},sealed:"",run:null},DATA=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
@@ -96,7 +96,7 @@ function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEa
 function B(){return S.cfg.bride||"the bride";}
 /* ---- plan */
 var PLAN=["rank:enter","rank:show","rank:reveal"];
-KS.scenarios.forEach(function(_,i){PLAN.push("s"+i+":enter","s"+i+":show","s"+i+":reveal");});
+KS.qs.forEach(function(_,i){PLAN.push("s"+i+":enter","s"+i+":show","s"+i+":reveal");});
 PLAN.push("final","playbook");
 function idx(k){return PLAN.indexOf(k);}
 function fresh(){return {step:0,rank:{},pick:{},cur:null,tmp:[],owners:{},hist:[]};}
@@ -109,7 +109,7 @@ function pos(o){var p=[];o.forEach(function(it,k){p[it]=k;});return p;}
 function rankPts(g,t){var a=pos(g),b=pos(t),s=0;for(var i=0;i<N;i++){var d=Math.abs(a[i]-b[i]);s+=d===0?3:(d===1?1:0);}return s;}
 function totals(){var R=S.run,nm=names(),out={};nm.forEach(function(n){out[n]={rank:0,sc:0,t:0};});if(!DATA)return out;
   if(R.step>=idx("rank:reveal"))nm.forEach(function(n){if(R.rank[n])out[n].rank=rankPts(R.rank[n],DATA.rank);});
-  KS.scenarios.forEach(function(_,i){if(R.step>=idx("s"+i+":reveal"))nm.forEach(function(n){if(R.pick[n]&&R.pick[n][i]===DATA.pick[i]&&DATA.pick[i]>=0)out[n].sc+=3;});});
+  KS.qs.forEach(function(_,i){if(R.step>=idx("s"+i+":reveal"))nm.forEach(function(n){if(R.pick[n]&&R.pick[n][i]===DATA.pick[i]&&DATA.pick[i]>=0)out[n].sc+=3;});});
   nm.forEach(function(n){out[n].t=out[n].rank+out[n].sc;});return out;}
 function board(){var t=totals();return names().map(function(n){return {n:n,r:t[n].rank,s:t[n].sc,t:t[n].t};}).sort(function(a,b){return b.t-a.t||a.n.localeCompare(b.n);});}
 function blind(){var R=S.run,nm=names().filter(function(n){return R.rank[n];}),tp=pos(DATA.rank),out=[];
@@ -153,7 +153,7 @@ function setup(m){var c=S.cfg;m.className="top";
 function render(){var m=$("m"),R=S.run;m.className="";
   if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);return;}
   var key=PLAN[R.step],nm=names(),part=key.split(":"),sidx=/^s\d+$/.test(part[0])?+part[0].slice(1):-1;
-  $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Part 2 · Scenario "+(sidx+1)+" / "+SC);
+  $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
   var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
   if(needData){m.innerHTML=unlockPanel("");dockRender();bindUnlock();return;}
   if(key==="rank:enter"){
@@ -170,15 +170,15 @@ function render(){var m=$("m"),R=S.run;m.className="";
     html='<div class="kick">Part 1 · The ranking</div><h2 class="title">'+esc(B())+'\'s real order</h2>'+rankGrid(true)+'<div class="insight"><b>How strongly she feels.</b> '+esc(it.msg)+(it.low.length?' Low in her list but still 7 or more: '+it.low.map(function(i){return esc(KS.items[i].s)+" ("+DATA.rate[i]+")";}).join(", ")+'.':"")+'</div>'+
       '<div class="insight"><b>Where we are all wrong.</b> '+(bl.length?bl.slice(0,4).map(function(b){return esc(KS.items[b.i].s)+": we said about "+Math.round(b.avg)+", she said "+b.tru;}).join(" · "):"No big blind spots. We read her well here.")+'</div>'+scoreRow()+cont("On to the scenarios");
   }else if(sidx>=0&&part[1]==="enter"){
-    var sc=KS.scenarios[sidx],dn=nm.every(function(n){return R.pick[n]&&R.pick[n][sidx]!==undefined;});
+    var sc=KS.qs[sidx],dn=nm.every(function(n){return R.pick[n]&&R.pick[n][sidx]!==undefined;});
     var rw=nm.map(function(n){var p=R.pick[n]&&R.pick[n][sidx];return '<div class="who"><b>'+esc(n)+'</b>'+(p!==undefined&&p!==null?'<span class="st">Locked ✓</span>':sc.o.map(function(_,j){return j;}).concat([-1]).map(function(j){return '<button class="ltr" data-p="'+esc(n)+':'+j+'">'+(j<0?"+":OL[j])+'</button>';}).join(""))+'</div>';}).join("");
-    html='<div class="kick">Part 2 · Scenario '+(sidx+1)+' of '+SC+'</div><h2 class="title">'+esc(sc.t)+'</h2><div class="instr">'+esc(sc.d)+' How would '+esc(B())+' want it handled? Choose on paper first. No changing it once it is handed in.</div><div class="two"><div class="card">'+sc.o.map(function(o,j){return '<div class="it"><span class="lt">'+OL[j]+'</span><span>'+esc(o)+'</span></div>';}).join("")+'</div><div class="card"><div class="kick">Papers</div>'+rw+'</div></div>'+cont("Show everyone\'s choices",dn);
+    html='<div class="kick">Scenario '+KS.qs[sidx].n+' of '+(SC/2)+' · '+esc(KS.qs[sidx].kl)+'</div><h2 class="title">'+esc(sc.t)+'</h2><div class="instr">'+esc(sc.d)+' '+esc(KS.qs[sidx].ask.replace("she ",B()+" ").replace("her bridesmaids","the bridesmaids"))+' Choose on paper first. No changing it once it is handed in.</div><div class="two"><div class="card">'+sc.o.map(function(o,j){return '<div class="it"><span class="lt">'+OL[j]+'</span><span>'+esc(o)+'</span></div>';}).join("")+'</div><div class="card"><div class="kick">Papers</div>'+rw+'</div></div>'+cont("Show everyone\'s choices",dn);
   }else if(sidx>=0&&part[1]==="show"){
-    var sc2=KS.scenarios[sidx];
-    html='<div class="kick">Part 2 · Scenario '+(sidx+1)+' of '+SC+'</div><h2 class="title">'+esc(sc2.t)+'</h2><div class="two" style="grid-template-columns:1fr">'+sc2.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(o)+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,false)+'</div>'+cont("Reveal "+B()+"\'s answer");
+    var sc2=KS.qs[sidx];
+    html='<div class="kick">Scenario '+KS.qs[sidx].n+' of '+(SC/2)+' · '+esc(KS.qs[sidx].kl)+'</div><h2 class="title">'+esc(sc2.t)+'</h2><div class="two" style="grid-template-columns:1fr">'+sc2.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(o)+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,false)+'</div>'+cont("Reveal "+B()+"\'s answer");
   }else if(sidx>=0&&part[1]==="reveal"){
-    var sc3=KS.scenarios[sidx],ans=DATA.pick[sidx],nt=(DATA.note[sidx]||"").trim();
-    html='<div class="kick">Part 2 · Scenario '+(sidx+1)+' of '+SC+'</div><h2 class="title">'+esc(sc3.t)+'</h2><div class="two" style="grid-template-columns:1fr">'+sc3.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt '+(j===ans?"ans":"dim")+'"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(o)+(j===ans?' <b style="color:var(--g)">← '+esc(B())+'\'s choice</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+(j===ans?" ✓":"")+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,true)+'</div>'+(nt?'<div class="quote">“'+esc(nt)+'”</div>':"")+scoreRow()+cont(sidx===SC-1?"See the results":"Next scenario");
+    var sc3=KS.qs[sidx],ans=DATA.pick[sidx],nt=(DATA.note[sidx]||"").trim();
+    html='<div class="kick">Scenario '+KS.qs[sidx].n+' of '+(SC/2)+' · '+esc(KS.qs[sidx].kl)+'</div><h2 class="title">'+esc(sc3.t)+'</h2><div class="two" style="grid-template-columns:1fr">'+sc3.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt '+(j===ans?"ans":"dim")+'"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(o)+(j===ans?' <b style="color:var(--g)">← '+esc(B())+'\'s choice</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+(j===ans?" ✓":"")+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,true)+'</div>'+(nt?'<div class="quote">“'+esc(nt)+'”</div>':"")+scoreRow()+cont(sidx===SC-1?"See the results":"Next scenario");
   }else if(key==="final"){
     var b=board(),top=b[0]?b[0].t:0,tied=b.filter(function(x){return x.t===top;}),bl2=blind(),it2=intensity();
     html='<div class="kick">Who knows '+esc(B())+' best</div><h2 class="title">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"Nobody scored")+'</h2><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.t+' pts <span style="opacity:.7;font-weight:500">('+x.r+' ranking + '+x.s+' scenarios)</span></span></div>';}).join("")+'</div>'+
@@ -192,15 +192,15 @@ function render(){var m=$("m"),R=S.run;m.className="";
 function elseRow(si,rev){var R=S.run,nm=names(),who=nm.filter(function(n){return R.pick[n]&&R.pick[n][si]===-1;}),own=rev&&DATA.pick[si]===-1;
   if(!who.length&&!own)return "";
   return '<div class="opt '+(rev?(own?"ans":"dim"):"")+'"><span class="lt">+</span><div style="flex:1">Something else'+(own?' <b style="color:var(--g)">← '+esc(B())+' wrote her own: “'+esc((DATA.own&&DATA.own[si])||"")+'”</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join("")+'</div></div></div>';}
-function ans(i){return DATA.pick[i]===-1?"Her own: "+((DATA.own&&DATA.own[i])||"(not written)"):KS.scenarios[i].o[DATA.pick[i]];}
+function ans(i){return DATA.pick[i]===-1?"Her own: "+((DATA.own&&DATA.own[i])||"(not written)"):KS.qs[i].o[DATA.pick[i]];}
 function playbook(nm){var R=S.run;
   var rk=DATA.rank.map(function(it,k){var v=DATA.rate[it];return '<div class="it" style="width:100%"><span class="lt">'+(k+1)+'</span><span style="flex:1">'+esc(KS.items[it].t)+'</span><div class="bar"><i style="width:'+(v*10)+'%"></i></div><b>'+v+'/10</b></div>';}).join("");
-  var sc=KS.scenarios.map(function(s,i){var nt=(DATA.note[i]||"").trim();var own=R.owners[i]||"";
-    return '<div class="card"><h3>If: '+esc(s.t)+'</h3><div><b>Do:</b> '+esc(ans(i))+'</div>'+(nt?'<div><b>In her words:</b> “'+esc(nt)+'”</div>':"")+'<div class="row noprint" style="justify-content:flex-start"><label class="lbl" for="ow'+i+'">Who owns this?</label><select id="ow'+i+'" data-o="'+i+'" style="max-width:16rem"><option value="">Choose</option>'+nm.map(function(n){return '<option'+(own===n?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select></div>'+'<div class="print-owner">Owner: '+esc(own||"not assigned")+'</div></div>';}).join("");
+  var sc=KS.scenarios.map(function(s,i){var q=2*i,nt=(DATA.note[q]||"").trim();var own=R.owners[i]||"";
+    return '<div class="card"><h3>If: '+esc(s.t)+'</h3><div><b>Do:</b> '+esc(ans(q))+'</div><div class="note"><b>In an ideal world:</b> '+esc(ans(q+1))+'</div>'+(nt?'<div><b>In her words:</b> “'+esc(nt)+'”</div>':"")+'<div class="row noprint" style="justify-content:flex-start"><label class="lbl" for="ow'+i+'">Who owns this?</label><select id="ow'+i+'" data-o="'+i+'" style="max-width:16rem"><option value="">Choose</option>'+nm.map(function(n){return '<option'+(own===n?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select></div>'+'<div class="print-owner">Owner: '+esc(own||"not assigned")+'</div></div>';}).join("");
   return '<div class="pb"><div class="kick">For both wedding days</div><h2 class="title" style="max-width:none">'+esc(B())+'\'s day-of playbook</h2><div class="card"><h3>What would upset her most, with how strongly</h3>'+rk+'<div class="note">'+esc(intensity().msg)+'</div></div>'+sc+(DATA.extra&&DATA.extra.trim()?'<div class="card"><h3>She wishes someone had…</h3><div>“'+esc(DATA.extra.trim())+'”</div></div>':"")+'<div class="row noprint"><button id="pr">Print or save as PDF</button><button class="ghost" id="cpb">Copy as text</button></div><div class="note noprint" id="cm"></div></div>';}
 function playbookText(){var R=S.run,t=B()+"'S DAY-OF PLAYBOOK\n\nWhat would upset her most (rated out of 10):\n";
   DATA.rank.forEach(function(it,k){t+=(k+1)+". "+KS.items[it].t+" ("+DATA.rate[it]+"/10)\n";});
-  t+="\n";KS.scenarios.forEach(function(s,i){t+="IF: "+s.t+"\nDO: "+ans(i)+"\n";if((DATA.note[i]||"").trim())t+='HER WORDS: "'+DATA.note[i].trim()+'"\n';t+="OWNER: "+(R.owners[i]||"not assigned")+"\n\n";});
+  t+="\n";KS.scenarios.forEach(function(s,i){t+="IF: "+s.t+"\nDO: "+ans(2*i)+"\n";if((DATA.note[2*i]||"").trim())t+='HER WORDS: "'+DATA.note[2*i].trim()+'"\n';t+="IN AN IDEAL WORLD: "+ans(2*i+1)+"\n";t+="OWNER: "+(R.owners[i]||"not assigned")+"\n\n";});
   if((DATA.extra||"").trim())t+="She wishes someone had: "+DATA.extra.trim()+"\n";return t;}
 function dockRender(){var d=$("dock"),R=S.run;if(!R){d.innerHTML="";return;}
   d.innerHTML='<button class="ghost" id="bk"'+(R.hist.length?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="es">Edit setup</button>';

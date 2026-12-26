@@ -3,11 +3,11 @@ const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const H='http://localhost:8124/';
 const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
-const RANK=[3,1,0,2,4,5,6,7],RATE=[9,8,7,6,5,10,2,7],PICK=[2,0,1,3,-1],PASS='open-sesame';
+const RANK=[3,1,0,2,4,5,6,7],RATE=[9,8,7,6,5,10,2,7],PICK=[2,0,1,3,1,-1,0,2,1,3,0,2],PASS='open-sesame';
 const pos=o=>{const p=[];o.forEach((it,k)=>p[it]=k);return p};
 const rp=(g,t)=>{const a=pos(g),b=pos(t);let s=0;for(let i=0;i<8;i++){const d=Math.abs(a[i]-b[i]);s+=d===0?3:d===1?1:0}return s};
 const ORD={Aba:RANK.slice(),Bee:[1,3,0,2,4,5,6,7],Cee:[7,6,5,4,2,0,1,3]};
-const PK={Aba:PICK.slice(),Bee:[2,0,0,0,0],Cee:[0,1,0,0,0]};
+const PK={Aba:PICK.slice(),Bee:[2,0,0,0,0,0,0,0,0,0,0,0],Cee:[0,1,0,0,0,0,0,0,0,0,0,0]};
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1920,height:1080}});const er=[];
 // ===== the bride's private form (phone)
 const F=await c.newPage({viewport:{width:390,height:800}});F.on('pageerror',e=>er.push('form:'+e.message));
@@ -22,7 +22,7 @@ T('rating: continue is locked until all 8 are rated',await F.locator('#nx').isDi
 for(let i=0;i<8;i++)await F.locator('[data-r="'+i+':'+RATE[i]+'"]').click();
 T('rating: unlocks once every item has a 0 to 10 rating',!(await F.locator('#nx').isDisabled()));
 await F.click('#nx');await sleep(100);
-for(let k=0;k<5;k++){T('scenario '+(k+1)+': must pick an option',await F.locator('#nx').isDisabled());await F.locator('[data-j="'+PICK[k]+'"]').click();if(PICK[k]===-1){T('writing your own: continue stays locked until she writes it',await F.locator('#nx').isDisabled());await F.fill('#ow','OWNSOLUTION-ABDUCT-AUNTIE')}await F.fill('#nt','SECRETNOTE-'+k);await F.click('#nx');await sleep(80)}
+for(let k=0;k<12;k++){T('scenario '+(k+1)+': must pick an option',await F.locator('#nx').isDisabled());await F.locator('[data-j="'+PICK[k]+'"]').click();if(PICK[k]===-1){T('writing your own: continue stays locked until she writes it',await F.locator('#nx').isDisabled());await F.fill('#ow','OWNSOLUTION-ABDUCT-AUNTIE')}await F.fill('#nt','SECRETNOTE-'+k);await F.click('#nx');await sleep(80)}
 await F.fill('#ex','SECRETEXTRA');await F.click('#nx');await sleep(80);
 await F.fill('#p1','short');await F.fill('#p2','short');await F.click('#nx');
 T('passphrase: too short is refused',/at least 6/.test(await F.locator('#er').textContent()));
@@ -71,7 +71,7 @@ T('items low in her list but rated 7+ are called out',/Low in her list but still
 T('blind spots are listed',/Where we are all wrong/.test(txt));
 await P.click('#nx');await sleep(150);
 // ===== scenarios
-for(let k=0;k<5;k++){
+for(let k=0;k<12;k++){
   txt=await P.evaluate(()=>document.body.innerText);
   T('scenario '+(k+1)+': her note is hidden while we choose',!new RegExp('SECRETNOTE-'+k).test(txt));
   for(const n of Object.keys(PK))await P.locator('[data-p="'+n+':'+PK[n][k]+'"]').click();
@@ -79,11 +79,11 @@ for(let k=0;k<5;k++){
   T('scenario '+(k+1)+': choices shown before her answer',!new RegExp('SECRETNOTE-'+k).test(await P.evaluate(()=>document.body.innerText)));
   await P.click('#nx');await sleep(150);
   txt=await P.evaluate(()=>document.body.innerText);
-  T('scenario '+(k+1)+': her answer and her words appear on reveal',new RegExp('SECRETNOTE-'+k).test(txt)&&(k===4?/OWNSOLUTION-ABDUCT-AUNTIE/.test(txt):/CHOICE/i.test(txt)));
+  T('scenario '+(k+1)+': her answer and her words appear on reveal',new RegExp('SECRETNOTE-'+k).test(txt)&&(k===5?/OWNSOLUTION-ABDUCT-AUNTIE/.test(txt):/CHOICE/i.test(txt)));
   await P.click('#nx');await sleep(150);
 }
 // ===== final
-const sc={};for(const n of Object.keys(ORD)){let m=0;for(let k=0;k<5;k++)if(PK[n][k]===PICK[k]&&PICK[k]>=0)m++;sc[n]=exp1[n]+3*m}
+const sc={};for(const n of Object.keys(ORD)){let m=0;for(let k=0;k<12;k++)if(PK[n][k]===PICK[k]&&PICK[k]>=0)m++;sc[n]=exp1[n]+3*m}
 txt=await P.evaluate(()=>document.getElementById('m').innerText);
 T('final shows the winner',/ABA/i.test(txt.split('\n').slice(0,6).join(' '))||/Aba/.test(txt),JSON.stringify(sc));
 T('final totals match the hand-worked scores',Object.entries(sc).every(([n,v])=>new RegExp(n+'[\\s\\S]{0,12}'+v+' pts','i').test(txt)),JSON.stringify(sc));
@@ -91,7 +91,7 @@ T('her "wish someone had" note is revealed at the end',/SECRETEXTRA/.test(txt));
 await P.click('#nx');await sleep(200);
 txt=await P.evaluate(()=>document.body.innerText);
 T('playbook shows her own written solution',/OWNSOLUTION-ABDUCT-AUNTIE/.test(await P.evaluate(()=>document.body.innerText)));
-T('playbook lists her order with ratings and what to do',/day-of playbook/i.test(txt)&&/\/10/.test(txt)&&/SECRETNOTE-3/.test(txt)&&/Do:/.test(txt));
+T('playbook lists her order with ratings and what to do',/day-of playbook/i.test(txt)&&/\/10/.test(txt)&&/SECRETNOTE-2/.test(txt)&&/Do:/.test(txt));
 await P.selectOption('#ow0','Bee');await sleep(100);
 T('an owner can be assigned per scenario',(await P.evaluate(()=>window.__kg.S().run.owners[0]))==='Bee');
 // reload: entries stay, the file closes again

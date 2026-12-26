@@ -102,8 +102,8 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 "use strict";
 var KEY="gcg-sp-v1", FAST=/[?&]fast\b/.test(location.search), TEST=/[?&]test\b/.test(location.search), AUD=/[?&]screen\b/.test(location.search);
 if(AUD)document.body.classList.add("aud");
-var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair must | One slaps, one reels in shock","Bridesmaids group photo | group must | Everyone together, squeezed in, big smiles","Dramatic proposal | pair must | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair must | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
-var DEF_V=4;
+var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair must | One slaps, one reels in shock","Bridesmaids group photo | group must | Tripod timer on. Everyone together, squeezed in, big smiles","Dramatic proposal | pair must | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair must | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
+var DEF_V=5;
 var S = { cfg: { names: "", bride: "", poses: DEF_POSES, points: true, auto: true, shufN: false, shufP: true, dmin: 10, dmax: 25, pv: DEF_V }, run: null };
 var tm = 0, ac = null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -154,9 +154,10 @@ function buildRun(cfg){
     if(cfg.shufP)rest=shuf(rest);
     var pick=must.concat(rest.slice(0,K-must.length));
     poses=cfg.shufP?shuf(pick):all.filter(function(x){return pick.indexOf(x)>-1;});}
+  poses=poses.filter(function(x){return !x.g;}).concat(poses.filter(function(x){return x.g;}));
   var rounds=[],last={};
   photogs.forEach(function(ph,i){
-    var pose=poses[i%poses.length],posers=names.filter(function(n){return n!==ph;});
+    var pose=poses[i%poses.length],posers=pose.g?names.slice():names.filter(function(n){return n!==ph;});
     var groups=pose.g?[posers.slice()]:(pose.p?makeGroups(posers,last):posers.map(function(n){return [n];}));
     rounds.push({pose:pose,photog:ph,groups:groups,ranks:null,skipped:false});
   });
@@ -201,14 +202,15 @@ function pairsHtml(r){if(r.pose.g)return '<div class="row"><div class="pair">Eve
 function render(){var R=S.run,m=$("m");m.className=R?"":"top";frame(R);
   if(!R){if(AUD){m.className="";m.innerHTML='<div class="pose">Stop and Pose</div><div class="instr">Waiting for the host to start the game.</div>';$("dock").innerHTML="";return;}setup(m);$("dock").innerHTML="";return;}
   var r=R.rounds[R.i];
-  var who='<div class="who foot">'+esc(r.photog)+' is the photographer and judge</div>';
+  var G=!!r.pose.g;
+  var who='<div class="who foot">'+(G?'Set the tripod timer, then everyone gets in. '+esc(r.photog)+' judges this one.':esc(r.photog)+' is the photographer and judge')+'</div>';
   if(R.phase==="intro"){
     var g=pairsHtml(r);if(g&&r.groups.some(function(x){return x.length>2;}))g+='<div class="note">One group of three, because the numbers are odd.</div>';
     m.innerHTML='<div class="kick">Everyone poses as</div><div class="pose big">'+esc(r.pose.n)+'</div>'+(r.pose.h?'<div class="instr">'+esc(r.pose.h)+'.</div>':"")+g+'<div class="row"><button class="cta" id="main" data-main>Start the music</button></div>'+who+'<div class="note hostonly">Press space to go on</div>';
   }else if(R.phase==="dance"){
     m.innerHTML='<div class="state pulse">Dance!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Keep moving. When the music stops, freeze like this.</div><div class="row"><button class="cta" id="main" data-main>Stop now</button></div>'+who+'<div class="note hostonly">'+(music.list.length?"The music is playing from the game and will stop by itself.":(R.auto?"The screen will call STOP by itself. Stop your music when you hear the beep.":"Press space when you stop the music."))+'</div>';
   }else if(R.phase==="freeze"||R.phase==="snap"){
-    m.innerHTML='<div class="state">Freeze!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Hold your pose!</div><div class="row"><button class="cta" id="main" data-main>Photo taken</button></div><div class="who foot">'+esc(r.photog)+' takes the picture, then continues.</div><div class="note hostonly">Press space when the photo is done</div>';
+    m.innerHTML='<div class="state">Freeze!</div><div class="pose">'+esc(r.pose.n)+'</div>'+pairsHtml(r)+'<div class="instr">Hold your pose!</div><div class="row"><button class="cta" id="main" data-main>Photo taken</button></div><div class="who foot">'+(G?'The tripod takes the picture. '+esc(r.photog)+' judges next.':esc(r.photog)+' takes the picture, then continues.')+'</div><div class="note hostonly">Press space when the photo is done</div>';
   }else if(R.phase==="rank"){
     if(R.marks.length!==r.groups.length){R.marks=r.groups.map(function(){return null;});}
     var done=R.marks.every(function(v){return v!==null;});
@@ -247,7 +249,7 @@ function setup(m){
   '<div class="toggles"><label class="chk"><input id="pt" type="checkbox"'+(c.points?" checked":"")+'> The photographer scores everyone out of 5</label><label class="chk"><input id="au" type="checkbox"'+(c.auto?" checked":"")+'> The screen calls STOP by itself</label>'+
   '<label class="chk"><input id="sn" type="checkbox"'+(c.shufN?" checked":"")+'> Shuffle who photographs when</label><label class="chk"><input id="sp" type="checkbox"'+(c.shufP?" checked":"")+'> Shuffle the poses</label></div>'+
   '<div class="field"><label for="mf">Music for the night (optional)</label><input id="mf" type="file" accept="audio/*" multiple><div class="note" id="ml">'+(music.list.length?esc(music.list.length+" song"+(music.list.length>1?"s":"")+" ready: "+music.list.slice(0,4).map(function(t){return t.name;}).join(", ")+(music.list.length>4?" and more":"")):"No songs yet. Pick songs from this device and they play inside the game, stopping by themselves. Without songs the screen beeps and you play your own music.")+'</div>'+(music.list.length?'<div><button class="ghost" id="mc" type="button">Remove the songs</button></div>':"")+'</div></section>'+
-  '<section class="sec"><div class="sn">03</div><h2>Pose deck</h2><label for="ps">Your poses</label><textarea id="ps" style="min-height:14rem">'+esc(c.poses)+'</textarea><div class="note" id="pl"></div><div class="note">One pose per line: <b>Pose | hint</b>. Put <b>pair</b> in the middle for a partner pose (new partners every time), <b>group</b> for one photo of everyone together, and <b>must</b> for a pose that always plays: <b>Pose | pair must | hint</b>. Spare poses are fine; one is used per photographer.</div></section>'+
+  '<section class="sec"><div class="sn">03</div><h2>Pose deck</h2><label for="ps">Your poses</label><textarea id="ps" style="min-height:14rem">'+esc(c.poses)+'</textarea><div class="note" id="pl"></div><div class="note">One pose per line: <b>Pose | hint</b>. Put <b>pair</b> in the middle for a partner pose (new partners every time), <b>group</b> for one photo of everyone together on the tripod (it always plays last), and <b>must</b> for a pose that always plays: <b>Pose | pair must | hint</b>. Spare poses are fine; one is used per photographer.</div></section>'+
   '<div id="er" class="err"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button><span class="note">Ready to play? Your game begins here.</span></div></div>';
   bind();counts();
 }

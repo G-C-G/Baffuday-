@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
-const CARDS=JSON.stringify({v:1,cards:[{c:'Warning label',t:'Card one',w:'Aba'},{c:'Karaoke',t:'Card two',w:'Bee|Cee'},{c:'Wish',t:'Card three',w:'Dee'}]});
+const CARDS=JSON.stringify({v:1,cards:[{c:'Warning label',t:'Card one',w:'Aba',x:[{c:'Karaoke',t:'EXTRA-CLUE-ONE'}]},{c:'Karaoke',t:'Card two',w:'Bee|Cee'},{c:'Wish',t:'Card three',w:'Dee'}]});
 (async()=>{const b=await chromium.launch();const P=await (await b.newContext({viewport:{width:1920,height:1080}})).newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.on('dialog',d=>d.accept());
 await P.goto('http://localhost:8124/who-said-it.html?test'+hash({names:'Aba\nBee\nCee\nDee\nEve'}));await sleep(300);
 await P.click('#go');T('cannot start without a cards file',/Load the cards file/.test(await P.locator('#er').textContent()));
@@ -10,7 +10,10 @@ await P.fill('#cl','not json');T('a bad file is refused',/did not look right/.te
 await P.fill('#cl',CARDS);await sleep(100);T('cards load',/3 cards loaded/.test(await P.locator('#sn').textContent()));
 await P.fill('#ct','3');await P.click('#go');await sleep(150);
 const S=()=>P.evaluate(()=>window.__ws.S());
+const cur=async()=>{const s=await S();return s.run.deck[Math.floor(s.run.step/2)]};
 const deck=(await S()).run.deck.map(c=>c.t);
+T('the extra clue is shown with its card',await (async()=>{for(let k=0;k<3;k++){const c=await cur();if(c.t==='Card one'){const tx=await P.evaluate(()=>document.getElementById('m').innerText);if(!(/THEY ALSO SAID/i.test(tx)&&/EXTRA-CLUE-ONE/.test(tx)))return false;await P.click('#nx');await sleep(80);await P.click('#nx');await sleep(80);}else{await P.click('#nx');await sleep(80);await P.click('#nx');await sleep(80);}}return true})());
+await P.click('#rg');await sleep(150);
 T('three cards, shuffled from the file',deck.length===3&&new Set(deck).size===3);
 const play=async(row)=>{ // returns after next
   const t=await P.evaluate(()=>document.getElementById('m').innerText);
@@ -21,7 +24,6 @@ const play=async(row)=>{ // returns after next
   for(const n of row)await P.click('[data-g="'+n+'"]');
   await P.click('#nx');await sleep(100)};
 // find each card's guessers: authors cannot be tapped
-const cur=async()=>(await S()).run.deck[Math.floor((await S()).run.step/2)];
 let c=await cur();let r;
 for(let k=0;k<3;k++){c=await cur();
   await P.click('#nx');await sleep(100);

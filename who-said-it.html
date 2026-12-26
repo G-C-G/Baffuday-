@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 textarea,input[type=text],input[type=number]{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
 textarea{min-height:7rem;resize:vertical}
 input[type=file]{font:inherit;color:var(--yl);width:100%}
-.ctx{font-weight:700;font-size:clamp(1.4rem,2.1vw,2.7rem);color:var(--y);max-width:24em;line-height:1.2}.win{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.8rem,5.6vw,7rem);line-height:1.05}
+.ctx{font-weight:700;font-size:clamp(1.4rem,2.1vw,2.7rem);color:var(--y);max-width:24em;line-height:1.2}.also{display:flex;flex-direction:column;gap:.4rem;align-items:center}.al{font-size:clamp(1.2rem,1.8vw,2.3rem);max-width:28em}.al span{color:var(--y);font-weight:700;margin-right:.4em}.win{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.8rem,5.6vw,7rem);line-height:1.05}
 .tg{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:1100px}
 .tg button{text-transform:none;letter-spacing:0;background:transparent;border:2px solid var(--y);color:var(--yl);font-size:clamp(1.05rem,1.3vw,1.6rem);min-height:3.2rem}
 .tg button.on{background:var(--r);color:var(--n);border-color:var(--r)}
@@ -66,7 +66,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
 function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
 function parseCards(txt){try{var o=JSON.parse(txt);var a=Array.isArray(o)?o:o.cards;if(!Array.isArray(a))return null;
-  a=a.filter(function(c){return c&&c.t&&c.w;}).map(function(c){return {c:String(c.c||""),t:String(c.t),w:String(c.w)};});return a.length?a:null;}catch(e){return null;}}
+  a=a.filter(function(c){return c&&c.t&&c.w;}).map(function(c){return {c:String(c.c||""),t:String(c.t),w:String(c.w),x:(Array.isArray(c.x)?c.x:[]).filter(function(y){return y&&y.t;}).map(function(y){return {c:String(y.c||""),t:String(y.t)};})};});return a.length?a:null;}catch(e){return null;}}
+function alsoHtml(cd){return (cd.x&&cd.x.length)?'<div class="also"><div class="kick">They also said</div>'+cd.x.map(function(y){return '<div class="al"><span>'+esc(y.c)+'</span> “'+esc(y.t)+'”</div>';}).join("")+'</div>':"";}
 function authors(card){return card.w.split("|").map(function(x){return x.trim();}).filter(Boolean);}
 function isAuthor(card,n){return authors(card).some(function(a){return a.toLowerCase()===n.toLowerCase();});}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -99,10 +100,10 @@ function render(){var m=$("m"),R=S.run;m.className="";
   $("rc").textContent=final?"The result":"Card "+(i+1)+" of "+n;
   if(!final){var cd=R.deck[i];
     if(ph===0){
-      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote">“'+esc(cd.t)+'”</div><div class="instr">Who said it? Everyone gets one guess. Say it out loud on three.</div>'+cont("Reveal who said it");
+      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote'+(cd.x&&cd.x.length?" sm":"")+'">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="instr">Who said it? Everyone gets one guess. Say it out loud on three.</div>'+cont("Reveal who said it");
     }else{
       var au=authors(cd),ok=R.ok[i]||[],gs=names().filter(function(x){return !isAuthor(cd,x);});
-      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote sm">“'+esc(cd.t)+'”</div><div class="kick">Said by</div><div class="win">'+esc(au.join(" & "))+'</div>'+(au.length>1?'<div class="note">They all said it, so a guess of any of them counts.</div>':"")+'<div class="instr">Who got it right? Tap their names.</div><div class="tg">'+gs.map(function(x){return '<button data-g="'+esc(x)+'" class="'+(ok.indexOf(x)>-1?"on":"")+'">'+esc(x)+'</button>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next card");
+      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote sm">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="kick">Said by</div><div class="win">'+esc(au.join(" & "))+'</div>'+(au.length>1?'<div class="note">They all said it, so a guess of any of them counts.</div>':"")+'<div class="instr">Who got it right? Tap their names.</div><div class="tg">'+gs.map(function(x){return '<button data-g="'+esc(x)+'" class="'+(ok.indexOf(x)>-1?"on":"")+'">'+esc(x)+'</button>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next card");
     }
   }else{
     var b=board(),top=b[0]?b[0].w:0,tied=b.filter(function(x){return x.w===top;});

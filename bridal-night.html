@@ -17,7 +17,16 @@ h1 i{color:var(--y)}.k{font-size:12px;letter-spacing:.16em;text-transform:upperc
 a.btn,button{font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--n);background:var(--r);border:0;border-radius:4px;padding:.8em 1.4em;text-decoration:none;cursor:pointer;display:inline-block}
 button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.soon{opacity:.55}.tally{display:flex;gap:10px;flex-wrap:wrap}.tally span{background:var(--y);color:var(--n);border-radius:4px;padding:.3em .8em;font-weight:700}
-</style></head><body><main id="m"></main>
+#ln{position:fixed;inset:0;background:var(--n);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.8vh;padding:3vh 5vw;text-align:center;overflow:auto}
+#ln.on{display:flex}
+#ln .k{font-size:clamp(14px,1.3vw,22px)}#ln h1{font-size:clamp(40px,6vw,104px)}
+#ln ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.3vh;width:min(1250px,94vw);text-align:left}
+#ln li{display:flex;gap:2vw;align-items:center;background:var(--n2);border:1px solid rgba(232,217,181,.25);border-radius:10px;padding:1.2vh 2vw}
+#ln li .nn{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,4.4vw,78px);color:var(--y);min-width:1.1em;text-align:center;line-height:1;font-variant-numeric:lining-nums}
+#ln li b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(26px,3.2vw,58px);display:block;line-height:1.1}
+#ln li span.d{font-size:clamp(14px,1.5vw,26px);opacity:.85}
+#ln button.go{font-size:clamp(16px,1.6vw,28px);padding:.9em 2.6em}
+</style></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
 <script>
 (function(){"use strict";
 var KEY="gcg-night-v1";
@@ -32,6 +41,10 @@ var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1","worst-advi
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
+var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"Guess which bridesmaid wrote each answer.","know-the-bride":"How well do we really know her? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
+function lineup(){var L=document.getElementById("ln");
+ L.innerHTML='<div class="k">Gold Coast Games</div><h1>Tonight, <i>five games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(g.title)+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Let\'s begin</button>';
+ L.classList.add("on");document.getElementById("lg").onclick=function(){L.classList.remove("on");try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}};}
 function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
   if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
@@ -40,9 +53,11 @@ function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';
- out+='<div><button class="gh" id="rs">Restart the whole night</button></div>';
+ out+='<div class="row2"><button class="gh" id="sl">Show the lineup</button><button class="gh" id="rs">Restart the whole night</button></div>';
  document.getElementById("m").innerHTML=out;
- document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);GAMES.forEach(function(g){dropRun(g.id);});draw();}};
+ document.getElementById("sl").onclick=lineup;
+ document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);localStorage.removeItem("gcg-night-intro-v1");GAMES.forEach(function(g){dropRun(g.id);});draw();lineup();}};
  document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+g.title+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
-draw();})();
+draw();
+try{if(!localStorage.getItem("gcg-night-intro-v1")&&!Object.keys(load().games||{}).length)lineup();}catch(e){}})();
 </script></body></html>

@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const P=await (await b.newContext({viewport:{width:1920,height:1080}})).newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.on('dialog',d=>d.accept());
+await P.goto('http://localhost:8124/bridal-night.html');await P.evaluate(()=>localStorage.clear());await P.reload();await sleep(300);
+const vis=()=>P.evaluate(()=>getComputedStyle(document.getElementById('ln')).display!=='none');
+T('the lineup shows by itself on a fresh night',await vis());
+T('it lists exactly five games, numbered',(await P.locator('#ln li').count())===5);
+const t=await P.evaluate(()=>document.getElementById('ln').innerText);
+T('every game is named',['Stop and Pose','Agoo','Who said it','Know the bride','Worst Advice'].every(x=>t.includes(x)));
+T('it fits the screen without scrolling',await P.evaluate(()=>{const L=document.getElementById('ln');return L.scrollHeight<=L.clientHeight+2}));
+await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/lineup.png'});
+await P.click('#lg');T('Let\'s begin closes it',!(await vis()));
+await P.reload();await sleep(200);T('it does not pop up again on reload',!(await vis()));
+await P.click('#sl');T('Show the lineup brings it back',await vis());
+await P.click('#lg');
+await P.click('#rs');await sleep(150);T('restarting the whole night shows it again',await vis());
+T('no page errors',er.length===0,JSON.stringify(er));
+console.log('pass '+ok+' fail '+bad);await b.close()})();

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Worst Advice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--n:#0A2C22;--n2:#0F3D2E;--n3:#14503D;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+*{box-sizing:border-box}
+html{font-size:max(15px,.95vw)}
+html,body{margin:0;min-height:100%}
+body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
+.brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
+.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(232,217,181,.35);border-radius:999px;padding:.45rem 1.2rem}
+.rpill:empty{display:none}
+header img{height:3.2rem;width:auto}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.2rem}
+main.top{justify-content:flex-start}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+.scen{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,5.2vw,6.4rem);line-height:1.08;max-width:19em}
+.scen.sm{font-size:clamp(1.8rem,3vw,3.6rem)}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(1.8rem,2.6vw,3.2rem)}
+.instr{font-size:clamp(1.1rem,1.3vw,1.7rem);max-width:36em;opacity:.95}
+.kick{font-size:clamp(.95rem,1vw,1.25rem);letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--g)}
+.note{font-size:clamp(.9rem,.9vw,1.1rem);opacity:.75}
+.err{color:var(--g);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--n);background:var(--r);border:2px solid var(--r);border-radius:6px;padding:0 1.6em;font-size:1rem;cursor:pointer;min-height:3rem;display:inline-flex;align-items:center;justify-content:center}
+button.cta{font-size:clamp(1.2rem,1.4vw,1.8rem);min-height:4rem;padding:0 2.6em}
+button.ghost{background:transparent;border-color:var(--y);color:var(--y)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(6,26,20,.97);border-top:1px solid rgba(232,217,181,.2)}
+#dock:empty{display:none}
+#dock button{font-size:.9rem;min-height:2.6rem}
+.panel{background:var(--n2);border:1px solid rgba(232,217,181,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
+.panel label{font-weight:700;color:var(--y);font-size:1.05rem}
+textarea,input[type=text]{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
+textarea{min-height:8rem;resize:vertical}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.7rem;width:min(1300px,95vw);text-align:left}
+.pl .p{background:var(--n2);border-radius:8px;padding:.6rem .8rem;display:flex;flex-direction:column;gap:.35rem}
+.pl .p b{font-size:clamp(1.05rem,1.3vw,1.6rem)}
+.pl input{font-size:1rem}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:.8rem;width:min(1300px,95vw)}
+.pk button{flex-direction:column;align-items:flex-start;text-align:left;text-transform:none;letter-spacing:0;background:var(--n2);color:var(--yl);border:2px solid rgba(232,217,181,.4);min-height:5rem;padding:.8rem 1.1rem;gap:.3rem}
+.pk button.on{background:var(--y);color:var(--n);border-color:var(--y)}
+.sb{background:var(--n2);border:2px solid rgba(232,217,181,.3);border-radius:10px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;text-align:left}.sb i{font-style:normal;opacity:.9}.nums{display:flex;flex-wrap:wrap;gap:.35rem}.nm{width:2.7rem;min-height:2.7rem;padding:0;letter-spacing:0;background:transparent;border:2px solid var(--y);color:var(--yl)}.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.pk b{font-size:clamp(1.2rem,1.6vw,2rem)}
+.pk i{font-style:normal;font-weight:500;font-size:clamp(.95rem,1.1vw,1.3rem);opacity:.9}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.chip{background:var(--n2);border-radius:999px;padding:.3rem 1rem;font-size:clamp(.95rem,1.1vw,1.3rem);font-weight:700}
+.win{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.6rem,5vw,6rem);line-height:1.05}
+.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.6rem,2.4vw,3rem);max-width:28em}
+.lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
+.lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
+.lb div:first-child{background:var(--y);color:var(--n)}
+</style></head>
+<body>
+<header><b class="brand">Worst Advice</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<main id="m"></main>
+<nav id="dock" aria-label="Host controls"></nav>
+<script>
+(function(){
+"use strict";
+var KEY="gcg-wa-v1",TEST=/[?&]test\b/.test(location.search);
+var DEF=["{B}'s husband says her plantain consumption is getting out of hand. How should she respond?",
+ "{B}'s husband has forgotten their anniversary. What should she do?",
+ "{B}'s husband has started calling her \"bro\" instead of babe. What should she do?"];
+var S={cfg:{names:"",bride:"",scen:DEF.join("\n")},run:null};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function $(i){return document.getElementById(i);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
+function B(){return S.cfg.bride||"the bride";}
+function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
+function lines(){return String(S.cfg.scen||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
+function fresh(){var sc=lines().map(function(t){return t.replace(/\{B\}/g,B());});return {step:0,sc:sc,score:{},adv:{},hist:[]};}
+/* steps: for scenario i: play(3i), pick(3i+1), result(3i+2); final = 3n */
+function snap(){var R=S.run;R.hist.push(JSON.stringify({step:R.step,score:R.score,adv:R.adv}));if(R.hist.length>300)R.hist.shift();}
+function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.step=c.step;R.score=c.score;R.adv=c.adv;save();render();}
+function go(n){snap();S.run.step=n;save();render();}
+function restart(){if(!confirm("Restart this game? Your names and scenarios stay. All scores are cleared."))return;S.run=fresh();save();render();}
+function tally(){var R=S.run,t={};names().forEach(function(n){t[n]=0;});Object.keys(R.score).forEach(function(i){if(R.step>3*(+i)+1)names().forEach(function(n){t[n]+=(R.score[i]||{})[n]||0;});});return t;}
+function board(){var t=tally();return names().map(function(n){return {n:n,w:t[n]};}).sort(function(a,b){return b.w-a.w||a.n.localeCompare(b.n);});}
+function cont(label,en){return '<div class="row"><button class="cta" id="nx"'+(en===false?" disabled":"")+'>'+label+'</button></div>';}
+function setup(m){var c=S.cfg;m.className="top";
+  m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
+  '<label for="nm">The bridesmaids giving advice (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
+  '<label for="br">The bride\'s name (she picks the winner)</label><input id="br" type="text" value="'+esc(c.bride)+'" placeholder="Her name">'+
+  '<label for="sc">The situations (one per line). Write {B} where her name goes.</label><textarea id="sc" style="min-height:11rem">'+esc(c.scen)+'</textarea>'+
+  '<div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button></div></div>';
+  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=$("br").value.trim();S.cfg.scen=$("sc").value;
+    if(names().length<2){$("er").textContent="Add at least 2 names.";return;}
+    if(!lines().length){$("er").textContent="Add at least one situation.";return;}
+    S.run=fresh();save();render();};}
+function render(){var m=$("m"),R=S.run;m.className="";
+  if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);syncNight(false);return;}
+  var n=R.sc.length,html="",st=R.step,final=st>=3*n,i=Math.floor(st/3),ph=st%3;
+  $("rc").textContent=final?"The result":"Situation "+(i+1)+" of "+n;
+  if(!final){var sit=R.sc[i];
+    if(ph===0){
+      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen">'+esc(sit)+'</div><div class="instr">Everyone give '+esc(B())+' your worst advice, one at a time. It has to sound almost reasonable. Type it below if you want it on screen.</div><div class="pl">'+names().map(function(nm){return '<div class="p"><b>'+esc(nm)+'</b><input type="text" data-a="'+esc(nm)+'" placeholder="Their advice (optional)" value="'+esc((R.adv[i]||{})[nm]||"")+'"></div>';}).join("")+'</div>'+cont(esc(B())+" picks the worst");
+    }else if(ph===1){
+      var sc=R.score[i]||{},all=names().every(function(n){return sc[n]!==undefined;});
+      html='<div class="kick">'+esc(B())+' scores them</div><div class="scen sm">'+esc(sit)+'</div><div class="instr">'+esc(B())+', score each one from 0 to 10. <b>0</b> = actually sensible. <b>5</b> = bad. <b>10</b> = awful, and you would almost do it.</div><div class="pk">'+names().map(function(nm){var a=(R.adv[i]||{})[nm],v=sc[nm];return '<div class="sb"><b>'+esc(nm)+'</b>'+(a?'<i>'+esc(a)+'</i>':"")+'<div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(k){return '<button class="nm'+(v===k?" on":"")+'" data-s="'+esc(nm)+':'+k+'" aria-label="Score '+k+'">'+k+'</button>';}).join("")+'</div></div>';}).join("")+'</div>'+cont("Reveal the scores",all);
+    }else{
+      var sc2=R.score[i]||{},rk=names().slice().sort(function(a,b){return (sc2[b]||0)-(sc2[a]||0)||a.localeCompare(b);}),top=sc2[rk[0]]||0;
+      html='<div class="kick">Situation '+(i+1)+' of '+n+'</div><div class="scen sm">'+esc(sit)+'</div><div class="lb">'+rk.map(function(nm){var a=(R.adv[i]||{})[nm];return '<div><span>'+esc(nm)+(a?' <span style="font-weight:500;opacity:.8">“'+esc(a)+'”</span>':"")+'</span><span>'+(sc2[nm]||0)+' / 10</span></div>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next situation");
+    }
+  }else{
+    var b=board(),top=b[0]?b[0].w:0,tied=b.filter(function(x){return x.w===top;});
+    html='<div class="kick">The worst advice of the night</div><div class="win">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & ")):"No winner")+'</div><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.w+' pts</span></div>';}).join("")+'</div>'+'<div class="row"><button class="ghost" id="rn">Back to the night</button></div>';
+  }
+  m.innerHTML=html;dockRender();bind();syncNight(final);}
+function dockRender(){var d=$("dock"),R=S.run;d.innerHTML='<button class="ghost" id="bk"'+(R.hist.length?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="es">Edit setup</button><button class="ghost" id="nt">The night</button>';
+  $("bk").onclick=back;$("rg").onclick=restart;$("es").onclick=function(){S.run=null;save();render();};$("nt").onclick=function(){location.href="bridal-night.html";};}
+function bind(){var R=S.run,i=Math.floor(R.step/3),nx=$("nx");
+  if(nx)nx.onclick=function(){if(!nx.disabled)go(R.step+1);};
+  document.querySelectorAll("[data-a]").forEach(function(inp){inp.oninput=function(){R.adv[i]=R.adv[i]||{};R.adv[i][inp.getAttribute("data-a")]=inp.value;save();};});
+  document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-s"),k=p.lastIndexOf(":");snap();R.score[i]=R.score[i]||{};R.score[i][p.slice(0,k)]=+p.slice(k+1);save();var y=window.scrollY;render();window.scrollTo(0,y);};});
+  var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
+function syncNight(final){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
+  if(final&&S.run){var b=board(),top=b.length?b[0].w:0;N.games["worst-advice"]={title:"Worst Advice",at:Date.now(),winners:top>0?b.filter(function(x){return x.w===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.w};})};}
+  else delete N.games["worst-advice"];
+  localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
+document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON")return;
+  if(e.key===" "||e.key==="Enter"){var nx=$("nx");if(nx&&!nx.disabled){e.preventDefault();nx.click();}}
+  if(e.key==="ArrowLeft"){e.preventDefault();back();}});
+load();
+(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
+render();
+if(TEST)window.__wa={S:function(){return S;}};
+})();
+</script></body></html>

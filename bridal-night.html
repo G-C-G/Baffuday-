@@ -26,9 +26,9 @@ var GAMES=[
  {id:"agoo",title:"Agoo",what:"The guessing game, with the bridal deck."},
  {id:"who-said-it",title:"Who said it?",what:"Match the answer to the bridesmaid."},
  {id:"know-the-bride",title:"Know the bride",href:"bride-game.html",what:"How well do we know her? Real life and in an ideal world."},
- {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins. A loud finish."}];
+ {id:"worst-advice",title:"Worst Advice",href:"worst-advice.html",what:"Everyone gives the worst advice. The bride scores every answer out of 10. A loud finish."}];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1"};
+var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1","worst-advice":"gcg-wa-v1"};
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}

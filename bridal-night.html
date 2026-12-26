@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The night so far</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700">
+<style>
+:root{--n:#0A2C22;--n2:#0F3D2E;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+*{box-sizing:border-box}body{margin:0;background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,8vw,64px);margin:0;line-height:1.05}
+h1 i{color:var(--y)}.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--y);font-weight:700}
+.g{background:var(--n2);border:1px solid rgba(232,217,181,.25);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.g .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.g h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:28px;margin:0}
+.w{font-size:20px}.w b{color:var(--r)}.m{opacity:.75;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0;border-top:1px solid rgba(232,217,181,.12)}
+a.btn,button{font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--n);background:var(--r);border:0;border-radius:4px;padding:.8em 1.4em;text-decoration:none;cursor:pointer;display:inline-block}
+button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
+.soon{opacity:.55}.tally{display:flex;gap:10px;flex-wrap:wrap}.tally span{background:var(--y);color:var(--n);border-radius:4px;padding:.3em .8em;font-weight:700}
+</style></head><body><main id="m"></main>
+<script>
+(function(){"use strict";
+var KEY="gcg-night-v1";
+var GAMES=[
+ {id:"stop-and-pose",title:"Stop and Pose",href:"stop-and-pose.html",what:"Freeze poses. The photographer scores everyone out of 5."},
+ {id:"agoo",title:"Agoo",what:"The guessing game, with the bridal deck."},
+ {id:"who-said-it",title:"Who said it?",what:"Match the answer to the bridesmaid."},
+ {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins."},
+ {id:"audition",title:"The audition",what:"Apply for a very odd position, or sell a product."}];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
+function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';
+ GAMES.forEach(function(g,i){var r=N.games[g.id];
+  if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
+  out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(g.title)+'</h2>'+(g.href?'<a class="btn" href="'+g.href+'">'+(r?"Play again":"Play")+'</a>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+'</div>';
+  if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+x.avg.toFixed(1)+' avg · '+x.total+' pts</span></div>';}).join("");}
+  out+='</div>';});
+ var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
+ if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';
+ out+='<div><button class="gh" id="rs">Clear the night</button></div>';
+ document.getElementById("m").innerHTML=out;
+ document.getElementById("rs").onclick=function(){if(confirm("Clear every result from tonight?")){localStorage.removeItem(KEY);draw();}};}
+draw();})();
+</script></body></html>

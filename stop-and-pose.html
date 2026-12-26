@@ -2,31 +2,31 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stop and Pose</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--n:#45265E;--n2:#341B49;--y:#D7E2A2;--yl:#FFF8EC;--r:#E34F38;--g:#F2C94C;--p:#F4B5C6;--u:1vmin}
+:root{--n:#0A2C22;--n2:#0F3D2E;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A;--p:#E8D9B5;--u:1vmin}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--n);color:var(--yl);font-family:Outfit,system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{display:flex;align-items:center;justify-content:space-between;padding:calc(2*var(--u)) calc(3*var(--u));gap:12px}
-header b{font-family:Unbounded,Outfit,sans-serif;font-weight:800;letter-spacing:.02em;font-size:clamp(14px,2.6*var(--u),30px)}
+header b{font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(12px,2.2*var(--u),22px)}
 header span{opacity:.75;font-weight:600;font-size:clamp(12px,2.2*var(--u),22px)}
 header img{height:clamp(28px,6*var(--u),64px);width:auto}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(1.5*var(--u)) calc(3*var(--u)) calc(3*var(--u));gap:calc(2.2*var(--u))}
-h1,h2{font-family:Unbounded,Outfit,sans-serif;font-weight:800;margin:0;line-height:1.05}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
 .k{font-size:clamp(12px,2.4*var(--u),24px);text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--y)}
-.big{font-family:Unbounded,Outfit,sans-serif;font-weight:800;font-size:clamp(34px,13*var(--u),150px);line-height:1}
-.mid{font-family:Unbounded,Outfit,sans-serif;font-weight:800;font-size:clamp(24px,7*var(--u),80px);line-height:1.05}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,13*var(--u),150px);line-height:1}
+.mid{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(24px,7*var(--u),80px);line-height:1.05}
 .hint{font-size:clamp(16px,3.2*var(--u),34px);opacity:.9;max-width:34em}
 .row{display:flex;flex-wrap:wrap;gap:calc(1.4*var(--u));justify-content:center}
-button,.btn{font:inherit;font-weight:800;color:var(--yl);background:var(--r);border:0;border-radius:999px;padding:.7em 1.6em;font-size:clamp(16px,3*var(--u),30px);cursor:pointer;min-height:44px}
+button,.btn{font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--n);background:var(--r);border:0;border-radius:4px;padding:.8em 1.6em;font-size:clamp(16px,3*var(--u),30px);cursor:pointer;min-height:44px}
 button.ghost{background:transparent;border:2px solid var(--y);color:var(--y)}
 button:disabled{opacity:.35;cursor:default}
-button.chip{background:var(--yl);color:var(--n);border-radius:18px;padding:.6em 1.1em;font-size:clamp(16px,3*var(--u),30px)}
-button.chip.on{background:var(--g);color:var(--n2)}
-.panel{background:var(--n2);border-radius:22px;padding:calc(2.4*var(--u));width:min(980px,94vw);text-align:left;display:flex;flex-direction:column;gap:12px}
+button.chip{background:transparent;border:1px solid var(--y);color:var(--yl);text-transform:none;letter-spacing:0;border-radius:4px;padding:.6em 1.1em;font-size:clamp(16px,3*var(--u),30px)}
+button.chip.on{background:var(--y);color:var(--n)}
+.panel{background:var(--n2);border:1px solid rgba(232,217,181,.25);border-radius:6px;padding:calc(2.4*var(--u));width:min(980px,94vw);text-align:left;display:flex;flex-direction:column;gap:12px}
 .panel label{font-weight:700;color:var(--y);font-size:clamp(14px,2.4*var(--u),20px)}
-textarea,input,select{font:inherit;font-size:clamp(15px,2.4*var(--u),20px);width:100%;background:var(--yl);color:var(--n2);border:0;border-radius:12px;padding:.6em .8em}
+textarea,input,select{font:inherit;font-size:clamp(15px,2.4*var(--u),20px);width:100%;background:var(--yl);color:var(--n2);border:0;border-radius:4px;padding:.6em .8em}
 textarea{min-height:7.5em;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
@@ -38,11 +38,11 @@ textarea{min-height:7.5em;resize:vertical}
 @keyframes pl{from{transform:scale(1)}to{transform:scale(1.07)}}
 .flash{animation:fl .25s ease-out}
 @keyframes fl{from{background:#fff}to{background:var(--n)}}
-.pair{background:var(--n2);border-radius:16px;padding:.5em 1em;font-weight:700;font-size:clamp(16px,3.2*var(--u),32px)}
+.pair{background:var(--n2);border:1px solid var(--g);border-radius:4px;padding:.5em 1em;font-weight:700;font-size:clamp(16px,3.2*var(--u),32px)}
 .lb{display:flex;flex-direction:column;gap:10px;width:min(720px,92vw)}
-.lb div{display:flex;justify-content:space-between;background:var(--n2);border-radius:16px;padding:.6em 1.1em;font-weight:700;font-size:clamp(18px,3.6*var(--u),38px)}
-.lb div:first-child{background:var(--g);color:var(--n2)}
-.tag{font-size:clamp(12px,2*var(--u),18px);opacity:.7}
+.lb div{display:flex;justify-content:space-between;gap:16px;background:var(--n2);border-radius:4px;padding:.6em 1.1em;font-weight:700;font-size:clamp(18px,3.6*var(--u),38px)}
+.lb div:first-child{background:var(--y);color:var(--n)}
+.jrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--n2);border-radius:4px;padding:.6em 1em;width:min(900px,94vw)}.jn{font-weight:700;font-size:clamp(16px,3.2*var(--u),32px)}button.sc{min-width:2.2em;padding:.5em .7em}.foot{font-size:clamp(14px,2.6*var(--u),26px);color:var(--y);opacity:.85}.tag{font-size:clamp(12px,2*var(--u),18px);opacity:.7}
 </style></head>
 <body>
 <header><b>STOP AND POSE</b><span id="rc"></span><img src="assets/gcg-logo.png" alt=""></header>
@@ -51,7 +51,7 @@ textarea{min-height:7.5em;resize:vertical}
 (function(){
 "use strict";
 var KEY="gcg-sp-v1", FAST=/[?&]fast\b/.test(location.search), TEST=/[?&]test\b/.test(location.search);
-var DEF_POSES=["Azonto freeze | | Hold a dance move mid-step","Telenovela slap | pair | One slaps, one reels in shock","Bridal party group photo | | Everyone squeezes in, big smiles","Dramatic proposal | pair | One kneels, one gasps","Slow motion beach run | | Run in slow motion, hair flying","Runway walk, final turn and pose | | Strut, turn, freeze","Yoga pose gone wrong | pair | Balance together, nearly fall","Dramatic faint | | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | | Slow wave, serene smile, no hurry"].join("\n");
+var DEF_POSES=["Azonto freeze | | Hold a dance move mid-step","Telenovela slap | pair | One slaps, one reels in shock","Bridal party group photo | | Everyone squeezes in, big smiles","Dramatic proposal | pair | One kneels, one gasps","Slow motion beach run | | Run in slow motion, hair flying","Runway walk, final turn and pose | | Strut, turn, freeze","Yoga pose gone wrong | pair | Balance together, nearly fall","Dramatic faint | | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | | Slow wave, serene smile, no hurry","Mother's look | | Silent glare, no words, you know what you did"].join("\n");
 var S = { cfg: { names: "", bride: "", poses: DEF_POSES, points: true, auto: true, shufN: false, shufP: false, dmin: 10, dmax: 25, hold: 5 }, run: null };
 var tm = 0, iv = 0, ac = null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -99,53 +99,59 @@ function buildRun(cfg){
     rounds.push({pose:pose,photog:ph,groups:groups,ranks:null,skipped:false});
   });
   var sc={};names.forEach(function(n){sc[n]=0;});
-  return {names:names,bride:bride,rounds:rounds,i:0,phase:"intro",scores:sc,fav:-1,pts:!!cfg.points,auto:!!cfg.auto,picks:[],hold:0,cfg:{dmin:+cfg.dmin||10,dmax:+cfg.dmax||25,hold:+cfg.hold||5}};
+  return {names:names,bride:bride,rounds:rounds,i:0,phase:"intro",scores:sc,fav:-1,pts:!!cfg.points,auto:!!cfg.auto,marks:[],posed:{},hold:0,cfg:{dmin:+cfg.dmin||10,dmax:+cfg.dmax||25,hold:+cfg.hold||5}};
 }
 function label(g){return g.join(" & ");}
-function needPicks(r){return Math.min(3,r.groups.length);}
 // ---------- phases
 function enter(ph){clearTimers();S.run.phase=ph;save();render();
   var R=S.run;
   if(ph==="dance"&&R.auto){var lo=R.cfg.dmin,hi=Math.max(R.cfg.dmax,lo);var ms=FAST?(200+Math.random()*200):(lo+Math.random()*(hi-lo))*1000;tm=setTimeout(function(){enter("freeze");},ms);}
   if(ph==="freeze"){beepStop();R.hold=FAST?1:R.cfg.hold;save();render();iv=setInterval(function(){R.hold--;if(R.hold<=0){clearInterval(iv);iv=0;shutter();enter("snap");return;}tick();save();render();},1000);}
 }
-function next(){var R=S.run;R.picks=[];if(R.i+1<R.rounds.length){R.i++;enter("intro");}else enter("final");}
+function next(){var R=S.run;R.marks=[];if(R.i+1<R.rounds.length){R.i++;enter("intro");}else enter("final");}
 function finishRound(skip){var R=S.run,r=R.rounds[R.i];
   if(skip||!R.pts){r.skipped=true;}
-  else{var pts=[3,2,1];R.picks.forEach(function(gi,k){r.groups[gi].forEach(function(n){R.scores[n]+=pts[k];});});r.ranks=R.picks.map(function(gi){return label(r.groups[gi]);});}
+  else{r.marks=R.marks.slice();r.groups.forEach(function(g,gi){g.forEach(function(n){R.scores[n]+=R.marks[gi];R.posed[n]=(R.posed[n]||0)+1;});});}
   next();}
 function mainAction(){var R=S.run;if(!R)return;
   if(R.phase==="intro")enter("dance");
   else if(R.phase==="dance")enter("freeze");
   else if(R.phase==="snap"){if(R.pts)enter("rank");else next();}
-  else if(R.phase==="rank"){var r=R.rounds[R.i];if(R.picks.length===needPicks(r))finishRound(false);}
+  else if(R.phase==="rank"){if(R.marks.length&&R.marks.every(function(v){return v!==null&&v!==undefined;}))finishRound(false);}
 }
 // ---------- screens
 function render(){var R=S.run,m=$("m");$("rc").textContent=R&&R.phase!=="final"?"Round "+(R.i+1)+" of "+R.rounds.length:"";
   if(!R){setup(m);return;}
   var r=R.rounds[R.i];
+  var foot='<div class="foot">Photographer and judge: '+esc(r.photog)+'</div>';
   if(R.phase==="intro"){
     var g="";if(r.pose.p)g='<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div><div class="note">Partners for this pose'+(r.groups.some(function(x){return x.length>2;})?" (one group of three, because the numbers are odd)":"")+'</div>';
-    m.innerHTML='<div class="k">Photographer</div><div class="big">'+esc(r.photog)+'</div><div class="k">Everyone else poses as</div><h2 class="mid">'+esc(r.pose.n)+'</h2>'+(r.pose.h?'<div class="hint">'+esc(r.pose.h)+'</div>':"")+g+'<div class="row"><button id="main" data-main>Start the music</button></div><div class="note">Press space to go on</div>';
+    m.innerHTML='<div class="k">Everyone poses as</div><div class="big">'+esc(r.pose.n)+'</div>'+(r.pose.h?'<div class="hint">'+esc(r.pose.h)+'</div>':"")+g+'<div class="row"><button id="main" data-main>Start the music</button></div>'+foot+'<div class="note">Press space to go on</div>';
   }else if(R.phase==="dance"){
-    m.innerHTML='<div class="big pulse">DANCE!</div><div class="hint">Keep moving. When the music stops, freeze in the pose.</div><div class="row"><button id="main" data-main class="ghost">Stop now</button></div><div class="note">'+(R.auto?"The screen will call STOP by itself. Stop your music when you hear the beep.":"Press space when you stop the music.")+'</div>';
+    m.innerHTML='<div class="big pulse">DANCE!</div><div class="hint">Keep moving. When the music stops, freeze as <b>'+esc(r.pose.n)+'</b>.</div><div class="row"><button id="main" data-main class="ghost">Stop now</button></div>'+foot+'<div class="note">'+(R.auto?"The screen will call STOP by itself. Stop your music when you hear the beep.":"Press space when you stop the music.")+'</div>';
   }else if(R.phase==="freeze"){
-    m.innerHTML='<div class="big">FREEZE!</div><h2 class="mid">'+esc(r.pose.n)+'</h2>'+(r.pose.p?'<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div>':"")+'<div class="big" style="color:var(--g)">'+R.hold+'</div><div class="k">'+esc(r.photog)+' is the photographer</div>';
+    m.innerHTML='<div class="big">FREEZE!</div><h2 class="mid">'+esc(r.pose.n)+'</h2>'+(r.pose.p?'<div class="row">'+r.groups.map(function(x){return '<div class="pair">'+esc(label(x))+'</div>';}).join("")+'</div>':"")+'<div class="big" style="color:var(--g)">'+R.hold+'</div>'+foot;
   }else if(R.phase==="snap"){
     document.body.classList.remove("flash");void document.body.offsetWidth;document.body.classList.add("flash");
-    m.innerHTML='<div class="big" style="color:var(--g)">SNAP!</div><div class="mid">'+esc(r.photog)+', take the picture</div><div class="row"><button id="main" data-main>'+(R.pts?"Photo taken, vote":"Photo taken, next")+'</button></div><div class="note">Press space when the photo is done</div>';
+    m.innerHTML='<div class="big" style="color:var(--g)">SNAP!</div><div class="hint">Take the picture, then score everyone out of 5.</div><div class="row"><button id="main" data-main>'+(R.pts?"Photo taken, judge":"Photo taken, next")+'</button></div>'+foot+'<div class="note">Press space when the photo is done</div>';
   }else if(R.phase==="rank"){
-    var need=needPicks(r),ord=["1st","2nd","3rd"],pts=[3,2,1];
-    m.innerHTML='<div class="k">Photographer: '+esc(r.photog)+'</div><h2 class="mid">Pick your top '+need+'</h2><div class="row">'+r.groups.map(function(x,gi){var k=R.picks.indexOf(gi);return '<button class="chip'+(k>-1?" on":"")+'" data-pick="'+gi+'"'+(k>-1?" disabled":"")+'>'+(k>-1?ord[k]+" · ":"")+esc(label(x))+'</button>';}).join("")+'</div><div class="note">1st gets 3 points, 2nd gets 2, 3rd gets 1.</div><div class="row"><button class="ghost" id="undo"'+(R.picks.length?"":" disabled")+'>Undo</button><button id="main" data-main'+(R.picks.length===need?"":" disabled")+'>Save and continue</button><button class="ghost" id="skipv">Skip voting</button></div>';
+    if(R.marks.length!==r.groups.length){R.marks=r.groups.map(function(){return null;});}
+    var done=R.marks.every(function(v){return v!==null;});
+    m.innerHTML='<div class="k">'+esc(r.pose.n)+'</div><h2 class="mid">Score each one out of 5</h2><div class="col" style="display:flex;flex-direction:column;gap:10px;align-items:center">'+r.groups.map(function(x,gi){return '<div class="jrow"><span class="jn">'+esc(label(x))+'</span><span class="row" style="gap:8px">'+[0,1,2,3,4,5].map(function(v){return '<button class="chip sc'+(R.marks[gi]===v?" on":"")+'" data-mark="'+gi+':'+v+'">'+v+'</button>';}).join("")+'</span></div>';}).join("")+'</div>'+foot+'<div class="row"><button id="main" data-main'+(done?"":" disabled")+'>Save and continue</button><button class="ghost" id="skipv">Skip scoring</button></div>';
   }else if(R.phase==="final"){final(m,R);return;}
   bind();
 }
+function board(R){return R.names.map(function(n){var p=R.posed[n]||0,t=R.scores[n]||0;return {n:n,t:t,p:p,a:p?t/p:0};}).sort(function(a,b){return b.a-a.a||b.t-a.t||a.n.localeCompare(b.n);});}
+function saveNight(R){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};var b=board(R),top=b.length?b[0].a:0,w=top>0?b.filter(function(x){return x.a===top;}).map(function(x){return x.n;}):[];
+  var f=R.fav>-1?R.rounds[R.fav]:null;
+  N.games["stop-and-pose"]={title:"Stop and Pose",at:Date.now(),scored:!!R.pts,winners:w,board:b.map(function(x){return {n:x.n,total:x.t,rounds:x.p,avg:Math.round(x.a*100)/100};}),photo:f?{pose:f.pose.n,by:f.photog}:null};
+  localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 function final(m,R){
-  var board=R.names.filter(function(n){return n!==R.bride;}).map(function(n){return {n:n,s:R.scores[n]};}).sort(function(a,b){return b.s-a.s||a.n.localeCompare(b.n);});
-  var top=board.length?board[0].s:0,tied=board.filter(function(x){return x.s===top;});
-  var lb=R.pts?'<div class="k">Best poser</div><h2 class="mid">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"No votes were cast")+'</h2><div class="lb">'+board.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.s+'</span></div>';}).join("")+'</div>'+(R.bride?'<div class="note">'+esc(R.bride)+' poses every round, so she is not on the board.</div>':""):'<div class="k">Voting was off</div>';
+  saveNight(R);
+  var b=board(R),top=b.length?b[0].a:0,tied=b.filter(function(x){return x.a===top;});
+  var lb=R.pts?'<div class="k">Winner of Stop and Pose</div><h2 class="mid">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"No scores were given")+'</h2><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.a.toFixed(1)+' avg · '+x.t+' pts</span></div>';}).join("")+'</div><div class="note">Ranked by average score out of 5, so it is fair for people who posed in fewer rounds.</div>':'<div class="k">Scoring was off</div>';
   var fav=R.bride?'<div class="k">'+esc(R.bride)+', pick the photo of the night</div><div class="row">'+R.rounds.map(function(x,i){return '<button class="chip'+(R.fav===i?" on":"")+'" data-fav="'+i+'">'+(i+1)+'. '+esc(x.pose.n)+'</button>';}).join("")+'</div>'+(R.fav>-1?'<h2 class="mid">Photo of the night: '+esc(R.rounds[R.fav].pose.n)+'</h2><div class="hint">Taken by '+esc(R.rounds[R.fav].photog)+'</div>':""):"";
-  m.innerHTML='<div class="big">THAT\'S A WRAP</div>'+lb+fav+'<div class="row"><button class="ghost" id="edit">Back to setup</button><button id="again">Play again, same people</button></div>';
+  m.innerHTML='<div class="big">THAT\'S A WRAP</div>'+lb+fav+'<div class="row"><a class="btn" href="bridal-night.html" style="text-decoration:none">See the night so far</a><button class="ghost" id="edit">Back to setup</button><button class="ghost" id="again">Play again</button></div>';
   bind();
 }
 function setup(m){
@@ -155,7 +161,7 @@ function setup(m){
   '<div class="two"><div><label for="br">Who is the bride?</label><select id="br"><option value="">No bride (everyone takes a turn)</option>'+names.map(function(n){return '<option'+(n===c.bride?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select></div>'+
   '<div><label>Music runs for (seconds)</label><div class="two"><input id="dmin" type="number" min="3" value="'+esc(c.dmin)+'" aria-label="shortest"><input id="dmax" type="number" min="3" value="'+esc(c.dmax)+'" aria-label="longest"></div></div></div>'+
   '<label for="ps">Poses, one per line: name | pair | hint (write pair in the middle for a partner pose, must for a pose that always plays). Spares are fine: one pose is used per photographer.</label><textarea id="ps" style="min-height:11em">'+esc(c.poses)+'</textarea>'+
-  '<div class="two"><label class="chk"><input id="pt" type="checkbox"'+(c.points?" checked":"")+'> Photographer votes: top 3 get points</label><label class="chk"><input id="au" type="checkbox"'+(c.auto?" checked":"")+'> The screen calls STOP by itself</label>'+
+  '<div class="two"><label class="chk"><input id="pt" type="checkbox"'+(c.points?" checked":"")+'> The photographer scores everyone out of 5</label><label class="chk"><input id="au" type="checkbox"'+(c.auto?" checked":"")+'> The screen calls STOP by itself</label>'+
   '<label class="chk"><input id="sn" type="checkbox"'+(c.shufN?" checked":"")+'> Shuffle who photographs when</label><label class="chk"><input id="sp" type="checkbox"'+(c.shufP?" checked":"")+'> Shuffle the poses</label></div>'+
   '<div><label>Seconds to hold the pose</label><input id="hd" type="number" min="2" max="15" value="'+esc(c.hold)+'" style="max-width:8em"></div>'+
   '<div id="er" class="err"></div><div class="row"><button id="go">Start the game</button></div></div>';
@@ -175,8 +181,7 @@ function bind(){
     return;}
   var R=S.run;
   document.querySelectorAll("[data-main]").forEach(function(b){b.onclick=mainAction;});
-  document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){var gi=+b.getAttribute("data-pick"),r=R.rounds[R.i];if(R.picks.indexOf(gi)<0&&R.picks.length<needPicks(r)){R.picks.push(gi);save();render();}};});
-  q("#undo",function(){R.picks.pop();save();render();});
+  document.querySelectorAll("[data-mark]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-mark").split(":");R.marks[+p[0]]=+p[1];save();render();};});
   q("#skipv",function(){finishRound(true);});
   document.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=function(){R.fav=+b.getAttribute("data-fav");save();render();};});
   q("#edit",function(){clearTimers();S.run=null;save();render();});
@@ -186,7 +191,7 @@ document.addEventListener("keydown",function(e){
   var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||t==="BUTTON")return;
   if(e.key===" "||e.key==="Enter"){e.preventDefault();mainAction();}
 });
-load();
+load();if(S.run&&!S.run.marks)S.run=null;
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));["names","bride","poses","points","auto","shufN","shufP","dmin","dmax","hold"].forEach(function(k){if(o[k]!==undefined)S.cfg[k]=o[k];});S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 if(S.run&&(S.run.phase==="dance"||S.run.phase==="freeze"))S.run.phase=S.run.phase==="freeze"?"snap":"dance";
 render();

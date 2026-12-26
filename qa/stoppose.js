@@ -14,8 +14,8 @@ async function play(P,{vote=true,skip=false}={}){
     else if(ph==='snap'){await P.click('#main')}
     else if(ph==='rank'){
       if(skip){await P.click('#skipv')}
-      else{const n=await P.evaluate(()=>[...document.querySelectorAll('[data-pick]')].length);const need=Math.min(3,n);
-        for(let k=0;k<need;k++){await P.locator('[data-pick]:not([disabled])').first().click()}
+      else{const n=await P.evaluate(()=>document.querySelectorAll('.jrow').length);
+        for(let k=0;k<n;k++){await P.locator('[data-mark="'+k+':4"]').click()}
         await P.click('#main')}}
     await sleep(60)}
   return log}
@@ -33,6 +33,8 @@ await P.click('#go');await sleep(300);
 const st=await P.evaluate(()=>window.__sp.S().run);
 T('6 rounds for 6 non-bride players',st.rounds.length===6,st.rounds.length);
 T('the dedicated cameraman always plays',st.rounds.some(r=>/Dedicated cameraman/.test(r.pose.n)),st.rounds.map(r=>r.pose.n).join(' / '));
+const hi=await P.evaluate(()=>{const R=window.__sp.S().run,r=R.rounds[0];const big=document.querySelector('.big'),foot=document.querySelector('.foot');return {big:big&&big.textContent,fs:big&&parseFloat(getComputedStyle(big).fontSize),ff:foot&&parseFloat(getComputedStyle(foot).fontSize),foot:foot&&foot.textContent,pose:r.pose.n,ph:r.photog}});
+T('pose is the headline, photographer is a smaller footnote and judge',hi.big===hi.pose&&hi.fs>hi.ff*2&&/Photographer and judge/.test(hi.foot)&&hi.foot.includes(hi.ph),JSON.stringify(hi));
 const log=await play(P);
 const ph=log.map(x=>x.ph);
 T('the bride never photographs',!ph.includes('Sue'),ph.join());
@@ -43,9 +45,12 @@ const pr=log.filter(x=>x.pair);
 T('partner poses: everyone is in exactly one group, 6 posers = 3 pairs',pr.length>0&&pr.every(x=>x.groups.length===3&&x.groups.every(g=>g.length===2)&&new Set(x.groups.flat()).size===6),pr.length);
 const fin=await P.evaluate(()=>{const R=window.__sp.S().run;return {phase:R.phase,sc:R.scores,tot:Object.values(R.scores).reduce((a,b)=>a+b,0)}});
 T('game reaches the end',fin.phase==='final');
-T('each voted round hands out 3+2+1 points to groups',fin.tot>=6*6,fin.tot);
+T('every poser scored 4 in every round: 6 rounds x 6 posers x 4 = 144',fin.tot===144,fin.tot);
 const body=await P.evaluate(()=>document.body.innerText);
-T('bride is left off the leaderboard',!/\bSue\b\s*\d/.test(body.split('Best poser')[1]||'')&&/Photo of the night|pick the photo/i.test(body));
+T('everyone is on the board, bride included, with an average out of 5',/winner of stop and pose/i.test(body)&&/Sue[\s\S]*4\.0 avg/.test(body)&&/pick the photo/i.test(body));
+const night=await P.evaluate(()=>JSON.parse(localStorage.getItem('gcg-night-v1')));
+T('the result is saved for the night with a winner',night&&night.games['stop-and-pose']&&night.games['stop-and-pose'].winners.length>=1&&night.games['stop-and-pose'].board.length===7,night&&JSON.stringify(night.games['stop-and-pose'].winners));
+
 await P.locator('[data-fav="2"]').click();T('bride can pick the photo of the night',/Photo of the night:/.test(await P.evaluate(()=>document.body.innerText)));
 // ---- reload mid game keeps state
 await P.click('#again');await sleep(200);await P.click('#main');await sleep(100);

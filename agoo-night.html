@@ -149,7 +149,7 @@ function bind(){var f={st:showCard,gt:got,ag:function(){skipCard(false);},sk:aft
   var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
 function syncNight(final){if(SCREEN)return;try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
   if(final&&S.run){var st=standings(),a=st[0],tie=st[1]&&a.t.pts===st[1].t.pts&&a.t.ms===st[1].t.ms;
-    N.games["agoo"]={title:"Agoo",at:Date.now(),winners:(a.t.pts>0&&!tie)?a.t.m.slice():[],board:st.map(function(x){return {n:"Team "+x.t.n+" ("+x.t.m.join(", ")+")",total:x.t.pts};})};}
+    N.games["agoo"]={title:"Agoo",at:Date.now(),winners:(a.t.pts>0&&!tie)?a.t.m.slice():[],board:st.map(function(x){return {n:"Team "+x.t.n+" ("+x.t.m.join(", ")+")",total:x.t.pts,m:x.t.m.slice()};})};}
   else delete N.games["agoo"];
   localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 /* ---- the clock: host runs the game, the TV view only shows it */
@@ -166,4 +166,4 @@ if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.
 render();setInterval(tick,200);
 if(TEST)window.__ag={S:function(){return S;}};
 })();
-</script><script src="assets/night-nav.js"></script></body></html>
+</script><script src="assets/suspense.js"></script><script src="assets/night-nav.js"></script></body></html>

@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
+const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1920,height:1080}});const P=await ctx.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.on('dialog',d=>d.accept());
+// real timing: no ?test
+await P.goto('http://localhost:8124/worst-advice.html'+hash({names:'Aba\nBee',bride:'Zed'}));await P.evaluate(()=>localStorage.clear());await P.goto('about:blank');await P.goto('http://localhost:8124/worst-advice.html'+hash({names:'Aba\nBee',bride:'Zed'}));await sleep(300);
+await P.fill('#sc','One situation only for {B}.');await P.click('#go');await sleep(150);
+await P.click('#nx');await sleep(100);await P.click('[data-s="Aba:4"]');await P.click('[data-s="Bee:9"]');await P.click('#nx');await sleep(100);
+T('no drumroll before the final',(await P.locator('#gcgs').count())===0);
+await P.click('#nx');await sleep(300);
+T('the drumroll screen appears when the final is reached',(await P.locator('#gcgs').count())===1&&/worst advice of the night is/i.test(await P.locator('#gcgs').innerText()));
+T('the winner is hidden behind it',await P.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!e&&!!e.closest('#gcgs')}));
+T('the winner is still not covered by the skip button only: the whole screen is covered',await P.evaluate(()=>{const r=document.getElementById('gcgs').getBoundingClientRect();return r.width>=innerWidth&&r.height>=innerHeight}));
+await sleep(2500);T('it holds for a few seconds',(await P.locator('#gcgs').count())===1);
+await sleep(2400);T('then it clears by itself',(await P.locator('#gcgs').count())===0&&await P.evaluate(()=>!window.GCGS.active));
+T('the winner is on screen afterwards',/Bee/.test(await P.evaluate(()=>document.getElementById('m').innerText)));
+await P.reload();await sleep(400);
+T('reloading on the final does not replay it',(await P.locator('#gcgs').count())===0&&await P.evaluate(()=>window.GCGS.runs===0));
+await P.click('#bk');await sleep(150);await P.click('#nx');await sleep(300);
+T('going back and forward replays it',await P.evaluate(()=>window.GCGS.runs===1)&&(await P.locator('#gcgs').count())===1);
+await P.click('#gcgsk');await sleep(700);
+T('Skip ends it straight away',(await P.locator('#gcgs').count())===0);
+T('the scores are still saved to the night',await P.evaluate(()=>!!JSON.parse(localStorage.getItem('gcg-night-v1')).games['worst-advice']));
+T('no page errors',er.length===0,JSON.stringify(er));
+console.log('pass '+ok+' fail '+bad);await b.close()})();

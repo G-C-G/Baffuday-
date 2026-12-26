@@ -31,8 +31,16 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln .row2{justify-content:center}#ln .big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(56px,10vw,190px);line-height:1;margin:0}
 #ln .step{font-size:clamp(14px,1.4vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--y);font-weight:700}
 #ln .how{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1vh;font-size:clamp(16px,1.8vw,32px);max-width:30em;text-align:left}#ln .how li{background:none;border:0;padding:0;display:block}#ln .how li:before{content:'\2022';color:var(--g);margin-right:.6em}
+#ln .fs{font-size:clamp(14px,1.4vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--g);font-weight:700}
+#ln .names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(56px,9vw,170px);line-height:1.02;margin:0;color:var(--r)}
+#ln .pts{font-size:clamp(18px,2vw,34px);opacity:.85}
+#ln table.bd{border-collapse:collapse;width:min(1500px,94vw);font-size:clamp(16px,1.7vw,30px)}#ln .bd th{color:var(--g);font-size:.62em;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.4em .6em}
+#ln .bd td{padding:.35em .6em;text-align:center;border-top:1px solid rgba(232,217,181,.15)}#ln .bd td.nm,#ln .bd th.nm{text-align:left}#ln .bd tr.t1 td{color:var(--r);font-weight:700}#ln .bd td.w1{color:var(--g);font-weight:700}
+#ln canvas{width:min(1100px,90vw);height:auto;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+#ln .fnote{font-size:clamp(12px,1.1vw,18px);opacity:.7;max-width:60em}
+#pr{display:none}@media print{body>*:not(#pr){display:none!important}#pr{display:block}#pr img{width:100%;display:block;page-break-after:always}@page{size:landscape;margin:0}}
 </style></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
-<script>
+<div id="pr"></div><script src="assets/suspense.js"></script><script src="assets/finale.js"></script><script>
 (function(){"use strict";
 var KEY="gcg-night-v1";
 var GAMES=[
@@ -67,6 +75,31 @@ function title(id){var i=0;GAMES.forEach(function(g,k){if(g.id===id)i=k;});var g
  ov('<div class="step">Game '+(i+1)+' of '+GAMES.length+'</div><h1 class="big">'+esc(gt(g))+'</h1><p class="sub">'+esc(LEAD[g.id]||g.what)+'</p><ul class="how">'+(HOW[g.id]||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><div class="row2"><a class="btn go" id="ts" href="'+g.href+'">Start</a><button class="gh" id="tb">The lineup</button></div>');
  document.getElementById("tb").onclick=outline;
  try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}}
+function closeOv(){document.getElementById("ln").classList.remove("on");draw();}
+function finale(start){var M=GCGF.compute(load());
+ if(!M.players.length){ov('<div class="k">Gold Coast Games</div><h1>No results <i>yet.</i></h1><p class="sub">Play at least one game first.</p><button class="go" id="fx">Back to the night</button>');document.getElementById("fx").onclick=closeOv;return;}
+ var g=M.groups,st=[{k:"intro"}];if(g[2])st.push({k:"p",g:g[2],l:"Second runner-up"});if(g[1])st.push({k:"p",g:g[1],l:"Runner-up"});if(g[0])st.push({k:"w",g:g[0],l:"The winner"});st.push({k:"board"},{k:"awards"});
+ var S=null,idx=0;
+ function nav(n,nl){return '<div class="row2">'+(n>0?'<button class="gh" id="fb">Back</button>':'')+(nl?'<button class="go" id="fn">'+nl+'</button>':'')+'</div>';}
+ function bind(n){var b=document.getElementById("fb"),f=document.getElementById("fn");if(b)b.onclick=function(){enter(n-1,false);};if(f)f.onclick=function(){enter(n+1,true);};}
+ function enter(n,fwd){var s=st[n];if(s.k==="w"&&fwd&&window.GCGS&&GCGS.drum){GCGS.drum("And the winner is",function(){paint(n);if(GCGS.burst)GCGS.burst();});}else paint(n);}
+ function paint(n){var s=st[n];
+  if(s.k==="intro"){ov('<div class="k">Gold Coast Games</div><h1>Final <i>results.</i></h1><p class="sub">All the games counted. Third place first.</p><p class="fnote">Placing points: in each game you earn one point for every player you finished ahead of, plus one.</p>'+nav(n,"Start the countdown"));bind(n);return;}
+  if(s.k==="p"||s.k==="w"){ov('<div class="fs">'+(s.k==="w"?"Tonight":"Final results")+'</div><div class="step">'+esc(s.l)+'</div><p class="names">'+esc(s.g.names.join(" & "))+'</p><p class="pts">'+s.g.pts+' points</p>'+nav(n,s.k==="w"?"Everyone\'s results":"Next"));bind(n);return;}
+  if(s.k==="board"){var cols=M.done,h='<div class="fs">Final results</div><h1>Everyone\'s <i>results.</i></h1><table class="bd"><tr><th>#</th><th class="nm">Name</th>'+cols.map(function(c){return '<th>'+esc(c.title)+'</th>';}).join("")+'<th>Points</th></tr>';
+   M.players.forEach(function(p){h+='<tr'+(p.rank===1?' class="t1"':'')+'><td>'+p.rank+'</td><td class="nm">'+esc(p.name)+'</td>'+cols.map(function(c){var v=p.places[c.id];return '<td'+(v===1?' class="w1"':'')+'>'+(v===undefined?'–':GCGF.ord(v))+'</td>';}).join("")+'<td><b>'+p.pts+'</b></td></tr>';});
+   ov(h+'</table>'+nav(n,"The awards"));bind(n);return;}
+  if(s.k==="awards"){S=GCGF.slides(M);idx=0;
+   ov('<div class="fs">Everybody wins something</div><div id="cv"></div><div class="fnote" id="cn"></div><div class="row2"><button class="gh" id="pv">Previous</button><button class="go" id="nx2">Next slide</button></div><div class="row2"><button class="gh" id="sv">Save this image</button><button class="gh" id="sa">Save all images</button><button class="gh" id="pf">Print or save as PDF</button><button class="gh" id="fb">Back</button><button class="gh" id="fd">Back to the night</button></div>');
+   var show=function(){var c=GCGF.draw(S[idx]);var h=document.getElementById("cv");h.innerHTML="";h.appendChild(c);document.getElementById("cn").textContent=(idx+1)+" of "+S.length;};
+   var go=function(){if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('600 60px "Cormorant Garamond"'),document.fonts.load('500 30px "DM Sans"')]).then(show,show);}else show();};go();
+   var slug=function(i){return String(S[i].t||S[i].k).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
+   var save=function(i){GCGF.draw(S[i]).toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="bridal-night-"+(i+1)+"-"+slug(i)+".png";document.body.appendChild(a);a.click();a.remove();});};
+   document.getElementById("pv").onclick=function(){idx=(idx+S.length-1)%S.length;show();};document.getElementById("nx2").onclick=function(){idx=(idx+1)%S.length;show();};
+   document.getElementById("sv").onclick=function(){save(idx);};document.getElementById("sa").onclick=function(){S.forEach(function(_,i){setTimeout(function(){save(i);},i*450);});};
+   document.getElementById("pf").onclick=function(){var pr=document.getElementById("pr");pr.innerHTML="";S.forEach(function(sl){var im=new Image();im.src=GCGF.draw(sl).toDataURL("image/png");pr.appendChild(im);});setTimeout(function(){window.print();},300);};
+   document.getElementById("fb").onclick=function(){enter(n-1,false);};document.getElementById("fd").onclick=closeOv;}}
+ paint(start||0);}
 function nextId(){var N=load();for(var i=0;i<GAMES.length;i++){if(!N.games[GAMES[i].id])return GAMES[i].id;}return null;}
 function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
@@ -76,13 +109,16 @@ function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';
+ if(Object.keys(N.games||{}).length)out+='<div class="row2"><button'+(GAMES.every(function(g){return N.games[g.id];})?'':' class="gh"')+' id="fr">Final results</button></div>';
  out+='<div class="row2"><button class="gh" id="sl">Show the lineup</button><button class="gh" id="rs">Restart the whole night</button></div>';
  document.getElementById("m").innerHTML=out;
  document.getElementById("sl").onclick=outline;
+ var fr=document.getElementById("fr");if(fr)fr.onclick=function(){finale(0);};
  document.querySelectorAll("[data-pl]").forEach(function(b){b.onclick=function(){title(b.getAttribute("data-pl"));};});
  document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);localStorage.removeItem("gcg-night-intro-v1");GAMES.forEach(function(g){dropRun(g.id);});draw();cover();}};
  document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+gt(g)+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
 draw();
-try{var q=/[?&]next=([a-z-]+)/.exec(location.search);if(q&&GAMES.some(function(g){return g.id===q[1];}))title(q[1]);else if(!localStorage.getItem("gcg-night-intro-v1")&&!Object.keys(load().games||{}).length)cover();}catch(e){}
-window.__bn={cover:cover,outline:outline,title:title,nextId:nextId};})();
+try{var q=/[?&]next=([a-z-]+)/.exec(location.search);if(/[?&]final\b/.test(location.search)){}else if(q&&GAMES.some(function(g){return g.id===q[1];}))title(q[1]);else if(!localStorage.getItem("gcg-night-intro-v1")&&!Object.keys(load().games||{}).length)cover();}catch(e){}
+if(/[?&]final\b/.test(location.search))finale(0);
+window.__bn={cover:cover,outline:outline,title:title,nextId:nextId,finale:finale};})();
 </script></body></html>

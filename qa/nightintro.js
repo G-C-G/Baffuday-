@@ -32,7 +32,7 @@ for(const [f,n] of [['stop-and-pose.html',1],['agoo-night.html',2],['who-said-it
  T(f+': a way back to the night is always there',/game \d of 5/i.test(await P.locator('#nnav').innerText())&&(await P.locator('#nnav').getAttribute('href'))==='bridal-night.html');
  await P.evaluate(g=>{const N={games:{}};N.games[g]={title:'x',at:1,winners:['A'],board:[]};localStorage.setItem('gcg-night-v1',JSON.stringify(N))},['stop-and-pose','agoo','who-said-it','worst-advice','know-the-bride'][n-1]);await P.evaluate(()=>window.__nnavPaint());
  const nx=['agoo','who-said-it','worst-advice','know-the-bride',null][n-1];
- T(f+': once finished it points to '+(nx||'the night'),nx?(await P.locator('#nnav').getAttribute('href'))==='bridal-night.html?next='+nx&&/next:/i.test(await P.locator('#nnav').innerText()):(await P.locator('#nnav').getAttribute('href'))==='bridal-night.html');
+ T(f+': once finished it points to '+(nx||'the final results'),nx?(await P.locator('#nnav').getAttribute('href'))==='bridal-night.html?next='+nx&&/next:/i.test(await P.locator('#nnav').innerText()):(await P.locator('#nnav').getAttribute('href'))==='bridal-night.html?final'&&/final results/i.test(await P.locator('#nnav').innerText()));
  T(f+': the pill is not under the dock buttons',await P.evaluate(()=>{const a=document.getElementById('nnav').getBoundingClientRect();return [].slice.call(document.querySelectorAll('#dock button,#dock a')).every(x=>{const r=x.getBoundingClientRect();return r.width===0||r.right<a.left||r.left>a.right||r.bottom<a.top||r.top>a.bottom})}));
 }
 await P.goto(H+'agoo-night.html?screen&test');await sleep(500);T('the projector view has no pill',(await P.locator('#nnav').count())===0);

@@ -34,21 +34,23 @@ var GAMES=[
  {id:"stop-and-pose",title:"Stop and Pose",href:"stop-and-pose.html",what:"Freeze poses. The photographer scores everyone out of 5."},
  {id:"agoo",title:"Agoo",href:"agoo-night.html",what:"Teams of three. The guessing game, built around the bride."},
  {id:"who-said-it",title:"Who said it?",href:"who-said-it.html",what:"Match the answer to the bridesmaid who wrote it."},
- {id:"know-the-bride",title:"Know the bride",href:"bride-game.html",what:"How well do we know her? Real life and in an ideal world."},
- {id:"worst-advice",title:"Worst Advice",href:"worst-advice.html",what:"Everyone gives the worst advice. The bride scores every answer out of 10. A loud finish."}];
+ {id:"worst-advice",title:"Worst Advice",href:"worst-advice.html",what:"Everyone gives the worst advice. The bride scores every answer out of 10. A loud finish."},
+ {id:"know-the-bride",title:"The Support System",href:"bride-game.html",what:"What does she need from her people? Real life and in an ideal world."}];
+function bn(){try{var o=JSON.parse(localStorage.getItem("gcg-ks-v1"));var b=o&&o.cfg&&o.cfg.bride;return b&&b!=="the bride"?b:"";}catch(e){return "";}}
+function gt(g){return g.id==="know-the-bride"&&bn()?bn()+"'s Support System":g.title;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1","worst-advice":"gcg-wa-v1","who-said-it":"gcg-ws-v1","agoo":"gcg-ag-v1"};
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
-var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"Guess which bridesmaid wrote each answer.","know-the-bride":"How well do we really know her? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
+var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"Guess which bridesmaid wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
 function lineup(){var L=document.getElementById("ln");
- L.innerHTML='<div class="k">Gold Coast Games</div><h1>Tonight, <i>five games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(g.title)+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Let\'s begin</button>';
+ L.innerHTML='<div class="k">Gold Coast Games</div><h1>Tonight, <i>five games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(gt(g))+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Let\'s begin</button>';
  L.classList.add("on");document.getElementById("lg").onclick=function(){L.classList.remove("on");try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}};}
 function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><h1>The night <i>so far.</i></h1>';
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
   if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
-  out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(g.title)+'</h2>'+(g.href?'<span class="row2"><a class="btn" href="'+g.href+'">'+(pg&&!pg.fin?"Continue":(r?"Play again":"Play"))+'</a>'+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
+  out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(gt(g))+'</h2>'+(g.href?'<span class="row2"><a class="btn" href="'+g.href+'">'+(pg&&!pg.fin?"Continue":(r?"Play again":"Play"))+'</a>'+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
   if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
@@ -57,7 +59,7 @@ function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><
  document.getElementById("m").innerHTML=out;
  document.getElementById("sl").onclick=lineup;
  document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);localStorage.removeItem("gcg-night-intro-v1");GAMES.forEach(function(g){dropRun(g.id);});draw();lineup();}};
- document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+g.title+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
+ document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+gt(g)+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
 draw();
 try{if(!localStorage.getItem("gcg-night-intro-v1")&&!Object.keys(load().games||{}).length)lineup();}catch(e){}})();
 </script></body></html>

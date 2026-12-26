@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Know the bride</title>
+<title>Support System</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{--n:#0A2C22;--n2:#0F3D2E;--n3:#14503D;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
@@ -78,7 +78,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 @media print{body{background:#fff;color:#111}header,#dock,.noprint{display:none!important}.card,.insight{background:#fff;border:1px solid #bbb;color:#111}main{padding:0;display:block}.kick{color:#555}select{border:1px solid #999}}
 </style></head>
 <body>
-<header><b class="brand">Know the bride</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
 <main id="m"></main>
 <nav id="dock" aria-label="Host controls"></nav>
 <script src="assets/ks-core.js"></script>
@@ -150,7 +150,7 @@ function setup(m){var c=S.cfg;m.className="top";
     if(names().length<2){er.textContent="Add at least 2 names.";return;}
     if(!KS.valid(S.sealed)){er.textContent="Add her sealed file first.";save();return;}
     S.run=fresh();save();render();};}
-function render(){var m=$("m"),R=S.run;m.className="";
+function render(){var m=$("m"),R=S.run;m.className="";$("br").textContent=(S.cfg.bride&&S.cfg.bride!=="the bride")?S.cfg.bride+"'s Support System":"The Support System";
   if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);return;}
   var key=PLAN[R.step],nm=names(),part=key.split(":"),sidx=/^s\d+$/.test(part[0])?+part[0].slice(1):-1;
   $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
@@ -191,7 +191,7 @@ function render(){var m=$("m"),R=S.run;m.className="";
 }
 function syncNight(key){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
   if((key==="final"||key==="playbook")&&DATA){var b=board(),top=b.length?b[0].t:0;
-    N.games["know-the-bride"]={title:"Know the bride",at:Date.now(),winners:top>0?b.filter(function(x){return x.t===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.t};})};}
+    N.games["know-the-bride"]={title:(S.cfg.bride&&S.cfg.bride!=="the bride"?S.cfg.bride+"'s Support System":"The Support System"),at:Date.now(),winners:top>0?b.filter(function(x){return x.t===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.t};})};}
   else delete N.games["know-the-bride"];
   localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 function elseRow(si,rev){var R=S.run,nm=names(),who=nm.filter(function(n){return R.pick[n]&&R.pick[n][si]===-1;}),own=rev&&DATA.pick[si]===-1;

@@ -32,7 +32,7 @@ button.p:disabled{opacity:.35}
 .code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;max-height:5rem}
 .rr{display:flex;align-items:center;gap:.6rem;background:var(--n2);border-radius:8px;padding:.5rem .6rem;position:relative}.rr.drag{z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5);background:var(--n3,#14503D)}#rl{display:flex;flex-direction:column;gap:.45rem}.hd{font-size:1.6rem;line-height:1;padding:.4rem .5rem;cursor:grab;touch-action:none;color:var(--y);user-select:none}.rr .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--y);color:var(--n);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}.rx{flex:1;font-size:.98rem}.mv{display:flex;gap:.25rem}.mv button{width:2.4rem;height:2.4rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;cursor:pointer}.mv button:disabled{opacity:.25}.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
 </style></head><body>
-<header><span>The bride's file</span><span id="pg"></span></header>
+<header><span id="hd">The Support System</span><span id="pg"></span></header>
 <main id="m"></main>
 <nav><div class="in" id="nv"></div></nav>
 <script src="assets/ks-core.js"></script>
@@ -53,7 +53,7 @@ function nav(back,label,enabled,fn){
   if(label)$("nx").onclick=fn;
 }
 function draw(){
-  var m=$("m"),s=D.step;$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
+  var m=$("m"),s=D.step;$("hd").textContent=D.name?D.name+"'s Support System":"The Support System";$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
   window.scrollTo(0,0);
   if(s===0){
     m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what actually matters to you on the wedding days. About 5 minutes.</p><p class="soft">Nobody sees your answers. At the end you seal them with a passphrase only you know, and send the sealed file on. You will open it yourself, in front of everyone, when the game reaches your answers.</p><p class="soft">Be honest, not polite. The point is that your people get it right on the day.</p>';

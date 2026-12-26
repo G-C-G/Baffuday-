@@ -6,9 +6,10 @@ const vis=()=>P.evaluate(()=>getComputedStyle(document.getElementById('ln')).dis
 T('the lineup shows by itself on a fresh night',await vis());
 T('it lists exactly five games, numbered',(await P.locator('#ln li').count())===5);
 const t=await P.evaluate(()=>document.getElementById('ln').innerText);
-T('every game is named',['Stop and Pose','Agoo','Who said it','Know the bride','Worst Advice'].every(x=>t.includes(x)));
+T('every game is named',['Stop and Pose','Agoo','Who said it','Support System','Worst Advice'].every(x=>t.includes(x)));
 T('it fits the screen without scrolling',await P.evaluate(()=>{const L=document.getElementById('ln');return L.scrollHeight<=L.clientHeight+2}));
 await P.screenshot({path:'/tmp/claude-0/s/844489681158/scratchpad/lineup.png'});
+T('the Support System is last',/Support System/.test(await P.locator('#ln li').last().innerText())&&/Stop and Pose/.test(await P.locator('#ln li').first().innerText()));
 await P.click('#lg');T('Let\'s begin closes it',!(await vis()));
 await P.reload();await sleep(200);T('it does not pop up again on reload',!(await vis()));
 await P.click('#sl');T('Show the lineup brings it back',await vis());

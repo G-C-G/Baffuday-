@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agoo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--n:#0A2C22;--n2:#0F3D2E;--n3:#14503D;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+*{box-sizing:border-box}
+html{font-size:max(15px,.95vw)}
+html,body{margin:0;min-height:100%}
+body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;line-height:1.35}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
+.brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
+.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(232,217,181,.35);border-radius:999px;padding:.45rem 1.2rem}
+.rpill:empty{display:none}
+header img{height:3.2rem;width:auto}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.2rem}
+body.screen main{padding-bottom:2rem}
+main.top{justify-content:flex-start}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+.card{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(4rem,10vw,13rem);line-height:1;max-width:11em}
+.meaning{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2rem,3.6vw,4.6rem);max-width:20em;color:var(--r)}
+.who{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(3rem,6vw,8rem);line-height:1.05}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(1.8rem,2.6vw,3.2rem)}
+.instr{font-size:clamp(1.1rem,1.3vw,1.7rem);max-width:36em;opacity:.95}
+.kick{font-size:clamp(.95rem,1vw,1.25rem);letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--g)}
+.note{font-size:clamp(.9rem,.9vw,1.1rem);opacity:.75}
+.err{color:var(--g);font-weight:700}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:clamp(1.1rem,1.4vw,1.8rem);text-align:left;max-width:34em}
+.rules li::before{content:"\2022";color:var(--g);margin-right:.6em}
+.row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center}
+button{font:inherit;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--n);background:var(--r);border:2px solid var(--r);border-radius:6px;padding:0 1.6em;font-size:1rem;cursor:pointer;min-height:3rem;display:inline-flex;align-items:center;justify-content:center}
+button.cta{font-size:clamp(1.2rem,1.4vw,1.8rem);min-height:4rem;padding:0 2.6em}
+button.ghost{background:transparent;border-color:var(--y);color:var(--y)}
+button.big{font-size:clamp(1.4rem,2vw,2.6rem);min-height:5.4rem;padding:0 2.2em}
+button.ag{background:transparent;color:var(--r);border-color:var(--r)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(6,26,20,.97);border-top:1px solid rgba(232,217,181,.2)}
+#dock:empty{display:none}
+#dock button{font-size:.9rem;min-height:2.6rem}
+.panel{background:var(--n2);border:1px solid rgba(232,217,181,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
+.panel label{font-weight:700;color:var(--y);font-size:1.05rem}
+textarea,input[type=text],input[type=number]{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
+textarea{min-height:7rem;resize:vertical}
+input[type=file]{font:inherit;color:var(--yl);width:100%}
+.tm{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3rem,6vw,8rem);line-height:1;color:var(--r);min-width:2.2em}
+.tm.low{color:#ffb4a2}
+.bar{height:.7rem;width:min(900px,80vw);background:rgba(232,217,181,.2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .25s linear}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem;width:min(1300px,95vw)}
+.tcard{background:var(--n2);border:2px solid rgba(232,217,181,.3);border-radius:12px;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.tcard.on{border-color:var(--r);background:var(--n3)}
+.tcard h2{font-size:clamp(2rem,3.2vw,4rem);color:var(--r)}
+.tcard .mem{font-size:clamp(1.3rem,2vw,2.6rem);font-weight:700}
+.tcard .sc{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.2rem,3.4vw,4.4rem);font-weight:600}
+.pts{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3rem,6vw,8rem);color:var(--r)}
+.lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
+.lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
+.lb div:first-child{background:var(--y);color:var(--n)}
+</style></head>
+<body>
+<header><b class="brand">Agoo</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<main id="m"></main>
+<nav id="dock" aria-label="Host controls"></nav>
+<script>
+(function(){
+"use strict";
+/* The deck is NOT in this page. The host loads a cards file, and it stays on this device. */
+var KEY="gcg-ag-v1",Q=location.search,TEST=/[?&]test\b/.test(Q),SCREEN=/[?&]screen\b/.test(Q);
+var CARDMS=TEST?1500:45000,REVMS=TEST?300:5000,TNAMES=["Gold","Green","Cream","Sage"];
+if(SCREEN)document.body.classList.add("screen");
+var S={cfg:{names:"",rounds:1},cards:[],run:null};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function $(i){return document.getElementById(i);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
+function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
+function parseCards(txt){txt=String(txt||"").trim();var a=null;
+  try{var o=JSON.parse(txt);a=(Array.isArray(o)?o:o.cards)||null;if(a)a=a.map(function(c){return {c:String(c.c||c.topic||""),t:String(c.t||c.card||""),m:String(c.m||c.meaning||"")};});}catch(e){}
+  if(!a){a=[];txt.split("\n").forEach(function(l){if(l.indexOf("|")<0)return;var p=l.split("|").map(function(x){return x.trim();});if(p[0]==="")p.shift();if(p.length&&p[p.length-1]==="")p.pop();
+    if(p.length<3||/^-+$/.test(p[0].replace(/[:\s]/g,""))||/^topic$/i.test(p[0]))return;a.push({c:p[0],t:p[1],m:p[2]});});}
+  a=(a||[]).filter(function(c){return c.t;});return a.length?a:null;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function makeTeams(){var n=names(),T=Math.max(2,Math.round(n.length/3)),sh=shuffle(n),teams=[];
+  for(var i=0;i<T;i++)teams.push({n:TNAMES[i%TNAMES.length],m:[],pts:0,ms:0});
+  sh.forEach(function(x,i){teams[i%T].m.push(x);});return teams;}
+function fresh(){return {teams:makeTeams(),turn:0,ph:"teams",deck:shuffle(S.cards),di:0,ag:0,endsAt:0,paused:false,left:0,turnMs:0,pts:null,hist:[]};}
+function maxSize(R){return Math.max.apply(null,R.teams.map(function(t){return t.m.length;}));}
+function total(R){return maxSize(R)*Math.max(1,+S.cfg.rounds||1)*R.teams.length;}
+function cur(R){var T=R.teams.length,t=R.teams[R.turn%T],k=Math.floor(R.turn/T)%t.m.length;return {team:t,ti:R.turn%T,who:t.m[k]};}
+function card(R){return R.deck[R.di%R.deck.length];}
+function snap(){var R=S.run;R.hist.push(JSON.stringify({teams:R.teams,turn:R.turn,ph:R.ph,di:R.di,ag:R.ag,turnMs:R.turnMs,pts:R.pts}));if(R.hist.length>300)R.hist.shift();}
+function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.teams=c.teams;R.turn=c.turn;R.ph=c.ph;R.di=c.di;R.ag=c.ag;R.turnMs=c.turnMs;R.pts=c.pts;R.paused=false;if(R.ph==="card")R.endsAt=Date.now()+CARDMS;if(R.ph==="rev")R.endsAt=Date.now()+REVMS;save();render();}
+function restart(){if(!confirm("Restart this game? Names and the deck stay. Teams are reshuffled and scores cleared."))return;S.run=fresh();save();render();}
+function reshuffle(){var R=S.run;R.teams=makeTeams();R.deck=shuffle(S.cards);save();render();}
+function standings(){var R=S.run;return R.teams.map(function(t,i){return {i:i,t:t};}).sort(function(a,b){return b.t.pts-a.t.pts||a.t.ms-b.t.ms;});}
+/* ---- game actions (host only) */
+function begin(){snap();var R=S.run;R.ph="ready";R.turn=0;save();render();}
+function showCard(){snap();var R=S.run;R.ph="card";R.ag=0;R.turnMs=0;R.endsAt=Date.now()+CARDMS;R.paused=false;save();render();}
+function left(R){return R.paused?R.left:Math.max(0,R.endsAt-Date.now());}
+function got(){var R=S.run;if(R.ph!=="card")return;snap();var el=CARDMS-left(R);R.turnMs+=el;R.pts=Math.max(1,3-R.ag);var c=cur(R);c.team.pts+=R.pts;c.team.ms+=R.turnMs;R.ph="done";R.di++;R.paused=false;save();render();}
+function skipCard(auto){var R=S.run;if(R.ph!=="card")return;if(!auto)snap();R.turnMs+=CARDMS-left(R);R.ag++;R.ph="rev";R.endsAt=Date.now()+REVMS;R.paused=false;save();render();}
+function afterRev(){var R=S.run;if(!R||R.ph!=="rev")return;R.di++;R.ph="card";R.endsAt=Date.now()+CARDMS;save();render();}
+function nextTurn(){snap();var R=S.run;R.turn++;R.ph=R.turn>=total(R)?"final":"ready";R.ag=0;R.pts=null;R.turnMs=0;save();render();}
+function pause(){var R=S.run;if(R.ph!=="card"&&R.ph!=="rev")return;if(R.paused){R.endsAt=Date.now()+R.left;R.paused=false;}else{R.left=Math.max(0,R.endsAt-Date.now());R.paused=true;}save();render();}
+/* ---- screens */
+function setup(m){var c=S.cfg;m.className="top";
+  m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
+  '<label for="nm">Everyone playing, including the bride (one name per line). Teams are shuffled for you.</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
+  '<label for="rd">Rounds (each round, everyone gets a turn)</label><input id="rd" type="number" min="1" max="5" value="'+esc(c.rounds)+'">'+
+  '<label for="cf">The cards file</label><input id="cf" type="file" accept=".json,.txt,.md,text/plain,application/json"><label for="cl" class="note">Or paste the cards here (a JSON file, or the table straight from ChatGPT)</label><textarea id="cl" style="min-height:4rem;font-size:.8rem"></textarea>'+
+  '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Shuffle teams and start</button></div></div>';
+  var upd=function(){$("sn").textContent=S.cards.length?S.cards.length+" cards loaded. They stay on this device only.":"No cards loaded yet.";};
+  var take=function(txt){var a=parseCards(txt);if(a){S.cards=a;$("er").textContent="";save();}else $("er").textContent="That cards file did not look right.";upd();};
+  $("cf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){take(String(rd.result));};rd.readAsText(f);};
+  $("cl").oninput=function(){if($("cl").value.trim())take($("cl").value);};
+  upd();
+  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.rounds=Math.max(1,Math.min(5,+$("rd").value||1));$("er").textContent="";
+    if(names().length<4){$("er").textContent="Add at least 4 names for two teams.";return;}
+    if(!S.cards.length){$("er").textContent="Load the cards file first.";return;}
+    S.run=fresh();save();render();};}
+function teamsHtml(R,active){return '<div class="teams">'+R.teams.map(function(t,i){return '<div class="tcard'+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x){return '<div class="mem">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+t.pts+(R.ph==="teams"?"":" pts")+'</div></div>';}).join("")+'</div>';}
+function timerHtml(R){var l=left(R),tot=R.ph==="card"?CARDMS:REVMS;return '<div class="tm" id="tm">'+Math.ceil(l/1000)+'</div><div class="bar"><i id="bf" style="width:'+Math.max(0,Math.min(100,l/tot*100))+'%"></i></div>';}
+function render(){var m=$("m"),R=S.run;m.className="";
+  if(!R){$("rc").textContent="";$("dock").innerHTML="";if(SCREEN){m.innerHTML='<div class="kick">Agoo</div><div class="who">Waiting for the host</div>';}else{setup(m);}syncNight(false);return;}
+  var html="",tn=total(R),c=R.ph==="teams"||R.ph==="final"?null:cur(R);
+  $("rc").textContent=R.ph==="teams"?"The teams":(R.ph==="final"?"The result":"Turn "+(R.turn+1)+" of "+tn);
+  if(R.ph==="teams"){
+    html='<div class="kick">Tonight\'s teams</div><div class="sub">Shuffled just now</div>'+teamsHtml(R,-1)+(SCREEN?"":'<div class="row"><button class="ghost" id="rs">Shuffle again</button><button class="cta" id="bg">Start the game</button></div>');
+  }else if(R.ph==="ready"){
+    html='<div class="kick">Team '+esc(c.team.n)+' · up next</div><div class="who">'+esc(c.who)+'</div><ul class="rules"><li>'+esc(c.who)+' faces away from the screen.</li><li>Teammates explain the word. Actions are allowed.</li><li>Never say the word, its first letter, or what it rhymes with.</li><li>You get 45 seconds a card. Stuck? Shout &ldquo;Agoo!&rdquo; to move on.</li><li>One right answer ends the turn. Fewer Agoos, more points.</li></ul>'+teamsHtml(R,c.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="st">Show the card</button></div>');
+  }else if(R.ph==="card"){
+    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' is guessing · '+R.ag+(R.ag===1?" Agoo":" Agoos")+(R.paused?" · PAUSED":"")+'</div><div class="card">'+esc(card(R).t)+'</div>'+timerHtml(R)+(SCREEN?"":'<div class="row"><button class="big" id="gt">Got it</button><button class="big ag" id="ag">I go (Agoo)</button></div>');
+  }else if(R.ph==="rev"){
+    var cd=card(R);html='<div class="kick">Agoo! This was</div><div class="card">'+esc(cd.t)+'</div>'+(cd.m?'<div class="meaning">'+esc(cd.m)+'</div>':"")+'<div class="note">Next card coming...</div>'+(SCREEN?"":'<div class="row"><button class="ghost" id="sk">Next card now</button></div>');
+  }else if(R.ph==="done"){
+    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' got it</div><div class="pts">+'+R.pts+'</div>'+teamsHtml(R,c.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="nt">'+(R.turn+1>=tn?"See the result":"Next turn")+'</button></div>');
+  }else{
+    var st=standings(),a=st[0],b=st[1],tie=b&&a.t.pts===b.t.pts&&a.t.ms===b.t.ms;
+    html='<div class="kick">Agoo champions</div><div class="who">'+(a.t.pts>0?(tie?"A tie":"Team "+esc(a.t.n)):"Nobody scored")+'</div>'+(a.t.pts>0&&!tie?'<div class="instr">'+a.t.m.map(esc).join(", ")+'</div>':"")+'<div class="lb">'+st.map(function(x){return '<div><span>Team '+esc(x.t.n)+'</span><span>'+x.t.pts+' pts · '+Math.round(x.t.ms/1000)+'s</span></div>';}).join("")+'</div><div class="note">Ties are broken by total time. Faster wins.</div>'+(SCREEN?"":'<div class="row"><button class="ghost" id="rn">Back to the night</button></div>');
+  }
+  m.innerHTML=html;if(!SCREEN){dockRender();bind();}else $("dock").innerHTML="";syncNight(R.ph==="final");}
+function dockRender(){var d=$("dock"),R=S.run;d.innerHTML='<button class="ghost" id="bk"'+(R.hist.length?"":" disabled")+'>Back</button><button class="ghost" id="pz"'+((R.ph==="card"||R.ph==="rev")?"":" disabled")+'>'+(R.paused?"Resume":"Pause")+'</button><button class="ghost" id="tv">Open TV view</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="es">Edit setup</button><button class="ghost" id="nt2">The night</button>';
+  $("bk").onclick=back;$("pz").onclick=pause;$("rg").onclick=restart;$("es").onclick=function(){S.run=null;save();render();};$("nt2").onclick=function(){location.href="bridal-night.html";};
+  $("tv").onclick=function(){window.open(location.pathname+"?screen"+(TEST?"&test":""),"agoo-tv","width=1280,height=720");};}
+function bind(){var f={st:showCard,gt:got,ag:function(){skipCard(false);},sk:afterRev,nt:nextTurn,bg:begin,rs:reshuffle};Object.keys(f).forEach(function(k){var e=$(k);if(e)e.onclick=f[k];});
+  var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
+function syncNight(final){if(SCREEN)return;try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
+  if(final&&S.run){var st=standings(),a=st[0],tie=st[1]&&a.t.pts===st[1].t.pts&&a.t.ms===st[1].t.ms;
+    N.games["agoo"]={title:"Agoo",at:Date.now(),winners:(a.t.pts>0&&!tie)?a.t.m.slice():[],board:st.map(function(x){return {n:"Team "+x.t.n+" ("+x.t.m.join(", ")+")",total:x.t.pts};})};}
+  else delete N.games["agoo"];
+  localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
+/* ---- the clock: host runs the game, the TV view only shows it */
+function tick(){var R=S.run;if(!R)return;
+  if(!SCREEN&&!R.paused){if(R.ph==="card"&&Date.now()>=R.endsAt){skipCard(true);return;}if(R.ph==="rev"&&Date.now()>=R.endsAt){afterRev();return;}}
+  if(R.ph==="card"){var l=left(R),t=$("tm"),b=$("bf");if(t){t.textContent=Math.ceil(l/1000);t.className="tm"+(l<=10000&&!TEST?" low":"");}if(b)b.style.width=Math.max(0,Math.min(100,l/CARDMS*100))+"%";}}
+document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON"||SCREEN)return;
+  if(e.key==="ArrowLeft"){e.preventDefault();back();}});
+window.addEventListener("storage",function(e){if(e.key!==KEY||!SCREEN)return;load();render();});
+load();
+(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||SCREEN)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
+if(!SCREEN&&S.run&&(S.run.ph==="rev")){S.run.di++;S.run.ph="card";S.run.paused=false;S.run.endsAt=Date.now()+CARDMS;save();}
+if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.run.endsAt=Date.now()+CARDMS;save();}
+render();setInterval(tick,200);
+if(TEST)window.__ag={S:function(){return S;}};
+})();
+</script></body></html>

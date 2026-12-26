@@ -63,10 +63,26 @@ const pl=await P.evaluate(()=>{const a=window.__sp.music().a;return a&&{paused:a
 T('music is playing inside the game during the dance',pl&&!pl.paused,JSON.stringify(pl));
 T('the dance screen says the music stops by itself',/stop by itself/.test(await P.evaluate(()=>document.body.innerText)));
 for(let g=0;g<80&&(await R(P)).ph!=='freeze';g++)await sleep(100);
-const fr=await P.evaluate(()=>({paused:window.__sp.music().a.paused,txt:document.body.innerText}));
+const fr=await P.evaluate(()=>({paused:window.__sp.music().a.paused,txt:document.getElementById('m').innerText}));
 T('the music stops by itself when the pose is called',fr.paused===true&&(await R(P)).ph==='freeze');
-T('no countdown digits on the freeze screen',!/\b[1-9]\b\s*$/m.test(fr.txt.split('FREEZE')[1].split('Photographer')[0].replace(/[^0-9\n]/g,'')||'')&&!/[1-5]\s*\n\s*PHOTOGRAPHER/i.test(fr.txt));
+T('no countdown digits on the freeze screen',!/(^|\n)\s*[0-9]\s*(\n|$)/.test(fr.txt),JSON.stringify(fr.txt.slice(0,120)));
 await P.reload();await sleep(700);
 T('the songs are still there after a reload',(await P.evaluate(()=>window.__sp.music().list.length))===1);
+// ---- projector view: same game, no controls, follows the host live
+await P.evaluate(()=>localStorage.clear());
+await P.goto('http://localhost:8124/stop-and-pose.html?test&x=11'+cfg(Object.assign({},C,{dmin:20,dmax:20})));await sleep(300);await P.click('#go');await sleep(200);
+const A=await c.newPage();A.on('pageerror',e=>er.push(e.message));await A.goto('http://localhost:8124/stop-and-pose.html?screen&test');await sleep(400);
+const vis=async(pg,sel)=>pg.evaluate(s=>{const e=document.querySelector(s);return !!e&&e.offsetParent!==null&&getComputedStyle(e).display!=='none'},sel);
+const poseH=await P.evaluate(()=>window.__sp.S().run.rounds[0].pose.n);
+T('projector view shows the pose headline',(await A.evaluate(()=>document.querySelector('.pose.big').textContent))===poseH);
+T('projector view has no buttons or host dock',!(await vis(A,'#main'))&&!(await vis(A,'#dock'))&&!(await vis(A,'#go')));
+await P.click('#main');await sleep(500);
+T('projector follows the host into the dance',/DANCE/.test(await A.evaluate(()=>document.getElementById('m').innerText)));
+await P.evaluate(()=>window.__sp.enter('freeze'));await sleep(400);
+T('projector shows FREEZE',/FREEZE/.test(await A.evaluate(()=>document.getElementById('m').innerText)));
+await P.click('#main');await sleep(300);const nn=await P.evaluate(()=>document.querySelectorAll('.jrow').length);
+await P.locator('[data-mark="0:5"]').click();await sleep(400);
+T('projector shows the judge and the score as it is given',/is judging/.test(await A.evaluate(()=>document.getElementById('m').innerText))&&(await A.evaluate(()=>document.querySelector('.badge').textContent))==='5');
+T('projector view never shows score buttons',(await A.evaluate(()=>document.querySelectorAll('button.sc').length))===0);
 T('no page errors',er.length===0,JSON.stringify(er));
 console.log('pass '+ok+' fail '+bad);await b.close()})();

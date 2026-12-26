@@ -35,7 +35,7 @@ const st=await P.evaluate(()=>window.__sp.S().run);
 T('6 rounds for 6 non-bride players',st.rounds.length===6,st.rounds.length);
 T('the dedicated cameraman always plays',st.rounds.some(r=>/Dedicated cameraman/.test(r.pose.n)),st.rounds.map(r=>r.pose.n).join(' / '));
 const hi=await P.evaluate(()=>{const R=window.__sp.S().run,r=R.rounds[0];const big=document.querySelector('.big'),foot=document.querySelector('.foot');return {big:big&&big.textContent,fs:big&&parseFloat(getComputedStyle(big).fontSize),ff:foot&&parseFloat(getComputedStyle(foot).fontSize),foot:foot&&foot.textContent,pose:r.pose.n,ph:r.photog}});
-T('pose is the headline, photographer is a smaller footnote and judge',hi.big===hi.pose&&hi.fs>hi.ff*2&&/Photographer and judge/.test(hi.foot)&&hi.foot.includes(hi.ph),JSON.stringify(hi));
+T('pose is the headline, photographer is a smaller footnote and judge',hi.big===hi.pose&&hi.fs>hi.ff*2&&/is the photographer and judge/.test(hi.foot)&&hi.foot.includes(hi.ph),JSON.stringify(hi));
 const log=await play(P);
 const ph=log.map(x=>x.ph);
 T('the bride never photographs',!ph.includes('Sue'),ph.join());

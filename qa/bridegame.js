@@ -91,6 +91,7 @@ T('her "wish someone had" note is revealed at the end',/SECRETEXTRA/.test(txt));
 await P.click('#nx');await sleep(200);
 txt=await P.evaluate(()=>document.body.innerText);
 T('playbook shows her own written solution',/OWNSOLUTION-ABDUCT-AUNTIE/.test(await P.evaluate(()=>document.body.innerText)));
+T('the result is saved to the night page',await P.evaluate(()=>{const N=JSON.parse(localStorage.getItem('gcg-night-v1'));const g=N.games['know-the-bride'];return !!g&&g.winners.length>0&&g.board.length===3}));
 T('playbook lists her order with ratings and what to do',/day-of playbook/i.test(txt)&&/\/10/.test(txt)&&/SECRETNOTE-2/.test(txt)&&/Do:/.test(txt));
 await P.selectOption('#ow0','Bee');await sleep(100);
 T('an owner can be assigned per scenario',(await P.evaluate(()=>window.__kg.S().run.owners[0]))==='Bee');

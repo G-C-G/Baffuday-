@@ -25,10 +25,10 @@ var GAMES=[
  {id:"stop-and-pose",title:"Stop and Pose",href:"stop-and-pose.html",what:"Freeze poses. The photographer scores everyone out of 5."},
  {id:"agoo",title:"Agoo",what:"The guessing game, with the bridal deck."},
  {id:"who-said-it",title:"Who said it?",what:"Match the answer to the bridesmaid."},
- {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins."},
- {id:"audition",title:"The audition",what:"Apply for a very odd position, like Plantain Officer of the Year, or sell a product."}];
+ {id:"know-the-bride",title:"Know the bride",href:"bride-game.html",what:"How well do we know her? Real life and in an ideal world."},
+ {id:"worst-advice",title:"Worst possible advice",what:"The worst answer wins. A loud finish."}];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-var RUNKEY={"stop-and-pose":"gcg-sp-v1"};
+var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1"};
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
@@ -36,7 +36,7 @@ function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
   if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
   out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(g.title)+'</h2>'+(g.href?'<span class="row2"><a class="btn" href="'+g.href+'">'+(pg&&!pg.fin?"Continue":(r?"Play again":"Play"))+'</a>'+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
-  if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+x.avg.toFixed(1)+' avg · '+x.total+' pts</span></div>';}).join("");}
+  if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';

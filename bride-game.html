@@ -187,8 +187,13 @@ function render(){var m=$("m"),R=S.run;m.className="";
   }else if(key==="playbook"){
     html=playbook(nm);
   }
-  m.innerHTML=html;dockRender();bind();
+  m.innerHTML=html;dockRender();bind();syncNight(key);
 }
+function syncNight(key){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
+  if((key==="final"||key==="playbook")&&DATA){var b=board(),top=b.length?b[0].t:0;
+    N.games["know-the-bride"]={title:"Know the bride",at:Date.now(),winners:top>0?b.filter(function(x){return x.t===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.t};})};}
+  else delete N.games["know-the-bride"];
+  localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 function elseRow(si,rev){var R=S.run,nm=names(),who=nm.filter(function(n){return R.pick[n]&&R.pick[n][si]===-1;}),own=rev&&DATA.pick[si]===-1;
   if(!who.length&&!own)return "";
   return '<div class="opt '+(rev?(own?"ans":"dim"):"")+'"><span class="lt">+</span><div style="flex:1">Something else'+(own?' <b style="color:var(--g)">← '+esc(B())+' wrote her own: “'+esc((DATA.own&&DATA.own[si])||"")+'”</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join("")+'</div></div></div>';}

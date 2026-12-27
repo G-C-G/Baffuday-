@@ -26,12 +26,13 @@ T('choosing "write my own" locks continue until she writes it',await P.locator('
 await P.fill('#ow1','my own idea');T('writing it unlocks continue',!(await P.locator('#nx').isDisabled()));
 await P.locator('[data-q="1"][data-j="3"]').click();
 T('switching back to a listed option works and keeps her earlier text safe',(await D()).pick[1]===3&&(await D()).own[1]==='my own idea');
-await P.fill('#nt0','a note');await P.locator('[data-d="w"]').click();
-T('a typed note survives tapping other buttons',(await D()).note[0]==='a note'&&(await D()).day[0]==='w');
+await P.fill('#nt0','a note');await P.locator('[data-r="2"]').click();
+T('a typed note survives tapping other buttons',(await D()).note[0]==='a note');
+T('there is no where-does-this-matter question',(await P.locator('[data-d]').count())===0&&!/where does this matter/i.test(await txt()));
 await P.click('#nx');await sleep(100);
 T('next page is situation 2',/Situation 2 of 10/i.test(await txt()));
 await P.click('#bk');await sleep(100);
-T('Back returns with everything she chose still there',(await D()).rate[4]===8&&(await P.locator('.bk.real .opt.on').count())===1&&(await P.inputValue('#nt0'))==='a note');
+T('Back returns with everything she chose still there',(await D()).rate[4]===2&&(await P.locator('.bk.real .opt.on').count())===1&&(await P.inputValue('#nt0'))==='a note');
 await P.reload();await sleep(400);
 T('a reload keeps her place and answers',/Situation 1 of 10/i.test(await txt())&&(await D()).pick[0]===2);
 // stale or broken saved progress must never give a blank page

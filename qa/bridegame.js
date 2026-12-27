@@ -13,7 +13,8 @@ const F=await c.newPage({viewport:{width:390,height:800}});F.on('pageerror',e=>e
 await F.goto(H+'bride-file.html?test#n=Sarah');await sleep(300);
 T('form greets her and says nobody sees her answers',/Nobody sees your answers/.test(await F.evaluate(()=>document.body.innerText)));
 await F.click('#nx');await sleep(100);
-{const t=await F.evaluate(()=>document.body.innerText);T('no ranking step: the first page is situation 1, with a rating and two colour blocks',/Situation 1 of 10/i.test(t)&&!/Tap a situation to place/.test(t)&&(await F.locator('.bk.real').count())===1&&(await F.locator('.bk.ideal').count())===1&&/REAL LIFE/i.test(t)&&/IN AN IDEAL WORLD/i.test(t));}
+{const t=await F.evaluate(()=>document.body.innerText);T('the form never asks where it matters',!/where does this matter|knocking|white wedding/i.test(await F.evaluate(()=>document.body.innerText))&&(await F.locator('[data-d]').count())===0);
+T('no ranking step: the first page is situation 1, with a rating and two colour blocks',/Situation 1 of 10/i.test(t)&&!/Tap a situation to place/.test(t)&&(await F.locator('.bk.real').count())===1&&(await F.locator('.bk.ideal').count())===1&&/REAL LIFE/i.test(t)&&/IN AN IDEAL WORLD/i.test(t));}
 for(let si=0;si<10;si++){const k0=2*si,k1=2*si+1;
   T('situation '+(si+1)+': continue is locked at first',await F.locator('#nx').isDisabled());
   await F.locator('[data-r="'+RATE[SCITEM[si]]+'"]').click();
@@ -24,8 +25,7 @@ for(let si=0;si<10;si++){const k0=2*si,k1=2*si+1;
   if(PICK[k1]===-1){T('writing your own: continue stays locked until she writes it',await F.locator('#nx').isDisabled());await F.fill('#ow1','OWNSOLUTION-ABDUCT-AUNTIE')}
   if(PICK[k0]===-1){await F.fill('#ow0','OWNSOLUTION-REAL')}
   T('situation '+(si+1)+': unlocks once rated and both answered',!(await F.locator('#nx').isDisabled()));
-  if(si===1)await F.locator('[data-d="k"]').click();
-  await F.fill('#nt0','SECRETNOTE-'+k0);await F.fill('#nt1','SECRETNOTE-'+k1);await F.click('#nx');await sleep(80)}
+    await F.fill('#nt0','SECRETNOTE-'+k0);await F.fill('#nt1','SECRETNOTE-'+k1);await F.click('#nx');await sleep(80)}
 await F.fill('#ex','SECRETEXTRA');await F.click('#nx');await sleep(80);
 await F.fill('#p1','short');await F.fill('#p2','short');await F.click('#nx');
 T('passphrase: too short is refused',/at least 6/.test(await F.locator('#er').textContent()));
@@ -84,9 +84,7 @@ for(let k=0;k<20;k++){
   await P.click('#nx');await sleep(150);
   txt=await P.evaluate(()=>document.body.innerText);
   T('scenario '+(k+1)+': her answer and her words appear on reveal',new RegExp('SECRETNOTE-'+k).test(txt)&&(k===5?/OWNSOLUTION-ABDUCT-AUNTIE/.test(txt):/CHOICE/i.test(txt)));
-  if(k===2)T('real life: the day she chose (knocking) is shown',/Where this matters:\s*The knocking/.test(txt));
-  if(k===0)T('real life: default day is both days',/Where this matters:\s*Both days/.test(txt));
-  if(k===1)T('ideal world: no day line',!/Where this matters/.test(txt));
+  if(k===0)T('no "where this matters" line on any reveal',!/Where this matters/i.test(txt));
   await P.click('#nx');await sleep(150);
 }
 // ===== final
@@ -101,7 +99,7 @@ await P.click('#nx');await sleep(200);
 txt=await P.evaluate(()=>document.body.innerText);
 T('playbook shows her own written solution',/OWNSOLUTION-ABDUCT-AUNTIE/.test(await P.evaluate(()=>document.body.innerText)));
 T('the result is saved to the night page',await P.evaluate(()=>{const N=JSON.parse(localStorage.getItem('gcg-night-v1'));const g=N.games['know-the-bride'];return !!g&&g.winners.length>0&&g.board.length===3}));
-T('playbook shows the suggested role and the day for each situation',/Suggested role: MC liaison/.test(txt)&&/Matters on: The knocking/.test(txt)&&/Suggested role: Guest liaison/.test(txt),txt.slice(0,200));
+T('playbook shows the suggested role for each situation and no day line',/Suggested role: MC liaison/.test(txt)&&!/Matters on/i.test(txt)&&/Suggested role: Guest liaison/.test(txt),txt.slice(0,200));
 T('playbook lists her ratings, highest first, and what to do',/day-of playbook/i.test(txt)&&/\/10/.test(txt)&&/SECRETNOTE-2/.test(txt)&&/Do:/.test(txt));
 await P.selectOption('#ow0','Bee');await sleep(100);
 T('an owner can be assigned per scenario',(await P.evaluate(()=>window.__kg.S().run.owners[0]))==='Bee');

@@ -47,12 +47,11 @@ var VER=3;
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));
   /* Only trust progress saved by this version of the form, and make sure every number still points at something real. */
   if(o&&typeof o==="object"&&o.v===VER&&Array.isArray(o.rate)){D=o;delete D.rank;
-    D.step=Math.max(0,Math.min(TOTAL,+D.step||0));["rate","pick","own","note","day"].forEach(function(f){if(!Array.isArray(D[f]))D[f]=[];});D.rate=D.rate.map(function(v){return (typeof v==="number"&&v>=0&&v<=10&&v%1===0)?v:null;});}}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
+    D.step=Math.max(0,Math.min(TOTAL,+D.step||0));["rate","pick","own","note"].forEach(function(f){if(!Array.isArray(D[f]))D[f]=[];});D.rate=D.rate.map(function(v){return (typeof v==="number"&&v>=0&&v<=10&&v%1===0)?v:null;});}}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
 function save(){try{D.v=VER;localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 
-function dayHtml(si){var d=D.day[si];return '<div class="k" style="margin-top:.2rem">Where does this matter?</div><div class="dy">'+[["k","Knocking"],["w","White wedding"],["b","Both days"]].map(function(x){return '<button class="dayb'+(d===x[0]?" on":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
 function F(t){return KS.fill(t,D.name);}
 function nav(back,label,enabled,fn){
   $("nv").innerHTML=(back?'<button class="p g" id="bk">Back</button>':"")+(label?'<button class="p" id="nx"'+(enabled?"":" disabled")+'>'+label+'</button>':"");
@@ -77,14 +76,13 @@ function draw0(){
         '<button class="opt'+(p===-1?" on":"")+'" data-q="'+q+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+
         (p===-1?'<textarea id="ow'+t+'" placeholder="What should they do?">'+esc(D.own[q])+'</textarea>':"")+
         '<textarea id="nt'+t+'" class="nt" rows="2" placeholder="'+(t===0?"Optional: what should nobody ever do?":"Optional: anything to add?")+'">'+esc(D.note[q])+'</textarea></section>';};
-    m.innerHTML='<div class="k">Situation '+(si+1)+' of '+SCN+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+dayHtml(si)+
+    m.innerHTML='<div class="k">Situation '+(si+1)+' of '+SCN+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+
       '<div class="k" style="margin-top:.4rem">How much would this upset you?</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[item]===v?" on":"")+'" data-r="'+v+'">'+v+'</button>';}).join("")+'</div><div class="scl"><span>0 no bother</span><span>10 really upset me</span></div>'+
       blk(0,"real","Real life","What do you want your bridesmaids to do?",sc.r)+
       blk(1,"ideal","In an ideal world","No consequences. What would you secretly love to happen?",sc.f);
     var sv=function(){[0,1].forEach(function(t){var q=2*si+t,n=$("nt"+t),o=$("ow"+t);if(n)D.note[q]=n.value;if(o)D.own[q]=o.value;});};
     var okAll=function(){if(D.rate[item]===null||D.rate[item]===undefined)return false;return [0,1].every(function(t){var q=2*si+t,pk=D.pick[q];return pk!==null&&pk!==undefined&&(pk!==-1||String(D.own[q]||"").trim().length>0);});};
     var keep=function(){sv();save();var y=window.scrollY;draw();window.scrollTo(0,y);};
-    document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){D.day[si]=b.getAttribute("data-d");keep();};});
     document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){D.rate[item]=+b.getAttribute("data-r");keep();};});
     document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){sv();D.pick[+b.getAttribute("data-q")]=+b.getAttribute("data-j");keep();};});
     [0,1].forEach(function(t){var n=$("nt"+t),o=$("ow"+t);if(n)n.oninput=function(){D.note[2*si+t]=n.value;save();};if(o)o.oninput=function(){D.own[2*si+t]=o.value;save();var x=$("nx");if(x)x.disabled=!okAll();};});
@@ -100,7 +98,7 @@ function draw0(){
       if(a.length<6){er.textContent="Use at least 6 characters.";return;}
       if(a!==b){er.textContent="The two passphrases do not match.";return;}
       $("nx").disabled=true;er.textContent="Sealing...";
-      KS.seal({cv:KS.cv,rate:D.rate,pick:D.pick,own:D.own,note:D.note,day:D.day,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rate=[];D.pick=[];D.own=[];D.note=[];D.day=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
+      KS.seal({cv:KS.cv,rate:D.rate,pick:D.pick,own:D.own,note:D.note,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rate=[];D.pick=[];D.own=[];D.note=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
   }else{
     m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase. Keep it safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
     $("nv").innerHTML='<button class="p" id="dl">Download the file</button><button class="p g" id="cp">Copy</button>';

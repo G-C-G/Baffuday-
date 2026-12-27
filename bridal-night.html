@@ -56,8 +56,9 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln .bd td{padding:.35em .6em;text-align:center;border-top:1px solid rgba(255,249,245,.15)}#ln .bd td.nm,#ln .bd th.nm{text-align:left}#ln .bd tr.t1 td{color:var(--r);font-weight:700}#ln .bd td.w1{color:var(--g);font-weight:700}
 #ln canvas{width:min(1100px,90vw);height:auto;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
 #ln .clg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#ln .clg .pl{position:absolute;background:#fff;padding:.9vh .9vh 3.4vh;box-sizing:content-box;box-shadow:0 .6vh 3vh rgba(0,0,0,.35);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:var(--d);object-fit:cover}
+#ln .clg .pl{position:absolute;background:#fff;padding:.9vh .9vh 3.4vh;box-sizing:content-box;box-shadow:0 .6vh 3vh rgba(0,0,0,.35);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:var(--d);object-fit:cover;object-position:50% 20%}
 #ln .clg.still .pl{animation:none}
+#ln .lbgs{position:absolute;inset:0;overflow:hidden;z-index:-1;background:#F6D9DF}#ln .lbgs .bgp{position:absolute;width:56%;height:56%;object-fit:cover;filter:blur(26px) saturate(1.15) brightness(1.04);transform:scale(1.2)}#ln .lbgs::after{content:"";position:absolute;inset:0;background:rgba(255,249,245,.28)}
 @keyframes drop{from{opacity:0;transform:translateY(-14vh) rotate(calc(var(--r) * 2.5))}to{opacity:1;transform:rotate(var(--r))}}
 #ln .ovw.lcard{position:relative;z-index:1;background:rgba(255,246,234,.94);border-radius:16px;padding:3.2vh 2.4vw;max-width:29vw;box-shadow:0 1vh 5vh rgba(0,0,0,.25)}
 #ln .clg.big{padding-bottom:20vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:30px}
@@ -140,10 +141,11 @@ function love(n){var F=window.FOR_SARAH,B=brideName(),at=0,first=true,PH=F.photo
  F.notes.forEach(function(o,i){L.push({k:"n",o:o,i:i});});L.push({k:"f"});LOVEON=true;
  function fit(p,bw,bh){var a=p.w/p.h,w=Math.min(bw,bh*a),h=w/a;return {w:Math.round(w),h:Math.round(h)};}
  function img(p,sz,pos,rot,i){return '<img class="pl" alt="" src="'+esc(p.src)+'" style="'+pos+';width:'+sz.w+'px;height:'+sz.h+'px;--r:'+rot+'deg;--d:'+(i*.2)+'s">';}
+ function backdrop(idx){var q=["left:0;top:0","right:0;top:0","left:0;bottom:0","right:0;bottom:0"],i,o="";for(i=0;i<4;i++)o+='<img class="bgp" alt="" src="'+esc(PH[(idx*4+i+1)%PH.length].src)+'" style="'+q[i]+'">';return '<div class="lbgs">'+o+'</div>';}
  function corners(idx){var W=innerWidth,H=innerHeight,pick=[],i,k;for(k=0;k<4;k++)pick.push(PH[(idx*4+k)%PH.length]);
   pick.sort(function(a,b){return b.w/b.h-a.w/a.h;});var land=pick[0],rest=pick.slice(1),pd=function(sz){return {w:sz.w,h:sz.h};};
-  var S1=fit(rest[0],.30*W,.395*H),S2=fit(rest[1],.30*W,.385*H),S3=fit(rest[2],.30*W,.395*H),S4=fit(land,.30*W,.385*H);
-  return img(rest[0],S1,"left:2vw;top:3.5vh",ROT[0],0)+img(rest[1],S2,"left:2.5vw;bottom:3.5vh",ROT[1],1)+img(rest[2],S3,"right:2.5vw;top:3.5vh",ROT[2],2)+img(land,S4,"right:2vw;bottom:3.5vh",ROT[3],3);}
+  var bx={w:Math.round(.44*W),h:Math.round(.415*H)},S1=bx,S2=bx,S3=bx,S4=bx;
+  return img(rest[0],S1,"left:.9vw;top:1.6vh",ROT[0],0)+img(rest[1],S2,"left:.9vw;bottom:1.6vh",ROT[1],1)+img(rest[2],S3,"right:.9vw;top:1.6vh",ROT[2],2)+img(land,S4,"right:.9vw;bottom:1.6vh",ROT[3],3);}
  function gallery(set){var W=innerWidth,H=innerHeight,u=Math.min(W*.94/set.length-30,W),bh=H*.58;
   return set.map(function(p,i){return img(p,fit(p,u,bh),"",[-2,1.5,-1.5][i%3],i);}).join("");}
  function show(){var s=L[at],h="",last=at===L.length-1,ph="",big=false;

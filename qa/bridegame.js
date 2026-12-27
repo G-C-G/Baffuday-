@@ -71,6 +71,8 @@ T('guess points are right: exact=3, one off=1',exp1.Aba===30&&exp1.Bee===23,JSON
 T('the points row shows each person\'s ranking score',await P.evaluate(e=>{const t=document.getElementById('m').innerText;return Object.values(e).every(v=>t.includes(String(v)))},exp1));
 T('"how strongly she feels" is shown',/rated \d of 10 at 7 or more/.test(txt));
 T('blind spots are listed',/Where we are all wrong/.test(txt));
+T('the round names the most accurate guesser',/Most accurate[\s\S]{0,40}Aba[\s\S]{0,12}30 pts/i.test(txt));
+T('the reveal is sorted highest rating first',await P.evaluate(()=>{const v=[...document.querySelectorAll('.c.sa')].map(e=>parseInt(e.innerText)).filter(x=>!isNaN(x));return v.length===10&&v.every((x,i)=>i===0||v[i-1]>=x)}));
 await P.click('#nx');await sleep(150);
 // ===== scenarios
 for(let k=0;k<20;k++){

@@ -123,6 +123,7 @@ function blind(){var R=S.run,nm=names().filter(function(n){return R.rank[n];}),o
 function intensity(){var hi=DATA.rate.filter(function(v){return v>=7;}).length;
   var msg=hi>=Math.ceil(N*.6)?B()+" rated "+hi+" of "+N+" at 7 or more. Treat all of these as priorities.":(hi===0?B()+" did not rate any of these 7 or more. Few of these would really upset her.":B()+" rated "+hi+" of "+N+" at 7 or more.");
   return {hi:hi,low:[],msg:msg};}
+function closest(){var R=S.run,best=-1,w=[];names().forEach(function(n){if(!R.rank[n])return;var v=ratePts(R.rank[n],DATA.rate);if(v>best){best=v;w=[n];}else if(v===best)w.push(n);});return w.length?w.join(" & ")+" ("+best+" pts)":"Nobody yet";}
 function byRating(){var o=[];for(var i=0;i<N;i++)o.push(i);return o.sort(function(a,b){return DATA.rate[b]-DATA.rate[a]||a-b;});}
 /* ---- rendering helpers */
 function lab(i){return '<span class="lt">'+LET[i]+'</span>';}
@@ -134,9 +135,10 @@ function bindUnlock(){var u=$("ul");if(!u)return;var f=function(){var pw=$("pw")
 function cont(label,en){return '<div class="row"><button class="cta" id="nx"'+(en===false?" disabled":"")+'>'+(label||"Continue")+'</button></div>';}
 function cell(cls,html){return '<div class="c '+cls+'">'+html+'</div>';}
 function rankGrid(reveal){var R=S.run,nm=names(),cols=nm.length+1+(reveal?1:0);var h='<div class="gt" style="grid-template-columns:minmax(0,2.4fr) repeat('+(cols-1)+',minmax(0,1fr))">'+cell("h","")+(reveal?cell("h sa",esc(B())):"")+nm.map(function(n){return cell("h",esc(n));}).join("");
-  for(var i=0;i<N;i++){h+=cell("rk","<b>"+LET[i]+"</b> "+esc(KS.items[i].s));
+  var ord=reveal?byRating():KS.items.map(function(_,x){return x;});
+  ord.forEach(function(i){h+=cell("rk","<b>"+LET[i]+"</b> "+esc(KS.items[i].s));
     if(reveal)h+=cell("sa","<b>"+DATA.rate[i]+"</b>/10");
-    nm.forEach(function(n){var g=R.rank[n]?R.rank[n][i]:null;if(g===null||g===undefined){h+=cell("","");return;}var cl="";if(reveal){var d=Math.abs(g-DATA.rate[i]);cl=d===0?"ex":(d===1?"ne":"");}h+=cell(cl,"<b>"+g+"</b>");});}
+    nm.forEach(function(n){var g=R.rank[n]?R.rank[n][i]:null;if(g===null||g===undefined){h+=cell("","");return;}var cl="";if(reveal){var d=Math.abs(g-DATA.rate[i]);cl=d===0?"ex":(d===1?"ne":"");}h+=cell(cl,"<b>"+g+"</b>");});});
   if(reveal){h+=cell("pts","Points")+cell("pts","")+nm.map(function(n){return cell("pts",R.rank[n]?ratePts(R.rank[n],DATA.rate):"-");}).join("");}
   return h+'</div>';}
 function scoreRow(){var b=board();return '<div class="row noprint">'+b.map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.t+'</span>';}).join("")+'</div>';}
@@ -171,7 +173,7 @@ function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute
     html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">Here is what we all guessed</h2>'+rankGrid(false)+'<div class="instr">Locked in. Ready to see what '+esc(B())+' really rated?</div>'+cont("Reveal "+B()+"\'s ratings");
   }else if(key==="rank:reveal"){
     var it=intensity(),bl=blind();
-    html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">'+esc(B())+'\'s real ratings</h2>'+rankGrid(true)+'<div class="insight"><b>How strongly she feels.</b> '+esc(it.msg)+'</div>'+
+    html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">'+esc(B())+'\'s real ratings</h2><div class="note">Highest first: what upsets her most is at the top.</div>'+rankGrid(true)+'<div class="insight"><b>Most accurate.</b> '+esc(closest())+'</div><div class="insight"><b>How strongly she feels.</b> '+esc(it.msg)+'</div>'+
       '<div class="insight"><b>Where we are all wrong.</b> '+(bl.length?bl.slice(0,4).map(function(b){return esc(KS.items[b.i].s)+": we said about "+Math.round(b.avg)+", she said "+b.tru;}).join(" · "):"No big blind spots. We read her well here.")+'</div>'+scoreRow()+cont("On to the scenarios");
   }else if(sidx>=0&&part[1]==="enter"){
     var sc=KS.qs[sidx],dn=nm.every(function(n){return R.pick[n]&&R.pick[n][sidx]!==undefined;});

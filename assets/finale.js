@@ -4,7 +4,8 @@
 var GM=[["stop-and-pose","Stop and Pose","Pose Champion","Bravest Freeze"],["agoo","Agoo","Agoo Champion","Almost There"],["who-said-it","Who said it?","Knows Them Best","Fresh Eyes"],["worst-advice","Worst Advice","Worst Advice of the Night","Dangerously Sensible"],["know-the-bride","The Support System","Knows Her Best","Needs More Intel"]];
 function key(n){return String(n).trim().toLowerCase();}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
-function brideKey(){try{return key(localStorage.getItem("gcg-night-bride-v1")||"");}catch(e){return "";}}
+function brideName(){var b="";try{b=localStorage.getItem("gcg-night-bride-v1")||"";}catch(e){}if(!b){var r=window.GCGR&&GCGR.get();b=(r&&r.b)||"";}return b;}
+function brideKey(){return key(brideName());}
 /* The bride plays but is never ranked: her rows are left out of the placings and shown on her own slide. */
 function rows(r,mine){var bk=brideKey(),o=[];(r.board||[]).forEach(function(x){if(x.m&&x.m.length)x.m.forEach(function(nm){o.push({name:nm,total:x.total,avg:undefined,tm:x.n});});else o.push({name:x.n,total:x.total,avg:x.avg});});
  return o.filter(function(x){var b=!!bk&&key(x.name)===bk;return mine?b:!b;});}
@@ -68,7 +69,7 @@ function draw(s){var c=document.createElement("canvas");c.width=1920;c.height=10
   if(!s.names&&s.t.length>26){var ls=wrap(x,s.t,1560);ls.forEach(function(l,i){x.fillText(l,960,y+i*ts);});y+=ls.length*ts;}else{x.fillText(s.t,960,y);y+=ts*.6;}
   if(s.names){x.fillStyle="#FFE8C2";var ns=fit(x,s.names,SER,1640,170,64);x.font=SER.replace("{s}",ns);y+=40+ns*.72;x.fillText(s.names,960,y);y+=105;}
   else y+=50;x.fillStyle="#F7F3E8";x.font="500 44px "+SAN.replace("{s}px ","");(s.lines||[]).forEach(function(l){wrap(x,l,1560).forEach(function(t){x.fillText(t,960,y);y+=62;});y+=8;});}
- x.fillStyle="#C9A46A";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText(((function(){try{var b=localStorage.getItem("gcg-night-bride-v1");return b?b+"'s":"The";}catch(e){return "The";}})()+" Bridal Shower").toUpperCase(),960,1002);sp("0px");
+ x.fillStyle="#C9A46A";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText(((brideName()?brideName()+"'s":"The")+" Bridal Shower").toUpperCase(),960,1002);sp("0px");
  return c;}
 window.GCGF={compute:compute,slides:slides,draw:draw,key:key,ord:ord};
 })();

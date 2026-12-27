@@ -58,8 +58,8 @@ function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localSto
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
 var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"The bride guesses who wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
 function BS(){var b=bride();return (b?b+"'s":"The")+" Bridal Shower";}
-try{document.title=(function(){var b=localStorage.getItem("gcg-night-bride-v1");return (b?b+"'s":"The")+" Bridal Shower";})();}catch(e){}
-function bride(){var b=bn();if(b)return b;try{return localStorage.getItem("gcg-night-bride-v1")||"";}catch(e){return "";}}
+
+function bride(){var b=bn();if(b)return b;try{b=localStorage.getItem("gcg-night-bride-v1");}catch(e){}if(b)return b;var r=window.GCGR&&GCGR.get();return (r&&r.b)||"";}
 var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyone else gets a pose.","Music plays. When it stops, freeze.","The photographer scores every pose out of 5."],
  "agoo":["Teams of about three, shuffled by the game.","One person guesses. The team explains. 45 seconds a card.","Say Agoo to skip. Faster and fewer skips score more."],
  "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Only the bride guesses who wrote it.","Her score is how many she gets right."],

@@ -64,10 +64,11 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 <header><b class="brand">Agoo</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>
 <nav id="dock" aria-label="Host controls"></nav>
+<script src="assets/agoo-deck.js"></script>
 <script>
 (function(){
 "use strict";
-/* The deck is NOT in this page. The host loads a cards file, and it stays on this device. */
+/* A built-in deck (assets/agoo-deck.js, with the bride's name left as {B}) plays unless the host loads their own cards file. */
 var KEY="gcg-ag-v1",Q=location.search,TEST=/[?&]test\b/.test(Q),SCREEN=/[?&]screen\b/.test(Q);
 var CARDMS=TEST?1500:45000,REVMS=TEST?300:5000,TNAMES=["Gold","Green","Cream","Sage"];
 if(SCREEN)document.body.classList.add("screen");
@@ -110,10 +111,10 @@ function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
   '<label for="nm">Everyone playing, including the bride (one name per line). Teams are shuffled for you.</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
   '<label for="rd">Rounds (each round, everyone gets a turn)</label><input id="rd" type="number" min="1" max="5" value="'+esc(c.rounds)+'">'+
-  '<label for="cf">The cards file</label><input id="cf" type="file" accept=".json,.txt,.md,text/plain,application/json"><label for="cl" class="note">Or paste the cards here (a JSON file, or the table straight from ChatGPT)</label><textarea id="cl" style="min-height:4rem;font-size:.8rem"></textarea>'+
+  '<label for="cf">Your own cards file (optional)</label><input id="cf" type="file" accept=".json,.txt,.md,text/plain,application/json"><label for="cl" class="note">Or paste the cards here (a JSON file, or the table straight from ChatGPT)</label><textarea id="cl" style="min-height:4rem;font-size:.8rem"></textarea>'+
   '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Shuffle teams and start</button></div></div>';
-  var upd=function(){$("sn").textContent=S.cards.length?S.cards.length+" cards loaded. They stay on this device only.":"No cards loaded yet.";};
-  var take=function(txt){var a=parseCards(txt);if(a){S.cards=a;$("er").textContent="";save();}else $("er").textContent="That cards file did not look right.";upd();};
+  var upd=function(){$("sn").textContent=S.cards.length?S.cards.length+(S.builtin?" built-in cards ready. Load a cards file below only if you want your own.":" cards loaded. They stay on this device only."):"No cards loaded yet.";};
+  var take=function(txt){var a=parseCards(txt);if(a){S.cards=a;S.builtin=false;$("er").textContent="";save();}else $("er").textContent="That cards file did not look right.";upd();};
   $("cf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){take(String(rd.result));};rd.readAsText(f);};
   $("cl").oninput=function(){if($("cl").value.trim())take($("cl").value);};
   upd();
@@ -160,6 +161,8 @@ document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
 window.addEventListener("storage",function(e){if(e.key!==KEY||!SCREEN)return;load();render();});
 load();window.GCGR&&GCGR.fill(S,{all:1});
+function brideName(){try{var r=window.GCGR&&GCGR.get();if(r&&r.b)return r.b;}catch(e){}try{return localStorage.getItem("gcg-night-bride-v1")||"the bride";}catch(e){return "the bride";}}
+if(!S.cards.length&&window.AGOO_DECK&&(!TEST||/[?&]builtin\b/.test(Q))){var BN=brideName();S.cards=window.AGOO_DECK.map(function(c){return {c:c.c.replace(/\{B\}/g,BN),t:c.t.replace(/\{B\}/g,BN),m:c.m.replace(/\{B\}/g,BN)};});S.builtin=true;save();}
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||SCREEN)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 if(!SCREEN&&S.run&&(S.run.ph==="rev")){S.run.di++;S.run.ph="card";S.run.paused=false;S.run.endsAt=Date.now()+CARDMS;save();}
 if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.run.endsAt=Date.now()+CARDMS;save();}

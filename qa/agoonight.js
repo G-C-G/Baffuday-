@@ -58,4 +58,16 @@ await P.click('#rg');await sleep(150);
 T('restart reshuffles and clears scores but keeps names and the deck',await P.evaluate(()=>{const S=window.__ag.S();return S.run.ph==='teams'&&S.run.teams.every(t=>t.pts===0)&&S.cards.length===12&&S.cfg.names.split('\n').length===4}));
 T('the answer deck is not in the page source',!(await (await ctx.request.get('http://localhost:8124/agoo-night.html')).text()).includes('Meaning 1'));
 T('no page errors',er.length===0,JSON.stringify(er));
+// built-in deck: plays with no file, bride's name filled in, own file still overrides
+{const Q=await b.newPage({viewport:{width:1920,height:1080}});const qe=[];Q.on('pageerror',e=>qe.push(e.message));Q.on('dialog',d=>d.accept());
+ await Q.goto('http://localhost:8124/bridal-night.html?test#n=Zed&p=Aba,Bee,Cee,Dee,Host');await sleep(400);
+ await Q.goto('http://localhost:8124/agoo-night.html?test&builtin');await sleep(500);
+ T('built-in: the deck is ready with no file',/built-in cards ready/.test(await Q.locator('#sn').textContent()));
+ const cards=await Q.evaluate(()=>window.__ag.S().cards);
+ T('built-in: about 59 cards, none still showing the placeholder',cards.length>=50&&!cards.some(c=>/\{B\}/.test(c.c+c.t+c.m)));
+ T('built-in: the bride\'s name from the guest-list link is used in the cards',cards.some(c=>/Zed/.test(c.c+c.t+c.m)));
+ T('built-in: no real names are baked into the deck file',!/sarah|hinda|araba|wishes|lovemark|eugenia|fidaus|dennis/i.test(await Q.evaluate(()=>JSON.stringify(window.AGOO_DECK))));
+ await Q.click('#go');await sleep(300);T('built-in: a game starts with no file loaded',await Q.evaluate(()=>!!window.__ag.S().run));
+ await Q.evaluate(()=>{const S=window.__ag.S();S.run=null;});
+ T('no page errors on the built-in deck',qe.length===0,JSON.stringify(qe));}
 console.log('pass '+ok+' fail '+bad);await b.close()})();

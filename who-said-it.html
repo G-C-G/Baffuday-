@@ -54,10 +54,11 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 <header><b class="brand">Who Said It</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>
 <nav id="dock" aria-label="Host controls"></nav>
+<script src="assets/ws-cards.js"></script>
 <script>
 (function(){
 "use strict";
-/* The answers are NOT in this page. The host loads a cards file (made from the onboarding answers) and it stays on this device. */
+/* The cards are built in (assets/ws-cards.js). A cards file can still replace them. */
 var KEY="gcg-ws-v1",TEST=/[?&]test\b/.test(location.search);
 var S={cfg:{names:"",count:10,bride:""},cards:[],run:null};
 function B(){return (S.cfg.bride||"").trim()||"the bride";}
@@ -83,10 +84,10 @@ function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
   '<label for="br">Who is guessing (the bride). Only she guesses.</label><input id="br" value="'+esc(c.bride||"")+'"><label for="nm">The bridesmaids who wrote the answers (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
   '<label for="ct">How many cards to play</label><input id="ct" type="number" min="1" max="60" value="'+esc(c.count)+'">'+
-  '<label for="cf">The cards file</label><input id="cf" type="file" accept=".json,.txt,application/json,text/plain"><label for="cl" class="note">Or paste the cards here</label><textarea id="cl" style="min-height:4rem;font-size:.8rem" placeholder="[ {&quot;c&quot;:&quot;Warning label&quot;,&quot;t&quot;:&quot;...&quot;,&quot;w&quot;:&quot;Name&quot;} ]"></textarea>'+
+  '<label for="cf">Your own cards file (optional)</label><input id="cf" type="file" accept=".json,.txt,application/json,text/plain"><label for="cl" class="note">Or paste the cards here</label><textarea id="cl" style="min-height:4rem;font-size:.8rem" placeholder="[ {&quot;c&quot;:&quot;Warning label&quot;,&quot;t&quot;:&quot;...&quot;,&quot;w&quot;:&quot;Name&quot;} ]"></textarea>'+
   '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button></div></div>';
-  var upd=function(){var a=S.cards.length?S.cards:null;$("sn").textContent=a?a.length+" cards loaded. They stay on this device only.":"No cards loaded yet.";};
-  var take=function(txt){var a=parseCards(txt);if(a){S.cards=a;save();}else $("er").textContent="That cards file did not look right.";upd();};
+  var upd=function(){var a=S.cards.length?S.cards:null;$("sn").textContent=a?a.length+(S.builtin?" built-in cards ready. Load a file below only for your own set.":" cards loaded. They stay on this device only."):"No cards loaded yet.";};
+  var take=function(txt){var a=parseCards(txt);if(a){S.cards=a;S.builtin=false;save();}else $("er").textContent="That cards file did not look right.";upd();};
   $("cf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){take(String(rd.result));};rd.readAsText(f);};
   $("cl").oninput=function(){if($("cl").value.trim())take($("cl").value);};
   upd();
@@ -124,6 +125,7 @@ document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName
   if(e.key===" "||e.key==="Enter"){var nx=$("nx");if(nx){e.preventDefault();nx.click();}}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
 load();window.GCGR&&GCGR.fill(S,{bride:1});
+if(!S.cards.length&&window.WS_CARDS&&(!TEST||/[?&]builtin\b/.test(location.search))){S.cards=parseCards(JSON.stringify(window.WS_CARDS))||[];S.builtin=true;save();}
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(TEST)window.__ws={S:function(){return S;}};

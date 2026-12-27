@@ -102,8 +102,8 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 "use strict";
 var KEY="gcg-sp-v1", FAST=/[?&]fast\b/.test(location.search), TEST=/[?&]test\b/.test(location.search), AUD=/[?&]screen\b/.test(location.search);
 if(AUD)document.body.classList.add("aud");
-var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair must | One slaps, one reels in shock","Bridesmaids group photo | group must | Tripod timer on. Everyone together, squeezed in, big smiles","Dramatic proposal | pair must | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair must | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | must | Crouch, film everything, bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
-var DEF_V=5;
+var DEF_POSES=["Azonto freeze | Hold a dance move mid-step","Telenovela slap | pair must | One slaps, one reels in shock","Bridesmaids group photo | group must | Tripod timer on. Everyone together, squeezed in, big smiles","Dramatic proposal | pair must | One kneels, one gasps","Slow motion beach run | Run in slow motion, hair flying","Runway walk, final turn and pose | Strut, turn, freeze","Yoga pose gone wrong | pair must | Balance together, nearly fall","Dramatic faint | Faint onto a friend or a chair, never the floor","Dedicated cameraman | pair must | One crouches and films, one is the star. Bark directions","Royal balcony wave | Slow wave, serene smile, no hurry","Mother's look | Silent glare, no words, you know what you did"].join("\n");
+var DEF_V=6;
 var S = { cfg: { names: "", bride: "", poses: DEF_POSES, points: true, auto: true, shufN: false, shufP: true, dmin: 10, dmax: 25, pv: DEF_V }, run: null };
 var tm = 0, ac = null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}

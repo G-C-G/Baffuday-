@@ -39,7 +39,7 @@ T('pose is the headline, photographer is a smaller footnote and judge',hi.big===
 const log=await play(P);
 const ph=log.map(x=>x.ph);
 const prs=log.filter(x=>x.pair);const seen={};let rep=0;prs.forEach(x=>x.groups.forEach(g=>{for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){const k=[g[a],g[b]].sort().join('|');if(seen[k])rep++;seen[k]=1}}));
-T('partner poses never repeat a pair across the night',prs.length===3&&rep===0,prs.length+' partner rounds, '+rep+' repeats');
+T('partner poses never repeat a pair across the night',prs.length===4&&rep===0,prs.length+' partner rounds, '+rep+' repeats');
 const gp=log.find(x=>/group photo/i.test(x.pose));
 T('the group photo is last, one group of all 7 on the tripod',!!gp&&gp.groups.length===1&&gp.groups[0].length===7&&gp.groups[0].includes(gp.ph)&&log[log.length-1]===gp,gp&&JSON.stringify(gp.groups));
 T('the group photo is always in the night',!!gp);

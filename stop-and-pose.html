@@ -4,7 +4,7 @@
 <title>Stop and Pose</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--n:#7A1D47;--n2:#93305D;--n3:#A9406E;--y:#FFD3E2;--yl:#FFF6EA;--r:#FFEBD2;--g:#F59BBE}
+:root{--n:#DB3069;--n2:#BF2251;--n3:#9E1636;--y:#FFF9F5;--yl:#FFF9F5;--r:#FFFFFF;--g:#E2A166}
 *{box-sizing:border-box}
 html{font-size:max(15px,.95vw)}
 html,body{margin:0;min-height:100%}
@@ -12,13 +12,13 @@ body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,s
 /* ---- frame: brand, round, logo, steps */
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
 .brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
-.rpill{justify-self:center;display:flex;gap:.9rem;align-items:center;font-weight:700;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,211,226,.35);border-radius:999px;padding:.5rem 1.3rem}
+.rpill{justify-self:center;display:flex;gap:.9rem;align-items:center;font-weight:700;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,249,245,.35);border-radius:999px;padding:.5rem 1.3rem}
 .rpill:empty{display:none}
-.dots{display:flex;gap:.4rem}.dot{width:.65rem;height:.65rem;border-radius:50%;background:rgba(255,211,226,.28)}.dot.done{background:var(--y)}.dot.on{background:var(--g);box-shadow:0 0 0 3px rgba(201,164,106,.35)}
+.dots{display:flex;gap:.4rem}.dot{width:.65rem;height:.65rem;border-radius:50%;background:rgba(255,249,245,.28)}.dot.done{background:var(--y)}.dot.on{background:var(--g);box-shadow:0 0 0 3px rgba(201,164,106,.35)}
 header img{justify-self:end;height:3.2rem;width:auto;margin:.2rem .4rem 0 0}
 #steps{display:flex;justify-content:center;gap:.6rem;padding:.4rem 1rem;flex-wrap:wrap}
 #steps:empty{display:none}
-.st{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.5;padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(255,211,226,.25)}
+.st{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.5;padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(255,249,245,.25)}
 .st.past{opacity:.8}.st.on{opacity:1;background:var(--y);color:var(--n);border-color:var(--y)}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.5rem}
 main.top{justify-content:flex-start;padding-top:1.5rem}
@@ -44,7 +44,7 @@ button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible
 button.chip{background:transparent;border:2px solid var(--y);color:var(--yl);text-transform:none;letter-spacing:0;font-size:clamp(1.05rem,1.2vw,1.5rem);min-height:3rem}
 button.chip.on{background:var(--y);color:var(--n)}
 /* ---- host dock: always in the same place, never on the projector view */
-#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(74,10,42,.97);border-top:1px solid rgba(255,211,226,.2)}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(158,22,54,.97);border-top:1px solid rgba(255,249,245,.2)}
 #dock:empty{display:none}
 #dock button,#dock .btn{font-size:.9rem;min-height:2.6rem}
 /* ---- pairs, scoring, leaderboard */
@@ -72,7 +72,7 @@ button.sc.on{background:var(--r);color:var(--n);border-color:var(--r)}
 /* ---- setup */
 .setup{width:min(1100px,94vw);text-align:left;display:flex;flex-direction:column;gap:1.4rem}
 .setup .kick,.setup h1{text-align:left}
-.sec{background:var(--n2);border:1px solid rgba(255,211,226,.22);border-radius:10px;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem}
+.sec{background:var(--n2);border:1px solid rgba(255,249,245,.22);border-radius:10px;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem}
 .sec h2{font-size:clamp(1.6rem,2vw,2.4rem)}
 .sn{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--g);font-size:1.6rem;line-height:1}
 .sec label,.lbl{font-weight:700;color:var(--y);font-size:1.05rem}
@@ -82,7 +82,7 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media(max-width:800px){.grid3{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:.4rem}
-.static{background:var(--n);border:1px solid rgba(255,211,226,.3);border-radius:6px;padding:.7em .9em;font-size:1.1rem}
+.static{background:var(--n);border:1px solid rgba(255,249,245,.3);border-radius:6px;padding:.7em .9em;font-size:1.1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .chk{display:flex;gap:.7rem;align-items:center;font-weight:500;font-size:1.05rem}
 .chk input{width:1.3rem;height:1.3rem}

@@ -5,14 +5,14 @@
 <title>Support System</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--n:#7A1D47;--n2:#93305D;--n3:#A9406E;--y:#FFD3E2;--yl:#FFF6EA;--r:#FFEBD2;--g:#F59BBE}
+:root{--n:#DB3069;--n2:#BF2251;--n3:#9E1636;--y:#FFF9F5;--yl:#FFF9F5;--r:#FFFFFF;--g:#E2A166}
 *{box-sizing:border-box}
 html{font-size:max(15px,.95vw)}
 html,body{margin:0;min-height:100%}
 body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;line-height:1.35}
 header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
 .brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
-.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,211,226,.35);border-radius:999px;padding:.45rem 1.2rem}
+.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,249,245,.35);border-radius:999px;padding:.45rem 1.2rem}
 .rpill:empty{display:none}
 header img{height:3.2rem;width:auto}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.2rem}
@@ -30,10 +30,10 @@ button.cta{font-size:clamp(1.2rem,1.4vw,1.8rem);min-height:4rem;padding:0 2.6em}
 button.ghost,.btn.ghost{background:transparent;border-color:var(--y);color:var(--y)}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(74,10,42,.97);border-top:1px solid rgba(255,211,226,.2)}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(158,22,54,.97);border-top:1px solid rgba(255,249,245,.2)}
 #dock:empty{display:none}
 #dock button,#dock .btn{font-size:.9rem;min-height:2.6rem}
-.panel{background:var(--n2);border:1px solid rgba(255,211,226,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
+.panel{background:var(--n2);border:1px solid rgba(255,249,245,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
 .panel label,.lbl{font-weight:700;color:var(--y);font-size:1.05rem}
 textarea,input[type=text],input[type=password],select{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
 textarea{min-height:8rem;resize:vertical}
@@ -75,9 +75,9 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 /* playbook */
 .pb{width:min(1100px,94vw);display:flex;flex-direction:column;gap:.9rem;text-align:left}
 .pb .card h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.5rem,1.9vw,2.3rem)}
-.print-owner{display:none}@media print{.print-owner{display:block;font-weight:700}}.bar{height:.5rem;background:rgba(255,211,226,.2);border-radius:3px;flex:1;min-width:4rem}.bar i{display:block;height:100%;background:var(--g);border-radius:3px}
+.print-owner{display:none}@media print{.print-owner{display:block;font-weight:700}}.bar{height:.5rem;background:rgba(255,249,245,.2);border-radius:3px;flex:1;min-width:4rem}.bar i{display:block;height:100%;background:var(--g);border-radius:3px}
 @media print{body{background:#fff;color:#111}header,#dock,.noprint{display:none!important}.card,.insight{background:#fff;border:1px solid #bbb;color:#111}main{padding:0;display:block}.kick{color:#555}select{border:1px solid #999}}
-.gin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;width:100%}.gi{display:flex;align-items:center;gap:.4rem}.gi input{width:100%;min-width:0;font:inherit;font-size:1.1rem;padding:.4rem .5rem;border-radius:6px;border:1px solid var(--g);background:#fff;color:#7A1D47;text-align:center}</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
+.gin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;width:100%}.gi{display:flex;align-items:center;gap:.4rem}.gi input{width:100%;min-width:0;font:inherit;font-size:1.1rem;padding:.4rem .5rem;border-radius:6px;border:1px solid var(--g);background:#fff;color:#DB3069;text-align:center}</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
 <header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>

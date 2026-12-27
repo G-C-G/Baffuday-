@@ -52,24 +52,24 @@ function slides(M){var S=[],pod=M.groups.slice(0,3),lab=["The winner","Runner-up
 function fit(x,txt,font,max,start,min){var s=start;do{x.font=font.replace("{s}",s);s-=4;}while(x.measureText(txt).width>max&&s>=min);return s+4;}
 function wrap(x,txt,max){var w=txt.split(" "),l=[],cur="";w.forEach(function(t){var n=cur?cur+" "+t:t;if(x.measureText(n).width>max&&cur){l.push(cur);cur=t;}else cur=n;});if(cur)l.push(cur);return l;}
 function draw(s){var c=document.createElement("canvas");c.width=1920;c.height=1080;var x=c.getContext("2d"),SER='600 {s}px "Cormorant Garamond",Georgia,serif',SAN='{s}px "DM Sans",Arial,sans-serif';
- x.fillStyle="#7A1D47";x.fillRect(0,0,1920,1080);x.strokeStyle="#F59BBE";x.lineWidth=6;x.strokeRect(40,40,1840,1000);x.strokeStyle="rgba(255,211,226,.35)";x.lineWidth=2;x.strokeRect(58,58,1804,964);
+ x.fillStyle="#DB3069";x.fillRect(0,0,1920,1080);x.strokeStyle="#F5A6BD";x.lineWidth=6;x.strokeRect(40,40,1840,1000);x.strokeStyle="rgba(255,249,245,.35)";x.lineWidth=2;x.strokeRect(58,58,1804,964);
  x.textAlign="center";x.textBaseline="alphabetic";
  function sp(v){try{x.letterSpacing=v;}catch(e){}}
- x.fillStyle="#F59BBE";x.font="700 32px "+SAN.replace("{s}px ","");sp("7px");x.fillText(String(s.k).toUpperCase(),960,150);sp("0px");
+ x.fillStyle="#F5A6BD";x.font="700 32px "+SAN.replace("{s}px ","");sp("7px");x.fillText(String(s.k).toUpperCase(),960,150);sp("0px");
  if(s.board){var M=s.board,P=M.players.slice(0,11),cols=M.done,X=[150,330],gx=700,gw=Math.min(190,Math.floor(900/Math.max(1,cols.length))),top=250;
-  x.fillStyle="#FFF6EA";x.font=fit(x,"Everyone's results",SER,1500,92,50)&&SER.replace("{s}",84);x.fillText("Everyone's results",960,235);
-  top=340;var SH={"stop-and-pose":"Pose","agoo":"Agoo","who-said-it":"Who said it","worst-advice":"Advice","know-the-bride":"Support"};x.textAlign="left";x.font="700 26px "+SAN.replace("{s}px ","");x.fillStyle="#F59BBE";x.fillText("#",150,top);x.fillText("NAME",230,top);
+  x.fillStyle="#FFF9F5";x.font=fit(x,"Everyone's results",SER,1500,92,50)&&SER.replace("{s}",84);x.fillText("Everyone's results",960,235);
+  top=340;var SH={"stop-and-pose":"Pose","agoo":"Agoo","who-said-it":"Who said it","worst-advice":"Advice","know-the-bride":"Support"};x.textAlign="left";x.font="700 26px "+SAN.replace("{s}px ","");x.fillStyle="#F5A6BD";x.fillText("#",150,top);x.fillText("NAME",230,top);
   x.textAlign="center";cols.forEach(function(g,i){x.fillText((SH[g.id]||g.title).toUpperCase(),gx+i*gw+gw/2,top);});x.fillText("PTS",1760,top);
   var rh=Math.min(74,Math.floor(540/Math.max(1,P.length)));P.forEach(function(p,i){var y=top+54+i*rh;if(i%2===0){x.fillStyle="rgba(15,61,46,.9)";x.fillRect(120,y-rh*.68,1680,rh-4);}
-   x.fillStyle=p.rank===1?"#FFEBD2":"#FFF6EA";x.textAlign="left";x.font=(p.rank===1?"700 ":"500 ")+"34px "+SAN.replace("{s}px ","");x.fillText(p.rank,150,y);x.fillText(p.name,230,y);
-   x.textAlign="center";cols.forEach(function(g,k){var v=p.places[g.id];x.fillStyle=v===1?"#F59BBE":"#FFF6EA";x.fillText(v===undefined?"–":ord(v),gx+k*gw+gw/2,y);});x.fillStyle="#FFEBD2";x.font="700 36px "+SAN.replace("{s}px ","");x.fillText(p.pts,1760,y);});
+   x.fillStyle=p.rank===1?"#FFFFFF":"#FFF9F5";x.textAlign="left";x.font=(p.rank===1?"700 ":"500 ")+"34px "+SAN.replace("{s}px ","");x.fillText(p.rank,150,y);x.fillText(p.name,230,y);
+   x.textAlign="center";cols.forEach(function(g,k){var v=p.places[g.id];x.fillStyle=v===1?"#F5A6BD":"#FFF9F5";x.fillText(v===undefined?"–":ord(v),gx+k*gw+gw/2,y);});x.fillStyle="#FFFFFF";x.font="700 36px "+SAN.replace("{s}px ","");x.fillText(p.pts,1760,y);});
   x.fillStyle="rgba(255,246,234,.7)";x.font="400 24px "+SAN.replace("{s}px ","");x.textAlign="center";x.fillText("Placing points: in each game you earn one point for every player you finished ahead of, plus one.",960,946);
  }else{
-  var y=s.names?340:300;x.fillStyle="#FFF6EA";var ts=fit(x,s.t,SER,1560,s.names?96:130,48);x.font=SER.replace("{s}",ts);
+  var y=s.names?340:300;x.fillStyle="#FFF9F5";var ts=fit(x,s.t,SER,1560,s.names?96:130,48);x.font=SER.replace("{s}",ts);
   if(!s.names&&s.t.length>26){var ls=wrap(x,s.t,1560);ls.forEach(function(l,i){x.fillText(l,960,y+i*ts);});y+=ls.length*ts;}else{x.fillText(s.t,960,y);y+=ts*.6;}
-  if(s.names){x.fillStyle="#FFEBD2";var ns=fit(x,s.names,SER,1640,170,64);x.font=SER.replace("{s}",ns);y+=40+ns*.72;x.fillText(s.names,960,y);y+=105;}
-  else y+=50;x.fillStyle="#FFF6EA";x.font="500 44px "+SAN.replace("{s}px ","");(s.lines||[]).forEach(function(l){wrap(x,l,1560).forEach(function(t){x.fillText(t,960,y);y+=62;});y+=8;});}
- x.fillStyle="#F59BBE";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText(((brideName()?brideName()+"'s":"The")+" Bridal Shower").toUpperCase(),960,1002);sp("0px");
+  if(s.names){x.fillStyle="#FFFFFF";var ns=fit(x,s.names,SER,1640,170,64);x.font=SER.replace("{s}",ns);y+=40+ns*.72;x.fillText(s.names,960,y);y+=105;}
+  else y+=50;x.fillStyle="#FFF9F5";x.font="500 44px "+SAN.replace("{s}px ","");(s.lines||[]).forEach(function(l){wrap(x,l,1560).forEach(function(t){x.fillText(t,960,y);y+=62;});y+=8;});}
+ x.fillStyle="#F5A6BD";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText(((brideName()?brideName()+"'s":"The")+" Bridal Shower").toUpperCase(),960,1002);sp("0px");
  return c;}
 window.GCGF={compute:compute,slides:slides,draw:draw,key:key,ord:ord};
 })();

@@ -11,7 +11,7 @@ T('setup says what plays when no files are loaded',/built-in YouTube playlist/i.
 await P.click('#go');await sleep(300);
 let c=await calls();T('nothing plays before the host starts the music',c.length===0);
 await P.click('#main');await sleep(300);c=await calls();
-const IDS=['CQP-etYU1ps','nMhZWIIJeQY','bLetbO77KjY','KkRLePQihiA','YYscVuYDOPg','7KhxmAD74Ck','XCjU9qbfv1U','IUgV-hUvq4E'];
+const IDS=['CQP-etYU1ps','nMhZWIIJeQY','bLetbO77KjY','KkRLePQihiA','YYscVuYDOPg','7KhxmAD74Ck','XCjU9qbfv1U','IUgV-hUvq4E','o_efMWgvEnU','S-GI5uVz1hU'];
 T('pressing the start button plays a song at once',c.length===1&&c[0][0]==='load'&&IDS.includes(c[0][1]),JSON.stringify(c));
 T('it starts partway into the song',typeof c[0][2]==='number'&&c[0][2]>=0&&c[0][2]<70);
 const first=c[0][1];

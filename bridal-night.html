@@ -119,6 +119,7 @@ function draw(){var N=load(),wins={},out='<div class="k">Gold Coast Games</div><
  document.getElementById("rs").onclick=function(){if(confirm("Restart the whole night? Every game goes back to the start.")){localStorage.removeItem(KEY);localStorage.removeItem("gcg-night-intro-v1");GAMES.forEach(function(g){dropRun(g.id);});draw();cover();}};
  document.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rs"),g=GAMES.filter(function(x){return x.id===id;})[0];if(confirm("Restart "+gt(g)+"? The other games keep their results.")){var N=load();delete N.games[id];localStorage.setItem(KEY,JSON.stringify(N));dropRun(id);draw();}};});}
 draw();
+try{var hn=/^#n=(.+)$/.exec(location.hash||"");if(hn){var nn=decodeURIComponent(hn[1]).trim();if(nn)localStorage.setItem("gcg-night-bride-v1",nn.slice(0,40));history.replaceState(null,"",location.pathname+location.search);}}catch(e){}
 try{var q=/[?&]next=([a-z-]+)/.exec(location.search);if(/[?&]final\b/.test(location.search)){}else if(q&&GAMES.some(function(g){return g.id===q[1];}))title(q[1]);else if(!localStorage.getItem("gcg-night-intro-v1")&&!Object.keys(load().games||{}).length)cover();}catch(e){}
 if(/[?&]final\b/.test(location.search))finale(0);
 window.__bn={cover:cover,outline:outline,title:title,nextId:nextId,finale:finale};})();

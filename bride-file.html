@@ -67,7 +67,7 @@ function draw0(){
   var m=$("m"),s=D.step;$("hd").textContent=D.name?D.name+"'s Support System":"The Support System";$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
   window.scrollTo(0,0);
   if(s===0){
-    m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what actually matters to you on the wedding days. About 8 minutes.</p><p class="soft">For each situation: rate how much it would upset you, then pick what you actually want in real life and what you would secretly love in an ideal world. No ranking.</p><p class="soft">Nobody sees your answers. At the end you seal them with a passphrase only you know, and send the sealed file on. You will open it yourself, in front of everyone, when the game reaches your answers.</p><p class="soft">Be honest, not polite. The point is that your people get it right on the day.</p>';
+    m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what matters to you on the wedding days. About 8 minutes.</p><p class="soft">For each situation, rate it, then pick what you want in real life and in an ideal world. No ranking.</p><p class="soft">Nobody sees your answers. You seal them with a passphrase and send the file on. You open it yourself, in front of everyone. Be honest, not polite.</p>';
     nav(false,"Begin",true,function(){D.step=1;save();draw();});
   }else if(s>=1&&s<=SCN){
     var si=s-1,sc=KS.scenarios[si],item=KS.scItem[si],q0=2*si,q1=2*si+1;
@@ -76,11 +76,11 @@ function draw0(){
         opts.map(function(o,j){return '<button class="opt'+(p===j?" on":"")+'" data-q="'+q+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(F(o))+'</span></button>';}).join("")+
         '<button class="opt'+(p===-1?" on":"")+'" data-q="'+q+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+
         (p===-1?'<textarea id="ow'+t+'" placeholder="What should they do?">'+esc(D.own[q])+'</textarea>':"")+
-        '<textarea id="nt'+t+'" class="nt" rows="2" placeholder="'+(t===0?"Optional: in your own words, what should nobody ever do?":"Optional: anything to add?")+'">'+esc(D.note[q])+'</textarea></section>';};
+        '<textarea id="nt'+t+'" class="nt" rows="2" placeholder="'+(t===0?"Optional: what should nobody ever do?":"Optional: anything to add?")+'">'+esc(D.note[q])+'</textarea></section>';};
     m.innerHTML='<div class="k">Situation '+(si+1)+' of '+SCN+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+dayHtml(si)+
-      '<div class="k" style="margin-top:.4rem">How much would this upset you?</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[item]===v?" on":"")+'" data-r="'+v+'">'+v+'</button>';}).join("")+'</div><div class="scl"><span>0 would not bother me</span><span>10 would really upset me</span></div>'+
-      blk(0,"real","Real life","What do you actually want your bridesmaids to do?",sc.r)+
-      blk(1,"ideal","In an ideal world","No consequences at all. What would you secretly love to happen?",sc.f);
+      '<div class="k" style="margin-top:.4rem">How much would this upset you?</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[item]===v?" on":"")+'" data-r="'+v+'">'+v+'</button>';}).join("")+'</div><div class="scl"><span>0 no bother</span><span>10 really upset me</span></div>'+
+      blk(0,"real","Real life","What do you want your bridesmaids to do?",sc.r)+
+      blk(1,"ideal","In an ideal world","No consequences. What would you secretly love to happen?",sc.f);
     var sv=function(){[0,1].forEach(function(t){var q=2*si+t,n=$("nt"+t),o=$("ow"+t);if(n)D.note[q]=n.value;if(o)D.own[q]=o.value;});};
     var okAll=function(){if(D.rate[item]===null||D.rate[item]===undefined)return false;return [0,1].every(function(t){var q=2*si+t,pk=D.pick[q];return pk!==null&&pk!==undefined&&(pk!==-1||String(D.own[q]||"").trim().length>0);});};
     var keep=function(){sv();save();var y=window.scrollY;draw();window.scrollTo(0,y);};
@@ -94,7 +94,7 @@ function draw0(){
     $("ex").oninput=function(){D.extra=$("ex").value;save();};
     nav(true,"Continue",true,function(){D.extra=$("ex").value;D.step++;save();draw();});
   }else if(s===SCN+2){
-    m.innerHTML='<div class="k">Seal it</div><h2>Choose a <i>passphrase.</i></h2><p class="soft">Only you will know it. You will type it in front of everyone when the game reaches your answers. <b>If you forget it, nobody can open the file.</b></p><label for="p1">Passphrase (6 or more characters)</label><input id="p1" type="password" autocomplete="new-password"><label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div>';
+    m.innerHTML='<div class="k">Seal it</div><h2>Choose a <i>passphrase.</i></h2><p class="soft">Only you will know it. You type it in front of everyone when the game reaches your answers. <b>Forget it and nobody can open the file.</b></p><label for="p1">Passphrase (6 or more characters)</label><input id="p1" type="password" autocomplete="new-password"><label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div>';
     nav(true,"Seal my answers",true,function(){
       var a=$("p1").value,b=$("p2").value,er=$("er");
       if(a.length<6){er.textContent="Use at least 6 characters.";return;}
@@ -102,7 +102,7 @@ function draw0(){
       $("nx").disabled=true;er.textContent="Sealing...";
       KS.seal({cv:KS.cv,rate:D.rate,pick:D.pick,own:D.own,note:D.note,day:D.day,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rate=[];D.pick=[];D.own=[];D.note=[];D.day=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
   }else{
-    m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase, so keep the passphrase safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
+    m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase. Keep it safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
     $("nv").innerHTML='<button class="p" id="dl">Download the file</button><button class="p g" id="cp">Copy</button>';
     $("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([D.code],{type:"text/plain"}));a.download="bride-sealed.txt";document.body.appendChild(a);a.click();a.remove();$("ms").textContent="Downloaded. Send the file to the host.";};
     $("cp").onclick=function(){var t=$("cd");t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(D.code).then(function(){$("ms").textContent="Copied. Paste it into a message to the host.";});else $("ms").textContent=ok?"Copied.":"Select the text and copy it.";};

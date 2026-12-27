@@ -8,7 +8,7 @@ let P=await open('bridal-night.html');
 T('hub: a clean device already says Sarah\'s Bridal Shower',/Sarah's\s+Bridal Shower/i.test(await P.evaluate(()=>document.body.innerText)));
 P=await open('who-said-it.html');
 T('Who Said It: bride and bridesmaids are filled in, host last',(await P.inputValue('#br'))==='Sarah'&&(await P.inputValue('#nm')).split('\n').join(',')==='Araba,Lovemark,Eugenia,Fidaus,Hinda');
-T('Who Said It: the cards are built in',/built-in cards ready/.test(await P.locator('#sn').textContent())&&(await P.evaluate(()=>window.__ws.S().cards.length))===16);
+T('Who Said It: the cards are built in',/built-in cards ready/.test(await P.locator('#sn').textContent())&&(await P.evaluate(()=>window.__ws.S().cards.length))===15);
 await P.click('#go');await sleep(200);T('Who Said It: starts straight away',await P.evaluate(()=>!!window.__ws.S().run));
 P=await open('agoo-night.html');
 const cards=await P.evaluate(()=>window.__ag.S().cards);

@@ -36,11 +36,6 @@ window.WS_CARDS=[
   "w": "Fidaus"
  },
  {
-  "c": "The story behind their picture with Sarah",
-  "t": "I don't think we have any where it's just us 2",
-  "w": "Lovemark"
- },
- {
   "c": "Their karaoke song",
   "t": "Gun to my head, any gospel song",
   "w": "Hinda"

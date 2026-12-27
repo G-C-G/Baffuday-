@@ -1,17 +1,17 @@
 /* Bridal Night colour system. Loaded after each page's own styles.
    Game pages set <html data-game> and <body data-scr> = setup | play | reveal | result. */
-:root{--iv:#F3E9D6;--sg:#DCE6D9;--cg:#D8BE82;--fg:#103B2D;--gd:#7A5F23;--acc:#D8BE82;--accd:#103B2D}
-html[data-game=sp]{--acc:#E9805F}
-html[data-game=ag]{--acc:#E7B93E}
-html[data-game=ws]{--acc:#A9C8A6}
-html[data-game=wa]{--acc:#D9A0A6}
-html[data-game=ks]{--acc:#D8BE82}
+:root{--iv:#FFF3E8;--sg:#FADDE8;--cg:#F3A6C6;--fg:#6B1A40;--gd:#A3295F;--acc:#F3A6C6;--accd:#6B1A40}
+html[data-game=sp]{--acc:#FF9E8B}
+html[data-game=ag]{--acc:#FFD7A0}
+html[data-game=ws]{--acc:#FFC2D9}
+html[data-game=wa]{--acc:#FFE0E9}
+html[data-game=ks]{--acc:#F3A6C6}
 
 /* Accents: round label, small labels, primary buttons, progress */
 .rpill{border-color:var(--acc);color:var(--acc)}
 .kick{color:var(--acc)}
-.cta{background:var(--acc);color:#0A2C22;border-color:var(--acc)}
-.cta[disabled]{background:rgba(232,217,181,.18);color:rgba(232,217,181,.55);border-color:transparent}
+.cta{background:var(--acc);color:#7A1D47;border-color:var(--acc)}
+.cta[disabled]{background:rgba(255,211,226,.18);color:rgba(255,211,226,.55);border-color:transparent}
 .dot.on{background:var(--acc)!important}.dot.done{background:var(--acc)!important;opacity:.55}
 .st.on{color:var(--acc)!important;border-color:var(--acc)!important}
 
@@ -21,7 +21,7 @@ html[data-game=ks]{--acc:#D8BE82}
 .kick{font-size:clamp(1.05rem,1.1vw,1.4rem)}
 
 /* Host controls: restart is separated and clearly different from navigation */
-#dock #rg{border-color:#E39A88;color:#F2B9AB;margin-left:2.2rem}
+#dock #rg{border-color:#FF9E8B;color:#FFC7BB;margin-left:2.2rem}
 #dock::after{content:"F full screen · H hide controls · ← back";position:absolute;right:1rem;bottom:.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
 .hc #dock,.hc #nnav{display:none!important}
 .hc main{padding-bottom:2vh}
@@ -31,7 +31,7 @@ body[data-scr=setup] .panel{background:var(--iv);color:var(--fg);border-color:va
 body[data-scr=setup] .panel .kick{color:var(--gd)}
 body[data-scr=setup] .panel h1,body[data-scr=setup] .panel .sub{color:var(--fg)}
 body[data-scr=setup] .panel label,body[data-scr=setup] .panel .note{color:var(--fg);opacity:1}
-body[data-scr=setup] .panel textarea,body[data-scr=setup] .panel input[type=text],body[data-scr=setup] .panel input[type=number],body[data-scr=setup] .panel input[type=password],body[data-scr=setup] .panel select{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.35)}
+body[data-scr=setup] .panel textarea,body[data-scr=setup] .panel input[type=text],body[data-scr=setup] .panel input[type=number],body[data-scr=setup] .panel input[type=password],body[data-scr=setup] .panel select{background:#fff;color:var(--fg);border:1.5px solid rgba(107,26,64,.35)}
 body[data-scr=setup] .panel .err{color:#A23B2A}
 body[data-scr=setup] .panel .cta{background:var(--fg);color:var(--iv);border-color:var(--fg)}
 body[data-scr=setup] .panel .ghost{color:var(--fg);border-color:var(--fg)}
@@ -40,7 +40,7 @@ body[data-scr=setup] .panel .ghost{color:var(--fg);border-color:var(--fg)}
 body[data-scr=reveal]{background:var(--n3)}
 body[data-scr=reveal] #m{animation:rv .55s ease both;box-shadow:inset 0 6px 0 var(--acc)}
 body[data-scr=reveal] .win,body[data-scr=reveal] .meaning{color:var(--r)}
-body[data-scr=reveal] .lb div:first-child{background:var(--acc);color:#0A2C22}
+body[data-scr=reveal] .lb div:first-child{background:var(--acc);color:#7A1D47}
 @keyframes rv{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 
 /* Results: ivory, green type, champagne details */
@@ -49,9 +49,9 @@ body[data-scr=result] header .brand,body[data-scr=result] .rpill{color:var(--fg)
 body[data-scr=result] #m,body[data-scr=result] #m .instr,body[data-scr=result] #m .note,body[data-scr=result] #m .sub,body[data-scr=result] #m p,body[data-scr=result] #m h1,body[data-scr=result] #m h2,body[data-scr=result] #m .title,body[data-scr=result] #m .win,body[data-scr=result] #m .who,body[data-scr=result] #m .pose,body[data-scr=result] #m .pts,body[data-scr=result] #m .card{color:var(--fg)}
 body[data-scr=result] #m .kick{color:var(--gd)}
 body[data-scr=result] #m .win,body[data-scr=result] #m .who{text-shadow:none}
-body[data-scr=result] #m .lb div{background:#fff;color:var(--fg);border:1px solid rgba(16,59,45,.18)}
+body[data-scr=result] #m .lb div{background:#fff;color:var(--fg);border:1px solid rgba(107,26,64,.18)}
 body[data-scr=result] #m .lb div:first-child{background:var(--fg);color:var(--iv);border-color:var(--fg)}
-body[data-scr=result] #m .chip{background:transparent;color:var(--fg);border:1px solid rgba(16,59,45,.4)}
+body[data-scr=result] #m .chip{background:transparent;color:var(--fg);border:1px solid rgba(107,26,64,.4)}
 body[data-scr=result] #m .insight{background:#fff;color:var(--fg);border:1px solid var(--cg)}
 body[data-scr=result] #m .insight b{color:var(--gd)}
 body[data-scr=result] #m .cta{background:var(--fg);color:var(--iv);border-color:var(--fg)}
@@ -67,7 +67,7 @@ body[data-scr=result] #m .tcard h2,body[data-scr=result] #m .tcard div{color:var
 #ln.ivory h1,#ln.ivory .names,#ln.ivory .pts{color:var(--fg)}
 #ln.ivory h1 i{color:var(--gd)}
 #ln.ivory .sub,#ln.ivory .fnote,#ln.ivory li span.d{color:var(--fg);opacity:.85}
-#ln.ivory li{background:#fff;border:1px solid rgba(16,59,45,.18)}
+#ln.ivory li{background:#fff;border:1px solid rgba(107,26,64,.18)}
 #ln.ivory li .nn{color:var(--acc-d,var(--gd))}
 #ln.ivory li b{color:var(--fg)}
 #ln.ivory .how li{color:var(--fg)}
@@ -76,7 +76,7 @@ body[data-scr=result] #m .tcard h2,body[data-scr=result] #m .tcard div{color:var
 #ln.ivory .gh,#ln.ivory button.gh{background:transparent;color:var(--fg);border-color:var(--fg)}
 #ln.ivory table.bd{color:var(--fg)}
 #ln.ivory table.bd th{color:var(--gd)}
-#ln.ivory table.bd td{color:var(--fg);border-color:rgba(16,59,45,.15)}
+#ln.ivory table.bd td{color:var(--fg);border-color:rgba(107,26,64,.15)}
 #ln.ivory table.bd tr.t1 td{background:rgba(216,190,130,.35)}
 #ln .chapter-bar{width:min(420px,60vw);height:8px;border-radius:99px;background:var(--acc)}
 
@@ -87,11 +87,11 @@ body[data-scr=result] #m .state,body[data-scr=result] #m .state.wrap{color:var(-
 body[data-scr=setup] .sec{background:var(--iv);color:var(--fg);border-color:var(--cg)}
 body[data-scr=setup] .sec h2,body[data-scr=setup] .sec label,body[data-scr=setup] .sec .note,body[data-scr=setup] .sec .hint,body[data-scr=setup] .sec p{color:var(--fg)}
 body[data-scr=setup] .sec .sn{color:var(--gd)}
-body[data-scr=setup] .sec textarea,body[data-scr=setup] .sec input,body[data-scr=setup] .sec select{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.35)}
+body[data-scr=setup] .sec textarea,body[data-scr=setup] .sec input,body[data-scr=setup] .sec select{background:#fff;color:var(--fg);border:1.5px solid rgba(107,26,64,.35)}
 body[data-scr=setup] .sec .cta{background:var(--fg);color:var(--iv)}
 body[data-scr=setup] .sec .ghost{color:var(--fg);border-color:var(--fg)}
 body[data-scr=setup] .sec .lbl,body[data-scr=setup] .sec .chk,body[data-scr=setup] .sec .field,body[data-scr=setup] .sec .toggles{color:var(--fg)}
-body[data-scr=setup] .sec .static{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.25)}
+body[data-scr=setup] .sec .static{background:#fff;color:var(--fg);border:1.5px solid rgba(107,26,64,.25)}
 body[data-scr=setup] .sec .lbl{opacity:.8}
 
 /* No scrolling on any projected screen */
@@ -103,12 +103,12 @@ body.ovl{overflow:hidden}
 body[data-scr=play]:not([data-doc]),body[data-scr=reveal]:not([data-doc]),body[data-scr=result]:not([data-doc]){overflow:hidden;height:100dvh}
 
 /* Stop and Pose: small YouTube player (host screen only). H hides it; the music keeps playing. */
-#ytw{position:fixed;right:1rem;bottom:5.4rem;width:240px;height:135px;z-index:6;border-radius:8px;overflow:hidden;border:1px solid rgba(232,217,181,.3);background:#000}
+#ytw{position:fixed;right:1rem;bottom:5.4rem;width:240px;height:135px;z-index:6;border-radius:8px;overflow:hidden;border:1px solid rgba(255,211,226,.3);background:#000}
 .hc #ytw{opacity:0;pointer-events:none}
 
 /* Landscape: both teams always side by side; the host bar stays compact on short screens (a phone on its side). */
 @media (orientation:landscape){.teams{grid-template-columns:repeat(var(--tn,2),minmax(0,1fr))!important}}
-#dock #fsb{white-space:nowrap}.fsfloat{position:fixed;right:1rem;bottom:1rem;z-index:5;background:rgba(6,26,20,.9)}
+.fsfloat{position:fixed;right:1rem;top:3.6rem;z-index:60;white-space:nowrap;font:700 .78rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1rem;min-height:0;border-radius:999px;border:1.5px solid rgba(255,211,226,.75);background:rgba(74,10,42,.92);color:#FFD3E2;cursor:pointer}
 .hc .fsfloat,.hc #fsb{display:none}
 @media (max-height:520px){
  #dock{padding:.35rem .6rem;gap:.4rem}#dock button{min-height:0;padding:.35rem .7rem;font-size:.72rem}#dock::after{display:none}#nnav{transform:scale(.8);transform-origin:left bottom}

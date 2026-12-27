@@ -27,7 +27,7 @@ await P.click('#st');await sleep(150);
 s=await S();const first=s.run.deck[0].t;
 T('the card shows with a countdown',new RegExp(first).test(await txt())&&(await P.locator('#tm').count())===1);
 T('the TV view shows the same card',new RegExp(first).test(await TV.evaluate(()=>document.getElementById('m').innerText)));
-T('the TV view has no buttons',(await TV.locator('#m button').count())===0&&(await TV.locator('#dock button').count())===0);
+T('the TV view has no buttons',(await TV.locator('#m button').count())===0&&(await TV.locator('#dock button').count())===0&&(await TV.locator('button:not(#fsb)').count())===0);
 // pause stops the clock
 await P.click('#pz');const l1=(await S()).run.left;await sleep(700);T('pause freezes the timer',(await S()).run.paused&&(await S()).run.left===l1);
 await P.click('#pz');

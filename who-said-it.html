@@ -5,14 +5,14 @@
 <title>Who Said It</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--n:#0A2C22;--n2:#0F3D2E;--n3:#14503D;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+:root{--n:#7A1D47;--n2:#93305D;--n3:#A9406E;--y:#FFD3E2;--yl:#FFF6EA;--r:#FFEBD2;--g:#F59BBE}
 *{box-sizing:border-box}
 html{font-size:max(15px,.95vw)}
 html,body{margin:0;min-height:100%}
 body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;line-height:1.35}
 header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
 .brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
-.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(232,217,181,.35);border-radius:999px;padding:.45rem 1.2rem}
+.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,211,226,.35);border-radius:999px;padding:.45rem 1.2rem}
 .rpill:empty{display:none}
 header img{height:3.2rem;width:auto}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.2rem}
@@ -31,10 +31,10 @@ button.cta{font-size:clamp(1.2rem,1.4vw,1.8rem);min-height:4rem;padding:0 2.6em}
 button.ghost{background:transparent;border-color:var(--y);color:var(--y)}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(6,26,20,.97);border-top:1px solid rgba(232,217,181,.2)}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(74,10,42,.97);border-top:1px solid rgba(255,211,226,.2)}
 #dock:empty{display:none}
 #dock button{font-size:.9rem;min-height:2.6rem}
-.panel{background:var(--n2);border:1px solid rgba(232,217,181,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
+.panel{background:var(--n2);border:1px solid rgba(255,211,226,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
 .panel label{font-weight:700;color:var(--y);font-size:1.05rem}
 textarea,input[type=text],input[type=number]{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
 textarea{min-height:7rem;resize:vertical}

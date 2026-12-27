@@ -5,14 +5,14 @@
 <title>Worst Advice</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--n:#0A2C22;--n2:#0F3D2E;--n3:#14503D;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+:root{--n:#7A1D47;--n2:#93305D;--n3:#A9406E;--y:#FFD3E2;--yl:#FFF6EA;--r:#FFEBD2;--g:#F59BBE}
 *{box-sizing:border-box}
 html{font-size:max(15px,.95vw)}
 html,body{margin:0;min-height:100%}
 body{background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100dvh;line-height:1.35}
 header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.4rem .4rem;gap:1rem}
 .brand{font-weight:700;letter-spacing:.2em;font-size:1rem;text-transform:uppercase}
-.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(232,217,181,.35);border-radius:999px;padding:.45rem 1.2rem}
+.rpill{font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;background:var(--n2);border:1px solid rgba(255,211,226,.35);border-radius:999px;padding:.45rem 1.2rem}
 .rpill:empty{display:none}
 header img{height:3.2rem;width:auto}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem 2.4rem 7rem;gap:1.2rem}
@@ -31,10 +31,10 @@ button.cta{font-size:clamp(1.2rem,1.4vw,1.8rem);min-height:4rem;padding:0 2.6em}
 button.ghost{background:transparent;border-color:var(--y);color:var(--y)}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(6,26,20,.97);border-top:1px solid rgba(232,217,181,.2)}
+#dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem;background:rgba(74,10,42,.97);border-top:1px solid rgba(255,211,226,.2)}
 #dock:empty{display:none}
 #dock button{font-size:.9rem;min-height:2.6rem}
-.panel{background:var(--n2);border:1px solid rgba(232,217,181,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
+.panel{background:var(--n2);border:1px solid rgba(255,211,226,.22);border-radius:10px;padding:1.2rem 1.5rem;text-align:left;display:flex;flex-direction:column;gap:.7rem;width:min(1000px,94vw)}
 .panel label{font-weight:700;color:var(--y);font-size:1.05rem}
 textarea,input[type=text]{font:inherit;font-size:1.1rem;width:100%;background:var(--yl);color:var(--n);border:0;border-radius:6px;padding:.7em .9em}
 textarea{min-height:8rem;resize:vertical}
@@ -43,10 +43,10 @@ textarea{min-height:8rem;resize:vertical}
 .pl .p b{font-size:clamp(1.05rem,1.3vw,1.6rem)}
 .pl input{font-size:1rem}
 .pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:.8rem;width:min(1300px,95vw)}
-.pk .nums{flex-wrap:nowrap;gap:.25rem}.pk .nm{width:auto;flex:1;min-width:0;height:2.3rem;min-height:0;padding:0;font-size:1rem}.pk .sb{padding:.5rem .8rem;gap:.35rem}.pk.j{grid-template-columns:repeat(2,1fr)}.worst{font:700 clamp(1.6rem,3vw,3.4rem)/1.1 'Cormorant Garamond',serif;font-style:italic;color:var(--r);text-align:center;margin:.2rem 0 .6rem}.sbh{display:flex;justify-content:space-between;align-items:center;gap:.6rem}.pkb{background:none;border:2px solid rgba(232,217,181,.4);color:var(--y);border-radius:999px;padding:.15rem .7rem;font:700 .8rem 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:0}.pkb.on{background:var(--y);color:var(--n);border-color:var(--y)}
-.pk button{flex-direction:column;align-items:flex-start;text-align:left;text-transform:none;letter-spacing:0;background:var(--n2);color:var(--yl);border:2px solid rgba(232,217,181,.4);min-height:5rem;padding:.8rem 1.1rem;gap:.3rem}
+.pk .nums{flex-wrap:nowrap;gap:.25rem}.pk .nm{width:auto;flex:1;min-width:0;height:2.3rem;min-height:0;padding:0;font-size:1rem}.pk .sb{padding:.5rem .8rem;gap:.35rem}.pk.j{grid-template-columns:repeat(2,1fr)}.worst{font:700 clamp(1.6rem,3vw,3.4rem)/1.1 'Cormorant Garamond',serif;font-style:italic;color:var(--r);text-align:center;margin:.2rem 0 .6rem}.sbh{display:flex;justify-content:space-between;align-items:center;gap:.6rem}.pkb{background:none;border:2px solid rgba(255,211,226,.4);color:var(--y);border-radius:999px;padding:.15rem .7rem;font:700 .8rem 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:0}.pkb.on{background:var(--y);color:var(--n);border-color:var(--y)}
+.pk button{flex-direction:column;align-items:flex-start;text-align:left;text-transform:none;letter-spacing:0;background:var(--n2);color:var(--yl);border:2px solid rgba(255,211,226,.4);min-height:5rem;padding:.8rem 1.1rem;gap:.3rem}
 .pk button.on{background:var(--y);color:var(--n);border-color:var(--y)}
-.sb{background:var(--n2);border:2px solid rgba(232,217,181,.3);border-radius:10px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;text-align:left}.sb i{font-style:normal;opacity:.9}.nums{display:flex;flex-wrap:wrap;gap:.35rem}.nm{width:2.7rem;min-height:2.7rem;padding:0;letter-spacing:0;background:transparent;border:2px solid var(--y);color:var(--yl)}.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.pk b{font-size:clamp(1.2rem,1.6vw,2rem)}
+.sb{background:var(--n2);border:2px solid rgba(255,211,226,.3);border-radius:10px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;text-align:left}.sb i{font-style:normal;opacity:.9}.nums{display:flex;flex-wrap:wrap;gap:.35rem}.nm{width:2.7rem;min-height:2.7rem;padding:0;letter-spacing:0;background:transparent;border:2px solid var(--y);color:var(--yl)}.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.pk b{font-size:clamp(1.2rem,1.6vw,2rem)}
 .pk i{font-style:normal;font-weight:500;font-size:clamp(.95rem,1.1vw,1.3rem);opacity:.9}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
 .chip{background:var(--n2);border-radius:999px;padding:.3rem 1rem;font-size:clamp(.95rem,1.1vw,1.3rem);font-weight:700}

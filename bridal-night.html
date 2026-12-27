@@ -4,16 +4,16 @@
 <title>Bridal Shower</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700">
 <style>
-:root{--n:#0A2C22;--n2:#0F3D2E;--y:#E8D9B5;--yl:#F7F3E8;--r:#FFE8C2;--g:#C9A46A}
+:root{--n:#7A1D47;--n2:#93305D;--y:#FFD3E2;--yl:#FFF6EA;--r:#FFEBD2;--g:#F59BBE}
 *{box-sizing:border-box}body{margin:0;background:var(--n);color:var(--yl);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh}
 main{max-width:860px;margin:0 auto;padding:28px 18px 60px;display:flex;flex-direction:column;gap:16px}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,8vw,64px);margin:0;line-height:1.05}
 h1 i{color:var(--y)}.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--y);font-weight:700}
-.g{background:var(--n2);border:1px solid rgba(232,217,181,.25);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.g{background:var(--n2);border:1px solid rgba(255,211,226,.25);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .g .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .g h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:28px;margin:0}
 .w{font-size:20px}.w b{color:var(--r)}.m{opacity:.75;font-size:14px}
-.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0;border-top:1px solid rgba(232,217,181,.12)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0;border-top:1px solid rgba(255,211,226,.12)}
 a.btn,button{font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--n);background:var(--r);border:0;border-radius:4px;padding:.8em 1.4em;text-decoration:none;cursor:pointer;display:inline-block}
 button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.soon{opacity:.55}.tally{display:flex;gap:10px;flex-wrap:wrap}.tally span{background:var(--y);color:var(--n);border-radius:4px;padding:.3em .8em;font-weight:700}
@@ -21,7 +21,7 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln.on{display:flex}
 #ln .k{font-size:clamp(14px,1.3vw,22px)}#ln h1{font-size:clamp(40px,6vw,104px)}
 #ln ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.3vh;width:min(1250px,94vw);text-align:left}
-#ln li{display:flex;gap:2vw;align-items:center;background:var(--n2);border:1px solid rgba(232,217,181,.25);border-radius:10px;padding:1.2vh 2vw}
+#ln li{display:flex;gap:2vw;align-items:center;background:var(--n2);border:1px solid rgba(255,211,226,.25);border-radius:10px;padding:1.2vh 2vw}
 #ln li .nn{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,4.4vw,78px);color:var(--y);min-width:1.1em;text-align:center;line-height:1;font-variant-numeric:lining-nums}
 #ln li b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(26px,3.2vw,58px);display:block;line-height:1.1}
 #ln li span.d{font-size:clamp(14px,1.5vw,26px);opacity:.85}
@@ -35,12 +35,33 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln .names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(56px,9vw,170px);line-height:1.02;margin:0;color:var(--r)}
 #ln .pts{font-size:clamp(18px,2vw,34px);opacity:.85}
 #ln table.bd{border-collapse:collapse;width:min(1500px,94vw);font-size:clamp(16px,1.7vw,30px)}#ln .bd th{color:var(--g);font-size:.62em;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.4em .6em}
-#ln .bd td{padding:.35em .6em;text-align:center;border-top:1px solid rgba(232,217,181,.15)}#ln .bd td.nm,#ln .bd th.nm{text-align:left}#ln .bd tr.t1 td{color:var(--r);font-weight:700}#ln .bd td.w1{color:var(--g);font-weight:700}
+#ln .bd td{padding:.35em .6em;text-align:center;border-top:1px solid rgba(255,211,226,.15)}#ln .bd td.nm,#ln .bd th.nm{text-align:left}#ln .bd tr.t1 td{color:var(--r);font-weight:700}#ln .bd td.w1{color:var(--g);font-weight:700}
 #ln canvas{width:min(1100px,90vw);height:auto;border-radius:6px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+#ln .clg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#ln .clg .pl{position:absolute;background:#fff;padding:.9vh .9vh 3.4vh;box-sizing:content-box;box-shadow:0 .6vh 3vh rgba(0,0,0,.35);transform:rotate(var(--r));animation:drop .9s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:var(--d);object-fit:cover}
+#ln .clg.still .pl{animation:none}
+@keyframes drop{from{opacity:0;transform:translateY(-14vh) rotate(calc(var(--r) * 2.5))}to{opacity:1;transform:rotate(var(--r))}}
+#ln .ovw.lcard{position:relative;z-index:1;background:rgba(255,246,234,.94);border-radius:16px;padding:3.2vh 3vw;max-width:36vw;box-shadow:0 1vh 5vh rgba(0,0,0,.25)}
+#ln .clg.big{padding-bottom:20vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:30px}
+#ln .clg.big .pl{position:static}
+#ln .ovw.lcard.lbig{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);max-width:none;width:max-content;padding:1.2vh 2.4vw;gap:1vh}
+#ln .lnote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(20px,min(3.3vw,6.4vh),64px);line-height:1.15;margin:0}
+#ln.cover{background:radial-gradient(ellipse at 15% 12%,#FFD3E2 0,rgba(255,211,226,0) 46%),radial-gradient(ellipse at 88% 90%,#F9B9D0 0,rgba(249,185,208,0) 48%),#FFF3E8;color:#7A1D47;gap:3.5vh}
+#ln.cover::before{content:"";position:fixed;inset:2.6vh 2vw;border:2px solid #F59BBE;border-radius:6px;pointer-events:none}
+#ln.cover::after{content:"";position:fixed;inset:3.6vh 2.7vw;border:1px solid rgba(245,155,190,.65);border-radius:3px;pointer-events:none}
+#ln .cvt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(54px,10.5vw,210px);line-height:1;margin:0;color:#7A1D47;letter-spacing:-.01em}
+#ln .cvt .cvn{display:block;font-size:.62em;font-weight:500;letter-spacing:.02em;color:#A3295F}
+#ln .cvt i{color:#D6407F;font-weight:600;display:block}
+#ln .orn{display:flex;align-items:center;gap:1.4vw;width:min(520px,52vw)}
+#ln .orn i{flex:1;height:2px;background:linear-gradient(90deg,rgba(245,155,190,0),#F59BBE)}#ln .orn i:last-child{background:linear-gradient(90deg,#F59BBE,rgba(245,155,190,0))}
+#ln .orn b{width:1.3vh;height:1.3vh;min-width:9px;min-height:9px;background:#D6407F;transform:rotate(45deg)}
+#ln .startbtn{position:fixed;right:4vw;bottom:5vh;font-size:clamp(14px,1.15vw,20px);letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.85em 1.7em;background:#7A1D47;color:#FFF3E8;border:0;border-radius:999px;cursor:pointer;box-shadow:0 .6vh 2vh rgba(122,29,71,.3);z-index:2}
+#ln .startbtn:hover{background:#93305D}
+#ln.cover input{background:#fff;color:#7A1D47;border:1.5px solid #F59BBE}
 #ln .fnote{font-size:clamp(12px,1.1vw,18px);opacity:.7;max-width:60em}
 #pr{display:none}@media print{body>*:not(#pr){display:none!important}#pr{display:block}#pr img{width:100%;display:block;page-break-after:always}@page{size:landscape;margin:0}}
 </style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
-<div id="pr"></div><script src="assets/suspense.js"></script><script src="assets/finale.js"></script><script>
+<div id="pr"></div><script src="assets/suspense.js"></script><script src="assets/finale.js"></script><script src="assets/for-sarah.js"></script><script>
 (function(){"use strict";
 var KEY="gcg-night-v1";
 var GAMES=[
@@ -65,11 +86,12 @@ var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyon
  "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Only the bride guesses who wrote it.","Her score is how many she gets right."],
  "worst-advice":["A situation appears. Every bridesmaid gives the worst advice she can.","The bride scores every answer out of 10 and crowns a winner each round (+5).","Most points at the end wins."],
  "know-the-bride":["The bride answered privately before tonight. Nobody has seen it.","Bridesmaids guess how strongly she rates each situation, then guess her answers on paper.","Real life, then in an ideal world. The playbook is the prize."]};
-var ACC={"stop-and-pose":"#E9805F","agoo":"#E7B93E","who-said-it":"#A9C8A6","worst-advice":"#D9A0A6","know-the-bride":"#D8BE82"};
-function ov(h){var L=document.getElementById("ln");L.innerHTML='<div class="ovw">'+h+'</div>';L.className="on ivory";document.body.classList.add("ovl");L.style.setProperty("--acc",window.__acc||"#D8BE82");window.__acc="";L.scrollTop=0;return L;}
+var ACC={"stop-and-pose":"#FF9E8B","agoo":"#FFD7A0","who-said-it":"#FFC2D9","worst-advice":"#FFE0E9","know-the-bride":"#F3A6C6"};
+function ov(h){var L=document.getElementById("ln");L.innerHTML='<div class="ovw">'+h+'</div>';L.className="on ivory";document.body.classList.add("ovl");L.style.setProperty("--acc",window.__acc||"#F3A6C6");window.__acc="";L.scrollTop=0;return L;}
 function cover(){var nm=bride();document.title=BS();
- var L=ov('<h1>'+(nm?esc(nm)+"'s ":'')+'<i>Bridal Shower</i></h1><p class="sub">Five games. One shared screen. You play along, the game keeps score.</p>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name (optional)" aria-label="The bride\'s name">')+'<button class="go" id="c1">See the games</button>');
- document.getElementById("c1").onclick=function(){var i=document.getElementById("bn");if(i&&i.value.trim()){try{localStorage.setItem("gcg-night-bride-v1",i.value.trim());}catch(e){}}outline();};}
+ var L=ov('<div class="orn"><i></i><b></b><i></i></div><h1 class="cvt">'+(nm?'<span class="cvn">'+esc(nm)+"'s</span> ":'<span class="cvn">The</span> ')+'<i>Bridal Shower</i></h1><div class="orn"><i></i><b></b><i></i></div>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name" aria-label="The bride\'s name">')+'<button class="startbtn" id="c1">Start playing</button>');
+ L.classList.add("cover");
+ document.getElementById("c1").onclick=function(){var i=document.getElementById("bn");if(i&&i.value.trim()){try{localStorage.setItem("gcg-night-bride-v1",i.value.trim());}catch(e){}}L.classList.remove("cover");outline();};}
 function outline(){
  var L=ov('<div class="k">'+esc(BS())+'</div><h1>Five <i>games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(gt(g))+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Start game 1</button>');
  document.getElementById("lg").onclick=function(){try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}title(GAMES[0].id);};}
@@ -81,7 +103,7 @@ function title(id){window.__acc=ACC[id];var i=0;GAMES.forEach(function(g,k){if(g
 function closeOv(){document.getElementById("ln").classList.remove("on");document.body.classList.remove("ovl");draw();}
 function finale(start){var M=GCGF.compute(load());
  if(!M.players.length){ov('<div class="k">'+esc(BS())+'</div><h1>No results <i>yet.</i></h1><p class="sub">Play at least one game first.</p><button class="go" id="fx">Back to the night</button>');document.getElementById("fx").onclick=closeOv;return;}
- var g=M.groups,st=[{k:"intro"}];if(g[2])st.push({k:"p",g:g[2],l:"Second runner-up"});if(g[1])st.push({k:"p",g:g[1],l:"Runner-up"});if(g[0])st.push({k:"w",g:g[0],l:"The winner"});st.push({k:"board"},{k:"awards"});
+ var g=M.groups,st=[{k:"intro"}];if(g[2])st.push({k:"p",g:g[2],l:"Second runner-up"});if(g[1])st.push({k:"p",g:g[1],l:"Runner-up"});if(g[0])st.push({k:"w",g:g[0],l:"The winner"});st.push({k:"board"},{k:"awards"});if(window.FOR_SARAH)st.push({k:"love"});
  var S=null,idx=0;
  function nav(n,nl){return '<div class="row2">'+(n>0?'<button class="gh" id="fb">Back</button>':'')+(nl?'<button class="go" id="fn">'+nl+'</button>':'')+'</div>';}
  function bind(n){var b=document.getElementById("fb"),f=document.getElementById("fn");if(b)b.onclick=function(){enter(n-1,false);};if(f)f.onclick=function(){enter(n+1,true);};}
@@ -93,7 +115,7 @@ function finale(start){var M=GCGF.compute(load());
    M.players.forEach(function(p){h+='<tr'+(p.rank===1?' class="t1"':'')+'><td>'+p.rank+'</td><td class="nm">'+esc(p.name)+'</td>'+cols.map(function(c){var v=p.places[c.id];return '<td'+(v===1?' class="w1"':'')+'>'+(v===undefined?'–':GCGF.ord(v))+'</td>';}).join("")+'<td><b>'+p.pts+'</b></td></tr>';});
    ov(h+'</table>'+nav(n,"The awards"));bind(n);return;}
   if(s.k==="awards"){S=GCGF.slides(M);idx=0;
-   ov('<div class="fs">The awards</div><div id="cv"></div><div class="fnote" id="cn"></div><div class="row2"><button class="gh" id="pv">Previous</button><button class="go" id="nx2">Next slide</button></div><div class="row2"><button class="gh" id="sv">Save this image</button><button class="gh" id="sa">Save all images</button><button class="gh" id="pf">Print or save as PDF</button><button class="gh" id="fb">Back</button><button class="gh" id="fd">Back to the night</button></div>');
+   ov('<div class="fs">The awards</div><div id="cv"></div><div class="fnote" id="cn"></div><div class="row2"><button class="gh" id="pv">Previous</button><button class="go" id="nx2">Next slide</button></div><div class="row2"><button class="gh" id="sv">Save this image</button><button class="gh" id="sa">Save all images</button><button class="gh" id="pf">Print or save as PDF</button><button class="gh" id="fb">Back</button><button class="gh" id="fd">Back to the night</button>'+(window.FOR_SARAH?'<button class="go" id="fl">For '+esc(brideName())+'</button>':"")+'</div>');
    var show=function(){var c=GCGF.draw(S[idx]);var h=document.getElementById("cv");h.innerHTML="";h.appendChild(c);document.getElementById("cn").textContent=(idx+1)+" of "+S.length;};
    var go=function(){if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('600 60px "Cormorant Garamond"'),document.fonts.load('500 30px "DM Sans"')]).then(show,show);}else show();};go();
    var slug=function(i){return String(S[i].t||S[i].k).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");};
@@ -101,8 +123,35 @@ function finale(start){var M=GCGF.compute(load());
    document.getElementById("pv").onclick=function(){idx=(idx+S.length-1)%S.length;show();};document.getElementById("nx2").onclick=function(){idx=(idx+1)%S.length;show();};
    document.getElementById("sv").onclick=function(){save(idx);};document.getElementById("sa").onclick=function(){S.forEach(function(_,i){setTimeout(function(){save(i);},i*450);});};
    document.getElementById("pf").onclick=function(){var pr=document.getElementById("pr");pr.innerHTML="";S.forEach(function(sl){var im=new Image();im.src=GCGF.draw(sl).toDataURL("image/png");pr.appendChild(im);});setTimeout(function(){window.print();},300);};
-   document.getElementById("fb").onclick=function(){enter(n-1,false);};document.getElementById("fd").onclick=closeOv;}}
+   document.getElementById("fb").onclick=function(){enter(n-1,false);};document.getElementById("fd").onclick=closeOv;var fl=document.getElementById("fl");if(fl)fl.onclick=function(){enter(n+1,true);};return;}
+  if(s.k==="love"){love(n);return;}}
  paint(start||0);}
+function brideName(){return bride()||"Sarah";}
+var LOVEON=false;
+function love(n){var F=window.FOR_SARAH,B=brideName(),at=0,first=true,PH=F.photos,L=[{k:"i"}],ROT=[-5,4,5,-4];
+ for(var g=0;g<PH.length;g+=3)L.push({k:"ph",set:PH.slice(g,g+3)});
+ F.notes.forEach(function(o,i){L.push({k:"n",o:o,i:i});});L.push({k:"f"});LOVEON=true;
+ function fit(p,bw,bh){var a=p.w/p.h,w=Math.min(bw,bh*a),h=w/a;return {w:Math.round(w),h:Math.round(h)};}
+ function img(p,sz,pos,rot,i){return '<img class="pl" alt="" src="'+esc(p.src)+'" style="'+pos+';width:'+sz.w+'px;height:'+sz.h+'px;--r:'+rot+'deg;--d:'+(i*.2)+'s">';}
+ function corners(idx){var W=innerWidth,H=innerHeight,pick=[],i,k;for(k=0;k<4;k++)pick.push(PH[(idx*4+k)%PH.length]);
+  pick.sort(function(a,b){return b.w/b.h-a.w/a.h;});var land=pick[0],rest=pick.slice(1),pd=function(sz){return {w:sz.w,h:sz.h};};
+  var S1=fit(rest[0],.2*W,.36*H),S2=fit(rest[1],.18*W,.31*H),S3=fit(rest[2],.22*W,.38*H),S4=fit(land,.25*W,.31*H);
+  return img(rest[0],S1,"left:3vw;top:7vh",ROT[0],0)+img(rest[1],S2,"left:4vw;bottom:5vh",ROT[1],1)+img(rest[2],S3,"right:4vw;top:5vh",ROT[2],2)+img(land,S4,"right:3vw;bottom:5vh",ROT[3],3);}
+ function gallery(set){var W=innerWidth,H=innerHeight,u=Math.min(W*.94/set.length-30,W),bh=H*.58;
+  return set.map(function(p,i){return img(p,fit(p,u,bh),"",[-2,1.5,-1.5][i%3],i);}).join("");}
+ function show(){var s=L[at],h="",last=at===L.length-1,ph="",big=false;
+  if(s.k==="i"){h='<div class="fs">'+esc(BS())+'</div><h1>For <i>'+esc(B)+'.</i></h1><p class="sub">Your people, and what they wish for you.</p>';ph=corners(0);}
+  else if(s.k==="ph"){h='<div class="fs">Your people</div>';ph=gallery(s.set);big=true;}
+  else if(s.k==="n"){h='<div class="fs">A note for '+esc(B)+'</div><p class="lnote">\u201c'+esc(s.o.t)+'\u201d</p><div class="step">'+esc(s.o.n)+'</div>';ph=corners(s.i+1);}
+  else{h='<div class="fs">'+esc(BS())+'</div><h1>Congratulations, <i>'+esc(B)+(F.groom?" & "+esc(F.groom):"")+'.</i></h1>';ph=corners(F.notes.length+1);}
+  var Lx=ov(h+'<div class="row2"><button class="gh" id="lb">Back</button>'+(last?'<button class="go" id="lx">Back to the night</button>':'<button class="go" id="ln2">Next</button>')+'</div><div class="fnote">'+(at+1)+' of '+L.length+'</div>');
+  Lx.insertAdjacentHTML("beforeend",'<div class="clg'+(big?" big":"")+(first?"":" still")+'">'+ph+'</div>');Lx.firstElementChild.classList.add("lcard");if(big)Lx.firstElementChild.classList.add("lbig");first=false;
+  document.getElementById("lb").onclick=back;var nx=document.getElementById("ln2"),lx=document.getElementById("lx");if(nx)nx.onclick=next;if(lx)lx.onclick=function(){LOVEON=false;closeOv();};}
+ function next(){if(at<L.length-1){at++;show();}}
+ function back(){if(at>0){at--;show();}else{LOVEON=false;enter(n-1,false);}}
+ window.__love={next:next,back:back};show();}
+document.addEventListener("keydown",function(e){if(!LOVEON||!window.__love)return;var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;
+ if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){e.preventDefault();window.__love.next();}if(e.key==="ArrowLeft"){e.preventDefault();window.__love.back();}});
 function nextId(){var N=load();for(var i=0;i<GAMES.length;i++){if(!N.games[GAMES[i].id])return GAMES[i].id;}return null;}
 function hubWin(id,r){var bk=(bride()||"").toLowerCase(),w=(r.winners||[]).filter(function(n){return !bk||String(n).toLowerCase()!==bk;});
  try{if(window.GCGF&&r.winners&&w.length!==r.winners.length){var rc=GCGF.compute(load()).recaps.filter(function(x){return x.id===id;})[0];if(rc)return rc.winners;}}catch(e){}return w;}

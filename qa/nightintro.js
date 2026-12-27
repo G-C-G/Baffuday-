@@ -6,7 +6,7 @@ await P.goto(H+'bridal-night.html');await P.evaluate(()=>localStorage.clear());a
 const vis=()=>P.evaluate(()=>getComputedStyle(document.getElementById('ln')).display!=='none');
 const txt=()=>P.evaluate(()=>document.getElementById('ln').innerText);
 const fits=()=>P.evaluate(()=>{const L=document.getElementById('ln');return L.scrollHeight<=L.clientHeight+2});
-T('a fresh night opens on the cover',(await vis())&&/Bridal Night/.test(await txt()));
+T('a fresh night opens on the cover',(await vis())&&/Bridal Shower/.test(await txt()));
 T('the cover fits the screen',await fits());
 await P.fill('#bn','Zed');await P.click('#c1');await sleep(100);
 let t=await txt();
@@ -25,7 +25,7 @@ T('Play on a game opens that game\'s title card first',/Game 4 of 5/i.test(await
 await P.goto(H+'bridal-night.html?next=agoo');await sleep(200);
 T('?next opens the title card for that game',/Game 2 of 5/i.test(await txt())&&(await P.locator('#ts').getAttribute('href'))==='agoo-night.html');
 T('every game has a title card',await P.evaluate(()=>['stop-and-pose','agoo','who-said-it','worst-advice','know-the-bride'].every(id=>{window.__bn.title(id);return /game \d of 5/i.test(document.getElementById('ln').innerText)&&document.querySelectorAll('#ln .how li').length===3})));
-await P.goto(H+'bridal-night.html');await P.click('#rs');await sleep(150);T('restarting the whole night shows the cover again',await vis()&&/Bridal Night/.test(await txt()));
+await P.goto(H+'bridal-night.html');await P.click('#rs');await sleep(150);T('restarting the whole night shows the cover again',await vis()&&/Bridal Shower/.test(await txt()));
 // the pill on every game
 for(const [f,n] of [['stop-and-pose.html',1],['agoo-night.html',2],['who-said-it.html',3],['worst-advice.html',4],['bride-game.html',5]]){
  await P.goto(H+f+'?test');await P.evaluate(()=>localStorage.removeItem('gcg-night-v1'));await P.reload();await sleep(900);

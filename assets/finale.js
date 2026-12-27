@@ -29,7 +29,8 @@ function compute(N){var games=(N&&N.games)||{},P={},order=[],done=[];
   best(function(s){return s.v.length>=3?(10-s.range):null;},7,"Steady Hands","The most consistent across the games");
   best(function(s){return s.v.length>=3?s.range:null;},2,"Wild Card","The biggest swing between best and worst game");
   best(function(s){return s.imp;},2,"Biggest Comeback","From the first game to the last, nobody climbed higher");}
- players.forEach(function(p){if(!aw[key(p.name)].length)give(p.name,"Spirit of the Night","Tonight");});
+ players.forEach(function(p){if(aw[key(p.name)].length)return;var bg=null,bp=1e9;done.forEach(function(g){var v=p.places[g.id];if(v!==undefined&&v<bp){bp=v;bg=g;}});
+  if(bg)give(p.name,"Best finish: "+ord(bp),bg.title);else give(p.name,"Played every game","Tonight");});
  return {players:players,groups:groups,done:done,recaps:recaps,night:night,awards:aw,total:GM.length};}
 function slides(M){var S=[],pod=M.groups.slice(0,3),lab=["The winner","Runner-up","Second runner-up"];
  if(pod.length)S.push({k:"Final results",t:"The podium",lines:pod.map(function(g,i){return lab[i]+": "+join(g.names)+" ("+g.pts+" pts)";})});

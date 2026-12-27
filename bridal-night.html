@@ -104,11 +104,13 @@ function finale(start){var M=GCGF.compute(load());
    document.getElementById("fb").onclick=function(){enter(n-1,false);};document.getElementById("fd").onclick=closeOv;}}
  paint(start||0);}
 function nextId(){var N=load();for(var i=0;i<GAMES.length;i++){if(!N.games[GAMES[i].id])return GAMES[i].id;}return null;}
+function hubWin(id,r){var bk=(bride()||"").toLowerCase(),w=(r.winners||[]).filter(function(n){return !bk||String(n).toLowerCase()!==bk;});
+ try{if(window.GCGF&&r.winners&&w.length!==r.winners.length){var rc=GCGF.compute(load()).recaps.filter(function(x){return x.id===id;})[0];if(rc)return rc.winners;}}catch(e){}return w;}
 function draw(){document.title=BS();var N=load(),wins={},out='<div class="k">'+esc(BS())+'</div><h1>The night <i>so far.</i></h1>';
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
-  if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
+  if(r){var ww=hubWin(g.id,r);ww.forEach(function(n){wins[n]=(wins[n]||0)+1;});}
   out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(gt(g))+'</h2>'+(g.href?'<span class="row2">'+(pg&&!pg.fin?'<a class="btn" href="'+g.href+'">Continue</a>':'<button data-pl="'+g.id+'">'+(r?"Play again":"Play")+'</button>')+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
-  if(r){out+=(r.solo?'<div class="w"><b>'+esc(r.solo.n)+'</b> got '+r.solo.score+' of '+r.solo.of+'</div>':'<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>')+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
+  if(r){out+=(r.solo?'<div class="w"><b>'+esc(r.solo.n)+'</b> got '+r.solo.score+' of '+r.solo.of+'</div>':'<div class="w">Winner: <b>'+(hubWin(g.id,r).length?esc(hubWin(g.id,r).join(" & ")):"No scores given")+'</b></div>')+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';

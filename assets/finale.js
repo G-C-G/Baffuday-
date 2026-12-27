@@ -4,11 +4,15 @@
 var GM=[["stop-and-pose","Stop and Pose","Pose Champion","Bravest Freeze"],["agoo","Agoo","Agoo Champion","Almost There"],["who-said-it","Who said it?","Knows Them Best","Fresh Eyes"],["worst-advice","Worst Advice","Worst Advice of the Night","Dangerously Sensible"],["know-the-bride","The Support System","Knows Her Best","Needs More Intel"]];
 function key(n){return String(n).trim().toLowerCase();}
 function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
-function expand(r){var o=[];(r.board||[]).forEach(function(x){if(x.m&&x.m.length)x.m.forEach(function(nm){o.push({name:nm,total:x.total,avg:undefined});});else o.push({name:x.n,total:x.total,avg:x.avg});});return o;}
+function brideKey(){try{return key(localStorage.getItem("gcg-night-bride-v1")||"");}catch(e){return "";}}
+/* The bride plays but is never ranked: her rows are left out of the placings and shown on her own slide. */
+function rows(r,mine){var bk=brideKey(),o=[];(r.board||[]).forEach(function(x){if(x.m&&x.m.length)x.m.forEach(function(nm){o.push({name:nm,total:x.total,avg:undefined,tm:x.n});});else o.push({name:x.n,total:x.total,avg:x.avg});});
+ return o.filter(function(x){var b=!!bk&&key(x.name)===bk;return mine?b:!b;});}
+function expand(r){return rows(r,false);}
 function placings(r){var rows=expand(r),map={},place=0,prev=null;rows.forEach(function(x,i){var k=(x.avg===undefined?"":x.avg)+"|"+x.total;if(k!==prev){place=i+1;prev=k;}map[key(x.name)]={name:x.name,place:place,total:x.total};});return {map:map,n:rows.length};}
 function join(a){return a.join(" & ");}
 function compute(N){var games=(N&&N.games)||{},P={},order=[],done=[];
- GM.forEach(function(g,gi){var r=games[g[0]];if(!r||!r.board||!r.board.length)return;var pl=placings(r);done.push({id:g[0],title:g[1],win:g[2],last:g[3],pl:pl,i:gi});
+ GM.forEach(function(g,gi){var r=games[g[0]];if(!r||!r.board||!r.board.length)return;var pl=placings(r);if(!pl.n)return;done.push({id:g[0],title:g[1],win:g[2],last:g[3],pl:pl,i:gi});
   Object.keys(pl.map).forEach(function(k){var e=pl.map[k];if(!P[k]){P[k]={name:e.name,places:{},pts:0};order.push(k);}P[k].places[g[0]]=e.place;P[k].pts+=pl.n-e.place+1;});});
  var players=order.map(function(k){return P[k];}).sort(function(a,b){return b.pts-a.pts||a.name.localeCompare(b.name);});
  var pl=0,pp=null;players.forEach(function(p,i){if(p.pts!==pp){pl=i+1;pp=p.pts;}p.rank=pl;});
@@ -20,7 +24,11 @@ function compute(N){var games=(N&&N.games)||{},P={},order=[],done=[];
   var w=rows.filter(function(e){return e.place===1;}).map(function(e){return e.name;}),second=rows.filter(function(e){return e.place>1&&e.place===Math.min.apply(null,rows.filter(function(x){return x.place>1;}).map(function(x){return x.place;}).concat([999]));}).map(function(e){return e.name;}),last=(mx>1&&g.pl.n>=3)?rows.filter(function(e){return e.place===mx;}).map(function(e){return e.name;}):[];
   w.forEach(function(n){give(n,g.win,g.title);});last.forEach(function(n){give(n,g.last,g.title);});
   return {id:g.id,title:g.title,win:g.win,last:g.last,winners:w,second:second,lasts:last};});
- var night=[];
+ var night=[],bk=brideKey(),honour=null;
+ if(bk){var hl=[],hn="";GM.forEach(function(g){var r=games[g[0]];if(!r)return;
+   if(r.solo&&key(r.solo.n)===bk){hn=hn||r.solo.n;hl.push(g[1]+": "+r.solo.score+" of "+r.solo.of+" right");return;}
+   var m=rows(r,true)[0];if(m){hn=hn||m.name;hl.push(g[1]+": "+m.total+" pts"+(m.avg!==undefined?" ("+m.avg.toFixed(1)+" avg)":""));}});
+  if(hl.length)honour={name:hn,lines:hl};}
  if(done.length>=2){
   var stats=players.map(function(p){var v=done.filter(function(g){return p.places[g.id]!==undefined;}).map(function(g){return p.places[g.id];});return {p:p,v:v,wins:v.filter(function(x){return x===1;}).length,seconds:v.filter(function(x){return x===2;}).length,range:v.length?Math.max.apply(null,v)-Math.min.apply(null,v):0,imp:v.length>1?v[0]-v[v.length-1]:0};});
   function best(f,min,t,line){var m=-1;stats.forEach(function(s){var x=f(s);if(x!==null&&x>m)m=x;});if(m<min)return;var w=stats.filter(function(s){return f(s)===m;}).map(function(s){return s.p.name;});w.forEach(function(n){give(n,t,"Tonight");});night.push({t:t,names:w,line:line});}
@@ -31,12 +39,13 @@ function compute(N){var games=(N&&N.games)||{},P={},order=[],done=[];
   best(function(s){return s.imp;},2,"Biggest Comeback","From the first game to the last, nobody climbed higher");}
  players.forEach(function(p){if(aw[key(p.name)].length)return;var bg=null,bp=1e9;done.forEach(function(g){var v=p.places[g.id];if(v!==undefined&&v<bp){bp=v;bg=g;}});
   if(bg)give(p.name,"Best finish: "+ord(bp),bg.title);else give(p.name,"Played every game","Tonight");});
- return {players:players,groups:groups,done:done,recaps:recaps,night:night,awards:aw,total:GM.length};}
+ return {players:players,groups:groups,done:done,recaps:recaps,night:night,honour:honour,awards:aw,total:GM.length};}
 function slides(M){var S=[],pod=M.groups.slice(0,3),lab=["The winner","Runner-up","Second runner-up"];
  if(pod.length)S.push({k:"Final results",t:"The podium",lines:pod.map(function(g,i){return lab[i]+": "+join(g.names)+" ("+g.pts+" pts)";})});
  S.push({k:"Everyone's results",board:M});
  M.recaps.forEach(function(r){var L=[];if(r.second.length)L.push("Runner-up: "+join(r.second));if(r.lasts.length)L.push(r.last+": "+join(r.lasts));S.push({k:r.title,t:r.win,names:join(r.winners)||"No scores",lines:L});});
  M.night.forEach(function(a){S.push({k:"Night awards",t:a.t,names:join(a.names),lines:[a.line]});});
+ if(M.honour)S.push({k:"Guest of honour",t:M.honour.name,lines:M.honour.lines});
  M.players.forEach(function(p){var a=M.awards[key(p.name)];S.push({k:"Award winner",t:p.name,lines:a.map(function(x){return x.t+(x.g&&x.t.toLowerCase().indexOf(x.g.toLowerCase())<0?" · "+x.g:"");})});});
  return S;}
 function fit(x,txt,font,max,start,min){var s=start;do{x.font=font.replace("{s}",s);s-=4;}while(x.measureText(txt).width>max&&s>=min);return s+4;}

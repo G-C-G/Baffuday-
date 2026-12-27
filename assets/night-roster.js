@@ -2,7 +2,7 @@
    the host opens bridal-night.html#n=Bride&p=A,B,C once and it stays on that device only. */
 (function(){var K="gcg-night-roster-v1";
  /* Built in for the night, so nothing has to be typed or loaded. Tests skip it unless the page is opened with ?builtin. */
- var DEF={b:"Sarah",p:["Araba","Wishes","Lovemark","Eugenia","Fidaus","Hinda"]},NODEF=/[?&]test\b/.test(location.search)&&!/[?&]builtin\b/.test(location.search);
+ var DEF={b:"Sarah",p:["Araba","Lovemark","Eugenia","Fidaus","Hinda"]},NODEF=/[?&]test\b/.test(location.search)&&!/[?&]builtin\b/.test(location.search);
  function parse(h){var o={},m=/^#(.+)$/.exec(h||"");if(!m)return null;m[1].split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g," "));});return o;}
  function uniq(a){var s={},out=[];a.forEach(function(x){x=String(x).trim();var k=x.toLowerCase();if(x&&!s[k]){s[k]=1;out.push(x);}});return out;}
  window.GCGR={

@@ -24,7 +24,7 @@ async function play(P,{vote=true,skip=false}={}){
 const c=await b.newContext({viewport:{width:1280,height:720}});const P=await c.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));
 // ---- private link carries names, nothing in the page itself
 const html=await (await fetch('http://localhost:8124/stop-and-pose.html')).text();
-T('no names are written into the public page',!NAMES.concat(['Sarah','Hinda','Araba','Wishes','Lovemark','Eugenia','Fidaus']).some(n=>html.includes(n+'\n')||html.includes('>'+n+'<')));
+T('no names are written into the public page',!NAMES.concat(['Sarah','Hinda','Araba','Lovemark','Eugenia','Fidaus']).some(n=>html.includes(n+'\n')||html.includes('>'+n+'<')));
 await P.goto(U);await sleep(300);await P.evaluate(()=>localStorage.clear());
 await P.goto(U+'&x=1'+cfg({names:NAMES.join('\n'),bride:'Sue',points:true,auto:true}));await sleep(400);
 T('link fills in the names and the bride',await P.evaluate(()=>document.getElementById('nm').value.split('\n').length===7&&document.getElementById('br').value==='Sue'));

@@ -22,7 +22,7 @@ html[data-game=ks]{--acc:#D8BE82}
 
 /* Host controls: restart is separated and clearly different from navigation */
 #dock #rg{border-color:#E39A88;color:#F2B9AB;margin-left:2.2rem}
-#dock::after{content:"H hides these controls";position:absolute;right:1rem;bottom:.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
+#dock::after{content:"F full screen · H hide controls · ← back";position:absolute;right:1rem;bottom:.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.45}
 .hc #dock,.hc #nnav{display:none!important}
 .hc main{padding-bottom:2vh}
 
@@ -105,3 +105,14 @@ body[data-scr=play]:not([data-doc]),body[data-scr=reveal]:not([data-doc]),body[d
 /* Stop and Pose: small YouTube player (host screen only). H hides it; the music keeps playing. */
 #ytw{position:fixed;right:1rem;bottom:5.4rem;width:240px;height:135px;z-index:6;border-radius:8px;overflow:hidden;border:1px solid rgba(232,217,181,.3);background:#000}
 .hc #ytw{opacity:0;pointer-events:none}
+
+/* Landscape: both teams always side by side; the host bar stays compact on short screens (a phone on its side). */
+@media (orientation:landscape){.teams{grid-template-columns:repeat(var(--tn,2),minmax(0,1fr))!important}}
+#dock #fsb{white-space:nowrap}.fsfloat{position:fixed;right:1rem;bottom:1rem;z-index:5;background:rgba(6,26,20,.9)}
+.hc .fsfloat,.hc #fsb{display:none}
+@media (max-height:520px){
+ #dock{padding:.35rem .6rem;gap:.4rem}#dock button{min-height:0;padding:.35rem .7rem;font-size:.72rem}#dock::after{display:none}#nnav{transform:scale(.8);transform-origin:left bottom}
+ header{padding-top:.4rem;padding-bottom:.2rem}main{padding-top:.4rem;gap:.6rem}.tcard{padding:.7rem 1rem}}
+/* On narrower screens the "The night" pill would sit on top of the host buttons, so the bar keeps clear of it. */
+@media (max-width:1700px){#dock{padding-left:12.5rem}}
+@media (max-height:520px){#dock{padding-left:10.5rem}}

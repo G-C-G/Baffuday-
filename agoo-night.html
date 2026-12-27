@@ -122,7 +122,7 @@ function setup(m){var c=S.cfg;m.className="top";
     if(names().length<4){$("er").textContent="Add at least 4 names for two teams.";return;}
     if(!S.cards.length){$("er").textContent="Load the cards file first.";return;}
     S.run=fresh();save();render();};}
-function teamsHtml(R,active){return '<div class="teams">'+R.teams.map(function(t,i){return '<div class="tcard'+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x){return '<div class="mem">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+t.pts+(R.ph==="teams"?"":" pts")+'</div></div>';}).join("")+'</div>';}
+function teamsHtml(R,active){return '<div class="teams" style="--tn:'+R.teams.length+'">'+R.teams.map(function(t,i){return '<div class="tcard'+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x){return '<div class="mem">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+t.pts+(R.ph==="teams"?"":" pts")+'</div></div>';}).join("")+'</div>';}
 function timerHtml(R){var l=left(R),tot=R.ph==="card"?CARDMS:REVMS;return '<div class="tm" id="tm">'+Math.ceil(l/1000)+'</div><div class="bar"><i id="bf" style="width:'+Math.max(0,Math.min(100,l/tot*100))+'%"></i></div>';}
 function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");
   if(!R){$("rc").textContent="";$("dock").innerHTML="";if(SCREEN){m.innerHTML='<div class="kick">Agoo</div><div class="who">Waiting for the host</div>';}else{setup(m);}syncNight(false);return;}

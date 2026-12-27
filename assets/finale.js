@@ -7,7 +7,7 @@ function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]
 function brideName(){var b="";try{b=localStorage.getItem("gcg-night-bride-v1")||"";}catch(e){}if(!b){var r=window.GCGR&&GCGR.get();b=(r&&r.b)||"";}return b;}
 function brideKey(){return key(brideName());}
 /* The bride plays but is never ranked: her rows are left out of the placings and shown on her own slide. */
-function rows(r,mine){var bk=brideKey(),o=[];(r.board||[]).forEach(function(x){if(x.m&&x.m.length)x.m.forEach(function(nm){o.push({name:nm,total:x.total,avg:undefined,tm:x.n});});else o.push({name:x.n,total:x.total,avg:x.avg});});
+function rows(r,mine){var bk=brideKey(),o=[];(r.board||[]).forEach(function(x){if(x.m&&x.m.length)x.m.forEach(function(nm){o.push({name:nm,total:x.total,avg:undefined,tm:x.n,u:x.u});});else o.push({name:x.n,total:x.total,avg:x.avg,u:x.u});});
  return o.filter(function(x){var b=!!bk&&key(x.name)===bk;return mine?b:!b;});}
 function expand(r){return rows(r,false);}
 function placings(r){var rows=expand(r),map={},place=0,prev=null;rows.forEach(function(x,i){var k=(x.avg===undefined?"":x.avg)+"|"+x.total;if(k!==prev){place=i+1;prev=k;}map[key(x.name)]={name:x.name,place:place,total:x.total};});return {map:map,n:rows.length};}
@@ -28,7 +28,7 @@ function compute(N){var games=(N&&N.games)||{},P={},order=[],done=[];
  var night=[],bk=brideKey(),honour=null;
  if(bk){var hl=[],hn="";GM.forEach(function(g){var r=games[g[0]];if(!r)return;
    if(r.solo&&key(r.solo.n)===bk){hn=hn||r.solo.n;hl.push(g[1]+": "+r.solo.score+" of "+r.solo.of+" right");return;}
-   var m=rows(r,true)[0];if(m){hn=hn||m.name;hl.push(g[1]+": "+m.total+" pts"+(m.avg!==undefined?" ("+m.avg.toFixed(1)+" avg)":""));}});
+   var m=rows(r,true)[0];if(m){hn=hn||m.name;hl.push(g[1]+": "+m.total+" "+(m.u||"pts")+(m.avg!==undefined?" ("+m.avg.toFixed(1)+" avg)":""));}});
   if(hl.length)honour={name:hn,lines:hl};}
  if(done.length>=2){
   var stats=players.map(function(p){var v=done.filter(function(g){return p.places[g.id]!==undefined;}).map(function(g){return p.places[g.id];});return {p:p,v:v,wins:v.filter(function(x){return x===1;}).length,seconds:v.filter(function(x){return x===2;}).length,range:v.length?Math.max.apply(null,v)-Math.min.apply(null,v):0,imp:v.length>1?v[0]-v[v.length-1]:0};});

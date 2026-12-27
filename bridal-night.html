@@ -72,7 +72,7 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 var KEY="gcg-night-v1";
 var GAMES=[
  {id:"stop-and-pose",title:"Stop and Pose",href:"stop-and-pose.html",what:"Freeze poses. The photographer scores everyone out of 5."},
- {id:"agoo",title:"Agoo",href:"agoo-night.html",what:"Teams of three. The guessing game, built around the bride."},
+ {id:"agoo",title:"Agoo",href:"agoo-night.html",what:"Pink against White. A relay for points: get it right, be the fastest."},
  {id:"who-said-it",title:"Who said it?",href:"who-said-it.html",what:"The bride guesses which bridesmaid wrote each answer."},
  {id:"worst-advice",title:"Worst Advice",href:"worst-advice.html",what:"Everyone gives the worst advice. The bride scores every answer out of 10. A loud finish."},
  {id:"know-the-bride",title:"The Support System",href:"bride-game.html",what:"What does she need from her people? Real life and in an ideal world."}];
@@ -83,12 +83,12 @@ var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1","worst-advi
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
-var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"The bride guesses who wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
+var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"A relay. Pink against White, fastest team wins.","who-said-it":"The bride guesses who wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
 function BS(){return (bride()||"Sarah")+"'s Bridal Shower";}
 
 function bride(){var b=bn();if(b)return b;try{b=localStorage.getItem("gcg-night-bride-v1");}catch(e){}if(b)return b;var r=window.GCGR&&GCGR.get();return (r&&r.b)||"";}
 var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyone else gets a pose.","Music plays. When it stops, freeze.","The photographer scores every pose out of 5."],
- "agoo":["Teams of about three, shuffled by the game.","One person guesses. The team explains. 45 seconds a card.","Say Agoo to skip. Faster and fewer skips score more."],
+ "agoo":["Team Pink against Team White, shuffled by the game.","Each runner guesses until they get one right, then the next runner goes.","Say Agoo to skip: you see the answer and lose 5 seconds. Points for getting it right, the fastest team and the fastest runner."],
  "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Only the bride guesses who wrote it.","Her score is how many she gets right."],
  "worst-advice":["A situation appears. Every bridesmaid gives the worst advice she can.","The bride scores every answer out of 10 and crowns a winner each round (+5).","Most points at the end wins."],
  "know-the-bride":["The bride answered privately before tonight. Nobody has seen it.","Bridesmaids guess how strongly she rates each situation, then guess her answers on paper.","Real life, then in an ideal world. The playbook is the prize."]};

@@ -51,7 +51,9 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .bar i{display:block;height:100%;background:var(--g);transition:width .25s linear}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem;width:min(1300px,95vw)}
 .tcard{background:var(--n2);border:2px solid rgba(255,249,245,.3);border-radius:12px;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem}
-.tcard.on{border-color:var(--r);background:var(--n3)}
+.tcard.pink{background:#F5A6BD;border-color:#F5A6BD;color:#9E1636}.tcard.white{background:#FFFFFF;border-color:#FFFFFF;color:#BF2251}
+.tcard.pink h2,.tcard.pink .mem,.tcard.pink .sc{color:#9E1636}.tcard.white h2,.tcard.white .mem,.tcard.white .sc{color:#BF2251}
+.tcard.on{outline:4px solid var(--g);outline-offset:3px}.tcard .mem.ok::before{content:"\2713\00a0"}.tcard .mem.out{opacity:.55}.tcard .mem.out::after{content:" (sits out)";font-size:.55em;font-weight:500}
 .tcard h2{font-size:clamp(2rem,3.2vw,4rem);color:var(--r)}
 .tcard .mem{font-size:clamp(1.3rem,2vw,2.6rem);font-weight:700}
 .tcard .sc{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.2rem,3.4vw,4.4rem);font-weight:600}
@@ -59,6 +61,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
 .lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
 .lb div:first-child{background:var(--y);color:var(--n)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:min(1100px,94vw)}.chip{background:var(--n2);border:1px solid rgba(255,249,245,.3);border-radius:999px;padding:.35rem 1rem;font-weight:700;font-size:clamp(1rem,1.3vw,1.7rem)}.chip b{color:var(--g)}.chip i{font-style:normal;font-weight:500;opacity:.8;font-size:.8em}
 </style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
 <header><b class="brand">Agoo</b><div class="rpill" id="rc"></div></header>
@@ -70,13 +73,13 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 "use strict";
 /* A built-in deck (assets/agoo-deck.js, with the bride's name left as {B}) plays unless the host loads their own cards file. */
 var KEY="gcg-ag-v1",Q=location.search,TEST=/[?&]test\b/.test(Q),SCREEN=/[?&]screen\b/.test(Q);
-var CARDMS=TEST?1500:45000,REVMS=TEST?300:5000,TNAMES=["Gold","Green","Cream","Sage"];
+var PENMS=TEST?300:5000,TN=["Pink","White"];
 if(SCREEN)document.body.classList.add("screen");
-var S={cfg:{names:"",rounds:1},cards:[],run:null};
+var S={cfg:{names:""},cards:[],run:null,matches:[]};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg){S=o;if(!S.matches)S.matches=[];if(S.run&&!S.run.piles)S.run=null;}}catch(e){}}
 function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
 function parseCards(txt){txt=String(txt||"").trim();var a=null;
   try{var o=JSON.parse(txt);a=(Array.isArray(o)?o:o.cards)||null;if(a)a=a.map(function(c){return {c:String(c.c||c.topic||""),t:String(c.t||c.card||""),m:String(c.m||c.meaning||"")};});}catch(e){}
@@ -84,33 +87,42 @@ function parseCards(txt){txt=String(txt||"").trim();var a=null;
     if(p.length<3||/^-+$/.test(p[0].replace(/[:\s]/g,""))||/^topic$/i.test(p[0]))return;a.push({c:p[0],t:p[1],m:p[2]});});}
   a=(a||[]).filter(function(c){return c.t;});return a.length?a:null;}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function makeTeams(){var n=names(),T=Math.max(2,Math.round(n.length/3)),sh=shuffle(n),teams=[];
-  for(var i=0;i<T;i++)teams.push({n:TNAMES[i%TNAMES.length],m:[],pts:0,ms:0});
-  sh.forEach(function(x,i){teams[i%T].m.push(x);});return teams;}
-function fresh(){return {teams:makeTeams(),turn:0,ph:"teams",deck:shuffle(S.cards),di:0,ag:0,endsAt:0,paused:false,left:0,turnMs:0,pts:null,hist:[]};}
-function maxSize(R){return Math.max.apply(null,R.teams.map(function(t){return t.m.length;}));}
-function total(R){return maxSize(R)*Math.max(1,+S.cfg.rounds||1)*R.teams.length;}
-function cur(R){var T=R.teams.length,t=R.teams[R.turn%T],k=Math.floor(R.turn/T)%t.m.length;return {team:t,ti:R.turn%T,who:t.m[k]};}
-function card(R){return R.deck[R.di%R.deck.length];}
-function snap(){var R=S.run;R.hist.push(JSON.stringify({teams:R.teams,turn:R.turn,ph:R.ph,di:R.di,ag:R.ag,turnMs:R.turnMs,pts:R.pts}));if(R.hist.length>300)R.hist.shift();}
-function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.teams=c.teams;R.turn=c.turn;R.ph=c.ph;R.di=c.di;R.ag=c.ag;R.turnMs=c.turnMs;R.pts=c.pts;R.paused=false;if(R.ph==="card")R.endsAt=Date.now()+CARDMS;if(R.ph==="rev")R.endsAt=Date.now()+REVMS;save();render();}
-function restart(){if(!confirm("Restart this game? Names and the deck stay. Teams are reshuffled and scores cleared."))return;S.run=fresh();save();render();}
-function reshuffle(){var R=S.run;R.teams=makeTeams();R.deck=shuffle(S.cards);save();render();}
-function standings(){var R=S.run;return R.teams.map(function(t,i){return {i:i,t:t};}).sort(function(a,b){return b.t.pts-a.t.pts||a.t.ms-b.t.ms;});}
-/* ---- game actions (host only) */
-function begin(){snap();var R=S.run;R.ph="ready";R.turn=0;save();render();}
-function showCard(){snap();var R=S.run;R.ph="card";R.ag=0;R.turnMs=0;R.endsAt=Date.now()+CARDMS;R.paused=false;save();render();}
-function left(R){return R.paused?R.left:Math.max(0,R.endsAt-Date.now());}
-function got(){var R=S.run;if(R.ph!=="card")return;snap();var el=CARDMS-left(R);R.turnMs+=el;R.pts=Math.max(1,3-R.ag);var c=cur(R);c.team.pts+=R.pts;c.team.ms+=R.turnMs;R.ph="done";R.di++;R.paused=false;save();render();}
-function skipCard(auto){var R=S.run;if(R.ph!=="card")return;if(!auto)snap();R.turnMs+=CARDMS-left(R);R.ag++;R.ph="rev";R.endsAt=Date.now()+REVMS;R.paused=false;save();render();}
-function afterRev(){var R=S.run;if(!R||R.ph!=="rev")return;R.di++;R.ph="card";R.endsAt=Date.now()+CARDMS;save();render();}
-function nextTurn(){snap();var R=S.run;R.turn++;R.ph=R.turn>=total(R)?"final":"ready";R.ag=0;R.pts=null;R.turnMs=0;save();render();}
-function pause(){var R=S.run;if(R.ph!=="card"&&R.ph!=="rev")return;if(R.paused){R.endsAt=Date.now()+R.left;R.paused=false;}else{R.left=Math.max(0,R.endsAt-Date.now());R.paused=true;}save();render();}
+function makeTeams(){var sh=shuffle(names()),teams=[{n:TN[0],m:[]},{n:TN[1],m:[]}];sh.forEach(function(x,i){teams[i%2].m.push(x);});teams.forEach(function(t){t.ms=0;t.ag=0;t.lg=[];});return teams;}
+function fresh(){var p=[[],[]];shuffle(S.cards).forEach(function(c,i){p[i%2].push(c);});
+  return {teams:makeTeams(),ti:0,leg:0,ph:"teams",piles:p,di:[0,0],ag:0,acc:0,ls:0,t0:0,paused:false,revAt:0,hist:[]};}
+function legs(R){return Math.min(R.teams[0].m.length,R.teams[1].m.length);}
+function runner(R){return R.teams[R.ti].m[R.leg];}
+function card(R){var p=R.piles[R.ti];return p[R.di[R.ti]%p.length];}
+function clock(R){return R.acc+(R.t0?Date.now()-R.t0:0);}
+function fmt(ms){var s=Math.floor(ms/100)/10,m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1);}
+function snap(){var R=S.run;R.hist.push(JSON.stringify({teams:R.teams,ti:R.ti,leg:R.leg,ph:R.ph,di:R.di,ag:R.ag,acc:clock(R),ls:R.ls,mc:S.matches.length}));if(R.hist.length>300)R.hist.shift();}
+function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.teams=c.teams;R.ti=c.ti;R.leg=c.leg;R.ph=c.ph;R.di=c.di;R.ag=c.ag;R.acc=c.acc;R.ls=c.ls||0;R.paused=false;S.matches.length=c.mc;
+  if(R.ph==="card"||R.ph==="rev"){R.t0=Date.now();R.revAt=R.acc;}else R.t0=0;save();render();}
+function restart(){if(!confirm("Restart Agoo? Names and the deck stay. Teams are reshuffled and every match is cleared."))return;S.matches=[];S.run=fresh();save();render();}
+function reshuffle(){var R=S.run,f=fresh();R.teams=f.teams;R.piles=f.piles;save();render();}
+function again(){S.run=fresh();save();render();}
+/* ---- game actions (host only). One team runs at a time against the clock; the fastest relay wins. */
+function begin(){snap();var R=S.run;R.ph="ready";R.ti=0;R.leg=0;save();render();}
+function startRun(){snap();var R=S.run;R.ph="card";R.leg=0;R.ag=0;R.acc=0;R.ls=0;R.teams[R.ti].lg=[];R.t0=Date.now();R.paused=false;save();render();}
+function got(){var R=S.run;if(R.ph!=="card"||R.paused)return;snap();R.acc=clock(R);R.t0=0;R.teams[R.ti].lg.push(R.acc-R.ls);R.ls=R.acc;R.di[R.ti]++;R.leg++;
+  if(R.leg>=legs(R)){var t=R.teams[R.ti];t.ms=R.acc;t.ag=R.ag;R.ph="tdone";}else R.ph="hand";save();render();}
+function skipCard(){var R=S.run;if(R.ph!=="card"||R.paused)return;snap();R.ag++;R.ph="rev";R.revAt=clock(R);save();render();}
+function afterRev(){var R=S.run;if(!R||R.ph!=="rev")return;R.di[R.ti]++;R.ph="card";save();render();}
+function nextRunner(){snap();var R=S.run;R.ph="card";R.t0=Date.now();R.paused=false;save();render();}
+function toFinal(){var R=S.run,a=R.teams[0],b=R.teams[1],w=a.ms===b.ms?-1:(a.ms<b.ms?0:1);R.ph="final";
+  S.matches.push({at:Date.now(),w:w,t:R.teams.map(function(t){return {n:t.n,r:t.m.slice(0,legs(R)),ms:t.ms,ag:t.ag||0,l:(t.lg||[]).slice()};})});}
+/* Points: 1 for getting it right, 2 more for the fastest team, 1 more for the fastest single runner. */
+function matchPts(mt){var P={},fast=1e15,fn=[];mt.t.forEach(function(t){t.r.forEach(function(x,i){var l=t.l&&t.l[i];if(l!==undefined&&l<fast)fast=l;});});
+  mt.t.forEach(function(t,ti){t.r.forEach(function(x,i){var l=t.l&&t.l[i],f=l!==undefined&&l===fast;if(f)fn.push(x);P[x]=1+(mt.w===ti?2:0)+(f?1:0);});});return {P:P,fast:fast,fn:fn};}
+function totals(){var T={};S.matches.forEach(function(mt){var q=matchPts(mt).P;Object.keys(q).forEach(function(n){T[n]=(T[n]||0)+q[n];});});return T;}
+function nextTeam(){snap();var R=S.run;if(R.ti===0){R.ti=1;R.leg=0;R.ph="ready";}else toFinal();save();render();}
+function pause(){var R=S.run;if(R.ph!=="card"&&R.ph!=="rev")return;if(R.paused){R.t0=Date.now();R.paused=false;}else{R.acc=clock(R);R.t0=0;R.paused=true;}save();render();}
+function nextGame(){location.href="bridal-night.html?next=who-said-it";}
 /* ---- screens */
 function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
-  '<label for="nm">Everyone playing, including the bride (one name per line). Teams are shuffled for you.</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
-  '<label for="rd">Rounds (each round, everyone gets a turn)</label><input id="rd" type="number" min="1" max="5" value="'+esc(c.rounds)+'">'+
+  '<label for="nm">Everyone playing, including the bride (one name per line). Team Pink and Team White are shuffled for you.</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
+  
   '<label for="cf">Your own cards file (optional)</label><input id="cf" type="file" accept=".json,.txt,.md,text/plain,application/json"><label for="cl" class="note">Or paste the cards here (a JSON file, or the table straight from ChatGPT)</label><textarea id="cl" style="min-height:4rem;font-size:.8rem"></textarea>'+
   '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Shuffle teams and start</button></div></div>';
   var upd=function(){$("sn").textContent=S.cards.length?S.cards.length+(S.builtin?" built-in cards ready. Load a cards file below only if you want your own.":" cards loaded. They stay on this device only."):"No cards loaded yet.";};
@@ -118,45 +130,51 @@ function setup(m){var c=S.cfg;m.className="top";
   $("cf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){take(String(rd.result));};rd.readAsText(f);};
   $("cl").oninput=function(){if($("cl").value.trim())take($("cl").value);};
   upd();
-  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.rounds=Math.max(1,Math.min(5,+$("rd").value||1));$("er").textContent="";
+  $("go").onclick=function(){S.cfg.names=$("nm").value;$("er").textContent="";
     if(names().length<4){$("er").textContent="Add at least 4 names for two teams.";return;}
     if(!S.cards.length){$("er").textContent="Load the cards file first.";return;}
     S.run=fresh();save();render();};}
-function teamsHtml(R,active){return '<div class="teams" style="--tn:'+R.teams.length+'">'+R.teams.map(function(t,i){return '<div class="tcard'+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x){return '<div class="mem">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+t.pts+(R.ph==="teams"?"":" pts")+'</div></div>';}).join("")+'</div>';}
-function timerHtml(R){var l=left(R),tot=R.ph==="card"?CARDMS:REVMS;return '<div class="tm" id="tm">'+Math.ceil(l/1000)+'</div><div class="bar"><i id="bf" style="width:'+Math.max(0,Math.min(100,l/tot*100))+'%"></i></div>';}
+function teamsHtml(R,active){var L=legs(R);return '<div class="teams">'+R.teams.map(function(t,i){
+  var dn=t.ms?L:(i===R.ti&&(R.ph==="card"||R.ph==="rev"||R.ph==="hand")?R.leg:0);
+  return '<div class="tcard '+(i?"white":"pink")+(active===i?" on":"")+'"><h2>Team '+esc(t.n)+'</h2>'+t.m.map(function(x,k){return '<div class="mem'+(k<dn?" ok":"")+(k>=L?" out":"")+'">'+esc(x)+'</div>';}).join("")+'<div class="sc">'+(t.ms?fmt(t.ms):"")+'</div></div>';}).join("")+'</div>';}
+function sitNote(R){var o=[];R.teams.forEach(function(t){t.m.slice(legs(R)).forEach(function(x){o.push(x);});});return o.length?'<div class="note">'+esc(o.join(", "))+(o.length>1?" sit":" sits")+' this match out so both relays are the same length.</div>':"";}
 function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");
-  if(!R){$("rc").textContent="";$("dock").innerHTML="";if(SCREEN){m.innerHTML='<div class="kick">Agoo</div><div class="who">Waiting for the host</div>';}else{setup(m);}syncNight(false);return;}
-  var html="",tn=total(R),c=R.ph==="teams"||R.ph==="final"?null:cur(R);document.body.setAttribute("data-scr",R.ph==="final"?"result":(R.ph==="rev"?"reveal":"play"));
-  $("rc").textContent=R.ph==="teams"?"The teams":(R.ph==="final"?"The result":"Turn "+(R.turn+1)+" of "+tn);
+  if(!R){$("rc").textContent="";$("dock").innerHTML="";if(SCREEN){m.innerHTML='<div class="kick">Agoo</div><div class="who">Waiting for the host</div>';}else{setup(m);}syncNight();return;}
+  var html="",L=legs(R),tm=R.teams[R.ti];document.body.setAttribute("data-scr",R.ph==="final"?"result":(R.ph==="rev"?"reveal":"play"));
+  $("rc").textContent=R.ph==="teams"?"The teams":(R.ph==="final"?"Match "+S.matches.length:"Team "+tm.n);
   if(R.ph==="teams"){
-    html='<div class="kick">Tonight\'s teams</div><div class="sub">Shuffled just now</div>'+teamsHtml(R,-1)+(SCREEN?"":'<div class="row"><button class="ghost" id="rs">Shuffle again</button><button class="cta" id="bg">Start the game</button></div>');
+    html='<div class="kick">Match '+(S.matches.length+1)+' · Pink against White</div><div class="sub">Shuffled just now</div>'+teamsHtml(R,-1)+sitNote(R)+(SCREEN?"":'<div class="row"><button class="ghost" id="rs">Shuffle again</button><button class="cta" id="bg">Start the match</button></div>');
   }else if(R.ph==="ready"){
-    html='<div class="kick">Team '+esc(c.team.n)+' · up next</div><div class="who">'+esc(c.who)+'</div><ul class="rules"><li>'+esc(c.who)+' faces away from the screen.</li><li>Teammates explain the word. Actions are allowed.</li><li>Never say the word, its first letter, or what it rhymes with.</li><li>You get 45 seconds a card. Stuck? Shout &ldquo;Agoo!&rdquo; to move on.</li><li>One right answer ends the turn. Fewer Agoos, more points.</li></ul>'+teamsHtml(R,c.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="st">Show the card</button></div>');
+    html='<div class="kick">Team '+esc(tm.n)+' · '+(R.ti?"up next":"up first")+'</div><div class="who">'+esc(runner(R))+' runs first</div><ul class="rules"><li>The runner faces away from the screen.</li><li>Teammates explain the word. Actions are allowed.</li><li>Never say the word, its first letter, or what it rhymes with.</li><li>Keep guessing until you get it right. Then the next runner goes.</li><li>Stuck? Shout &ldquo;Agoo!&rdquo; You see the answer and lose 5 seconds.</li><li>Everyone runs once. Points: 1 for getting it right, 2 more for the fastest team, 1 more for the fastest runner.</li></ul>'+teamsHtml(R,R.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="st">Start the clock</button></div>');
   }else if(R.ph==="card"){
-    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' is guessing · '+R.ag+(R.ag===1?" Agoo":" Agoos")+(R.paused?" · PAUSED":"")+'</div><div class="card">'+esc(card(R).t)+'</div>'+timerHtml(R)+(SCREEN?"":'<div class="row"><button class="big" id="gt">Got it</button><button class="big ag" id="ag">Agoo!</button></div>');
+    html='<div class="kick">Team '+esc(tm.n)+' · '+esc(runner(R))+' is guessing · runner '+(R.leg+1)+' of '+L+' · '+R.ag+(R.ag===1?" Agoo":" Agoos")+(R.paused?" · PAUSED":"")+'</div><div class="card">'+esc(card(R).t)+'</div><div class="tm" id="tm">'+fmt(clock(R))+'</div>'+(SCREEN?"":'<div class="row"><button class="big" id="gt">Got it</button><button class="big ag" id="ag">Agoo! (+5s)</button></div>');
   }else if(R.ph==="rev"){
-    var cd=card(R);html='<div class="kick">Agoo! This was</div><div class="card">'+esc(cd.t)+'</div>'+(cd.m?'<div class="meaning">'+esc(cd.m)+'</div>':"")+'<div class="note">Next card coming...</div>'+(SCREEN?"":'<div class="row"><button class="ghost" id="sk">Next card now</button></div>');
-  }else if(R.ph==="done"){
-    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' got it</div><div class="pts">+'+R.pts+'</div>'+teamsHtml(R,c.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="nt">'+(R.turn+1>=tn?"See the result":"Next turn")+'</button></div>');
+    var cd=card(R);html='<div class="kick">Agoo! This was · the clock is still running</div><div class="card">'+esc(cd.t)+'</div>'+(cd.m?'<div class="meaning">'+esc(cd.m)+'</div>':"")+'<div class="tm" id="tm">'+fmt(clock(R))+'</div><div class="note">Next card in 5 seconds...</div>';
+  }else if(R.ph==="hand"){
+    html='<div class="kick">Team '+esc(tm.n)+' · '+esc(runner({teams:R.teams,ti:R.ti,leg:R.leg-1}))+' got it · the clock is stopped</div><div class="sub">Next runner</div><div class="who">'+esc(runner(R))+'</div><div class="instr">'+esc(runner(R))+' faces away from the screen.</div><div class="tm">'+fmt(R.acc)+'</div>'+teamsHtml(R,R.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="nr">Start the next runner</button></div>');
+  }else if(R.ph==="tdone"){
+    html='<div class="kick">Team '+esc(tm.n)+' · relay finished</div><div class="pts">'+fmt(tm.ms)+'</div><div class="note">'+tm.ag+(tm.ag===1?" Agoo":" Agoos")+'</div>'+teamsHtml(R,R.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="nt">'+(R.ti===0?"Team White's turn":"See the result")+'</button></div>');
   }else{
-    var st=standings(),a=st[0],b=st[1],tie=b&&a.t.pts===b.t.pts&&a.t.ms===b.t.ms;
-    html='<div class="kick">Agoo champions</div><div class="who">'+(a.t.pts>0?(tie?"A tie":"Team "+esc(a.t.n)):"Nobody scored")+'</div>'+(a.t.pts>0&&!tie?'<div class="instr">'+a.t.m.map(esc).join(", ")+'</div>':"")+'<div class="lb">'+st.map(function(x){return '<div><span>Team '+esc(x.t.n)+'</span><span>'+x.t.pts+' pts · '+Math.round(x.t.ms/1000)+'s</span></div>';}).join("")+'</div><div class="note">Ties are broken by total time. Faster wins.</div>'+(SCREEN?"":'<div class="row"><button class="ghost" id="rn">Back to the night</button></div>');
+    var mt=S.matches[S.matches.length-1],w=mt.w,q=matchPts(mt),T=totals(),multi=S.matches.length>1;
+    var chips=Object.keys(q.P).sort(function(a,b){return q.P[b]-q.P[a]||a.localeCompare(b);}).map(function(n){return '<span class="chip">'+esc(n)+' <b>+'+q.P[n]+'</b>'+(multi?' <i>'+T[n]+' total</i>':'')+'</span>';}).join("");
+    html='<div class="kick">Agoo champions</div><div class="who">'+(w<0?"A tie":"Team "+esc(mt.t[w].n))+'</div>'+(w>=0?'<div class="instr">'+mt.t[w].r.map(esc).join(", ")+'</div>':"")+'<div class="lb">'+mt.t.slice().sort(function(a,b){return a.ms-b.ms;}).map(function(x){return '<div><span>Team '+esc(x.n)+'</span><span>'+fmt(x.ms)+' · '+x.ag+(x.ag===1?" Agoo":" Agoos")+'</span></div>';}).join("")+'</div>'+(q.fn.length?'<div class="note">Fastest runner: '+q.fn.map(esc).join(" & ")+' · '+fmt(q.fast)+'</div>':'')+'<div class="chips">'+chips+'</div><div class="note">1 point for getting it right · 2 more for the fastest team · 1 more for the fastest runner.'+(multi?' '+S.matches.map(function(r,i){return "Match "+(i+1)+": "+(r.w<0?"tie":"Team "+r.t[r.w].n);}).join(" · ")+'.':'')+'</div>'+(SCREEN?"":'<div class="row"><button class="cta" id="pa">Play another match</button><button class="ghost" id="ng">Next game</button><button class="ghost" id="rn">Back to the night</button></div>');
   }
-  m.innerHTML=html;if(!SCREEN){dockRender();bind();}else $("dock").innerHTML="";syncNight(R.ph==="final");}
+  m.innerHTML=html;if(!SCREEN){dockRender();bind();}else $("dock").innerHTML="";syncNight();}
 function dockRender(){var d=$("dock"),R=S.run;d.innerHTML='<button class="ghost" id="bk"'+(R.hist.length?"":" disabled")+'>Back</button><button class="ghost" id="pz"'+((R.ph==="card"||R.ph==="rev")?"":" disabled")+'>'+(R.paused?"Resume":"Pause")+'</button><button class="ghost" id="tv">Open TV view</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="es">Edit setup</button><button class="ghost" id="nt2">The night</button>';
   $("bk").onclick=back;$("pz").onclick=pause;$("rg").onclick=restart;$("es").onclick=function(){S.run=null;save();render();};$("nt2").onclick=function(){location.href="bridal-night.html";};
   $("tv").onclick=function(){window.open(location.pathname+"?screen"+(TEST?"&test":""),"agoo-tv","width=1280,height=720");};}
-function bind(){var f={st:showCard,gt:got,ag:function(){skipCard(false);},sk:afterRev,nt:nextTurn,bg:begin,rs:reshuffle};Object.keys(f).forEach(function(k){var e=$(k);if(e)e.onclick=f[k];});
+function bind(){var f={st:startRun,gt:got,ag:skipCard,nr:nextRunner,nt:nextTeam,bg:begin,rs:reshuffle,pa:again,ng:nextGame};Object.keys(f).forEach(function(k){var e=$(k);if(e)e.onclick=f[k];});
   var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
-function syncNight(final){if(SCREEN)return;try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
-  if(final&&S.run){var st=standings(),a=st[0],tie=st[1]&&a.t.pts===st[1].t.pts&&a.t.ms===st[1].t.ms;
-    N.games["agoo"]={title:"Agoo",at:Date.now(),winners:(a.t.pts>0&&!tie)?a.t.m.slice():[],board:st.map(function(x){return {n:"Team "+x.t.n+" ("+x.t.m.join(", ")+")",total:x.t.pts,m:x.t.m.slice()};})};}
+/* The night page gets one row per runner: their Agoo points across every match played. Kept after "Play another match". */
+function syncNight(){if(SCREEN)return;try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
+  if(S.matches.length){var T=totals(),pl=Object.keys(T).map(function(n){return {n:n,total:T[n]};}).sort(function(a,b){return b.total-a.total||a.n.localeCompare(b.n);}),mx=pl.length?pl[0].total:0;
+    N.games["agoo"]={title:"Agoo",at:Date.now(),winners:mx>0?pl.filter(function(x){return x.total===mx;}).map(function(x){return x.n;}):[],board:pl};}
   else delete N.games["agoo"];
   localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 /* ---- the clock: host runs the game, the TV view only shows it */
 function tick(){var R=S.run;if(!R)return;
-  if(!SCREEN&&!R.paused){if(R.ph==="card"&&Date.now()>=R.endsAt){skipCard(true);return;}if(R.ph==="rev"&&Date.now()>=R.endsAt){afterRev();return;}}
-  if(R.ph==="card"){var l=left(R),t=$("tm"),b=$("bf");if(t){t.textContent=Math.ceil(l/1000);t.className="tm"+(l<=10000&&!TEST?" low":"");}if(b)b.style.width=Math.max(0,Math.min(100,l/CARDMS*100))+"%";}}
+  if(!SCREEN&&!R.paused&&R.ph==="rev"&&clock(R)>=R.revAt+PENMS){afterRev();return;}
+  if(R.ph==="card"||R.ph==="rev"){var t=$("tm");if(t)t.textContent=fmt(clock(R));}}
 document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON"||SCREEN)return;
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
 window.addEventListener("storage",function(e){if(e.key!==KEY||!SCREEN)return;load();render();});
@@ -164,8 +182,7 @@ load();window.GCGR&&GCGR.fill(S,{all:1});
 function brideName(){try{var r=window.GCGR&&GCGR.get();if(r&&r.b)return r.b;}catch(e){}try{return localStorage.getItem("gcg-night-bride-v1")||"the bride";}catch(e){return "the bride";}}
 if(!S.cards.length&&window.AGOO_DECK&&(!TEST||/[?&]builtin\b/.test(Q))){var BN=brideName();S.cards=window.AGOO_DECK.map(function(c){return {c:c.c.replace(/\{B\}/g,BN),t:c.t.replace(/\{B\}/g,BN),m:c.m.replace(/\{B\}/g,BN)};});S.builtin=true;save();}
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||SCREEN)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
-if(!SCREEN&&S.run&&(S.run.ph==="rev")){S.run.di++;S.run.ph="card";S.run.paused=false;S.run.endsAt=Date.now()+CARDMS;save();}
-if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.run.endsAt=Date.now()+CARDMS;save();}
+if(!SCREEN&&S.run&&(S.run.ph==="card"||S.run.ph==="rev")&&!S.run.paused){S.run.acc=clock(S.run);S.run.t0=0;S.run.paused=true;save();}
 render();setInterval(tick,200);
 if(TEST)window.__ag={S:function(){return S;}};
 })();

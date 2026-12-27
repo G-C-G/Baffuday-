@@ -119,6 +119,7 @@ function parsePoses(t){var out=[];String(t||"").split("\n").forEach(function(l){
 function clearTimers(){clearTimeout(tm);tm=0;}
 // ---------- playlist (your own files, kept on this device, played inside the game)
 var music={on:false,list:[],q:[],a:null,fails:0};
+var pz={paused:false,left:0,endAt:0};
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open("gcg-sp-music",1);r.onupgradeneeded=function(){r.result.createObjectStore("f",{keyPath:"name"});};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
 function musicSave(files){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction("f","readwrite"),st=tx.objectStore("f");st.clear();files.forEach(function(f){st.put({name:f.name,blob:f});});tx.oncomplete=function(){res();};tx.onerror=function(){res();};});}).catch(function(){});}
 function musicLoad(){return idb().then(function(db){return new Promise(function(res){var rq=db.transaction("f").objectStore("f").getAll();rq.onsuccess=function(){res(rq.result||[]);};rq.onerror=function(){res([]);};});}).catch(function(){return [];});}
@@ -182,12 +183,19 @@ function buildRun(cfg){
 }
 function label(g){return g.join(" & ");}
 // ---------- phases
-function enter(ph){clearTimers();var was=music.on;if(ph!=="dance")stopMusic();S.run.phase=ph;save();render();
+function enter(ph){clearTimers();pz.paused=false;var was=music.on;if(ph!=="dance")stopMusic();S.run.phase=ph;save();render();
   var R=S.run;
   if(ph==="dance")playMusic();
-  if(ph==="dance"&&R.auto){var lo=R.cfg.dmin,hi=Math.max(R.cfg.dmax,lo);var ms=FAST?(200+Math.random()*200):(lo+Math.random()*(hi-lo))*1000;tm=setTimeout(function(){enter("freeze");},ms);}
+  if(ph==="dance"&&R.auto){var lo=R.cfg.dmin,hi=Math.max(R.cfg.dmax,lo);var ms=FAST?(200+Math.random()*200):(lo+Math.random()*(hi-lo))*1000;pz.endAt=Date.now()+ms;tm=setTimeout(function(){enter("freeze");},ms);}
   if(ph==="freeze"){if(!was)beepStop();}
 }
+function togglePause(){var R=S.run;if(!R||AUD||R.phase!=="dance"||!music.on&&!pz.paused)return;
+  if(!pz.paused){pz.paused=true;pz.left=Math.max(0,pz.endAt-Date.now());clearTimers();
+    if(music.a){try{music.a.pause();}catch(e){}}if(yt.p&&yt.ready){try{yt.p.pauseVideo();}catch(e){}}}
+  else{pz.paused=false;
+    if(music.a&&music.list.length){var pr=music.a.play();if(pr&&pr.catch)pr.catch(function(){});}else if(yt.p&&yt.ready){try{yt.p.playVideo();}catch(e){}}
+    if(R.auto){pz.endAt=Date.now()+pz.left;tm=setTimeout(function(){enter("freeze");},pz.left);}}
+  var b=$("pz");if(b)b.textContent=pz.paused?"Resume music":"Pause music";}
 function snap(){var R=S.run;if(!R)return;R.hist=R.hist||[];R.hist.push(JSON.stringify({i:R.i,phase:R.phase,scores:R.scores,posed:R.posed,marks:R.marks,fav:R.fav,rs:R.rounds.map(function(r){return {m:r.marks||null,s:!!r.skipped,k:r.ranks||null};})}));if(R.hist.length>300)R.hist.shift();}
 function unsaveNight(){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"));if(N&&N.games&&N.games["stop-and-pose"]){delete N.games["stop-and-pose"];localStorage.setItem("gcg-night-v1",JSON.stringify(N));}}catch(e){}}
 function back(){var R=S.run;if(!R||!R.hist||!R.hist.length)return;clearTimers();if(R.phase==="final")unsaveNight();var c=JSON.parse(R.hist.pop());R.i=c.i;R.phase=c.phase;R.scores=c.scores;R.posed=c.posed;R.marks=c.marks||[];R.fav=c.fav;c.rs.forEach(function(x,k){var r=R.rounds[k];if(x.m)r.marks=x.m;else delete r.marks;r.skipped=x.s;if(x.k)r.ranks=x.k;else delete r.ranks;});save();if(R.phase==="dance")enter("dance");else render();}
@@ -271,8 +279,8 @@ function setup(m){
 }
 function readSetup(){var c=S.cfg;c.names=$("nm").value;c.bride=$("br").value;c.poses=$("ps").value;c.points=$("pt").checked;c.auto=$("au").checked;c.shufN=$("sn").checked;c.shufP=$("sp").checked;c.dmin=+$("dmin").value||10;c.dmax=+$("dmax").value||25;save();}
 function dockRender(){var d=$("dock");if(AUD||!S.run){d.innerHTML="";return;}var R=S.run;
-  d.innerHTML='<button class="ghost" id="bk"'+((R.hist&&R.hist.length)?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button>'+((R.phase==="dance"&&yt.p)?'<button class="ghost" id="sg">Next song</button>':"")+'<button class="ghost" id="pv">Open projector view</button><a class="btn ghost" href="bridal-night.html">The night</a>';
-  $("bk").onclick=back;$("rg").onclick=restartGame;var sg=$("sg");if(sg)sg.onclick=function(){if(music.on)ytNext();};$("pv").onclick=function(){window.open(location.pathname+"?screen","gcg-sp-screen","popup,width=1280,height=720");};}
+  d.innerHTML='<button class="ghost" id="bk"'+((R.hist&&R.hist.length)?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button>'+(R.phase==="dance"?'<button class="ghost" id="pz">'+(pz.paused?"Resume music":"Pause music")+'</button>':"")+((R.phase==="dance"&&yt.p)?'<button class="ghost" id="sg">Next song</button>':"")+'<button class="ghost" id="pv">Open projector view</button><a class="btn ghost" href="bridal-night.html">The night</a>';
+  $("bk").onclick=back;$("rg").onclick=restartGame;var sg=$("sg");if(sg)sg.onclick=function(){if(music.on&&!pz.paused)ytNext();};var pzb=$("pz");if(pzb)pzb.onclick=togglePause;$("pv").onclick=function(){window.open(location.pathname+"?screen","gcg-sp-screen","popup,width=1280,height=720");};}
 function bind(){
   var q=function(s,f){var e=document.querySelector(s);if(e)e.onclick=f;};
   if(!S.run){

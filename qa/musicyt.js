@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout
 let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
 const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1920,height:1080}});
-await ctx.addInitScript(()=>{window.__yt={calls:[]};window.YT={Player:function(id,o){window.__yt.p=this;this.o=o;this.loadVideoById=function(a){window.__yt.calls.push(['load',a.videoId,a.startSeconds])};this.pauseVideo=function(){window.__yt.calls.push(['pause'])};setTimeout(function(){o.events.onReady()},20);}};});
+await ctx.addInitScript(()=>{window.__yt={calls:[]};window.YT={Player:function(id,o){window.__yt.p=this;this.o=o;this.loadVideoById=function(a){window.__yt.calls.push(['load',a.videoId,a.startSeconds])};this.pauseVideo=function(){window.__yt.calls.push(['pause'])};this.playVideo=function(){window.__yt.calls.push(['play'])};setTimeout(function(){o.events.onReady()},20);}};});
 const P=await ctx.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.on('dialog',d=>d.accept());
 const all=()=>P.evaluate(()=>window.__yt.calls.slice());const calls=async()=>(await all()).filter(x=>x[0]==='load');
 await P.goto('http://localhost:8124/stop-and-pose.html?test&yt'+hash({names:'Zed\nAba\nBee\nCee',bride:'Zed',points:true,auto:false,dmin:10,dmax:25}));await sleep(600);
@@ -24,6 +24,15 @@ await P.click('#sg');await sleep(100);c=await calls();T('Next song plays another
 await P.evaluate(()=>window.__sp.enter('freeze'));await sleep(200);const al=await all();
 T('when the game calls freeze the music stops',al[al.length-1][0]==='pause',JSON.stringify(al[al.length-1]));
 T('no Next song button outside the dance',(await P.locator('#sg').count())===0);
+// pause / resume, including the random stop timer
+await P.evaluate(()=>localStorage.clear());await P.goto('about:blank');await P.goto('http://localhost:8124/stop-and-pose.html?test&yt'+hash({names:'Zed\nAba\nBee\nCee',bride:'Zed',points:true,auto:true,dmin:3,dmax:3}));await sleep(600);
+await P.click('#go');await sleep(300);await P.click('#main');await sleep(300);
+T('a Pause music button is on the host bar during the dance',/Pause music/i.test(await P.locator('#pz').innerText()));
+await P.click('#pz');await sleep(200);let al2=await all();
+T('Pause pauses the song',al2[al2.length-1][0]==='pause');T('and the button now says Resume',/Resume music/i.test(await P.locator('#pz').innerText()));
+await sleep(4000);T('the random stop does not fire while paused',await P.evaluate(()=>window.__sp.S().run.phase==='dance'));
+await P.click('#pz');await sleep(200);al2=await all();T('Resume plays the same song again',al2[al2.length-1][0]==='play');
+await sleep(4000);T('after resuming the game still calls freeze by itself',await P.evaluate(()=>window.__sp.S().run.phase==='freeze'));
 // every song failing must not loop forever or crash
 await P.click('#main');await sleep(200);await P.evaluate(()=>window.__sp.enter('dance'));await sleep(200);
 const before=(await calls()).length;

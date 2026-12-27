@@ -64,6 +64,7 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln .clg.big .pl{position:static}
 #ln .ovw.lcard.lbig{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);max-width:none;width:max-content;padding:1.2vh 2.4vw;gap:1vh}
 #ln .lnote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(20px,min(3.3vw,6.4vh),64px);line-height:1.15;margin:0}
+#ln .lnote.lshort{font-size:clamp(34px,min(6.2vw,11.5vh),150px)}#ln .lnote.lmid{font-size:clamp(26px,min(4.6vw,8.4vh),110px)}
 #ln .fnote{font-size:clamp(12px,1.1vw,18px);opacity:.7;max-width:60em}
 #pr{display:none}@media print{body>*:not(#pr){display:none!important}#pr{display:block}#pr img{width:100%;display:block;page-break-after:always}@page{size:landscape;margin:0}}
 </style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head><body><div id="ln" role="dialog" aria-label="Tonight's games"></div><main id="m"></main>
@@ -141,14 +142,14 @@ function love(n){var F=window.FOR_SARAH,B=brideName(),at=0,first=true,PH=F.photo
  function img(p,sz,pos,rot,i){return '<img class="pl" alt="" src="'+esc(p.src)+'" style="'+pos+';width:'+sz.w+'px;height:'+sz.h+'px;--r:'+rot+'deg;--d:'+(i*.2)+'s">';}
  function corners(idx){var W=innerWidth,H=innerHeight,pick=[],i,k;for(k=0;k<4;k++)pick.push(PH[(idx*4+k)%PH.length]);
   pick.sort(function(a,b){return b.w/b.h-a.w/a.h;});var land=pick[0],rest=pick.slice(1),pd=function(sz){return {w:sz.w,h:sz.h};};
-  var S1=fit(rest[0],.2*W,.36*H),S2=fit(rest[1],.18*W,.31*H),S3=fit(rest[2],.22*W,.38*H),S4=fit(land,.25*W,.31*H);
+  var S1=fit(rest[0],.245*W,.37*H),S2=fit(rest[1],.24*W,.36*H),S3=fit(rest[2],.245*W,.37*H),S4=fit(land,.25*W,.36*H);
   return img(rest[0],S1,"left:3vw;top:7vh",ROT[0],0)+img(rest[1],S2,"left:4vw;bottom:5vh",ROT[1],1)+img(rest[2],S3,"right:4vw;top:5vh",ROT[2],2)+img(land,S4,"right:3vw;bottom:5vh",ROT[3],3);}
  function gallery(set){var W=innerWidth,H=innerHeight,u=Math.min(W*.94/set.length-30,W),bh=H*.58;
   return set.map(function(p,i){return img(p,fit(p,u,bh),"",[-2,1.5,-1.5][i%3],i);}).join("");}
  function show(){var s=L[at],h="",last=at===L.length-1,ph="",big=false;
   if(s.k==="i"){h='<div class="fs">'+esc(BS())+'</div><h1>For <i>'+esc(B)+'.</i></h1><p class="sub">Your people, and what they wish for you.</p>';ph=corners(0);}
   else if(s.k==="ph"){h='<div class="fs">Your people</div>';ph=gallery(s.set);big=true;}
-  else if(s.k==="n"){h='<div class="fs">A note for '+esc(B)+'</div><p class="lnote">\u201c'+esc(s.o.t)+'\u201d</p><div class="step">'+esc(s.o.n)+'</div>';ph=corners(s.i+1);}
+  else if(s.k==="n"){h='<div class="fs">A note for '+esc(B)+'</div><p class="lnote'+(s.o.t.length<=40?' lshort':(s.o.t.length<=80?' lmid':''))+'">\u201c'+esc(s.o.t)+'\u201d</p><div class="step">'+esc(s.o.n)+'</div>';ph=corners(s.i+1);}
   else{h='<div class="fs">'+esc(BS())+'</div><h1>Congratulations, <i>'+esc(B)+(F.groom?" & "+esc(F.groom):"")+'.</i></h1>';ph=corners(F.notes.length+1);}
   var Lx=ov(h+'<div class="row2"><button class="gh" id="lb">Back</button>'+(last?'<button class="go" id="lx">Back to the night</button>':'<button class="go" id="ln2">Next</button>')+'</div><div class="fnote">'+(at+1)+' of '+L.length+'</div>');
   Lx.insertAdjacentHTML("beforeend",'<div class="clg'+(big?" big":"")+(first?"":" still")+'">'+ph+'</div>');Lx.firstElementChild.classList.add("lcard");if(big)Lx.firstElementChild.classList.add("lbig");first=false;

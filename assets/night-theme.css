@@ -101,3 +101,7 @@ body.ovl{overflow:hidden}
 
 /* Projected screens never scroll. The playbook (a printable document) and setup forms still can. */
 body[data-scr=play]:not([data-doc]),body[data-scr=reveal]:not([data-doc]),body[data-scr=result]:not([data-doc]){overflow:hidden;height:100dvh}
+
+/* Stop and Pose: small YouTube player (host screen only). H hides it; the music keeps playing. */
+#ytw{position:fixed;right:1rem;bottom:5.4rem;width:240px;height:135px;z-index:6;border-radius:8px;overflow:hidden;border:1px solid rgba(232,217,181,.3);background:#000}
+.hc #ytw{opacity:0;pointer-events:none}

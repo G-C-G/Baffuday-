@@ -1,0 +1,37 @@
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,bad=0;const T=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n+(x!==undefined?'  ['+x+']':''));c?ok++:bad++};
+const hash=o=>'#c='+Buffer.from(encodeURIComponent(JSON.stringify(o))).toString('base64');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1920,height:1080}});
+await ctx.addInitScript(()=>{window.__yt={calls:[]};window.YT={Player:function(id,o){window.__yt.p=this;this.o=o;this.loadVideoById=function(a){window.__yt.calls.push(['load',a.videoId,a.startSeconds])};this.pauseVideo=function(){window.__yt.calls.push(['pause'])};setTimeout(function(){o.events.onReady()},20);}};});
+const P=await ctx.newPage();const er=[];P.on('pageerror',e=>er.push(e.message));P.on('dialog',d=>d.accept());
+const all=()=>P.evaluate(()=>window.__yt.calls.slice());const calls=async()=>(await all()).filter(x=>x[0]==='load');
+await P.goto('http://localhost:8124/stop-and-pose.html?test&yt'+hash({names:'Zed\nAba\nBee\nCee',bride:'Zed',points:true,auto:false,dmin:10,dmax:25}));await sleep(600);
+T('the player box exists on the host screen',(await P.locator('#ytw').count())===1);
+T('setup says what plays when no files are loaded',/built-in YouTube playlist/i.test(await P.evaluate(()=>document.body.innerText)));
+await P.click('#go');await sleep(300);
+let c=await calls();T('nothing plays before the host starts the music',c.length===0);
+await P.click('#main');await sleep(300);c=await calls();
+const IDS=['CQP-etYU1ps','nMhZWIIJeQY','bLetbO77KjY','KkRLePQihiA','YYscVuYDOPg','7KhxmAD74Ck','XCjU9qbfv1U','IUgV-hUvq4E'];
+T('pressing the start button plays a song at once',c.length===1&&c[0][0]==='load'&&IDS.includes(c[0][1]),JSON.stringify(c));
+T('it starts partway into the song',typeof c[0][2]==='number'&&c[0][2]>=0&&c[0][2]<70);
+const first=c[0][1];
+await P.evaluate(()=>window.__yt.p.o.events.onError());await sleep(100);c=await calls();
+T('a song that will not play is skipped to a different one straight away',c.length===2&&c[1][0]==='load'&&c[1][1]!==first,JSON.stringify(c.slice(1)));
+await P.evaluate(()=>window.__yt.p.o.events.onStateChange({data:0}));await sleep(100);c=await calls();
+T('when a song ends the next one starts',c.length===3&&c[2][0]==='load');
+T('host has a Next song button during the dance',(await P.locator('#sg').count())===1);
+await P.click('#sg');await sleep(100);c=await calls();T('Next song plays another one',c.length===4&&c[3][0]==='load');
+await P.evaluate(()=>window.__sp.enter('freeze'));await sleep(200);const al=await all();
+T('when the game calls freeze the music stops',al[al.length-1][0]==='pause',JSON.stringify(al[al.length-1]));
+T('no Next song button outside the dance',(await P.locator('#sg').count())===0);
+// every song failing must not loop forever or crash
+await P.click('#main');await sleep(200);await P.evaluate(()=>window.__sp.enter('dance'));await sleep(200);
+const before=(await calls()).length;
+for(let k=0;k<12;k++)await P.evaluate(()=>window.__yt.p.o.events.onError());await sleep(200);
+const after=(await calls()).length;
+T('if every song fails it stops trying instead of looping',after-before<=9,String(after-before));
+T('no page errors',er.length===0,JSON.stringify(er));
+// test mode without ?yt never touches YouTube
+const P2=await ctx.newPage();await P2.goto('http://localhost:8124/stop-and-pose.html?test#c=x');await sleep(400);
+T('in test mode without ?yt no player is created',(await P2.locator('#ytw').count())===0);
+console.log('pass '+ok+' fail '+bad);await b.close()})();

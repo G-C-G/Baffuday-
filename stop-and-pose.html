@@ -124,8 +124,24 @@ function musicSave(files){return idb().then(function(db){return new Promise(func
 function musicLoad(){return idb().then(function(db){return new Promise(function(res){var rq=db.transaction("f").objectStore("f").getAll();rq.onsuccess=function(){res(rq.result||[]);};rq.onerror=function(){res([]);};});}).catch(function(){return [];});}
 function setTracks(items){music.list.forEach(function(t){try{URL.revokeObjectURL(t.url);}catch(e){}});music.list=items.map(function(x){return {name:x.name,url:URL.createObjectURL(x.blob)};});music.q=[];}
 function playNext(){if(!music.list.length)return;if(music.fails>music.list.length)return;if(!music.q.length)music.q=shuf(music.list.map(function(_,i){return i;}));var t=music.list[music.q.shift()],a=music.a;a.src=t.url;a.onloadedmetadata=function(){a.onloadedmetadata=null;if(isFinite(a.duration)&&a.duration>40){try{a.currentTime=Math.random()*a.duration*.5;}catch(e){}}};var p=a.play();if(p&&p.then)p.then(function(){music.fails=0;}).catch(function(){});}
-function playMusic(){if(!music.list.length)return false;music.a=music.a||new Audio();music.fails=0;music.a.onended=playNext;music.a.onerror=function(){music.fails++;playNext();};music.on=true;playNext();return true;}
-function stopMusic(){if(music.a){try{music.a.pause();}catch(e){}}music.on=false;}
+function playMusic(){if(!music.list.length)return ytWanted()?ytPlay():false;music.a=music.a||new Audio();music.fails=0;music.a.onended=playNext;music.a.onerror=function(){music.fails++;playNext();};music.on=true;playNext();return true;}
+function stopMusic(){if(music.a){try{music.a.pause();}catch(e){}}if(yt.p&&yt.ready){try{yt.p.pauseVideo();}catch(e){}}music.on=false;}
+// ---------- built-in YouTube playlist (used when no files are loaded). Needs internet. A song that will not play is skipped.
+var YT_LIST=[{id:"CQP-etYU1ps",n:"Oliver Twist"},{id:"nMhZWIIJeQY",n:"Kiss Your Hand"},{id:"bLetbO77KjY",n:"Balotelli"},{id:"KkRLePQihiA",n:"Kakalika"},{id:"YYscVuYDOPg",n:"Lomo Lomo"},{id:"7KhxmAD74Ck",n:"Fall in Love"},{id:"XCjU9qbfv1U",n:"With You"},{id:"IUgV-hUvq4E",n:"Askies Askies, I'm Sorry"}];
+var yt={p:null,ready:false,loading:false,q:[],bad:{},cur:null};
+function ytWanted(){return !AUD&&!music.list.length&&(!TEST||/[?&]yt\b/.test(location.search));}
+function ytLoad(){if(!ytWanted()||yt.p||yt.loading)return;yt.loading=true;
+  var w=document.createElement("div");w.id="ytw";w.innerHTML='<div id="ytp"></div>';document.body.appendChild(w);
+  var mk=function(){yt.p=new YT.Player("ytp",{width:240,height:135,playerVars:{controls:0,disablekb:1,fs:0,playsinline:1,rel:0,modestbranding:1},events:{
+    onReady:function(){yt.ready=true;},
+    onStateChange:function(e){if(e.data===0&&music.on)ytNext();},
+    onError:function(){if(yt.cur)yt.bad[yt.cur]=1;if(music.on)ytNext();}}});};
+  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;var sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);}}
+function ytNext(){var ok=YT_LIST.filter(function(x){return !yt.bad[x.id];});if(!ok.length||!yt.p){music.on=false;return;}
+  var id=null;while(yt.q.length&&!id){var c=yt.q.shift();if(!yt.bad[c])id=c;}
+  if(!id){yt.q=shuf(ok.map(function(x){return x.id;}));id=yt.q.shift();}
+  yt.cur=id;try{yt.p.loadVideoById({videoId:id,startSeconds:Math.floor(Math.random()*70)});}catch(e){yt.bad[id]=1;}}
+function ytPlay(){if(!yt.p||!yt.ready)return false;music.on=true;ytNext();return music.on;}
 // ---------- sound (made in the browser, no files)
 function tone(f,d,type,v){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d);}catch(e){}}
 function beepStop(){tone(880,.25,"square",.2);setTimeout(function(){tone(660,.35,"square",.2);},200);}
@@ -248,15 +264,15 @@ function setup(m){
   '<div class="field"><span class="lbl">Rounds</span><div class="static" id="rn"></div><span class="lbl" style="margin-top:.4rem">Scoring</span><div class="static">Out of 5, by the photographer</div></div></div>'+
   '<div class="toggles"><label class="chk"><input id="pt" type="checkbox"'+(c.points?" checked":"")+'> The photographer scores everyone out of 5</label><label class="chk"><input id="au" type="checkbox"'+(c.auto?" checked":"")+'> The screen calls STOP by itself</label>'+
   '<label class="chk"><input id="sn" type="checkbox"'+(c.shufN?" checked":"")+'> Shuffle who photographs when</label><label class="chk"><input id="sp" type="checkbox"'+(c.shufP?" checked":"")+'> Shuffle the poses</label></div>'+
-  '<div class="field"><label for="mf">Music for the night (optional)</label><input id="mf" type="file" accept="audio/*" multiple><div class="note" id="ml">'+(music.list.length?esc(music.list.length+" song"+(music.list.length>1?"s":"")+" ready: "+music.list.slice(0,4).map(function(t){return t.name;}).join(", ")+(music.list.length>4?" and more":"")):"No songs yet. Pick songs from this device and they play inside the game, stopping by themselves. Without songs the screen beeps and you play your own music.")+'</div>'+(music.list.length?'<div><button class="ghost" id="mc" type="button">Remove the songs</button></div>':"")+'</div></section>'+
+  '<div class="field"><label for="mf">Music for the night (optional)</label><input id="mf" type="file" accept="audio/*" multiple><div class="note" id="ml">'+(music.list.length?esc(music.list.length+" song"+(music.list.length>1?"s":"")+" ready: "+music.list.slice(0,4).map(function(t){return t.name;}).join(", ")+(music.list.length>4?" and more":"")):"No songs yet. Pick songs from this device and they play inside the game, stopping by themselves. Without songs, the built-in YouTube playlist plays (8 songs, needs internet; a song that fails is skipped). If that is unavailable the screen just beeps.")+'</div>'+(music.list.length?'<div><button class="ghost" id="mc" type="button">Remove the songs</button></div>':"")+'</div></section>'+
   '<section class="sec"><div class="sn">03</div><h2>Pose deck</h2><label for="ps">Your poses</label><textarea id="ps" style="min-height:14rem">'+esc(c.poses)+'</textarea><div class="note" id="pl"></div><div class="note">One pose per line: <b>Pose | hint</b>. Put <b>pair</b> in the middle for a partner pose (new partners every time), <b>group</b> for one photo of everyone together on the tripod (it always plays last), and <b>must</b> for a pose that always plays: <b>Pose | pair must | hint</b>. Spare poses are fine; one is used per photographer.</div></section>'+
   '<div id="er" class="err"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button><span class="note">Ready to play? Your game begins here.</span></div></div>';
   bind();counts();
 }
 function readSetup(){var c=S.cfg;c.names=$("nm").value;c.bride=$("br").value;c.poses=$("ps").value;c.points=$("pt").checked;c.auto=$("au").checked;c.shufN=$("sn").checked;c.shufP=$("sp").checked;c.dmin=+$("dmin").value||10;c.dmax=+$("dmax").value||25;save();}
 function dockRender(){var d=$("dock");if(AUD||!S.run){d.innerHTML="";return;}var R=S.run;
-  d.innerHTML='<button class="ghost" id="bk"'+((R.hist&&R.hist.length)?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="pv">Open projector view</button><a class="btn ghost" href="bridal-night.html">The night</a>';
-  $("bk").onclick=back;$("rg").onclick=restartGame;$("pv").onclick=function(){window.open(location.pathname+"?screen","gcg-sp-screen","popup,width=1280,height=720");};}
+  d.innerHTML='<button class="ghost" id="bk"'+((R.hist&&R.hist.length)?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button>'+((R.phase==="dance"&&yt.p)?'<button class="ghost" id="sg">Next song</button>':"")+'<button class="ghost" id="pv">Open projector view</button><a class="btn ghost" href="bridal-night.html">The night</a>';
+  $("bk").onclick=back;$("rg").onclick=restartGame;var sg=$("sg");if(sg)sg.onclick=function(){if(music.on)ytNext();};$("pv").onclick=function(){window.open(location.pathname+"?screen","gcg-sp-screen","popup,width=1280,height=720");};}
 function bind(){
   var q=function(s,f){var e=document.querySelector(s);if(e)e.onclick=f;};
   if(!S.run){
@@ -290,7 +306,7 @@ if(S.run&&!S.run.marks)S.run=null;if(S.run&&S.run.phase==="snap")S.run.phase="fr
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||AUD)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));["names","bride","poses","points","auto","shufN","shufP","dmin","dmax"].forEach(function(k){if(o[k]!==undefined)S.cfg[k]=o[k];});S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(AUD){window.addEventListener("storage",function(e){if(e.key===KEY){load();if(S.run&&S.run.phase==="snap")S.run.phase="freeze";render();}});}
-else{musicLoad().then(function(it){if(it.length){setTracks(it);if(!S.run)render();}});
+else{musicLoad().then(function(it){if(it.length){setTracks(it);if(!S.run)render();}else ytLoad();});
 if(S.run&&S.run.phase==="dance")enter("dance");}
 if(TEST)window.__sp={music:function(){return music;},S:function(){return S;},enter:enter,mainAction:mainAction,back:back};
 })();

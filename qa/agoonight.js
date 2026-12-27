@@ -45,7 +45,7 @@ await P.click('#gt');await sleep(80);
 // manual Agoo skips early
 await P.click('#nt');await sleep(80);await P.click('#st');await sleep(80);
 const di0=(await S()).run.di;await P.click('#ag');await sleep(50);
-T('"I go" moves on early and shows the meaning',(await S()).run.ph==='rev'&&/Meaning/.test(await txt()));
+T('"Agoo" moves on early and shows the meaning',(await S()).run.ph==='rev'&&/Meaning/.test(await txt()));
 await P.waitForFunction(()=>window.__ag.S().run.ph==='card',null,{timeout:4000});T('and then goes to the next card',(await S()).run.di===di0+1);
 await P.click('#gt');await sleep(80);
 // turns alternate teams and rotate players

@@ -19,7 +19,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 body.screen main{padding-bottom:2rem}
 main.top{justify-content:flex-start}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
-.card{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(4rem,10vw,13rem);line-height:1;max-width:11em}
+.card{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3.5rem,min(9vw,17vh),13rem);line-height:1.02;max-width:92vw;overflow-wrap:anywhere}
 .meaning{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2rem,3.6vw,4.6rem);max-width:20em;color:var(--r)}
 .who{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(3rem,6vw,8rem);line-height:1.05}
 .sub{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(1.8rem,2.6vw,3.2rem)}
@@ -133,7 +133,7 @@ function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute
   }else if(R.ph==="ready"){
     html='<div class="kick">Team '+esc(c.team.n)+' · up next</div><div class="who">'+esc(c.who)+'</div><ul class="rules"><li>'+esc(c.who)+' faces away from the screen.</li><li>Teammates explain the word. Actions are allowed.</li><li>Never say the word, its first letter, or what it rhymes with.</li><li>You get 45 seconds a card. Stuck? Shout &ldquo;Agoo!&rdquo; to move on.</li><li>One right answer ends the turn. Fewer Agoos, more points.</li></ul>'+teamsHtml(R,c.ti)+(SCREEN?"":'<div class="row"><button class="cta" id="st">Show the card</button></div>');
   }else if(R.ph==="card"){
-    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' is guessing · '+R.ag+(R.ag===1?" Agoo":" Agoos")+(R.paused?" · PAUSED":"")+'</div><div class="card">'+esc(card(R).t)+'</div>'+timerHtml(R)+(SCREEN?"":'<div class="row"><button class="big" id="gt">Got it</button><button class="big ag" id="ag">I go (Agoo)</button></div>');
+    html='<div class="kick">Team '+esc(c.team.n)+' · '+esc(c.who)+' is guessing · '+R.ag+(R.ag===1?" Agoo":" Agoos")+(R.paused?" · PAUSED":"")+'</div><div class="card">'+esc(card(R).t)+'</div>'+timerHtml(R)+(SCREEN?"":'<div class="row"><button class="big" id="gt">Got it</button><button class="big ag" id="ag">Agoo!</button></div>');
   }else if(R.ph==="rev"){
     var cd=card(R);html='<div class="kick">Agoo! This was</div><div class="card">'+esc(cd.t)+'</div>'+(cd.m?'<div class="meaning">'+esc(cd.m)+'</div>':"")+'<div class="note">Next card coming...</div>'+(SCREEN?"":'<div class="row"><button class="ghost" id="sk">Next card now</button></div>');
   }else if(R.ph==="done"){

@@ -68,10 +68,10 @@ var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyon
 var ACC={"stop-and-pose":"#E9805F","agoo":"#E7B93E","who-said-it":"#A9C8A6","worst-advice":"#D9A0A6","know-the-bride":"#D8BE82"};
 function ov(h){var L=document.getElementById("ln");L.innerHTML='<div class="ovw">'+h+'</div>';L.className="on ivory";document.body.classList.add("ovl");L.style.setProperty("--acc",window.__acc||"#D8BE82");window.__acc="";L.scrollTop=0;return L;}
 function cover(){var nm=bride();document.title=BS();
- var L=ov('<div class="k">Tonight</div><h1>'+(nm?esc(nm)+"'s ":'')+'<i>Bridal Shower</i></h1><p class="sub">Five games. One shared screen. You play along, the game keeps score.</p>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name (optional)" aria-label="The bride\'s name">')+'<button class="go" id="c1">See the games</button>');
+ var L=ov('<h1>'+(nm?esc(nm)+"'s ":'')+'<i>Bridal Shower</i></h1><p class="sub">Five games. One shared screen. You play along, the game keeps score.</p>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name (optional)" aria-label="The bride\'s name">')+'<button class="go" id="c1">See the games</button>');
  document.getElementById("c1").onclick=function(){var i=document.getElementById("bn");if(i&&i.value.trim()){try{localStorage.setItem("gcg-night-bride-v1",i.value.trim());}catch(e){}}outline();};}
 function outline(){
- var L=ov('<div class="k">'+esc(BS())+'</div><h1>Tonight, <i>five games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(gt(g))+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Start game 1</button>');
+ var L=ov('<div class="k">'+esc(BS())+'</div><h1>Five <i>games.</i></h1><ol>'+GAMES.map(function(g,i){return '<li><span class="nn">'+(i+1)+'</span><div><b>'+esc(gt(g))+'</b><span class="d">'+esc(LEAD[g.id]||g.what)+'</span></div></li>';}).join("")+'</ol><button class="go" id="lg">Start game 1</button>');
  document.getElementById("lg").onclick=function(){try{localStorage.setItem("gcg-night-intro-v1","1");}catch(e){}title(GAMES[0].id);};}
 function lineup(){outline();}
 function title(id){window.__acc=ACC[id];var i=0;GAMES.forEach(function(g,k){if(g.id===id)i=k;});var g=GAMES[i];

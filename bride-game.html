@@ -77,9 +77,9 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .pb .card h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.5rem,1.9vw,2.3rem)}
 .print-owner{display:none}@media print{.print-owner{display:block;font-weight:700}}.bar{height:.5rem;background:rgba(232,217,181,.2);border-radius:3px;flex:1;min-width:4rem}.bar i{display:block;height:100%;background:var(--g);border-radius:3px}
 @media print{body{background:#fff;color:#111}header,#dock,.noprint{display:none!important}.card,.insight{background:#fff;border:1px solid #bbb;color:#111}main{padding:0;display:block}.kick{color:#555}select{border:1px solid #999}}
-</style><link rel="stylesheet" href="assets/night-theme.css"></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
-<header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>
 <nav id="dock" aria-label="Host controls"></nav>
 <script src="assets/ks-core.js"></script>
@@ -145,13 +145,13 @@ function scoreRow(){var b=board();return '<div class="row noprint">'+b.map(funct
 function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
   '<label for="nm">The bridesmaids guessing (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
-  '<label for="br">The bride\'s name</label><input id="br" type="text" value="'+esc(c.bride==="the bride"?"":c.bride)+'" placeholder="Her name">'+
+  '<label for="bri">The bride\'s name</label><input id="bri" type="text" value="'+esc(c.bride==="the bride"?"":c.bride)+'" placeholder="Her name">'+
   '<label for="sf">Her sealed file</label><input id="sf" type="file" accept=".txt,text/plain"><label for="sl" class="note">Or paste the sealed text here</label><textarea id="sl" style="min-height:4rem;font-size:.8rem" placeholder="KS1...">'+esc(S.sealed)+'</textarea>'+
   '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button></div></div>';
-  var upd=function(){var ok=KS.valid($("sl").value);$("sn").textContent=ok?"Sealed file loaded. Nobody can read it until "+(($("br").value||"the bride"))+" types her passphrase.":"No sealed file yet.";};
+  var upd=function(){var ok=KS.valid($("sl").value);$("sn").textContent=ok?"Sealed file loaded. Nobody can read it until "+(($("bri").value||"the bride"))+" types her passphrase.":"No sealed file yet.";};
   $("sf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$("sl").value=String(rd.result).trim();upd();};rd.readAsText(f);};
   $("sl").oninput=upd;upd();
-  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=($("br").value||"").trim()||"the bride";S.sealed=KS.clean($("sl").value);var er=$("er");
+  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=($("bri").value||"").trim()||"the bride";S.sealed=KS.clean($("sl").value);var er=$("er");
     if(names().length<2){er.textContent="Add at least 2 names.";return;}
     if(!KS.valid(S.sealed)){er.textContent="Add her sealed file first.";save();return;}
     S.run=fresh();save();render();};}
@@ -159,7 +159,7 @@ function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute
   if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);return;}
   var key=PLAN[R.step],nm=names(),part=key.split(":"),sidx=/^s\d+$/.test(part[0])?+part[0].slice(1):-1;
   $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
-  document.body.setAttribute("data-scr",(key==="final"||key==="playbook")?"result":((part[1]==="reveal"||key==="rank:reveal")?"reveal":"play"));var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
+  document.body.toggleAttribute("data-doc",key==="playbook");document.body.setAttribute("data-scr",(key==="final"||key==="playbook")?"result":((part[1]==="reveal"||key==="rank:reveal")?"reveal":"play"));var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
   if(needData){m.innerHTML=unlockPanel("");dockRender();bindUnlock();return;}
   if(key==="rank:enter"){
     var done=nm.every(function(n){return R.rank[n];});
@@ -229,7 +229,7 @@ function bind(){var R=S.run,nx=$("nx");
 document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||t==="BUTTON")return;
   if(e.key===" "||e.key==="Enter"){var nx=$("nx");if(nx&&!nx.disabled){e.preventDefault();nx.click();}}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
-load();
+load();window.GCGR&&GCGR.fill(S,{bride:1});
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(TEST)window.__kg={S:function(){return S;},DATA:function(){return DATA;}};

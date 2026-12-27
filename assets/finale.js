@@ -58,7 +58,7 @@ function draw(s){var c=document.createElement("canvas");c.width=1920;c.height=10
   if(!s.names&&s.t.length>26){var ls=wrap(x,s.t,1560);ls.forEach(function(l,i){x.fillText(l,960,y+i*ts);});y+=ls.length*ts;}else{x.fillText(s.t,960,y);y+=ts*.6;}
   if(s.names){x.fillStyle="#FFE8C2";var ns=fit(x,s.names,SER,1640,170,64);x.font=SER.replace("{s}",ns);y+=40+ns*.72;x.fillText(s.names,960,y);y+=105;}
   else y+=50;x.fillStyle="#F7F3E8";x.font="500 44px "+SAN.replace("{s}px ","");(s.lines||[]).forEach(function(l){wrap(x,l,1560).forEach(function(t){x.fillText(t,960,y);y+=62;});y+=8;});}
- x.fillStyle="#C9A46A";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText("GOLD COAST GAMES  ·  BRIDAL NIGHT",960,1002);sp("0px");
+ x.fillStyle="#C9A46A";x.font="700 24px "+SAN.replace("{s}px ","");sp("6px");x.textAlign="center";x.fillText("BRIDAL NIGHT",960,1002);sp("0px");
  return c;}
 window.GCGF={compute:compute,slides:slides,draw:draw,key:key,ord:ord};
 })();

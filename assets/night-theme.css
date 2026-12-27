@@ -38,7 +38,7 @@ body[data-scr=setup] .panel .ghost{color:var(--fg);border-color:var(--fg)}
 
 /* Reveals: a lighter green, an accent band and a short entrance */
 body[data-scr=reveal]{background:var(--n3)}
-body[data-scr=reveal] #m{animation:rv .55s ease both;border-top:6px solid var(--acc)}
+body[data-scr=reveal] #m{animation:rv .55s ease both;box-shadow:inset 0 6px 0 var(--acc)}
 body[data-scr=reveal] .win,body[data-scr=reveal] .meaning{color:var(--r)}
 body[data-scr=reveal] .lb div:first-child{background:var(--acc);color:#0A2C22}
 @keyframes rv{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
@@ -93,3 +93,11 @@ body[data-scr=setup] .sec .ghost{color:var(--fg);border-color:var(--fg)}
 body[data-scr=setup] .sec .lbl,body[data-scr=setup] .sec .chk,body[data-scr=setup] .sec .field,body[data-scr=setup] .sec .toggles{color:var(--fg)}
 body[data-scr=setup] .sec .static{background:#fff;color:var(--fg);border:1.5px solid rgba(16,59,45,.25)}
 body[data-scr=setup] .sec .lbl{opacity:.8}
+
+/* No scrolling on any projected screen */
+body.ovl{overflow:hidden}
+#ln .ovw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8vh;width:100%}
+#ln{overflow:hidden}
+
+/* Projected screens never scroll. The playbook (a printable document) and setup forms still can. */
+body[data-scr=play]:not([data-doc]),body[data-scr=reveal]:not([data-doc]),body[data-scr=result]:not([data-doc]){overflow:hidden;height:100dvh}

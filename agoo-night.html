@@ -59,9 +59,9 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .lb{display:flex;flex-direction:column;gap:.6rem;width:min(820px,94vw)}
 .lb div{display:flex;justify-content:space-between;gap:1rem;background:var(--n2);border-radius:8px;padding:.7rem 1.2rem;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.9rem)}
 .lb div:first-child{background:var(--y);color:var(--n)}
-</style><link rel="stylesheet" href="assets/night-theme.css"></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
-<header><b class="brand">Agoo</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<header><b class="brand">Agoo</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>
 <nav id="dock" aria-label="Host controls"></nav>
 <script>
@@ -159,7 +159,7 @@ function tick(){var R=S.run;if(!R)return;
 document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON"||SCREEN)return;
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
 window.addEventListener("storage",function(e){if(e.key!==KEY||!SCREEN)return;load();render();});
-load();
+load();window.GCGR&&GCGR.fill(S,{all:1});
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||SCREEN)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 if(!SCREEN&&S.run&&(S.run.ph==="rev")){S.run.di++;S.run.ph="card";S.run.paused=false;S.run.endsAt=Date.now()+CARDMS;save();}
 if(!SCREEN&&S.run&&S.run.ph==="card"&&!S.run.paused&&S.run.endsAt<Date.now()){S.run.endsAt=Date.now()+CARDMS;save();}

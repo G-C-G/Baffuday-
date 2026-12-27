@@ -91,9 +91,9 @@ textarea{min-height:11rem;resize:vertical;line-height:1.5}
 /* ---- projector view: audience only, no controls */
 .aud .hostonly,.aud #dock,.aud .row button,.aud .row .btn{display:none!important}
 .aud main{padding-bottom:2.4rem}
-</style><link rel="stylesheet" href="assets/night-theme.css"></head>
+</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
-<header><b class="brand">Stop and Pose</b><div class="rpill" id="rc"></div><img src="assets/gcg-logo.png" alt=""></header>
+<header><b class="brand">Stop and Pose</b><div class="rpill" id="rc"></div></header>
 <div id="steps"></div>
 <main id="m"></main>
 <nav id="dock" class="hostonly" aria-label="Host controls"></nav>
@@ -285,7 +285,7 @@ document.addEventListener("keydown",function(e){
   if(e.key===" "||e.key==="Enter"){e.preventDefault();mainAction();}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}
 });
-load();if(S.cfg.pv!==DEF_V){S.cfg.poses=DEF_POSES;S.cfg.shufP=true;S.cfg.pv=DEF_V;S.run=null;save();}
+load();window.GCGR&&GCGR.fill(S,{all:1,bride:1});if(S.cfg.pv!==DEF_V){S.cfg.poses=DEF_POSES;S.cfg.shufP=true;S.cfg.pv=DEF_V;S.run=null;save();}
 if(S.run&&!S.run.marks)S.run=null;if(S.run&&S.run.phase==="snap")S.run.phase="freeze";
 (function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m||AUD)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));["names","bride","poses","points","auto","shufN","shufP","dmin","dmax"].forEach(function(k){if(o[k]!==undefined)S.cfg[k]=o[k];});S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();

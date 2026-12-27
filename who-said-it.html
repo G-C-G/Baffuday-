@@ -59,7 +59,8 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 "use strict";
 /* The answers are NOT in this page. The host loads a cards file (made from the onboarding answers) and it stays on this device. */
 var KEY="gcg-ws-v1",TEST=/[?&]test\b/.test(location.search);
-var S={cfg:{names:"",count:10},cards:[],run:null};
+var S={cfg:{names:"",count:10,bride:""},cards:[],run:null};
+function B(){return (S.cfg.bride||"").trim()||"the bride";}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -76,12 +77,11 @@ function snap(){var R=S.run;R.hist.push(JSON.stringify({step:R.step,ok:R.ok}));i
 function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.step=c.step;R.ok=c.ok;save();render();}
 function go(n){snap();S.run.step=n;save();render();}
 function restart(){if(!confirm("Restart this game? Names and the cards file stay. Scores are cleared and the cards are reshuffled."))return;S.run=fresh();save();render();}
-function tally(){var R=S.run,t={};names().forEach(function(n){t[n]=0;});Object.keys(R.ok).forEach(function(i){if(R.step>2*(+i)+1)(R.ok[i]||[]).forEach(function(n){if(t[n]!==undefined)t[n]++;});});return t;}
-function board(){var t=tally();return names().map(function(n){return {n:n,w:t[n]};}).sort(function(a,b){return b.w-a.w||a.n.localeCompare(b.n);});}
+function score(){var R=S.run,c=0;Object.keys(R.ok).forEach(function(i){if(R.step>2*(+i)+1&&R.ok[i]===true)c++;});return c;}
 function cont(label){return '<div class="row"><button class="cta" id="nx">'+label+'</button></div>';}
 function setup(m){var c=S.cfg;m.className="top";
   m.innerHTML='<div class="panel"><div class="kick">Before everyone starts playing</div><h1 class="sub">Set up the game</h1>'+
-  '<label for="nm">Everyone playing, including the bride (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
+  '<label for="br">Who is guessing (the bride). Only she guesses.</label><input id="br" value="'+esc(c.bride||"")+'"><label for="nm">The bridesmaids who wrote the answers (one name per line)</label><textarea id="nm" placeholder="One name per line">'+esc(c.names)+'</textarea>'+
   '<label for="ct">How many cards to play</label><input id="ct" type="number" min="1" max="60" value="'+esc(c.count)+'">'+
   '<label for="cf">The cards file</label><input id="cf" type="file" accept=".json,.txt,application/json,text/plain"><label for="cl" class="note">Or paste the cards here</label><textarea id="cl" style="min-height:4rem;font-size:.8rem" placeholder="[ {&quot;c&quot;:&quot;Warning label&quot;,&quot;t&quot;:&quot;...&quot;,&quot;w&quot;:&quot;Name&quot;} ]"></textarea>'+
   '<div class="note" id="sn"></div><div class="err" id="er"></div><div class="row" style="justify-content:flex-start"><button class="cta" id="go">Start game</button></div></div>';
@@ -90,8 +90,8 @@ function setup(m){var c=S.cfg;m.className="top";
   $("cf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){take(String(rd.result));};rd.readAsText(f);};
   $("cl").oninput=function(){if($("cl").value.trim())take($("cl").value);};
   upd();
-  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.count=+$("ct").value||10;$("er").textContent="";
-    if(names().length<2){$("er").textContent="Add at least 2 names.";return;}
+  $("go").onclick=function(){S.cfg.names=$("nm").value;S.cfg.bride=$("br").value.trim();S.cfg.count=+$("ct").value||10;$("er").textContent="";
+    if(!S.cfg.bride){$("er").textContent="Add the name of the bride.";return;}
     if(!S.cards.length){$("er").textContent="Load the cards file first.";return;}
     S.run=fresh();save();render();};}
 function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");
@@ -100,31 +100,31 @@ function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute
   $("rc").textContent=final?"The result":"Card "+(i+1)+" of "+n;
   if(!final){var cd=R.deck[i];
     if(ph===0){
-      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote'+(cd.x&&cd.x.length?" sm":"")+'">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="instr">Who said it? Everyone gets one guess. Say it out loud on three.</div>'+cont("Reveal who said it");
+      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote'+(cd.x&&cd.x.length?" sm":"")+'">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="instr">Who said it? <b>'+esc(B())+'</b> guesses. Everyone else, keep quiet.</div>'+cont("Reveal who said it");
     }else{
-      var au=authors(cd),ok=R.ok[i]||[],gs=names().filter(function(x){return !isAuthor(cd,x);});
-      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote sm">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="kick">Said by</div><div class="win">'+esc(au.join(" & "))+'</div>'+(au.length>1?'<div class="note">They all said it, so a guess of any of them counts.</div>':"")+'<div class="instr">Who got it right? Tap their names.</div><div class="tg">'+gs.map(function(x){return '<button data-g="'+esc(x)+'" class="'+(ok.indexOf(x)>-1?"on":"")+'">'+esc(x)+'</button>';}).join("")+'</div><div class="chips">'+board().map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.w+'</span>';}).join("")+'</div>'+cont(i===n-1?"See the result":"Next card");
+      var au=authors(cd);
+      html='<div class="ctx">'+esc(cd.c||"Card")+'</div><div class="quote sm">“'+esc(cd.t)+'”</div>'+alsoHtml(cd)+'<div class="kick">Said by</div><div class="win">'+esc(au.join(" & "))+'</div>'+(au.length>1?'<div class="note">They all said it, so a guess of any of them counts.</div>':"")+'<div class="instr">Did '+esc(B())+' get it?</div><div class="tg"><button data-g="1" class="'+(R.ok[i]===true?"on":"")+'">She got it</button><button data-g="0" class="'+(R.ok[i]===false?"on":"")+'">Not this time</button></div><div class="chips"><span class="chip">'+esc(B())+' · '+score()+' right so far</span></div>'+cont(i===n-1?"See the result":"Next card");
     }
   }else{
-    var b=board(),top=b[0]?b[0].w:0,tied=b.filter(function(x){return x.w===top;});
-    html='<div class="kick">Who knows them best</div><div class="win">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & ")):"Nobody scored")+'</div><div class="lb">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.w+(x.w===1?" right":" right")+'</span></div>';}).join("")+'</div><div class="row"><button class="ghost" id="rn">Back to the night</button></div>';
+    var sc=score();
+    html='<div class="kick">How well '+esc(B())+' knows her girls</div><div class="win">'+sc+' of '+n+'</div><div class="note">'+(sc===n?"A perfect score.":sc>=Math.ceil(n*0.7)?"She knows them.":sc>=Math.ceil(n*0.4)?"Not bad at all.":"Time to spend more time with them.")+'</div><div class="row"><button class="ghost" id="rn">Back to the night</button></div>';
   }
   m.innerHTML=html;dockRender();bind();syncNight(final);}
 function dockRender(){var d=$("dock"),R=S.run;d.innerHTML='<button class="ghost" id="bk"'+(R.hist.length?"":" disabled")+'>Back</button><button class="ghost" id="rg">Restart this game</button><button class="ghost" id="es">Edit setup</button><button class="ghost" id="nt">The night</button>';
   $("bk").onclick=back;$("rg").onclick=restart;$("es").onclick=function(){S.run=null;save();render();};$("nt").onclick=function(){location.href="bridal-night.html";};}
 function bind(){var R=S.run,i=Math.floor(R.step/2),nx=$("nx");
   if(nx)nx.onclick=function(){go(R.step+1);};
-  document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){var nm=b.getAttribute("data-g");snap();var a=R.ok[i]||[],k=a.indexOf(nm);if(k>-1)a.splice(k,1);else a.push(nm);R.ok[i]=a;save();render();};});
+  document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-g")==="1";snap();if(R.ok[i]===v)delete R.ok[i];else R.ok[i]=v;save();render();};});
   var rn=$("rn");if(rn)rn.onclick=function(){location.href="bridal-night.html";};}
 function syncNight(final){try{var N=JSON.parse(localStorage.getItem("gcg-night-v1"))||{games:{}};
-  if(final&&S.run){var b=board(),top=b.length?b[0].w:0;N.games["who-said-it"]={title:"Who said it?",at:Date.now(),winners:top>0?b.filter(function(x){return x.w===top;}).map(function(x){return x.n;}):[],board:b.map(function(x){return {n:x.n,total:x.w};})};}
+  if(final&&S.run){N.games["who-said-it"]={title:"Who said it?",at:Date.now(),winners:[],board:[],solo:{n:B(),score:score(),of:S.run.deck.length}};}
   else delete N.games["who-said-it"];
   localStorage.setItem("gcg-night-v1",JSON.stringify(N));}catch(e){}}
 document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="BUTTON")return;
   if(e.key===" "||e.key==="Enter"){var nx=$("nx");if(nx){e.preventDefault();nx.click();}}
   if(e.key==="ArrowLeft"){e.preventDefault();back();}});
-load();window.GCGR&&GCGR.fill(S,{all:1});
-(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
+load();window.GCGR&&GCGR.fill(S,{bride:1});
+(function(){var m=/^#c=(.+)$/.exec(location.hash||"");if(!m)return;try{var o=JSON.parse(decodeURIComponent(atob(m[1])));if(o.names!==undefined)S.cfg.names=o.names;if(o.bride)S.cfg.bride=o.bride;S.run=null;save();history.replaceState(null,"",location.pathname+location.search);}catch(e){}})();
 render();
 if(TEST)window.__ws={S:function(){return S;}};
 })();

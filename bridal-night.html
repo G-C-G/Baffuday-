@@ -46,7 +46,7 @@ var KEY="gcg-night-v1";
 var GAMES=[
  {id:"stop-and-pose",title:"Stop and Pose",href:"stop-and-pose.html",what:"Freeze poses. The photographer scores everyone out of 5."},
  {id:"agoo",title:"Agoo",href:"agoo-night.html",what:"Teams of three. The guessing game, built around the bride."},
- {id:"who-said-it",title:"Who said it?",href:"who-said-it.html",what:"Match the answer to the bridesmaid who wrote it."},
+ {id:"who-said-it",title:"Who said it?",href:"who-said-it.html",what:"The bride guesses which bridesmaid wrote each answer."},
  {id:"worst-advice",title:"Worst Advice",href:"worst-advice.html",what:"Everyone gives the worst advice. The bride scores every answer out of 10. A loud finish."},
  {id:"know-the-bride",title:"The Support System",href:"bride-game.html",what:"What does she need from her people? Real life and in an ideal world."}];
 function bn(){try{var o=JSON.parse(localStorage.getItem("gcg-ks-v1"));var b=o&&o.cfg&&o.cfg.bride;return b&&b!=="the bride"?b:"";}catch(e){return "";}}
@@ -56,13 +56,13 @@ var RUNKEY={"stop-and-pose":"gcg-sp-v1","know-the-bride":"gcg-ks-v1","worst-advi
 function prog(id){try{var o=JSON.parse(localStorage.getItem(RUNKEY[id]));var R=o&&o.run;return R&&R.rounds?{i:R.i+1,n:R.rounds.length,fin:R.phase==="final"}:null;}catch(e){return null;}}
 function dropRun(id){try{var k=RUNKEY[id];if(!k)return;var o=JSON.parse(localStorage.getItem(k));if(o){o.run=null;localStorage.setItem(k,JSON.stringify(o));}}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{}};}catch(e){return {games:{}};}}
-var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"Guess which bridesmaid wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
+var LEAD={"stop-and-pose":"Freeze in ridiculous poses. Everyone gets scored.","agoo":"Guess the word. The bridal deck.","who-said-it":"The bride guesses who wrote each answer.","know-the-bride":"What does she need from her people? Real life and in an ideal world.","worst-advice":"Give the worst advice. The bride scores it."};
 function BS(){var b=bride();return (b?b+"'s":"The")+" Bridal Shower";}
 try{document.title=(function(){var b=localStorage.getItem("gcg-night-bride-v1");return (b?b+"'s":"The")+" Bridal Shower";})();}catch(e){}
 function bride(){var b=bn();if(b)return b;try{return localStorage.getItem("gcg-night-bride-v1")||"";}catch(e){return "";}}
 var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyone else gets a pose.","Music plays. When it stops, freeze.","The photographer scores every pose out of 5."],
  "agoo":["Teams of about three, shuffled by the game.","One person guesses. The team explains. 45 seconds a card.","Say Agoo to skip. Faster and fewer skips score more."],
- "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Everyone guesses who wrote it.","One point for each right guess."],
+ "who-said-it":["Each card is something a bridesmaid wrote about herself or the bride.","Only the bride guesses who wrote it.","Her score is how many she gets right."],
  "worst-advice":["A situation appears. Every bridesmaid gives the worst advice she can.","The bride scores every answer out of 10 and crowns a winner each round (+5).","Most points at the end wins."],
  "know-the-bride":["The bride answered privately before tonight. Nobody has seen it.","Bridesmaids guess her priorities and her answers on paper.","Real life, then in an ideal world. The playbook is the prize."]};
 var ACC={"stop-and-pose":"#E9805F","agoo":"#E7B93E","who-said-it":"#A9C8A6","worst-advice":"#D9A0A6","know-the-bride":"#D8BE82"};
@@ -108,7 +108,7 @@ function draw(){document.title=BS();var N=load(),wins={},out='<div class="k">'+e
  GAMES.forEach(function(g,i){var r=N.games[g.id],pg=prog(g.id);
   if(r){(r.winners||[]).forEach(function(n){wins[n]=(wins[n]||0)+1;});}
   out+='<div class="g'+(!r&&!g.href?" soon":"")+'"><div class="t"><h2>'+(i+1)+'. '+esc(gt(g))+'</h2>'+(g.href?'<span class="row2">'+(pg&&!pg.fin?'<a class="btn" href="'+g.href+'">Continue</a>':'<button data-pl="'+g.id+'">'+(r?"Play again":"Play")+'</button>')+((r||pg)?'<button class="gh" data-rs="'+g.id+'">Restart this game</button>':"")+'</span>':'<span class="m">Coming next</span>')+'</div><div class="m">'+esc(g.what)+(pg&&!pg.fin?' · In progress: round '+pg.i+' of '+pg.n:"")+'</div>';
-  if(r){out+='<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>'+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
+  if(r){out+=(r.solo?'<div class="w"><b>'+esc(r.solo.n)+'</b> got '+r.solo.score+' of '+r.solo.of+'</div>':'<div class="w">Winner: <b>'+(r.winners&&r.winners.length?esc(r.winners.join(" & ")):"No scores given")+'</b></div>')+(r.photo?'<div class="m">Photo of the night: '+esc(r.photo.pose)+', taken by '+esc(r.photo.by)+'</div>':"")+(r.board||[]).map(function(x){return '<div class="row"><span>'+esc(x.n)+'</span><span>'+(x.avg!==undefined?x.avg.toFixed(1)+' avg · ':"")+x.total+' pts</span></div>';}).join("");}
   out+='</div>';});
  var wn=Object.keys(wins).sort(function(a,b){return wins[b]-wins[a]||a.localeCompare(b);});
  if(wn.length)out+='<div class="g"><div class="k">Game wins so far</div><div class="tally">'+wn.map(function(n){return '<span>'+esc(n)+' · '+wins[n]+'</span>';}).join("")+'</div></div>';

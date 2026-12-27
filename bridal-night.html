@@ -55,6 +55,14 @@ button.gh{background:transparent;color:var(--y);border:1px solid var(--y)}
 #ln .orn{display:flex;align-items:center;gap:1.4vw;width:min(520px,52vw)}
 #ln .orn i{flex:1;height:2px;background:linear-gradient(90deg,rgba(245,155,190,0),#F59BBE)}#ln .orn i:last-child{background:linear-gradient(90deg,#F59BBE,rgba(245,155,190,0))}
 #ln .orn b{width:1.3vh;height:1.3vh;min-width:9px;min-height:9px;background:#D6407F;transform:rotate(45deg)}
+#ln.cover .ovw{position:relative;z-index:1}
+#ln .bl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#ln .bl i{position:absolute;left:var(--x);bottom:-26vh;width:calc(var(--s)*1vh);height:calc(var(--s)*1.24vh);border-radius:50% 50% 47% 47%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 7%,var(--c) 34%,var(--c2) 135%);box-shadow:inset -.5vh -.7vh 1.2vh rgba(122,29,71,.1),0 .4vh 1.4vh rgba(122,29,71,.14);animation:balloon var(--t) linear infinite;animation-delay:var(--d);opacity:.95}
+#ln .bl i::before{content:"";position:absolute;left:50%;bottom:-.9vh;width:1.1vh;height:1.1vh;margin-left:-.55vh;background:var(--c2);clip-path:polygon(50% 0,100% 100%,0 100%)}
+#ln .bl i::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:11vh;margin-left:-.75px;margin-top:.2vh;background:linear-gradient(rgba(122,29,71,.35),rgba(122,29,71,0));transform-origin:top;animation:string 3.4s ease-in-out infinite alternate}
+@keyframes balloon{0%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(2.2vw,-36vh) rotate(3deg)}50%{transform:translate(-1.6vw,-72vh) rotate(-3deg)}75%{transform:translate(2vw,-108vh) rotate(3deg)}100%{transform:translate(0,-150vh) rotate(-2deg)}}
+@keyframes string{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){#ln .bl i,#ln .bl i::after{animation:none}#ln .bl i{bottom:14vh}}
 #ln .startbtn{position:fixed;right:4vw;bottom:5vh;font-size:clamp(14px,1.15vw,20px);letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.85em 1.7em;background:#7A1D47;color:#FFF3E8;border:0;border-radius:999px;cursor:pointer;box-shadow:0 .6vh 2vh rgba(122,29,71,.3);z-index:2}
 #ln .startbtn:hover{background:#93305D}
 #ln.cover input{background:#fff;color:#7A1D47;border:1.5px solid #F59BBE}
@@ -89,7 +97,8 @@ var HOW={"stop-and-pose":["One person is the photographer and the judge. Everyon
 var ACC={"stop-and-pose":"#FF9E8B","agoo":"#FFD7A0","who-said-it":"#FFC2D9","worst-advice":"#FFE0E9","know-the-bride":"#F3A6C6"};
 function ov(h){var L=document.getElementById("ln");L.innerHTML='<div class="ovw">'+h+'</div>';L.className="on ivory";document.body.classList.add("ovl");L.style.setProperty("--acc",window.__acc||"#F3A6C6");window.__acc="";L.scrollTop=0;return L;}
 function cover(){var nm=bride();document.title=BS();
- var L=ov('<div class="orn"><i></i><b></b><i></i></div><h1 class="cvt">'+(nm?'<span class="cvn">'+esc(nm)+"'s</span> ":'<span class="cvn">The</span> ')+'<i>Bridal Shower</i></h1><div class="orn"><i></i><b></b><i></i></div>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name" aria-label="The bride\'s name">')+'<button class="startbtn" id="c1">Start playing</button>');
+ var BL=[[4,11,19,0,"#FFFFFF","#F6D9E4"],[12,7,23,6,"#F59BBE","#D6407F"],[20,9,27,13,"#FFE9CF","#F2CFA6"],[30,6,21,3,"#FFC7DA","#E88DB0"],[41,8,26,9,"#FFFFFF","#F6D9E4"],[57,6,22,15,"#F59BBE","#D6407F"],[66,10,25,2,"#FFE9CF","#F2CFA6"],[76,7,20,11,"#FFFFFF","#F6D9E4"],[84,9,28,5,"#FFC7DA","#E88DB0"],[92,11,24,16,"#F59BBE","#D6407F"],[48,5,30,19,"#FFE9CF","#F2CFA6"],[72,5,29,8,"#FFC7DA","#E88DB0"]].map(function(b){return '<i style="--x:'+b[0]+'%;--s:'+b[1]+';--t:'+b[2]+'s;--d:-'+b[3]+'s;--c:'+b[4]+';--c2:'+b[5]+'"></i>';}).join("");
+ var L=ov('<div class="bl" aria-hidden="true">'+BL+'</div><div class="orn"><i></i><b></b><i></i></div><h1 class="cvt">'+(nm?'<span class="cvn">'+esc(nm)+"'s</span> ":'<span class="cvn">The</span> ')+'<i>Bridal Shower</i></h1><div class="orn"><i></i><b></b><i></i></div>'+(nm?'':'<input id="bn" type="text" placeholder="The bride\'s name" aria-label="The bride\'s name">')+'<button class="startbtn" id="c1">Start playing</button>');
  L.classList.add("cover");
  document.getElementById("c1").onclick=function(){var i=document.getElementById("bn");if(i&&i.value.trim()){try{localStorage.setItem("gcg-night-bride-v1",i.value.trim());}catch(e){}}L.classList.remove("cover");outline();};}
 function outline(){

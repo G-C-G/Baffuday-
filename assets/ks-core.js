@@ -1,7 +1,7 @@
 /* Know the bride: shared content and sealing. No names in here on purpose: names come from the link. */
 (function(){
 "use strict";
-var KS={cv:3,
+var KS={cv:4,scItem:[4,5,0,1,3,2,6,7,8,9],
  items:[
   {s:"Photographer late",t:"The photographer is late or missing"},
   {s:"Programme far behind",t:"The wedding programme is running significantly behind"},

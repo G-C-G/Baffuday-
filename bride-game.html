@@ -77,7 +77,7 @@ input[type=file]{font:inherit;color:var(--yl);width:100%}
 .pb .card h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.5rem,1.9vw,2.3rem)}
 .print-owner{display:none}@media print{.print-owner{display:block;font-weight:700}}.bar{height:.5rem;background:rgba(232,217,181,.2);border-radius:3px;flex:1;min-width:4rem}.bar i{display:block;height:100%;background:var(--g);border-radius:3px}
 @media print{body{background:#fff;color:#111}header,#dock,.noprint{display:none!important}.card,.insight{background:#fff;border:1px solid #bbb;color:#111}main{padding:0;display:block}.kick{color:#555}select{border:1px solid #999}}
-</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
+.gin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;width:100%}.gi{display:flex;align-items:center;gap:.4rem}.gi input{width:100%;min-width:0;font:inherit;font-size:1.1rem;padding:.4rem .5rem;border-radius:6px;border:1px solid var(--g);background:#fff;color:#0A2C22;text-align:center}</style><link rel="stylesheet" href="assets/night-theme.css"><script src="assets/night-roster.js"></script></head>
 <body>
 <header><b class="brand" id="br">The Support System</b><div class="rpill" id="rc"></div></header>
 <main id="m"></main>
@@ -92,7 +92,7 @@ var S={cfg:{names:"",bride:"the bride"},sealed:"",run:null},DATA=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg)S=o;}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.cfg){S=o;if(S.run&&S.run.v!==2)S.run=null;}}catch(e){}}
 function names(){var seen={},out=[];String(S.cfg.names||"").split(/[\n,]/).forEach(function(x){x=x.trim();var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x);}});return out;}
 function B(){return S.cfg.bride||"the bride";}
 function F(t){return KS.fill(t,B());}
@@ -104,41 +104,40 @@ var PLAN=["rank:enter","rank:show","rank:reveal"];
 KS.qs.forEach(function(_,i){PLAN.push("s"+i+":enter","s"+i+":show","s"+i+":reveal");});
 PLAN.push("final","playbook");
 function idx(k){return PLAN.indexOf(k);}
-function fresh(){return {step:0,rank:{},pick:{},cur:null,tmp:[],owners:{},hist:[]};}
+function fresh(){return {v:2,step:0,rank:{},pick:{},cur:null,tmp:[],owners:{},hist:[]};}
 function snap(){var R=S.run;R.hist.push(JSON.stringify({step:R.step,rank:R.rank,pick:R.pick,cur:R.cur,tmp:R.tmp,owners:R.owners}));if(R.hist.length>300)R.hist.shift();}
 function back(){var R=S.run;if(!R||!R.hist.length)return;var c=JSON.parse(R.hist.pop());R.step=c.step;R.rank=c.rank;R.pick=c.pick;R.cur=c.cur;R.tmp=c.tmp;R.owners=c.owners;save();render();}
 function go(n){snap();var R=S.run;R.step=n;R.cur=null;R.tmp=[];save();render();}
 function restart(){if(!confirm("Restart this game? The sealed file and your names stay. All the papers you entered are cleared."))return;S.run=fresh();save();render();}
 /* ---- scoring */
-function pos(o){var p=[];o.forEach(function(it,k){p[it]=k;});return p;}
-function rankPts(g,t){var a=pos(g),b=pos(t),s=0;for(var i=0;i<N;i++){var d=Math.abs(a[i]-b[i]);s+=d===0?3:(d===1?1:0);}return s;}
+/* Round 1: each bridesmaid guesses the bride's 0-10 rating for every situation. Exact = 3 points, one away = 1. */
+function ratePts(g,t){var s=0;for(var i=0;i<N;i++){var d=Math.abs(g[i]-t[i]);s+=d===0?3:(d===1?1:0);}return s;}
 function totals(){var R=S.run,nm=names(),out={};nm.forEach(function(n){out[n]={rank:0,sc:0,rl:0,iw:0,t:0};});if(!DATA)return out;
-  if(R.step>=idx("rank:reveal"))nm.forEach(function(n){if(R.rank[n])out[n].rank=rankPts(R.rank[n],DATA.rank);});
+  if(R.step>=idx("rank:reveal"))nm.forEach(function(n){if(R.rank[n])out[n].rank=ratePts(R.rank[n],DATA.rate);});
   KS.qs.forEach(function(_,i){if(R.step>=idx("s"+i+":reveal"))nm.forEach(function(n){if(R.pick[n]&&R.pick[n][i]===DATA.pick[i]&&DATA.pick[i]>=0){out[n].sc+=3;if(i%2===0)out[n].rl+=3;else out[n].iw+=3;}});});
   nm.forEach(function(n){out[n].t=out[n].rank+out[n].sc;});return out;}
 function board(){var t=totals();return names().map(function(n){return {n:n,r:t[n].rank,s:t[n].sc,rl:t[n].rl,iw:t[n].iw,t:t[n].t};}).sort(function(a,b){return b.t-a.t||a.n.localeCompare(b.n);});}
-function blind(){var R=S.run,nm=names().filter(function(n){return R.rank[n];}),tp=pos(DATA.rank),out=[];
-  for(var i=0;i<N;i++){var avg=0;nm.forEach(function(n){avg+=pos(R.rank[n])[i];});avg=nm.length?avg/nm.length:0;var d=(avg-tp[i]);if(Math.abs(d)>=1.5)out.push({i:i,avg:avg+1,tru:tp[i]+1,d:d});}
+function blind(){var R=S.run,nm=names().filter(function(n){return R.rank[n];}),out=[];
+  for(var i=0;i<N;i++){var avg=0;nm.forEach(function(n){avg+=R.rank[n][i];});avg=nm.length?avg/nm.length:0;var d=avg-DATA.rate[i];if(Math.abs(d)>=2)out.push({i:i,avg:avg,tru:DATA.rate[i],d:d});}
   return out.sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d);});}
 function intensity(){var hi=DATA.rate.filter(function(v){return v>=7;}).length;
-  var low=[];DATA.rank.forEach(function(it,k){if(k>=Math.floor(N/2)&&DATA.rate[it]>=7)low.push(it);});
-  var msg=hi>=Math.ceil(N*.6)?B()+" rated "+hi+" of "+N+" at 7 or more. Treat all of these as priorities. A low place in her list does not mean it does not matter.":(hi===0?B()+" did not rate any of these 7 or more. Few of these would really upset her.":B()+" rated "+hi+" of "+N+" at 7 or more.");
-  return {hi:hi,low:low,msg:msg};}
+  var msg=hi>=Math.ceil(N*.6)?B()+" rated "+hi+" of "+N+" at 7 or more. Treat all of these as priorities.":(hi===0?B()+" did not rate any of these 7 or more. Few of these would really upset her.":B()+" rated "+hi+" of "+N+" at 7 or more.");
+  return {hi:hi,low:[],msg:msg};}
+function byRating(){var o=[];for(var i=0;i<N;i++)o.push(i);return o.sort(function(a,b){return DATA.rate[b]-DATA.rate[a]||a-b;});}
 /* ---- rendering helpers */
 function lab(i){return '<span class="lt">'+LET[i]+'</span>';}
 function itemsCard(){return '<div class="card"><div class="kick">The list</div>'+KS.items.map(function(it,i){return '<div class="it">'+lab(i)+'<span>'+esc(it.t)+'</span></div>';}).join("")+'</div>';}
 function unlockPanel(msg){return '<div class="panel" style="align-items:center;text-align:center"><div class="kick">Sealed</div><div class="sub">'+esc(B())+', open your answers</div><div class="instr">Type your passphrase. Nothing is shown to the room until you press continue on each question.</div><input id="pw" type="password" autocomplete="off" style="max-width:22rem"><div class="err" id="er">'+(msg||"")+'</div><button class="cta" id="ul">Unlock</button></div>';}
 function bindUnlock(){var u=$("ul");if(!u)return;var f=function(){var pw=$("pw").value;if(!pw)return;u.disabled=true;$("er").textContent="Opening...";
-  KS.unseal(S.sealed,pw).then(function(d){if(d.cv!==KS.cv){u.disabled=false;$("er").textContent="This file was made for a different version of the questions.";return;}DATA=d;render();}).catch(function(){u.disabled=false;$("er").textContent="That did not open it. Try again.";});};
+  KS.unseal(S.sealed,pw).then(function(d){if(d.cv!==KS.cv||!Array.isArray(d.rate)||d.rate.length!==N){u.disabled=false;$("er").textContent="This file was made for a different version of the questions.";return;}DATA=d;render();}).catch(function(){u.disabled=false;$("er").textContent="That did not open it. Try again.";});};
   u.onclick=f;$("pw").onkeydown=function(e){if(e.key==="Enter")f();};$("pw").focus();}
 function cont(label,en){return '<div class="row"><button class="cta" id="nx"'+(en===false?" disabled":"")+'>'+(label||"Continue")+'</button></div>';}
 function cell(cls,html){return '<div class="c '+cls+'">'+html+'</div>';}
-function rankGrid(reveal){var R=S.run,nm=names(),cols=nm.length+1+(reveal?1:0);var h='<div class="gt" style="grid-template-columns:3rem repeat('+(cols-1)+',minmax(0,1fr))">'+cell("h","")+(reveal?cell("h sa",esc(B())):"")+nm.map(function(n){return cell("h",esc(n));}).join("");
-  var tp=reveal?pos(DATA.rank):null;
-  for(var k=0;k<N;k++){h+=cell("rk",k+1);
-    if(reveal){var ti=DATA.rank[k];h+=cell("sa","<b>"+LET[ti]+"</b> "+esc(KS.items[ti].s)+'<span class="rate">'+DATA.rate[ti]+'/10</span>');}
-    nm.forEach(function(n){var it=R.rank[n]?R.rank[n][k]:null;if(it===null||it===undefined){h+=cell("","");return;}var cl="";if(reveal){var d=Math.abs(tp[it]-k);cl=d===0?"ex":(d===1?"ne":"");}h+=cell(cl,"<b>"+LET[it]+"</b> "+esc(KS.items[it].s));});}
-  if(reveal){h+=cell("pts","")+cell("pts","Points")+nm.map(function(n){return cell("pts",R.rank[n]?rankPts(R.rank[n],DATA.rank):"-");}).join("");}
+function rankGrid(reveal){var R=S.run,nm=names(),cols=nm.length+1+(reveal?1:0);var h='<div class="gt" style="grid-template-columns:minmax(0,2.4fr) repeat('+(cols-1)+',minmax(0,1fr))">'+cell("h","")+(reveal?cell("h sa",esc(B())):"")+nm.map(function(n){return cell("h",esc(n));}).join("");
+  for(var i=0;i<N;i++){h+=cell("rk","<b>"+LET[i]+"</b> "+esc(KS.items[i].s));
+    if(reveal)h+=cell("sa","<b>"+DATA.rate[i]+"</b>/10");
+    nm.forEach(function(n){var g=R.rank[n]?R.rank[n][i]:null;if(g===null||g===undefined){h+=cell("","");return;}var cl="";if(reveal){var d=Math.abs(g-DATA.rate[i]);cl=d===0?"ex":(d===1?"ne":"");}h+=cell(cl,"<b>"+g+"</b>");});}
+  if(reveal){h+=cell("pts","Points")+cell("pts","")+nm.map(function(n){return cell("pts",R.rank[n]?ratePts(R.rank[n],DATA.rate):"-");}).join("");}
   return h+'</div>';}
 function scoreRow(){var b=board();return '<div class="row noprint">'+b.map(function(x){return '<span class="chip">'+esc(x.n)+' · '+x.t+'</span>';}).join("")+'</div>';}
 /* ---- screens */
@@ -158,21 +157,21 @@ function setup(m){var c=S.cfg;m.className="top";
 function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute("data-scr",R?"play":"setup");$("br").textContent=(S.cfg.bride&&S.cfg.bride!=="the bride")?S.cfg.bride+"'s Support System":"The Support System";
   if(!R){$("rc").textContent="";$("dock").innerHTML="";setup(m);return;}
   var key=PLAN[R.step],nm=names(),part=key.split(":"),sidx=/^s\d+$/.test(part[0])?+part[0].slice(1):-1;
-  $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · The ranking":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
+  $("rc").textContent=key==="final"||key==="playbook"?"":(part[0]==="rank"?"Part 1 · How strongly she feels":"Scenario "+KS.qs[sidx].n+" of "+(SC/2)+" · "+KS.qs[sidx].kl);
   document.body.toggleAttribute("data-doc",key==="playbook");document.body.setAttribute("data-scr",(key==="final"||key==="playbook")?"result":((part[1]==="reveal"||key==="rank:reveal")?"reveal":"play"));var html="",needData=(part[1]==="reveal"||key==="final"||key==="playbook")&&!DATA;
   if(needData){m.innerHTML=unlockPanel("");dockRender();bindUnlock();return;}
   if(key==="rank:enter"){
     var done=nm.every(function(n){return R.rank[n];});
+    var okT=function(){var t=R.tmp;if(!t||t.length!==N)return false;for(var i=0;i<N;i++){if(typeof t[i]!=="number")return false;}return true;};
     var rows=nm.map(function(n){
-      if(R.cur===n){var seq=R.tmp.map(function(i,k){return (k+1)+LET[i];}).join(" ");
-        return '<div class="who"><b>'+esc(n)+'</b><span class="seq">'+(seq||"Tap their order, first is most upsetting")+'</span><span style="flex-basis:100%"></span>'+KS.items.map(function(_,i){return '<button class="ltr'+(R.tmp.indexOf(i)>-1?" on":"")+'" data-l="'+i+'"'+(R.tmp.indexOf(i)>-1?" disabled":"")+'>'+LET[i]+'</button>';}).join("")+'<button class="ghost" id="tu"'+(R.tmp.length?"":" disabled")+'>Undo</button><button id="lk"'+(R.tmp.length===N?"":" disabled")+'>Lock this paper</button></div>';}
+      if(R.cur===n){return '<div class="who"><b>'+esc(n)+'</b><span class="seq">Type her guess, 0 to 10, for each one</span><span style="flex-basis:100%"></span><div class="gin">'+KS.items.map(function(it,i){return '<label class="gi"><span class="lt">'+LET[i]+'</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-g="'+i+'" value="'+(typeof R.tmp[i]==="number"?R.tmp[i]:"")+'"></label>';}).join("")+'</div><button id="lk"'+(okT()?"":" disabled")+'>Lock this paper</button></div>';}
       return '<div class="who"><b>'+esc(n)+'</b>'+(R.rank[n]?'<span class="st">Locked ✓</span>':'<button class="ghost" data-e="'+esc(n)+'"'+(R.cur?" disabled":"")+'>Enter paper</button>')+'</div>';}).join("");
-    html='<div class="kick">Part 1 · The ranking</div><h2 class="title">What would upset '+esc(B())+' the most?</h2><div class="instr">Rank all '+N+' on paper: 1 is the one that would upset her or leave her feeling least supported the most. No talking. No changing it once it is handed in.</div><div class="two">'+itemsCard()+'<div class="card"><div class="kick">Papers</div>'+rows+'</div></div>'+cont("Show everyone\'s papers",done);
+    html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">How much would each one upset '+esc(B())+'?</h2><div class="instr">Guess her rating out of 10 for all '+N+' on paper. 0 means it would not bother her, 10 means it would really upset her. Exactly right scores 3, one away scores 1. No talking. No changing it once it is handed in.</div><div class="two">'+itemsCard()+'<div class="card"><div class="kick">Papers</div>'+rows+'</div></div>'+cont("Show everyone\'s papers",done);
   }else if(key==="rank:show"){
-    html='<div class="kick">Part 1 · The ranking</div><h2 class="title">Here is how we all ranked it</h2>'+rankGrid(false)+'<div class="instr">Locked in. Ready to see what '+esc(B())+' really said?</div>'+cont("Reveal "+B()+"\'s answers");
+    html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">Here is what we all guessed</h2>'+rankGrid(false)+'<div class="instr">Locked in. Ready to see what '+esc(B())+' really rated?</div>'+cont("Reveal "+B()+"\'s ratings");
   }else if(key==="rank:reveal"){
     var it=intensity(),bl=blind();
-    html='<div class="kick">Part 1 · The ranking</div><h2 class="title">'+esc(B())+'\'s real order</h2>'+rankGrid(true)+'<div class="insight"><b>How strongly she feels.</b> '+esc(it.msg)+(it.low.length?' Low in her list but still 7 or more: '+it.low.map(function(i){return esc(KS.items[i].s)+" ("+DATA.rate[i]+")";}).join(", ")+'.':"")+'</div>'+
+    html='<div class="kick">Part 1 · How strongly she feels</div><h2 class="title">'+esc(B())+'\'s real ratings</h2>'+rankGrid(true)+'<div class="insight"><b>How strongly she feels.</b> '+esc(it.msg)+'</div>'+
       '<div class="insight"><b>Where we are all wrong.</b> '+(bl.length?bl.slice(0,4).map(function(b){return esc(KS.items[b.i].s)+": we said about "+Math.round(b.avg)+", she said "+b.tru;}).join(" · "):"No big blind spots. We read her well here.")+'</div>'+scoreRow()+cont("On to the scenarios");
   }else if(sidx>=0&&part[1]==="enter"){
     var sc=KS.qs[sidx],dn=nm.every(function(n){return R.pick[n]&&R.pick[n][sidx]!==undefined;});
@@ -186,7 +185,7 @@ function render(){var m=$("m"),R=S.run;m.className="";document.body.setAttribute
     html='<div class="kick">Scenario '+KS.qs[sidx].n+' of '+(SC/2)+' · '+esc(KS.qs[sidx].kl)+'</div><h2 class="title">'+esc(F(sc3.t))+'</h2><div class="two" style="grid-template-columns:1fr">'+sc3.o.map(function(o,j){var who=nm.filter(function(n){return R.pick[n]&&R.pick[n][sidx]===j;});return '<div class="opt '+(j===ans?"ans":"dim")+'"><span class="lt">'+OL[j]+'</span><div style="flex:1">'+esc(F(o))+(j===ans?' <b style="color:var(--g)">← '+esc(B())+'\'s choice</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+(j===ans?" ✓":"")+'</span>';}).join("")+'</div></div></div>';}).join("")+elseRow(sidx,true)+'</div>'+(nt?'<div class="quote">“'+esc(nt)+'”</div>':"")+dayLine(sidx)+scoreRow()+cont(sidx===SC-1?"See the results":"Next scenario");
   }else if(key==="final"){
     var b=board(),top=b[0]?b[0].t:0,tied=b.filter(function(x){return x.t===top;}),bl2=blind(),it2=intensity();
-    m.className="fin";html='<div class="kick">Who knows '+esc(B())+' best</div><h2 class="title" style="font-size:clamp(2rem,3.2vw,3.8rem)">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"Nobody scored")+'</h2><div class="insight"><b>Real life winner</b> (what she actually wants): '+esc(win("rl"))+' &nbsp;·&nbsp; <b>Ideal world winner</b> (her sense of humour): '+esc(win("iw"))+'</div><div class="lb sm">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.t+' pts <span style="opacity:.7;font-weight:500">('+x.r+' ranking + '+x.rl+' real life + '+x.iw+' ideal world)</span></span></div>';}).join("")+'</div>'+
+    m.className="fin";html='<div class="kick">Who knows '+esc(B())+' best</div><h2 class="title" style="font-size:clamp(2rem,3.2vw,3.8rem)">'+(top>0?esc(tied.map(function(x){return x.n;}).join(" & "))+(tied.length>1?" (tie)":""):"Nobody scored")+'</h2><div class="insight"><b>Real life winner</b> (what she actually wants): '+esc(win("rl"))+' &nbsp;·&nbsp; <b>Ideal world winner</b> (her sense of humour): '+esc(win("iw"))+'</div><div class="lb sm">'+b.map(function(x){return '<div><span>'+esc(x.n)+'</span><span>'+x.t+' pts <span style="opacity:.7;font-weight:500">('+x.r+' ratings + '+x.rl+' real life + '+x.iw+' ideal world)</span></span></div>';}).join("")+'</div>'+
       '<div class="insight"><b>Blind spots.</b> '+(bl2.length?bl2.slice(0,4).map(function(x){return esc(KS.items[x.i].s)+": we said about "+Math.round(x.avg)+", she said "+x.tru;}).join(" · "):"None. We read her well.")+'</div><div class="insight"><b>How strongly she feels.</b> '+esc(it2.msg)+'</div>'+
       (DATA.extra&&DATA.extra.trim()?'<div class="insight"><b>Something she wishes someone had done for her:</b> “'+esc(DATA.extra.trim())+'”</div>':"")+cont("Make the playbook");
   }else if(key==="playbook"){
@@ -204,12 +203,12 @@ function elseRow(si,rev){var R=S.run,nm=names(),who=nm.filter(function(n){return
   return '<div class="opt '+(rev?(own?"ans":"dim"):"")+'"><span class="lt">+</span><div style="flex:1">Something else'+(own?' <b style="color:var(--g)">← '+esc(B())+' wrote her own: “'+esc((DATA.own&&DATA.own[si])||"")+'”</b>':"")+'<div class="chips" style="margin-top:.4rem">'+who.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join("")+'</div></div></div>';}
 function ans(i){return DATA.pick[i]===-1?"Her own: "+((DATA.own&&DATA.own[i])||"(not written)"):F(KS.qs[i].o[DATA.pick[i]]);}
 function playbook(nm){var R=S.run;
-  var rk=DATA.rank.map(function(it,k){var v=DATA.rate[it];return '<div class="it" style="width:100%"><span class="lt">'+(k+1)+'</span><span style="flex:1">'+esc(KS.items[it].t)+'</span><div class="bar"><i style="width:'+(v*10)+'%"></i></div><b>'+v+'/10</b></div>';}).join("");
+  var rk=byRating().map(function(it,k){var v=DATA.rate[it];return '<div class="it" style="width:100%"><span class="lt">'+LET[it]+'</span><span style="flex:1">'+esc(KS.items[it].t)+'</span><div class="bar"><i style="width:'+(v*10)+'%"></i></div><b>'+v+'/10</b></div>';}).join("");
   var sc=KS.scenarios.map(function(s,i){var q=2*i,nt=(DATA.note[q]||"").trim();var own=R.owners[i]||"";
     return '<div class="card"><h3>If: '+esc(F(s.t))+'</h3><div class="note">Matters on: '+esc(DAYL[(DATA.day||[])[i]]||"Both days")+' · Suggested role: '+esc(F(s.role))+'</div><div><b>Do:</b> '+esc(ans(q))+'</div><div class="note"><b>In an ideal world:</b> '+esc(ans(q+1))+'</div>'+(nt?'<div><b>In her words:</b> “'+esc(nt)+'”</div>':"")+'<div class="row noprint" style="justify-content:flex-start"><label class="lbl" for="ow'+i+'">Who owns this?</label><select id="ow'+i+'" data-o="'+i+'" style="max-width:16rem"><option value="">Choose</option>'+nm.map(function(n){return '<option'+(own===n?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select></div>'+'<div class="print-owner">Owner: '+esc(own||"not assigned")+'</div></div>';}).join("");
-  return '<div class="pb"><div class="kick">For both wedding days</div><h2 class="title" style="max-width:none">'+esc(B())+'\'s day-of playbook</h2><div class="card"><h3>What would upset her most, with how strongly</h3>'+rk+'<div class="note">'+esc(intensity().msg)+'</div></div>'+sc+(DATA.extra&&DATA.extra.trim()?'<div class="card"><h3>She wishes someone had…</h3><div>“'+esc(DATA.extra.trim())+'”</div></div>':"")+'<div class="row noprint"><button id="pr">Print or save as PDF</button><button class="ghost" id="cpb">Copy as text</button></div><div class="note noprint" id="cm"></div></div>';}
-function playbookText(){var R=S.run,t=B()+"'S DAY-OF PLAYBOOK\n\nWhat would upset her most (rated out of 10):\n";
-  DATA.rank.forEach(function(it,k){t+=(k+1)+". "+KS.items[it].t+" ("+DATA.rate[it]+"/10)\n";});
+  return '<div class="pb"><div class="kick">For both wedding days</div><h2 class="title" style="max-width:none">'+esc(B())+'\'s day-of playbook</h2><div class="card"><h3>How strongly she feels about each, highest first</h3>'+rk+'<div class="note">'+esc(intensity().msg)+'</div></div>'+sc+(DATA.extra&&DATA.extra.trim()?'<div class="card"><h3>She wishes someone had…</h3><div>“'+esc(DATA.extra.trim())+'”</div></div>':"")+'<div class="row noprint"><button id="pr">Print or save as PDF</button><button class="ghost" id="cpb">Copy as text</button></div><div class="note noprint" id="cm"></div></div>';}
+function playbookText(){var R=S.run,t=B()+"'S DAY-OF PLAYBOOK\n\nHow strongly she feels about each (out of 10, highest first):\n";
+  byRating().forEach(function(it){t+="- "+KS.items[it].t+" ("+DATA.rate[it]+"/10)\n";});
   t+="\n";KS.scenarios.forEach(function(s,i){t+="IF: "+F(s.t)+"\nMATTERS ON: "+(DAYL[(DATA.day||[])[i]]||"Both days")+"\nSUGGESTED ROLE: "+F(s.role)+"\nDO: "+ans(2*i)+"\n";if((DATA.note[2*i]||"").trim())t+='HER WORDS: "'+DATA.note[2*i].trim()+'"\n';t+="IN AN IDEAL WORLD: "+ans(2*i+1)+"\n";t+="OWNER: "+(R.owners[i]||"not assigned")+"\n\n";});
   if((DATA.extra||"").trim())t+="She wishes someone had: "+DATA.extra.trim()+"\n";return t;}
 function dockRender(){var d=$("dock"),R=S.run;if(!R){d.innerHTML="";return;}
@@ -217,10 +216,9 @@ function dockRender(){var d=$("dock"),R=S.run;if(!R){d.innerHTML="";return;}
   $("bk").onclick=back;$("rg").onclick=restart;$("es").onclick=function(){S.run=null;save();render();};}
 function bind(){var R=S.run,nx=$("nx");
   if(nx)nx.onclick=function(){if(!nx.disabled)go(R.step+1);};
-  document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){snap();R.cur=b.getAttribute("data-e");R.tmp=[];save();render();};});
-  document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-l");if(R.tmp.indexOf(i)<0){R.tmp.push(i);save();render();}};});
-  var tu=$("tu");if(tu)tu.onclick=function(){R.tmp.pop();save();render();};
-  var lk=$("lk");if(lk)lk.onclick=function(){if(R.tmp.length!==N)return;snap();R.rank[R.cur]=R.tmp.slice();R.cur=null;R.tmp=[];save();render();};
+  document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){snap();R.cur=b.getAttribute("data-e");R.tmp=[];for(var z=0;z<N;z++)R.tmp.push(null);save();render();};});
+  document.querySelectorAll("[data-g]").forEach(function(inp){inp.oninput=function(){var i=+inp.getAttribute("data-g"),v=inp.value.trim(),n=Number(v);while(R.tmp.length<N)R.tmp.push(null);R.tmp[i]=(v!==""&&isFinite(n)&&n>=0&&n<=10&&n%1===0)?n:null;save();var l=$("lk");if(l)l.disabled=!(R.tmp.length===N&&R.tmp.every(function(x){return typeof x==="number";}));};});
+  var lk=$("lk");if(lk)lk.onclick=function(){if(!(R.tmp.length===N&&R.tmp.every(function(x){return typeof x==="number";})))return;snap();R.rank[R.cur]=R.tmp.slice();R.cur=null;R.tmp=[];save();render();};
   document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-p"),k=p.lastIndexOf(":"),n=p.slice(0,k),j=+p.slice(k+1),si=+PLAN[R.step].split(":")[0].slice(1);snap();R.pick[n]=R.pick[n]||{};R.pick[n][si]=j;save();render();};});
   document.querySelectorAll("[data-o]").forEach(function(s){s.onchange=function(){R.owners[+s.getAttribute("data-o")]=s.value;save();render();};});
   var pr=$("pr");if(pr)pr.onclick=function(){window.print();};

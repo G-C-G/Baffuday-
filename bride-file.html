@@ -31,7 +31,7 @@ button.p:disabled{opacity:.35}
 .err{color:var(--g);font-weight:700}
 .code{font-family:ui-monospace,monospace;font-size:.7rem;word-break:break-all;max-height:5rem}
 .dy{display:flex;gap:.45rem;flex-wrap:wrap}.dayb{flex:1;min-width:6.5rem;min-height:2.6rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}.dayb.on{background:var(--r);color:var(--n);border-color:var(--r)}.rr{display:flex;align-items:center;gap:.6rem;background:var(--n2);border-radius:8px;padding:.5rem .6rem;position:relative}.rr.drag{z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5);background:var(--n3,#14503D)}#rl{display:flex;flex-direction:column;gap:.45rem}.hd{font-size:1.6rem;line-height:1;padding:.4rem .5rem;cursor:grab;touch-action:none;color:var(--y);user-select:none}.rr .b{flex:0 0 auto;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--y);color:var(--n);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center}.rx{flex:1;font-size:.98rem}.mv{display:flex;gap:.25rem}.mv button{width:2.4rem;height:2.4rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;cursor:pointer}.mv button:disabled{opacity:.25}.rt{display:flex;flex-direction:column;gap:.5rem;background:var(--n2);border-radius:8px;padding:.8rem 1rem}.nums{display:flex;flex-wrap:wrap;gap:.35rem}button.nm{width:2.5rem;height:2.5rem;border-radius:6px;border:1.5px solid var(--y);background:transparent;color:var(--yl);font:inherit;font-weight:700;cursor:pointer}button.nm.on{background:var(--r);color:var(--n);border-color:var(--r)}.bar{height:4px;background:rgba(232,217,181,.2);border-radius:2px}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
-</style></head><body>
+.bk{border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;color:#103B2D}.bk .bt{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.35rem .7rem;border-radius:4px;align-self:flex-start;color:#fff}.bk .bq{font-weight:700;font-size:1.05rem}.bk.real{background:#D5E3D2;border-left:8px solid #2F6B4F}.bk.real .bt{background:#2F6B4F}.bk.ideal{background:#F5D3C6;border-left:8px solid #C4604A}.bk.ideal .bt{background:#C4604A}.bk .opt{background:rgba(255,255,255,.6);color:#103B2D;border-color:rgba(16,59,45,.45)}.bk .opt.on{background:#103B2D;color:#F7F3E8;border-color:#103B2D}.bk .opt.on .b{background:#F7F3E8;color:#103B2D;border-color:#F7F3E8}.bk textarea{background:#fff;color:#103B2D;border:1px solid rgba(16,59,45,.3);min-height:3rem}.scl{display:flex;justify-content:space-between;font-size:.75rem;opacity:.75;gap:.5rem}</style></head><body>
 <header><span id="hd">The Support System</span><span id="pg"></span></header>
 <main id="m"></main>
 <nav><div class="in" id="nv"></div></nav>
@@ -41,18 +41,18 @@ button.p:disabled{opacity:.35}
 "use strict";
 if(typeof KS==="undefined"){document.getElementById("m").innerHTML='<div class="k">One moment</div><h2>The page did not <i>finish loading.</i></h2><p class="soft">Please close this tab, check your connection, and open the link again in Safari or Chrome.</p>';return;}
 var KEY="gcg-bf-v1",TEST=/[?&]test\b/.test(location.search);
-var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH",TOTAL=SC+5; /* intro, rank, rate, scenarios, extra, seal */
-var D={step:0,rank:[],rate:[],pick:[],own:[],note:[],day:[],extra:"",name:"",code:""};
-var VER=2;
+var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH",SCN=SC/2,TOTAL=SCN+3; /* intro, one page per situation, extra, seal, sealed */
+var D={step:0,rate:[],pick:[],own:[],note:[],day:[],extra:"",name:"",code:""};
+var VER=3;
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY));
   /* Only trust progress saved by this version of the form, and make sure every number still points at something real. */
-  if(o&&typeof o==="object"&&o.v===VER&&Array.isArray(o.rank)){D=o;D.rank=D.rank.filter(function(x,k,a){return typeof x==="number"&&x>=0&&x<N&&x%1===0&&a.indexOf(x)===k;});
-    D.step=Math.max(0,Math.min(TOTAL,+D.step||0));["rate","pick","own","note","day"].forEach(function(f){if(!Array.isArray(D[f]))D[f]=[];});}}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
+  if(o&&typeof o==="object"&&o.v===VER&&Array.isArray(o.rate)){D=o;delete D.rank;
+    D.step=Math.max(0,Math.min(TOTAL,+D.step||0));["rate","pick","own","note","day"].forEach(function(f){if(!Array.isArray(D[f]))D[f]=[];});D.rate=D.rate.map(function(v){return (typeof v==="number"&&v>=0&&v<=10&&v%1===0)?v:null;});}}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
 function save(){try{D.v=VER;localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
 
-function dayHtml(k,sc){if(sc.kl!=="Real life")return "";var d=D.day[sc.si];return '<div class="k" style="margin-top:.2rem">Where does this matter?</div><div class="dy">'+[["k","Knocking"],["w","White wedding"],["b","Both days"]].map(function(x){return '<button class="dayb'+(d===x[0]?" on":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
+function dayHtml(si){var d=D.day[si];return '<div class="k" style="margin-top:.2rem">Where does this matter?</div><div class="dy">'+[["k","Knocking"],["w","White wedding"],["b","Both days"]].map(function(x){return '<button class="dayb'+(d===x[0]?" on":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
 function F(t){return KS.fill(t,D.name);}
 function nav(back,label,enabled,fn){
   $("nv").innerHTML=(back?'<button class="p g" id="bk">Back</button>':"")+(label?'<button class="p" id="nx"'+(enabled?"":" disabled")+'>'+label+'</button>':"");
@@ -67,60 +67,40 @@ function draw0(){
   var m=$("m"),s=D.step;$("hd").textContent=D.name?D.name+"'s Support System":"The Support System";$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
   window.scrollTo(0,0);
   if(s===0){
-    m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what actually matters to you on the wedding days. About 5 minutes.</p><p class="soft">Nobody sees your answers. At the end you seal them with a passphrase only you know, and send the sealed file on. You will open it yourself, in front of everyone, when the game reaches your answers.</p><p class="soft">Be honest, not polite. The point is that your people get it right on the day.</p>';
+    m.innerHTML='<div class="k">Just for you</div><h1>Shh. This one is <i>yours.</i></h1><p class="soft">'+(D.name?esc(D.name)+', t':"T")+'ell us what actually matters to you on the wedding days. About 8 minutes.</p><p class="soft">For each situation: rate how much it would upset you, then pick what you actually want in real life and what you would secretly love in an ideal world. No ranking.</p><p class="soft">Nobody sees your answers. At the end you seal them with a passphrase only you know, and send the sealed file on. You will open it yourself, in front of everyone, when the game reaches your answers.</p><p class="soft">Be honest, not polite. The point is that your people get it right on the day.</p>';
     nav(false,"Begin",true,function(){D.step=1;save();draw();});
-  }else if(s===1){
-    var done=D.rank.length===N;
-    var unr=KS.items.map(function(_,i){return i;}).filter(function(i){return D.rank.indexOf(i)<0;});
-    m.innerHTML='<div class="k">Part one</div><h2>What would upset you <i>most?</i></h2><p class="soft">Tap a situation to place it. The first one is what would upset you or leave you feeling least supported <b>the most</b>. Change your mind any time: drag the &#8801; handle, use the arrows, or &#10005; to take one out.</p>'+
-      (D.rank.length?'<div class="k" style="margin-top:.4rem">Your order, most upsetting first</div><div id="rl">'+D.rank.map(function(i,k){return '<div class="rr"><span class="hd" data-h="'+k+'" role="button" aria-label="Drag to reorder">&#8801;</span><span class="b">'+(k+1)+'</span><span class="rx">'+esc(KS.items[i].t)+'</span><span class="mv"><button data-up="'+k+'" aria-label="Move up"'+(k===0?" disabled":"")+'>&#9650;</button><button data-dn="'+k+'" aria-label="Move down"'+(k===D.rank.length-1?" disabled":"")+'>&#9660;</button><button data-rm="'+k+'" aria-label="Remove">&#10005;</button></span></div>';}).join("")+'</div>':"")+
-      (unr.length?'<div class="k" style="margin-top:.4rem">'+(D.rank.length?"Still to place":"Tap to place")+'</div>'+unr.map(function(i){return '<button class="opt" data-i="'+i+'"><span class="b"></span><span>'+esc(KS.items[i].t)+'</span></button>';}).join(""):"")+
-      '<div style="display:flex;gap:.7rem"><button class="p g" id="ud"'+(D.rank.length?"":" disabled")+'>Undo last</button><button class="p g" id="so"'+(D.rank.length?"":" disabled")+'>Start over</button></div>';
-    var redraw=function(){var y=window.scrollY;save();draw();window.scrollTo(0,y);};
-    document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(D.rank.indexOf(i)<0){D.rank.push(i);redraw();}};});
-    document.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-up");if(k>0){var t=D.rank[k];D.rank[k]=D.rank[k-1];D.rank[k-1]=t;redraw();}};});
-    document.querySelectorAll("[data-dn]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-dn");if(k<D.rank.length-1){var t=D.rank[k];D.rank[k]=D.rank[k+1];D.rank[k+1]=t;redraw();}};});
-    document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){D.rank.splice(+b.getAttribute("data-rm"),1);redraw();};});
-    document.querySelectorAll("[data-h]").forEach(function(h){h.onpointerdown=function(e){e.preventDefault();
-      var k=+h.getAttribute("data-h"),rows=[].slice.call(document.querySelectorAll(".rr")),row=rows[k],y0=e.clientY;
-      var mids=rows.map(function(r){var b=r.getBoundingClientRect();return b.top+b.height/2;});
-      row.classList.add("drag");try{h.setPointerCapture(e.pointerId);}catch(x){}
-      h.onpointermove=function(ev){row.style.transform="translateY("+(ev.clientY-y0)+"px)";};
-      h.onpointerup=h.onpointercancel=function(ev){h.onpointermove=h.onpointerup=h.onpointercancel=null;var y=mids[k]+(ev.clientY-y0),to=0;
-        for(var j=0;j<mids.length;j++){if(j!==k&&mids[j]<y)to++;}
-        if(to!==k){var it=D.rank.splice(k,1)[0];D.rank.splice(to,0,it);}redraw();};};});
-    $("ud").onclick=function(){D.rank.pop();redraw();};$("so").onclick=function(){D.rank=[];redraw();};
-    nav(true,"Continue",done,function(){D.step=2;save();draw();});
-  }else if(s===2){
-    var ok=D.rate.every(function(v){return v!==null;});
-    m.innerHTML='<div class="k">Part one, continued</div><h2>How <i>strongly</i> do you feel?</h2><p class="soft">A low place in your list does not mean you do not care. Rate each one from 0 (would not bother me) to 10 (would really upset me). It is fine to give lots of high numbers.</p>'+
-      D.rank.map(function(i){return '<div class="rt"><div>'+esc(KS.items[i].t)+'</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[i]===v?" on":"")+'" data-r="'+i+':'+v+'" aria-label="Rate '+v+'">'+v+'</button>';}).join("")+'</div></div>';}).join("");
-    document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-r").split(":");D.rate[+p[0]]=+p[1];save();var y=window.scrollY;draw();window.scrollTo(0,y);};});
-    nav(true,"Continue",ok,function(){D.step=3;save();draw();});
-  }else if(s>=3&&s<3+SC){
-    var k=s-3,sc=KS.qs[k];
-    m.innerHTML='<div class="k">Part two · scenario '+sc.n+' of '+(SC/2)+' · '+esc(sc.kl)+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+dayHtml(k,sc)+'<p><b>'+(sc.kl==="Real life"?'What do you actually want your bridesmaids to do, in real life?':'In an ideal world, with no consequences at all, what would you secretly love to happen?')+'</b></p>'+
-      sc.o.map(function(o,j){return '<button class="opt'+(D.pick[k]===j?" on":"")+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(F(o))+'</span></button>';}).join("")+
-      '<button class="opt'+(D.pick[k]===-1?" on":"")+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+(D.pick[k]===-1?'<label for="ow">Your own solution</label><textarea id="ow" placeholder="What should they do?">'+esc(D.own[k])+'</textarea>':"")+
-      '<label for="nt">'+(sc.kl==="Real life"?"In your own words (optional): what do you want, and what should nobody ever do?":"Anything to add? (optional)")+'</label><textarea id="nt">'+esc(D.note[k])+'</textarea>';
-    document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.day[sc.si]=b.getAttribute("data-d");save();var y=window.scrollY;draw();window.scrollTo(0,y);};});
-    document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.pick[k]=+b.getAttribute("data-j");save();draw();};});
-    $("nt").oninput=function(){D.note[k]=$("nt").value;save();};
-    if($("ow"))$("ow").oninput=function(){D.own[k]=$("ow").value;save();};
-    nav(true,"Continue",D.pick[k]!==null&&(D.pick[k]!==-1||$("ow").value.trim().length>0),function(){D.note[k]=$("nt").value;if($("ow"))D.own[k]=$("ow").value;D.step++;save();draw();});
-    if($("ow"))$("ow").addEventListener("input",function(){$("nx").disabled=!$("ow").value.trim();});
-  }else if(s===3+SC){
+  }else if(s>=1&&s<=SCN){
+    var si=s-1,sc=KS.scenarios[si],item=KS.scItem[si],q0=2*si,q1=2*si+1;
+    var blk=function(t,cls,label,ask,opts){var q=2*si+t,p=D.pick[q];
+      return '<section class="bk '+cls+'"><div class="bt">'+label+'</div><p class="bq">'+ask+'</p>'+
+        opts.map(function(o,j){return '<button class="opt'+(p===j?" on":"")+'" data-q="'+q+'" data-j="'+j+'"><span class="b">'+LT[j]+'</span><span>'+esc(F(o))+'</span></button>';}).join("")+
+        '<button class="opt'+(p===-1?" on":"")+'" data-q="'+q+'" data-j="-1"><span class="b">+</span><span>Something else. I will write my own.</span></button>'+
+        (p===-1?'<textarea id="ow'+t+'" placeholder="What should they do?">'+esc(D.own[q])+'</textarea>':"")+
+        '<textarea id="nt'+t+'" class="nt" rows="2" placeholder="'+(t===0?"Optional: in your own words, what should nobody ever do?":"Optional: anything to add?")+'">'+esc(D.note[q])+'</textarea></section>';};
+    m.innerHTML='<div class="k">Situation '+(si+1)+' of '+SCN+'</div><h2>'+esc(F(sc.t))+'</h2><p class="soft">'+esc(F(sc.d))+'</p>'+dayHtml(si)+
+      '<div class="k" style="margin-top:.4rem">How much would this upset you?</div><div class="nums">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="nm'+(D.rate[item]===v?" on":"")+'" data-r="'+v+'">'+v+'</button>';}).join("")+'</div><div class="scl"><span>0 would not bother me</span><span>10 would really upset me</span></div>'+
+      blk(0,"real","Real life","What do you actually want your bridesmaids to do?",sc.r)+
+      blk(1,"ideal","In an ideal world","No consequences at all. What would you secretly love to happen?",sc.f);
+    var sv=function(){[0,1].forEach(function(t){var q=2*si+t,n=$("nt"+t),o=$("ow"+t);if(n)D.note[q]=n.value;if(o)D.own[q]=o.value;});};
+    var okAll=function(){if(D.rate[item]===null||D.rate[item]===undefined)return false;return [0,1].every(function(t){var q=2*si+t,pk=D.pick[q];return pk!==null&&pk!==undefined&&(pk!==-1||String(D.own[q]||"").trim().length>0);});};
+    var keep=function(){sv();save();var y=window.scrollY;draw();window.scrollTo(0,y);};
+    document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){D.day[si]=b.getAttribute("data-d");keep();};});
+    document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){D.rate[item]=+b.getAttribute("data-r");keep();};});
+    document.querySelectorAll("[data-j]").forEach(function(b){b.onclick=function(){sv();D.pick[+b.getAttribute("data-q")]=+b.getAttribute("data-j");keep();};});
+    [0,1].forEach(function(t){var n=$("nt"+t),o=$("ow"+t);if(n)n.oninput=function(){D.note[2*si+t]=n.value;save();};if(o)o.oninput=function(){D.own[2*si+t]=o.value;save();var x=$("nx");if(x)x.disabled=!okAll();};});
+    nav(true,"Continue",okAll(),function(){sv();D.step++;save();draw();});
+  }else if(s===SCN+1){
     m.innerHTML='<div class="k">One more</div><h2>Looking <i>back</i></h2><label for="ex">'+esc(KS.extra)+' (optional)</label><textarea id="ex" style="min-height:9rem">'+esc(D.extra)+'</textarea>';
     $("ex").oninput=function(){D.extra=$("ex").value;save();};
     nav(true,"Continue",true,function(){D.extra=$("ex").value;D.step++;save();draw();});
-  }else if(s===4+SC){
+  }else if(s===SCN+2){
     m.innerHTML='<div class="k">Seal it</div><h2>Choose a <i>passphrase.</i></h2><p class="soft">Only you will know it. You will type it in front of everyone when the game reaches your answers. <b>If you forget it, nobody can open the file.</b></p><label for="p1">Passphrase (6 or more characters)</label><input id="p1" type="password" autocomplete="new-password"><label for="p2">Type it again</label><input id="p2" type="password" autocomplete="new-password"><div class="err" id="er"></div>';
     nav(true,"Seal my answers",true,function(){
       var a=$("p1").value,b=$("p2").value,er=$("er");
       if(a.length<6){er.textContent="Use at least 6 characters.";return;}
       if(a!==b){er.textContent="The two passphrases do not match.";return;}
       $("nx").disabled=true;er.textContent="Sealing...";
-      KS.seal({cv:KS.cv,rank:D.rank,rate:D.rate,pick:D.pick,own:D.own,note:D.note,day:D.day,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rank=[];D.rate=[];D.pick=[];D.own=[];D.note=[];D.day=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
+      KS.seal({cv:KS.cv,rate:D.rate,pick:D.pick,own:D.own,note:D.note,day:D.day,extra:D.extra},a).then(function(c){D.code=c;D.step=TOTAL;D.rate=[];D.pick=[];D.own=[];D.note=[];D.day=[];D.extra="";save();draw();}).catch(function(){er.textContent="Something went wrong sealing it. Try again.";$("nx").disabled=false;});});
   }else{
     m.innerHTML='<div class="k">Sealed</div><h1>It is <i>locked.</i></h1><p class="soft">Send this to the host. Nobody can read it without your passphrase, so keep the passphrase safe and tell nobody.</p><label for="cd">Your sealed answers</label><textarea id="cd" class="code" readonly>'+esc(D.code)+'</textarea><p class="soft" id="ms"></p>';
     $("nv").innerHTML='<button class="p" id="dl">Download the file</button><button class="p g" id="cp">Copy</button>';

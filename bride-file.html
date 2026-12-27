@@ -39,14 +39,19 @@ button.p:disabled{opacity:.35}
 <script>
 (function(){
 "use strict";
+if(typeof KS==="undefined"){document.getElementById("m").innerHTML='<div class="k">One moment</div><h2>The page did not <i>finish loading.</i></h2><p class="soft">Please close this tab, check your connection, and open the link again in Safari or Chrome.</p>';return;}
 var KEY="gcg-bf-v1",TEST=/[?&]test\b/.test(location.search);
-var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH";
+var N=KS.items.length,SC=KS.qs.length,LT="ABCDEFGH",TOTAL=SC+5; /* intro, rank, rate, scenarios, extra, seal */
 var D={step:0,rank:[],rate:[],pick:[],own:[],note:[],day:[],extra:"",name:"",code:""};
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.rank)D=o;}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var VER=2;
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));
+  /* Only trust progress saved by this version of the form, and make sure every number still points at something real. */
+  if(o&&typeof o==="object"&&o.v===VER&&Array.isArray(o.rank)){D=o;D.rank=D.rank.filter(function(x,k,a){return typeof x==="number"&&x>=0&&x<N&&x%1===0&&a.indexOf(x)===k;});
+    D.step=Math.max(0,Math.min(TOTAL,+D.step||0));["rate","pick","own","note","day"].forEach(function(f){if(!Array.isArray(D[f]))D[f]=[];});}}catch(e){}for(var i=0;i<SC;i++){if(D.pick[i]===undefined)D.pick[i]=null;if(D.note[i]===undefined)D.note[i]="";if(D.own[i]===undefined)D.own[i]="";}for(var q=0;q<SC/2;q++){if(D.day[q]===undefined)D.day[q]="b";}for(var j=0;j<N;j++){if(D.rate[j]===undefined)D.rate[j]=null;}}
+function save(){try{D.v=VER;localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(i){return document.getElementById(i);}
-var TOTAL=SC+5; /* intro, rank, rate, scenarios, extra, seal */
+
 function dayHtml(k,sc){if(sc.kl!=="Real life")return "";var d=D.day[sc.si];return '<div class="k" style="margin-top:.2rem">Where does this matter?</div><div class="dy">'+[["k","Knocking"],["w","White wedding"],["b","Both days"]].map(function(x){return '<button class="dayb'+(d===x[0]?" on":"")+'" data-d="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
 function F(t){return KS.fill(t,D.name);}
 function nav(back,label,enabled,fn){
@@ -54,7 +59,11 @@ function nav(back,label,enabled,fn){
   if(back)$("bk").onclick=function(){D.step--;save();draw();};
   if(label)$("nx").onclick=fn;
 }
-function draw(){
+function draw(){try{draw0();}catch(e){
+  /* Never leave her on a blank page: offer a clean start. */
+  $("m").innerHTML='<div class="k">Something went wrong</div><h2>Let us <i>start again.</i></h2><p class="soft">Your earlier progress on this phone could not be read. Starting again takes about 5 minutes.</p>';
+  $("nv").innerHTML='<button class="p" id="rs0">Start again</button>';$("rs0").onclick=function(){try{localStorage.removeItem(KEY);}catch(x){}D={step:0,rank:[],rate:[],pick:[],own:[],note:[],day:[],extra:"",name:D.name||"",code:""};load();draw();};}}
+function draw0(){
   var m=$("m"),s=D.step;$("hd").textContent=D.name?D.name+"'s Support System":"The Support System";$("pg").textContent=s>0&&s<TOTAL?(s+1)+" / "+TOTAL:"";
   window.scrollTo(0,0);
   if(s===0){

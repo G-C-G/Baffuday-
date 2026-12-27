@@ -32,4 +32,9 @@ T('continue unlocks with all 10',!(await P.locator('#nx').isDisabled()));
 await P.reload();await sleep(300);
 T('her order survives a reload',JSON.stringify(await rank())==='[0,3,1,2,4,5,6,7,8,9]');
 T('no page errors',er.length===0,JSON.stringify(er));
+// stale or broken saved progress on her phone must never give a blank page
+for(const [nm,st] of [['old saved progress with out-of-range answers',{step:1,rank:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],rate:[],pick:[],own:[],note:[],extra:'',name:'',code:''}],['saved step past the end',{v:2,step:40,rank:[],rate:[],pick:[],own:[],note:[],day:[],extra:'',name:'',code:''}],['saved data that is not an object','"x"']]){
+  await P.evaluate(s=>localStorage.setItem('gcg-bf-v1',typeof s==='string'?s:JSON.stringify(s)),st);await P.reload();await sleep(400);
+  T('not blank with '+nm,(await P.evaluate(()=>document.getElementById('m').innerText)).length>20);}
+await P.evaluate(()=>localStorage.clear());await P.reload();await sleep(300);
 console.log('pass '+ok+' fail '+bad);await b.close()})();
